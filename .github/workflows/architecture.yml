@@ -10,6 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and tests
+        run: python -m pip install -e ".[dev]"
+      - name: Run core contract tests
+        run: python -m pytest
+      - uses: actions/checkout@v4
       - name: Validate JSON schema syntax
         run: |
           python - <<'PY'
