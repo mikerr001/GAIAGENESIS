@@ -16,4 +16,4 @@ def test_pbr03_rejects_other_organisms():
  with pytest.raises(ValueError,match="scoped only"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},lambda c:Frame())
 def test_pbr03_requires_explicit_prc_bins():
  c=cfg(); c["parameters"]["light_prc_hours"]=[0,0]
- with pytest.raises(ValueError,match="phase parameters"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},lambda c:Frame())
+ with pytest.raises(ValueError,match="PRCs must each match"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},lambda c:Frame())
