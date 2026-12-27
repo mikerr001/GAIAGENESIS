@@ -13,12 +13,12 @@ The recovered v0.4.0 source archive checksum matches its checksum manifest. Its 
 - scenario/evidence validation, reference-run orchestration, reporting and CLI;
 - synthetic underwater and Kenyan ASAL fixtures, network/reaction examples and JSON schemas;
 - versioned JSON adapter contract and fail-closed subprocess runner;
-- SIMOC-ABM, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06 isolated process adapters.
+- SIMOC-ABM, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06 isolated process adapters; CNW-Grass ADEL-Wheat adapter contract tested, runtime pending.
 
 ## Verification
-- Ubuntu / Python 3.12: 161 tests passed; wheel/sdist builds and clean wheel install passed.
-- Windows / Python 3.12: 161 tests passed; wheel/sdist builds and clean wheel install passed.
-- Seven direct source submodules cloned at exact pins.
+- Ubuntu / Python 3.12: 164 tests passed; wheel/sdist builds and clean wheel install passed.
+- Windows / Python 3.12: 164 tests passed; wheel/sdist builds and clean wheel install passed.
+- Eight direct source submodules cloned at exact pins.
 - Preserved PBR Digital Biosphere suite: 95 tests passed.
 - SIMOC runtime smoke passed.
 - PBR-02 and PBR-02/PBR-04 runtime smokes passed; each returned 11 rows.

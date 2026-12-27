@@ -24,6 +24,7 @@ Develop an evidence-led digital twin for enclosed agriculture in harsh environme
 - Fixed-step clock and deterministic multi-rate schedule: IMPLEMENTED / TESTED as timekeeping primitives.
 - Scenario/evidence validation, reference-run orchestration, reporting and CLI: IMPLEMENTED / TESTED.
 - SIMOC adapter: IMPLEMENTED; pinned upstream runtime smoke TESTED; licence admission and canonical variable mapping pending.
+- CNW-Grass: linked at an immutable revision; ADEL-Wheat reference adapter contract TESTED, runtime smoke pending. It is a field/soil wheat model, not an underwater crop model and not calibrated for Kenya.
 - Other upstreams: linked or held according to the upstream register; no untested candidate is represented as integrated.
 
 ## Module contract

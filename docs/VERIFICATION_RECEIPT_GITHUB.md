@@ -1,8 +1,8 @@
 # GitHub verification receipt — GAIAGENESIS core and PBR source
 
-- Ubuntu / Python 3.12: **161 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
-- Windows / Python 3.12: **161 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
-- Seven direct source submodules cloned at their exact pinned commits: passed.
+- Ubuntu / Python 3.12: **164 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
+- Windows / Python 3.12: **164 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
+- Eight direct source submodules cloned at their exact pinned commits: passed.
 - Preserved PBR Digital Biosphere regression suite: **95 passed**.
 - SIMOC-ABM pinned runtime executed through the GAIAGENESIS subprocess adapter: passed.
 - PBR-02 pinned runtime adapter: passed; 11 rows and canonical C/N/P/O/H2O snapshot.
@@ -15,3 +15,5 @@
 All adapter fixtures are synthetic or upstream demonstration inputs. These are runtime/interface checks, not validated scenarios. SIMOC GPL-3.0 redistribution admission remains pending; the internal PBR repository has no LICENSE file at the pinned revision.
 
 No biological kinetics, calibration, field performance or engineering validation is claimed.
+
+- CNW-Grass ADEL-Wheat adapter contract tests: passed; separate optional conda runtime smoke pending.

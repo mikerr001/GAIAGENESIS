@@ -12,14 +12,15 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** PBR native-state bridge converting biomass quotas and mmol/L concentrations to kg elemental pools, including liquid water and PBR-04 headspace oxygen. PBR-06 habitat inventories also map to canonical pools. These are state snapshots, not inferred fluxes.
 - **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures.
 - **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
-- **IMPLEMENTED / TESTED:** seven immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
+- **IMPLEMENTED / TESTED:** eight immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
 - **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
 - **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 reactor adapters executed against pinned source.
 - **IMPLEMENTED / TESTED:** PBR-03 Synechococcus circadian phase adapter, PBR-05 read-only supervisory recommendation adapter and PBR-06 habitat inventory adapter.
+- **IMPLEMENTED / TESTED (contract):** CNW-Grass ADEL-Wheat/Soissons reference adapter; isolated conda runtime smoke pending. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
 - **PENDING:** crop physiology model selection and integration; coupling mapped PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **161 tests on Ubuntu/Python 3.12 and 161 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all seven source submodules, passed **95 tests** from the preserved PBR engine, and completed six real-runtime adapter smokes: SIMOC, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06.
+**Verification:** GitHub Actions passed **164 tests on Ubuntu/Python 3.12 and 164 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all eight source submodules, passed **95 tests** from the preserved PBR engine, and completed six real-runtime adapter smokes: SIMOC, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06. CNW-Grass has a separate optional conda runtime workflow; it is pending.
 
 ## Clone and initialize
 
@@ -55,8 +56,9 @@ All adapters consume a versioned JSON request on stdin and return a versioned JS
     python adapters/pbr03/runner.py < configs/pbrbiosphere/pbr03_request.json > results/pbr03.json
     python adapters/pbr05/runner.py < configs/pbrbiosphere/pbr05_request.json > results/pbr05.json
     python adapters/pbr06/runner.py < configs/pbrbiosphere/pbr06_request.json > results/pbr06.json
+    python adapters/cnwgrass/runner.py < configs/cnwgrass/wheat_vegetative_reference_request.json > results/cnwgrass-wheat.json
 
-PBR-03 is restricted to Synechococcus elongatus PCC 7942. PBR-05 produces recommendations only and cannot issue actuator commands. PBR-06 is a constant-flux habitat inventory ledger, not a safety model. PBR-02/PBR-04 CO2 gas transfer is deliberately disabled pending suitable carbonate speciation.
+CNW-Grass currently exposes only the pinned ADEL-Wheat/Soissons reference profile and requires its separate OpenAlea conda environment. It is not a Kenyan ASAL result or underwater crop model. PBR-03 is restricted to Synechococcus elongatus PCC 7942. PBR-05 produces recommendations only and cannot issue actuator commands. PBR-06 is a constant-flux habitat inventory ledger, not a safety model. PBR-02/PBR-04 CO2 gas transfer is deliberately disabled pending suitable carbonate speciation.
 
 ## Architecture and ownership
 

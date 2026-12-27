@@ -8,6 +8,7 @@
 | SIMOC-ABM | tools/simoc-abm | Python agent-based habitat model | Wrapper IMPLEMENTED; real pinned-runtime smoke TESTED | Review GPL-3.0 redistribution obligations; map native variables and units before coupling |
 | Tubular PBR | tools/tubular-photobioreactor-model | Julia CSTR-PFR model for Dunaliella salina | LINKED; adapter not implemented | Current source is a top-level solve/sensitivity script without a callable parameterized API |
 | FarmingPy | tools/farmingpy | Precision-agriculture data and APSIM integration | LINKED; adapter pending | Select specific APSIM/data workflows; not a generic crop physiology model |
+| CNW-Grass | tools/cnwgrass | ADEL-Wheat/Soissons functional-structural field crop model | LINKED; adapter contract tested; runtime smoke pending | Evaluate as a wheat/soil ASAL reference only; no hydroponic or underwater claim, no P state, no Kenya calibration |
 | OpenAlea.Core | tools/openalea-core | Plant architecture framework | LINKED; model package not selected | Select one package and assess its own licence, species, units and interface |
 | Pomona | tools/pomona | Sensor ingest, quality checks and agronomy suggestions | LINKED; adapter pending | Read-only sensor mapping; validate timestamps, units, calibration and quality flags |
 | Agronaut | tools/agronaut | Aquaponics/hydroponics calculator and agronomy agent | LINKED; adapter pending | Isolate deterministic calculations and verify units |

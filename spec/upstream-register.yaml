@@ -105,3 +105,16 @@ projects:
     licence: "unverified"
     runtime: "not applicable"
     notes: "Not a runnable core dependency. Reference only."
+
+- id: cnwgrass
+  name: CNW-Grass (OpenAlea)
+  repository: https://github.com/openalea/cnwgrass
+  submodule_path: tools/cnwgrass
+  observed_revision: b1967a170582bacf99c84646b9c7177ba732ef07
+  license: CeCILL-C
+  language: Python
+  runtime: Python >=3.10; OpenAlea conda stack (MTG, PlantGL, L-Py, Caribu, ADEL, ASTK, widgets), NumPy, pandas, SciPy
+  role: ADEL-Wheat/Soissons functional-structural field crop model; candidate for ASAL wheat reference profile
+  status: PENDING_ADMISSION
+  adapter_status: IMPLEMENTED_CONTRACT_TESTED_RUNTIME_SMOKE_PENDING
+  notes: "Development metadata says Planning. Reference profile uses field soil/root hydraulics and Ljutovac2002 meteorology; not hydroponic, not underwater, not Kenyan ASAL. Exposes C/N/water processes; no phosphorus state. Native output tables are preserved without inferred unit conversion. Requires separate CeCILL-C admission review."
