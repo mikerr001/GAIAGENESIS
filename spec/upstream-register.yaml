@@ -14,20 +14,24 @@ projects:
     name: SIMOC-ABM
     role: closed-loop atmosphere and water habitat agent-based model
     status: pending_admission
+    submodule_path: "tools/simoc-abm"
+    adapter_status: "tested_runtime_smoke"
     source_url: "https://github.com/overthesun/simoc-abm"
     revision: "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
     licence: "GPL-3.0 (repository LICENSE and package metadata inspected)"
-    runtime: "Python >=3.9; package uses Hatchling"
-    notes: "Potential GPL distribution obligations require review. SIMOC-ABM is the backend model; do not assume the broader SIMOC web interface is required."
+    runtime: "Python >=3.9; pinned runtime smoke executed under Python 3.12"
+    notes: "Real two-step 1h preset smoke passed through isolated GAIAGENESIS adapter. Preset is runtime-only fixture, not a GAIAGENESIS scenario. GPL-3.0 redistribution review and canonical-variable mapping remain pending."
   - id: tubular-photobioreactor-model
     name: Tubular Photobioreactor Model
     role: tubular algae photobioreactor process model
     status: pending_admission
+    submodule_path: "tools/tubular-photobioreactor-model"
+    adapter_status: "blocked_on_callable_api"
     source_url: "https://github.com/Leukwarmpotato/tubular-photobioreactor-model"
     revision: "df3bf78c35f82d0a36711d83884629fb146985c5"
     licence: "MIT (repository LICENSE inspected)"
     runtime: "Julia; Project.toml declares DifferentialEquations, OrdinaryDiffEqRosenbrock, DiffEqCallbacks and Plots"
-    notes: "Model is specifically a Dunaliella salina tubular CSTR-PFR loop with a 606-state method-of-lines formulation. Applicability to other species or reactor geometries is not established."
+    notes: "Model is specifically a Dunaliella salina tubular CSTR-PFR loop with a 606-state method-of-lines formulation. Its top-level script runs solve/sensitivity plots on inclusion and has no callable parameterized API. Applicability to other species/geometries is unproven."
   - id: magma
     name: MAGMA
     role: microbial and algal growth modelling application
@@ -41,6 +45,8 @@ projects:
     name: FarmingPy
     role: precision-agriculture data and APSIM integration library
     status: pending_admission
+    submodule_path: "tools/farmingpy"
+    adapter_status: "pending"
     source_url: "https://github.com/TwinYields/farmingpy"
     revision: "28a1b679bb4a317ca988c49646e9919bba9d6809"
     licence: "MIT (repository LICENSE inspected)"
@@ -50,6 +56,8 @@ projects:
     name: OpenAlea
     role: functional-structural plant modelling framework
     status: pending_admission
+    submodule_path: "tools/openalea-core"
+    adapter_status: "pending_model_package_selection"
     source_url: "https://github.com/openalea/core"
     revision: "46c8fe91bf9c3262f7628954ea87cfd962af4d8b"
     licence: "CeCILL-C for OpenAlea.Core; each external OpenAlea package has its own licence"
@@ -59,20 +67,24 @@ projects:
     name: Pomona (AI-assisted agriculture platform)
     role: sensor ingest, sensor-quality checks and suggestion-only agronomy support
     status: pending_admission
+    submodule_path: "tools/pomona"
+    adapter_status: "pending_read_only_sensor_mapping"
     source_url: "https://github.com/okyanu/pomona"
     revision: "8b4d18ded78bf0969e06572e5b43ce504f164adf"
     licence: "Apache-2.0 (repository LICENSE inspected)"
     runtime: "Python/edge-service stack; exact services and model dependencies require review"
-    notes: "Repository currently describes a software-only, unbench-tested platform with synthetic/fake greenhouse and no actuation. This is not a crop physiology simulator. Treat model weights and datasets as separate assets with separate licences."
+    notes: "Software-only, unbench-tested platform with synthetic/fake greenhouse and no actuation. Not a crop physiology simulator. Model weights and datasets are separate assets with separate licences."
   - id: agronaut
     name: Agronaut
     role: deterministic aquaponics/hydroponics design calculator and agronomy agent
     status: pending_admission
+    submodule_path: "tools/agronaut"
+    adapter_status: "pending_calculator_scope"
     source_url: "https://github.com/Rekin226/Agronaut"
     revision: "3879cfad125222185a0f2c20b409742a4aad1014"
     licence: "MIT (repository LICENSE and pyproject metadata inspected)"
     runtime: "Python >=3.11; pyproject version observed as 1.4.0"
-    notes: "Current project has aquaponics and experimental field-irrigation tools; verify component scope and any patent/third-party data implications. It is not equivalent to a coupled algae–crop bioregenerative model."
+    notes: "Current project has aquaponics and experimental field-irrigation tools; verify component scope and any patent/third-party data implications. Not equivalent to a coupled algae–crop model."
   - id: biosim
     name: BioSim
     role: reference design only

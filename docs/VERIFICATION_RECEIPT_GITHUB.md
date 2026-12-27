@@ -1,11 +1,11 @@
-# GitHub verification receipt — migrated v0.4.0 core
+# GitHub verification receipt — v0.4.0 migration
 
 - Branch: `feature/chapter-15-monorepo-foundation`
-- Commit at receipt creation: `c487e45f09579b44722f99d92bffed5e16329a3b`
-- GitHub Actions: successful on Ubuntu / Python 3.12.16.
-- Regression suite: **129 passed**.
-- Root JSON schemas: Draft 2020-12 schema checks passed.
-- Upstream register presence check: passed.
-- Earlier recovered source archive: SHA-256 matched its manifest; original package suite passed 119 tests on Python 3.13.5.
+- Core migration and package verification on Ubuntu / Python 3.12: **129 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
+- Core migration and package verification on Windows / Python 3.12: **129 passed**; wheel and sdist built; clean wheel installation, packaged schema validation and CLI smoke passed.
+- Six direct upstream submodules cloned and checked out at their pinned revisions: passed.
+- SIMOC-ABM runtime installed at the pinned revision and executed through the GAIAGENESIS subprocess adapter: passed; two simulation steps returned a valid partial result.
 
-The CI workflow is being expanded to test Windows and to build/install wheel and sdist artifacts in a clean virtual environment. Those new matrix/package checks are pending the next workflow run. No upstream runtime integration or biological/engineering validation is implied by these software tests.
+The SIMOC runtime smoke uses the upstream `1h` preset only to test the adapter/runtime boundary. It is not a GAIAGENESIS underwater or Kenyan ASAL scenario and does not establish biological performance. GPL-3.0 redistribution admission and canonical-variable mapping remain pending.
+
+The core remains generic accounting/timekeeping and does not claim coupled biological kinetics, calibrated parameters, field performance or engineering validation.
