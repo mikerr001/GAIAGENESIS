@@ -17,15 +17,17 @@ The pinned repository has no LICENSE file observed at that commit. Treat it as i
 - PBR-06: lumped habitat inventory accounting for O2, CO2, water, N and P; not an atmosphere safety or occupancy model.
 - Organism evidence keeps Synechococcus elongatus PCC 7942 and Phaeodactylum tricornutum separate. No KaiABC model is assigned to Phaeodactylum.
 
-## PBR-02 adapter — verified
+## Verified adapters
 
-The PBR-02 adapter requires explicit configuration for every parameter, initial pool, environment and solver option. It returns time-series rows and provenance identifying the exact source commit. It marks the run ARCH_EXPLORE / NOT_ASSESSED and emits explicit limitations.
+PBR-02 requires explicit configuration for every parameter, initial pool, environment and solver option. PBR-02/PBR-04 additionally requires explicit flat-panel geometry, gas transfer, thermal parameters, light inputs and headspace oxygen. Both return time-series rows and exact source revision provenance.
 
-GitHub Actions cloned all seven source submodules, passed 95 tests from the preserved PBR engine test suite, installed the pinned dependencies and executed PBR-02 through the GAIAGENESIS subprocess adapter. The synthetic fixture returned 11 rows. This is runtime/interface verification only, not biological validation.
+GitHub Actions cloned all seven source submodules, passed 95 tests from the preserved PBR engine suite, and executed both adapters against the pinned source. Each synthetic smoke returned 11 rows.
+
+PBR-02/PBR-04 enables Beer-Lambert path-average PAR, O2 liquid/headspace transfer and lumped thermal dynamics. CO2 gas transfer remains disabled pending carbonate speciation and alkalinity. Neither adapter includes crop growth, pressure-boundary safety, or biological calibration. Outputs remain ARCH_EXPLORE / NOT_ASSESSED.
 
 ## Next migration steps
 
-1. Expose the existing PBR-02/PBR-04 coupled simulation through a separate adapter, retaining its explicit carbon-transfer limitation.
+1. Map PBR model outputs into the canonical C/N/P/H2O resource vector only after units, elemental basis, volume/density conversions and evidence status are explicitly reviewed.
 2. Integrate PBR-03 circadian outputs only as a distinct organism-scoped subsystem.
 3. Keep PBR-05 read-only and operator-confirmed; never turn its recommendation output into actuator commands.
-4. Map PBR-06 inventories into the canonical C/N/P/H2O state only after units, elemental basis and transfer ownership are explicit.
+4. Map PBR-06 inventories only after units, elemental basis and transfer ownership are explicit.

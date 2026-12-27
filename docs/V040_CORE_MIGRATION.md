@@ -12,16 +12,16 @@ The recovered v0.4.0 source archive checksum matches its checksum manifest. Its 
 - scenario/evidence validation, reference-run orchestration, reporting and CLI;
 - synthetic underwater and Kenyan ASAL fixtures, network/reaction examples and JSON schemas;
 - versioned JSON adapter contract and fail-closed subprocess runner;
-- SIMOC-ABM and PBR-02 isolated process adapters.
+- SIMOC-ABM, PBR-02 and PBR-02/PBR-04 isolated process adapters.
 
 ## Verification
-- Ubuntu / Python 3.12: 145 tests passed; wheel/sdist builds and clean wheel install passed.
-- Windows / Python 3.12: 145 tests passed; wheel/sdist builds and clean wheel install passed.
+- Ubuntu / Python 3.12: 148 tests passed; wheel/sdist builds and clean wheel install passed.
+- Windows / Python 3.12: 148 tests passed; wheel/sdist builds and clean wheel install passed.
 - Seven direct source submodules cloned at exact pins.
 - Preserved PBR Digital Biosphere suite: 95 tests passed.
 - SIMOC-ABM pinned runtime smoke passed through its adapter.
-- PBR-02 pinned runtime smoke passed through its adapter and returned 11 time-series rows.
+- PBR-02 and PBR-02/PBR-04 pinned runtime smokes passed through their adapters; each returned 11 time-series rows.
 
 ## Scientific and legal boundaries
 
-The generic core provides accounting and timekeeping, not biological process kinetics. PBR-02 is a reduced well-mixed culture model; its runtime smoke is not validation. PBR-02/PBR-04, carbonate, circadian, supervisory and habitat modules have distinct applicability limits and must remain scoped. The internal PBR repository has no LICENSE file at the pinned revision; SIMOC GPL-3.0 redistribution admission remains pending. No biological or engineering validation is claimed.
+The generic core provides accounting and timekeeping, not biological process kinetics. PBR-02 is a reduced well-mixed culture model. PBR-02/PBR-04 adds optics, O2 phase transfer and lumped thermal dynamics but disables CO2 transfer pending carbonate speciation. Neither is calibrated or validated. The internal PBR repository has no LICENSE file at the pinned revision; SIMOC GPL-3.0 redistribution admission remains pending. No biological or engineering validation is claimed.

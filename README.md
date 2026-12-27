@@ -13,11 +13,11 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
 - **IMPLEMENTED / TESTED:** seven immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
 - **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
-- **IMPLEMENTED / TESTED:** PBR-02 adapter executed against the pinned PBR Digital Biosphere runtime; the preserved PBR engine regression suite passes 95 tests.
-- **PENDING:** PBR-02/PBR-04 coupled adapter; formal SIMOC GPL-3.0 admission and canonical-variable mapping; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
+- **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 adapters executed against the pinned PBR Digital Biosphere runtime; the preserved PBR engine regression suite passes 95 tests.
+- **PENDING:** mapping PBR outputs into the canonical resource vector; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **145 tests on Ubuntu/Python 3.12 and 145 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all seven source submodules, passed **95 tests** from the preserved PBR engine, and completed real SIMOC and PBR-02 adapter smoke runs.
+**Verification:** GitHub Actions passed **148 tests on Ubuntu/Python 3.12 and 148 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all seven source submodules, passed **95 tests** from the preserved PBR engine, and completed SIMOC, PBR-02 and PBR-02/PBR-04 runtime adapter smokes. Each PBR adapter returned 11 rows.
 
 ## Clone and initialize
 
@@ -44,7 +44,12 @@ Install optional PBR and SIMOC runtimes:
     gaiagenesis reaction configs/reactions/water_formation.example.json
     gaiagenesis couple configs/coupled/algae_crop_synthetic.json
 
-The coupled example exercises C/N/P/H2O conservation and explicit algae-to-crop transfer paths. Its rates are synthetic placeholders, not biological parameters or predictions.
+Run PBR adapters using JSON request envelopes on stdin:
+
+    python adapters/pbr02/runner.py < configs/pbrbiosphere/pbr02_request.json > results/pbr02.json
+    python adapters/pbr02-pbr04/runner.py < configs/pbrbiosphere/pbr02_pbr04_request.json > results/pbr02-pbr04.json
+
+The coupled resource example exercises C/N/P/H2O conservation and explicit algae-to-crop transfer paths. Its rates are synthetic placeholders, not biological parameters or predictions. PBR-02/PBR-04 CO2 gas transfer is deliberately disabled pending suitable carbonate speciation.
 
 ## Architecture and ownership
 

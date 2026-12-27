@@ -26,12 +26,12 @@ projects:
     role: internal mechanistic algal reactor research engine and PBR-02 through PBR-06 modules
     status: internal_source_linked
     submodule_path: "tools/pbr-digital-biosphere"
-    adapter_status: "pbr02_runtime_smoke_passed"
+    adapter_status: "pbr02_and_pbr0204_runtime_smokes_passed"
     source_url: "https://github.com/mikerr001/PBR-Digital-Biosphere"
     revision: "465946b5557d85f452b0ee6b60eca6a35c85562d"
     licence: "No LICENSE file observed at pinned revision; internal source use only, rights/redistribution status not independently assessed"
     runtime: "Python >=3.10; NumPy, SciPy, pandas and Matplotlib"
-    notes: "Preserved unmodified as isolated source. PBR regression suite: 95 passed. PBR-02 adapter executed against pinned runtime and returned 11 rows. PBR-02/PBR-04 coupled simulation, carbonate chemistry, circadian, supervisory control and habitat balance modules remain distinct models with separate evidence limits. Legacy src/gaiagenesis package is not imported."
+    notes: "Preserved unmodified as isolated source. Preserved PBR regression suite: 95 passed. PBR-02 and PBR-02/PBR-04 adapters both executed against pinned runtime and returned 11 rows. CO2 transfer is disabled in PBR-02/PBR-04 pending carbonate speciation; evidence remains NOT_ASSESSED. Legacy src/gaiagenesis package is not imported."
   - id: tubular-photobioreactor-model
     name: Tubular Photobioreactor Model
     role: tubular algae photobioreactor process model

@@ -1,7 +1,7 @@
 # GG-0040 — PBR-02/PBR-04 coupled reactor adapter
 
-**Status:** IMPLEMENTED; fake-runner contract tests added; pinned-runtime smoke pending.
+**Status:** IMPLEMENTED / TESTED against the pinned PBR Digital Biosphere runtime.
 
-Added a separate process adapter for the existing coupled PBR-02/PBR-04 solver. The adapter makes geometry closure, optical attenuation, O2 liquid/headspace transfer and lumped thermal behaviour explicit. It deliberately marks CO2 gas transfer disabled pending carbonate speciation and alkalinity; it does not include crop growth or pressure-boundary structural modelling.
+Added a separate process adapter for the existing coupled PBR-02/PBR-04 solver. The adapter exposes geometry closure, Beer-Lambert optics, O2 liquid/headspace transfer and lumped thermal behaviour. It deliberately marks CO2 gas transfer disabled pending carbonate speciation and alkalinity; it does not include crop growth or pressure-boundary structural modelling.
 
-The synthetic config is a software test fixture only. All parameters remain NOT_ASSESSED and no biological or engineering validation is claimed.
+GitHub Actions ran the adapter against the pinned source submodule and returned 11 time-series rows. The synthetic configuration is a software smoke fixture only. All parameters remain NOT_ASSESSED and no biological or engineering validation is claimed.
