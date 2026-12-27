@@ -8,14 +8,14 @@ SOURCE_REVISION="b1967a170582bacf99c84646b9c7177ba732ef07"
 SCENARIO_ID="wheat_vegetative_hydraulics_reference"
 TABLES={"axes":"axes_outputs.csv","elements":"elements_outputs.csv","hiddenzones":"hiddenzones_outputs.csv","organs":"organs_outputs.csv","soils":"soils_outputs.csv"}
 def _validate(c:Any)->dict:
-    required={"scenario_id","simulation_length_hours","stored_times","hydraulics","stomatal_model_name","tillers_replications","heterogeneous_canopy","evidence_class"}
+    required={"scenario_id","simulation_stop_hour_exclusive","stored_times","hydraulics","stomatal_model_name","tillers_replications","heterogeneous_canopy","evidence_class"}
     if not isinstance(c,dict) or set(c)!=required: raise ValueError("CNW-Grass config has invalid fields.")
     if c["scenario_id"]!=SCENARIO_ID: raise ValueError("Only the pinned ADEL-Wheat vegetative hydraulics reference profile is currently admitted.")
-    n=c["simulation_length_hours"]
-    if isinstance(n,bool) or not isinstance(n,int) or not 1<=n<=2500: raise ValueError("simulation_length_hours must be an integer from 1 to 2500.")
+    n=c["simulation_stop_hour_exclusive"]
+    if isinstance(n,bool) or not isinstance(n,int) or not 2<=n<=2500: raise ValueError("simulation_stop_hour_exclusive must be an integer from 1 to 2500.")
     times=c["stored_times"]
-    if not isinstance(times,list) or not times or any(isinstance(t,bool) or not isinstance(t,int) or not 0<=t<=n for t in times) or sorted(set(times))!=times or times[-1]!=n:
-        raise ValueError("stored_times must be sorted unique integer hours ending at simulation_length_hours.")
+    if not isinstance(times,list) or not times or any(isinstance(t,bool) or not isinstance(t,int) or not 0<=t<=n for t in times) or sorted(set(times))!=times or times[-1]!=(n-1):
+        raise ValueError("stored_times must be sorted unique integer hours ending at simulation_stop_hour_exclusive.")
     if c["hydraulics"] is not True or c["stomatal_model_name"]!="hydraulics": raise ValueError("The reference profile requires hydraulics=True and stomatal_model_name='hydraulics'.")
     if c["heterogeneous_canopy"] is not True: raise ValueError("The reference profile requires heterogeneous_canopy=True.")
     reps=c["tillers_replications"]
@@ -50,7 +50,7 @@ def _run_reference(c:dict)->dict[str,Any]:
         work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
         shutil.copytree(input_source,inputs)
         for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
-        cnw_runner.run(simulation_length=c["simulation_length_hours"],forced_start_time=0,run_simu=True,
+        cnw_runner.run(simulation_length=c["simulation_stop_hour_exclusive"],forced_start_time=0,run_simu=True,
           run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
           show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
           rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
@@ -71,7 +71,7 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict
     serialized=_serialize_tables(frames)
     return {"contract_version":CONTRACT_VERSION,"run_id":request["run_id"],"status":"success",
       "result":{"engine":"CNW-Grass","model_id":"CNW_GRASS_ADEL_WHEAT","crop_profile":"ADEL-Wheat/Soissons",
-        "scenario_id":c["scenario_id"],"simulation_length_hours":c["simulation_length_hours"],
+        "scenario_id":c["scenario_id"],"simulation_stop_hour_exclusive":c["simulation_stop_hour_exclusive"],
         "final_time_hours":serialized["final_time_hours"],"native_outputs":serialized["tables"]},
       "diagnostics":[
         {"severity":"warning","code":"WHEAT_REFERENCE_PROFILE_ONLY","message":"This adapter executes the pinned ADEL-Wheat/Soissons vegetative reference profile; it is not a generic crop model."},

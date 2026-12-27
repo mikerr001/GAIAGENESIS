@@ -23,5 +23,5 @@ def test_cnwgrass_adapter_rejects_unselected_crop_profile():
  c=cfg(); c["scenario_id"]="underwater_lettuce"
  with pytest.raises(ValueError,match="Only the pinned ADEL-Wheat"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},fake)
 def test_cnwgrass_adapter_requires_final_output_time():
- c=cfg(); c["stored_times"]=[0]
- with pytest.raises(ValueError,match="ending at simulation_length_hours"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},fake)
+ c=cfg(); c["stored_times"]=[23]
+ with pytest.raises(ValueError,match="ending at simulation_stop_hour_exclusive"): m.execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":c}},fake)
