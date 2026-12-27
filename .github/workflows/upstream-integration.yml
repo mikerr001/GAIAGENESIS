@@ -1,0 +1,81 @@
+name: Upstream submodule and SIMOC integration smoke
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".gitmodules"
+      - "tools/**"
+      - "adapters/simoc-abm/**"
+      - "src/gaiagenesis/adapters/**"
+      - "pyproject.toml"
+      - ".github/workflows/upstream-integration.yml"
+  pull_request:
+    paths:
+      - ".gitmodules"
+      - "tools/**"
+      - "adapters/simoc-abm/**"
+      - "src/gaiagenesis/adapters/**"
+      - "pyproject.toml"
+      - ".github/workflows/upstream-integration.yml"
+
+jobs:
+  clone-and-smoke-simoc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Verify all pinned upstream submodules are initialized at their recorded commits
+        shell: bash
+        run: |
+          git submodule status
+          python - <<'PY'
+          import subprocess
+          lines = subprocess.check_output(["git", "submodule", "status"], text=True).splitlines()
+          if len(lines) != 6:
+              raise SystemExit(f"Expected six direct upstream submodules, found {len(lines)}")
+          bad = [line for line in lines if not line or line[0] != " "]
+          if bad:
+              raise SystemExit(f"Submodule revisions are uninitialized, modified or conflicted: {bad}")
+          print("All six upstream links checked out at their pinned revisions.")
+          PY
+      - name: Install GAIAGENESIS and the pinned SIMOC runtime
+        shell: bash
+        run: |
+          python -m pip install -e ".[dev,simoc]"
+          python -m pip install -e tools/simoc-abm
+      - name: Execute SIMOC through the GAIAGENESIS subprocess adapter
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          from simoc_abm.util import load_preset_configuration
+
+          # The upstream preset is used only as a package/runtime smoke fixture.
+          # It is not a GAIAGENESIS habitat scenario or a biological validation dataset.
+          request = {
+              "contract_version": "1.0.0",
+              "run_id": "simoc-pinned-runtime-smoke",
+              "params": {
+                  "config": load_preset_configuration("1h"),
+                  "dT": 1,
+                  "max_steps": 2,
+              },
+          }
+          adapter = ProcessAdapter(
+              adapter_id="simoc-abm",
+              adapter_version="0.1.0",
+              command=(sys.executable, "adapters/simoc-abm/runner.py"),
+              timeout_seconds=300,
+              cwd=Path.cwd(),
+          )
+          result = adapter.run(request)
+          assert result["run_id"] == request["run_id"]
+          assert result["result"]["engine"] == "SIMOC-ABM"
+          assert result["provenance"]["upstream_revision"] == "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
+          print("SIMOC adapter runtime smoke:", result["status"], result["result"]["step_num"])
+          PY
