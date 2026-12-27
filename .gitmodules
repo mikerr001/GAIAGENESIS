@@ -19,3 +19,6 @@
 [submodule "tools/pbr-digital-biosphere"]
 	path = tools/pbr-digital-biosphere
 	url = https://github.com/mikerr001/PBR-Digital-Biosphere.git
+[submodule "tools/cnwgrass"]
+	path = tools/cnwgrass
+	url = https://github.com/openalea/cnwgrass.git

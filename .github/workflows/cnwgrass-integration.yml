@@ -1,0 +1,55 @@
+name: CNW-Grass crop model runtime smoke
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".gitmodules"
+      - "tools/cnwgrass/**"
+      - "adapters/cnwgrass/**"
+      - "configs/cnwgrass/**"
+      - ".github/workflows/cnwgrass-integration.yml"
+  pull_request:
+    paths:
+      - ".gitmodules"
+      - "tools/cnwgrass/**"
+      - "adapters/cnwgrass/**"
+      - "configs/cnwgrass/**"
+      - ".github/workflows/cnwgrass-integration.yml"
+
+jobs:
+  cnwgrass-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: adapters/cnwgrass/environment.yml
+          environment-name: cnwgrass
+          cache-environment: true
+          init-shell: bash
+      - name: Install GAIAGENESIS in the isolated CNW-Grass environment
+        shell: bash -el {0}
+        run: |
+          micromamba run -n cnwgrass python -m pip install -e .
+      - name: Execute pinned wheat reference profile through the JSON adapter
+        shell: bash -el {0}
+        run: |
+          micromamba run -n cnwgrass python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "cnwgrass-pinned-wheat-smoke",
+                     "params": {"config": json.loads(Path("configs/cnwgrass/wheat_vegetative_reference.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="cnwgrass", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/cnwgrass/runner.py"), timeout_seconds=900, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["result"]["engine"] == "CNW-Grass"
+          assert result["result"]["final_time_hours"] == 24
+          assert result["result"]["native_outputs"]["elements"]["row_count"] > 0
+          print("CNW-Grass wheat reference smoke:", result["status"], result["result"]["final_time_hours"])
+          PY
