@@ -8,14 +8,17 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 
 - **IMPLEMENTED / TESTED:** dimensional unit registry, inventory balance, multi-inventory transfer accounting, stoichiometric reaction-extent accounting, fixed-step clock and deterministic multi-rate schedule.
 - **IMPLEMENTED / TESTED:** canonical elemental resource state vector for C, N, P and H2O, positive source-to-destination flux contract, and per-resource conservation audits.
-- **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures and an explicitly synthetic algae-to-crop transfer fixture.
+- **IMPLEMENTED / TESTED:** explicit synthetic algae-to-crop transfer paths for carbon, nitrogen, phosphorus and water.
+- **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures.
 - **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
 - **IMPLEMENTED / TESTED:** six immutable upstream Git submodules clone at their pinned commits.
 - **IMPLEMENTED / TESTED:** SIMOC-ABM JSON subprocess adapter; actual pinned upstream runtime smoke passed. Licence admission and canonical-variable mapping remain pending.
 - **PENDING:** adapters and formal admission for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological uptake/kinetics, calibrated organism parameters, validated environmental/structural models, field performance or human life-support claims.
 
-GitHub Actions previously passed 129 tests on Ubuntu and Windows/Python 3.12, with wheel/sdist builds and clean wheel installs. The new C/N/P/H2O coupling layer is undergoing its own CI run; consult the latest branch workflow before relying on its test count.
+**Verification:** GitHub Actions passed **142 tests on Ubuntu/Python 3.12 and 142 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. A separate upstream workflow cloned all six submodules at exact pins and executed the SIMOC adapter against the actual pinned runtime.
+
+The recovered v0.4.0 source archive checksum also matches its manifest and its original test suite passed 119 tests locally on Python 3.13.5.
 
 ## Clone and initialize
 

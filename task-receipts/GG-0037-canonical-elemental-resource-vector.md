@@ -6,4 +6,4 @@ Added a versioned state vector for C, N, P and H2O pools, a positive-direction f
 
 All pools use mass units; volume-to-mass conversion is deliberately rejected without an explicit density model. External inputs/outputs are explicit, resource identity is checked across endpoints, evidence references are validated, and overdraw fails closed.
 
-The fixture is not a biological model. Rates are arbitrary synthetic values and are not calibrated. No photosynthesis, nutrient uptake, growth, respiration, hydraulic transport or crop kinetics are inferred.
+The full current suite passed 142 tests on Ubuntu/Python 3.12 and Windows/Python 3.12, including wheel/sdist and clean-install smoke checks. The fixture is not a biological model. Rates are arbitrary synthetic values and are not calibrated. No photosynthesis, nutrient uptake, growth, respiration, hydraulic transport or crop kinetics are inferred.
