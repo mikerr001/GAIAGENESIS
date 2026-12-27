@@ -1,6 +1,6 @@
 """Isolated CNW-Grass ADEL-Wheat reference-profile adapter."""
 from __future__ import annotations
-import json,math,sys,tempfile,shutil
+import json,math,sys,tempfile,shutil,traceback
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
