@@ -45,26 +45,29 @@ def _run_reference(c:dict)->dict[str,Any]:
     if not (source/"src"/"openalea"/"cnwgrass"/"integration"/"runner.py").is_file() or not input_source.is_dir():
         raise RuntimeError("CNW-Grass submodule or pinned reference inputs are not initialized.")
     sys.path.insert(0,str(source/"src"))
-    from openalea.cnwgrass.integration import runner as cnw_runner
-    with tempfile.TemporaryDirectory(prefix="gaiagenesis-cnwgrass-") as tmp:
-        work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
-        shutil.copytree(input_source,inputs)
-        for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
-        with contextlib.redirect_stdout(sys.stderr):
+    # Some OpenAlea imports and the upstream runner emit progress text to stdout.
+    # Keep all upstream console output off the JSON protocol stream.
+    with contextlib.redirect_stdout(sys.stderr):
+        from openalea.cnwgrass.integration import runner as cnw_runner
+        with tempfile.TemporaryDirectory(prefix="gaiagenesis-cnwgrass-") as tmp:
+            work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
+            shutil.copytree(input_source,inputs)
+            for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
             cnw_runner.run(simulation_length=c["simulation_stop_hour_exclusive"],forced_start_time=0,run_simu=True,
-            run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
-            show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
-            rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
-            tillers_replications=c["tillers_replications"],heterogeneous_canopy=True,
-            INPUTS_DIRPATH=str(inputs),METEO_FILENAME="meteo_Ljutovac2002.csv",MANAGEMENT_FILENAME="management.csv",
-            OUTPUTS_DIRPATH=str(outputs),POSTPROCESSING_DIRPATH=str(post),GRAPHS_DIRPATH=str(graphs))
-        import pandas as pd
-        frames={}
-        for name,filename in TABLES.items():
-            path=outputs/filename
-            if not path.is_file(): raise RuntimeError(f"CNW-Grass did not produce expected output: {filename}")
-            frames[name]=pd.read_csv(path)
-        return frames
+              run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
+              show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
+              rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
+              tillers_replications=c["tillers_replications"],heterogeneous_canopy=True,
+              INPUTS_DIRPATH=str(inputs),METEO_FILENAME="meteo_Ljutovac2002.csv",MANAGEMENT_FILENAME="management.csv",
+              OUTPUTS_DIRPATH=str(outputs),POSTPROCESSING_DIRPATH=str(post),GRAPHS_DIRPATH=str(graphs))
+            import pandas as pd
+            frames={}
+            for name,filename in TABLES.items():
+                path=outputs/filename
+                if not path.is_file(): raise RuntimeError(f"CNW-Grass did not produce expected output: {filename}")
+                frames[name]=pd.read_csv(path)
+            return frames
+
 def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict]|None=None)->dict[str,Any]:
     validate_request(request)
     if set(request["params"])!={"config"}: raise ValueError("CNW-Grass adapter params must contain only config.")
