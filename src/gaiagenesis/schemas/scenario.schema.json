@@ -12,4 +12,3 @@
  "reference_inventory":{"type":"object","additionalProperties":false,"required":["inventory_id","initial_quantity","inventory_unit","input_rate","output_rate","rate_unit","elapsed_time","time_unit","evidence_class"],
  "properties":{"inventory_id":{"type":"string","minLength":1},"initial_quantity":{"type":"number","minimum":0},"inventory_unit":{"type":"string"},"input_rate":{"type":"number","minimum":0},"output_rate":{"type":"number","minimum":0},"rate_unit":{"type":"string"},"elapsed_time":{"type":"number","exclusiveMinimum":0},"time_unit":{"enum":["s","min","h","day"]},"evidence_class":{"enum":["MEASURED_PROJECT","MEASURED_EXTERNAL","LITERATURE_SUPPORTED","DERIVED","ESTIMATED","ASSUMED","HYPOTHESIS","SYNTHETIC","UNKNOWN"]},"source_id":{"type":["string","null"],"minLength":1}}}
  }}
-}
