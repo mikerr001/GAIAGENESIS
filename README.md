@@ -11,14 +11,13 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** explicit synthetic algae-to-crop transfer paths for carbon, nitrogen, phosphorus and water.
 - **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures.
 - **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
-- **IMPLEMENTED / TESTED:** six immutable upstream Git submodules clone at their pinned commits.
-- **IMPLEMENTED / TESTED:** SIMOC-ABM JSON subprocess adapter; actual pinned upstream runtime smoke passed. Licence admission and canonical-variable mapping remain pending.
-- **PENDING:** adapters and formal admission for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
-- **NOT IMPLEMENTED / NOT VALIDATED:** biological uptake/kinetics, calibrated organism parameters, validated environmental/structural models, field performance or human life-support claims.
+- **IMPLEMENTED / TESTED:** seven immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
+- **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
+- **IMPLEMENTED / TESTED:** PBR-02 adapter executed against the pinned PBR Digital Biosphere runtime; the preserved PBR engine regression suite passes 95 tests.
+- **PENDING:** PBR-02/PBR-04 coupled adapter; formal SIMOC GPL-3.0 admission and canonical-variable mapping; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
+- **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **142 tests on Ubuntu/Python 3.12 and 142 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. A separate upstream workflow cloned all six submodules at exact pins and executed the SIMOC adapter against the actual pinned runtime.
-
-The recovered v0.4.0 source archive checksum also matches its manifest and its original test suite passed 119 tests locally on Python 3.13.5.
+**Verification:** GitHub Actions passed **145 tests on Ubuntu/Python 3.12 and 145 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all seven source submodules, passed **95 tests** from the preserved PBR engine, and completed real SIMOC and PBR-02 adapter smoke runs.
 
 ## Clone and initialize
 
@@ -33,9 +32,9 @@ If already cloned without submodules:
 
     git submodule update --init --recursive
 
-Install SIMOC runtime when needed:
+Install optional PBR and SIMOC runtimes:
 
-    python -m pip install -e ".[simoc]"
+    python -m pip install -e ".[simoc,pbr]"
     python -m pip install -e tools/simoc-abm
 
 ## Run the accounting tools
@@ -49,12 +48,12 @@ The coupled example exercises C/N/P/H2O conservation and explicit algae-to-crop 
 
 ## Architecture and ownership
 
-GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent upstream projects under tools/; adapters under adapters/ translate their native APIs into the versioned JSON runner contract. Adapters may not redefine or silently mutate canonical shared state.
+GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent source projects under tools/; adapters under adapters/ translate their native APIs into the versioned JSON runner contract. Adapters may not redefine or silently mutate canonical shared state.
 
-See the Chapter 15 policy, coupling contract, v0.4.0 migration receipt, upstream integration plan and pinned upstream register.
+See the Chapter 15 policy, coupling contract, PBR engine migration note, v0.4.0 migration receipt, upstream integration plan and pinned upstream register.
 
 ## Scientific and licensing boundaries
 
 A Git submodule is a pinned source link, not proof of scientific applicability. A runtime smoke verifies execution and the adapter boundary only. Generic elemental transfer accounting is not biological kinetics. Software tests do not establish crop yield, nutrient uptake, gas exchange, reactor safety, underwater suitability or field validation.
 
-SIMOC GPL-3.0 redistribution admission remains pending. Tubular PBR is not integrated because its pinned Julia script lacks a callable parameterized API. FarmingPy, OpenAlea.Core, Pomona and Agronaut have distinct data/framework/sensor/calculator roles and require specific adapter scopes. MAGMA is blocked by its checked-in licence terms; SERENITY remains on hold; BioSim is reference-only.
+The PBR source repository has no LICENSE file at the pinned revision; treat it as internal source. SIMOC GPL-3.0 redistribution admission remains pending. Tubular PBR is not integrated because its pinned Julia script lacks a callable parameterized API. FarmingPy, OpenAlea.Core, Pomona and Agronaut have distinct data/framework/sensor/calculator roles and require specific adapter scopes. MAGMA is blocked by its checked-in licence terms; SERENITY remains on hold; BioSim is reference-only.

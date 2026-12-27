@@ -1,32 +1,27 @@
 # v0.4.0 core migration receipt
 
-**Status:** IMPLEMENTED / TESTED for the recovered core migration.
+**Status:** IMPLEMENTED / TESTED for the recovered core and first coupling layer.
 
-The recovered v0.4.0 source archive checksum matches its checksum manifest. Its original source tree passed 119 tests locally on Python 3.13.5. The migrated branch restores the full original regression modules and additional adapter tests.
+The recovered v0.4.0 source archive checksum matches its checksum manifest. Its original source tree passed 119 tests locally on Python 3.13.5. The migrated branch restores the original regression modules and adds new state, coupling and adapter contracts.
 
 ## Migrated modules
-
-- package identity/version and runtime/dependency metadata;
-- strict domain errors and dimensional unit registry;
-- inventory balance and conservative multi-inventory transfer accounting;
-- fixed-step integer simulation clock and deterministic LCM multi-rate event planner;
-- worst-case interval propagation and stoichiometric reaction-extent accounting;
-- scenario and evidence registry validation;
-- reference-run orchestration, reporting and CLI;
+- dimensional unit registry, inventory balance and conservative multi-inventory transfer accounting;
+- fixed-step integer clock, deterministic multi-rate planner and worst-case interval propagation;
+- stoichiometric reaction-extent accounting;
+- canonical C/N/P/H2O state vector, positive-direction resource fluxes and per-resource conservation audit;
+- scenario/evidence validation, reference-run orchestration, reporting and CLI;
 - synthetic underwater and Kenyan ASAL fixtures, network/reaction examples and JSON schemas;
-- versioned JSON adapter contract, fail-closed subprocess runner and SIMOC adapter.
+- versioned JSON adapter contract and fail-closed subprocess runner;
+- SIMOC-ABM and PBR-02 isolated process adapters.
 
 ## Verification
-
-- GitHub Actions on Ubuntu / Python 3.12: **129 passed**.
-- GitHub Actions on Windows / Python 3.12: **129 passed**.
-- Wheel and source distribution builds: passed on both platforms.
-- Clean virtual-environment wheel installation, package schema validation and CLI scenario validation: passed on both platforms.
-- Six direct upstream Git submodules cloned at their exact pinned commits: passed.
-- SIMOC-ABM pinned runtime: installed and executed through the GAIAGENESIS subprocess adapter for a two-step smoke run; returned a valid partial result and provenance.
+- Ubuntu / Python 3.12: 145 tests passed; wheel/sdist builds and clean wheel install passed.
+- Windows / Python 3.12: 145 tests passed; wheel/sdist builds and clean wheel install passed.
+- Seven direct source submodules cloned at exact pins.
+- Preserved PBR Digital Biosphere suite: 95 tests passed.
+- SIMOC-ABM pinned runtime smoke passed through its adapter.
+- PBR-02 pinned runtime smoke passed through its adapter and returned 11 time-series rows.
 
 ## Scientific and legal boundaries
 
-The migrated core is generic analytical accounting and timekeeping. It is not coupled algae–crop kinetics, calibrated organism physiology, validated reactor physics, a safety case, or a human life-support model. The SIMOC smoke test uses an upstream preset solely to test the adapter/runtime boundary, not as a GAIAGENESIS scenario.
-
-SIMOC GPL-3.0 redistribution admission remains pending. Other linked upstreams remain pending tool-specific adapters and admission. Tubular PBR remains unintegrated because its pinned source currently lacks a callable parameterized interface. No biological or engineering validation is claimed.
+The generic core provides accounting and timekeeping, not biological process kinetics. PBR-02 is a reduced well-mixed culture model; its runtime smoke is not validation. PBR-02/PBR-04, carbonate, circadian, supervisory and habitat modules have distinct applicability limits and must remain scoped. The internal PBR repository has no LICENSE file at the pinned revision; SIMOC GPL-3.0 redistribution admission remains pending. No biological or engineering validation is claimed.
