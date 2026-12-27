@@ -1,12 +1,25 @@
 """Isolated CNW-Grass ADEL-Wheat reference-profile adapter."""
 from __future__ import annotations
-import json,math,sys,tempfile,shutil,traceback,contextlib
+import json,math,sys,tempfile,shutil,traceback,contextlib,os
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
 SOURCE_REVISION="b1967a170582bacf99c84646b9c7177ba732ef07"
 SCENARIO_ID="wheat_vegetative_hydraulics_reference"
 TABLES={"axes":"axes_outputs.csv","elements":"elements_outputs.csv","hiddenzones":"hiddenzones_outputs.csv","organs":"organs_outputs.csv","soils":"soils_outputs.csv"}
+@contextlib.contextmanager
+def _redirect_all_model_output():
+    """Route Python and native fd-1 model logs to stderr during execution."""
+    sys.stdout.flush()
+    saved_fd=os.dup(1)
+    try:
+        os.dup2(2,1)
+        with contextlib.redirect_stdout(sys.stderr):
+            yield
+    finally:
+        sys.stderr.flush()
+        os.dup2(saved_fd,1)
+        os.close(saved_fd)
 def _validate(c:Any)->dict:
     required={"scenario_id","simulation_stop_hour_exclusive","stored_times","hydraulics","stomatal_model_name","tillers_replications","heterogeneous_canopy","evidence_class"}
     if not isinstance(c,dict) or set(c)!=required: raise ValueError("CNW-Grass config has invalid fields.")
@@ -87,9 +100,15 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict
         "source_license":"CeCILL-C","model_maturity":"IMPLEMENTED","evidence_status":"NOT_ASSESSED",
         "execution_profile":"ARCH_EXPLORE","model_scope":"ADEL-Wheat/Soissons field-grown wheat functional-structural model"}}
 def main()->int:
-    try: sys.stdout.write(json.dumps(execute_request(json.load(sys.stdin)),sort_keys=True,allow_nan=False)+"\n"); return 0
+    try:
+        request=json.load(sys.stdin)
+        with _redirect_all_model_output():
+            result=execute_request(request)
+        sys.stdout.write(json.dumps(result,sort_keys=True,allow_nan=False)+"\n")
+        return 0
     except Exception as exc:
         traceback.print_exc(file=sys.stderr)
         sys.stderr.write(f"CNW-Grass adapter failed closed: {type(exc).__name__}: {exc}\n")
         return 2
+
 if __name__=="__main__": raise SystemExit(main())
