@@ -1,77 +1,84 @@
 schema_version: "1.0.0"
-policy: "No source admission until URL, immutable revision, exact licence, runtime and redistribution obligations are verified."
+policy: "A repository URL and visible licence are preliminary due-diligence findings only. Source admission requires immutable revision, exact licence file checksum, runtime/build verification, redistribution review and adapter contract tests."
 projects:
   - id: serenity
     name: SERENITY
     role: design-time greenhouse synthesis and multi-objective optimization
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/LuciePoulet/SERENITY"
     revision: null
-    licence: unverified
-    runtime: unverified
-    notes: "Lead design-time candidate; do not assume executable runtime."
+    licence: "unverified"
+    runtime: "unverified; paper describes OSMOSE/EPFL optimization workflow"
+    notes: "Project identity corroborated by EU CORDIS and ELGRA abstract. Repository accessibility and exact licence still need inspection. Candidate lead design-time tool, not assumed executable."
   - id: simoc-abm
     name: SIMOC-ABM
     role: closed-loop atmosphere and water habitat agent-based model
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/overthesun/simoc-abm"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "GPL-3.0 (repository LICENSE and package metadata inspected)"
+    runtime: "Python >=3.9; package uses Hatchling"
+    notes: "Potential GPL distribution obligations require review. SIMOC-ABM is the backend model; do not assume the broader SIMOC web interface is required."
   - id: tubular-photobioreactor-model
     name: Tubular Photobioreactor Model
-    role: tubular algae photobioreactor model
+    role: tubular algae photobioreactor process model
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/Leukwarmpotato/tubular-photobioreactor-model"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "MIT (repository LICENSE inspected)"
+    runtime: "Julia; Project.toml declares DifferentialEquations, OrdinaryDiffEqRosenbrock, DiffEqCallbacks and Plots"
+    notes: "Model is specifically a Dunaliella salina tubular CSTR-PFR loop with a 606-state method-of-lines formulation. Applicability to other species or reactor geometries is not established."
   - id: magma
     name: MAGMA
-    role: greenhouse/environment model candidate
-    status: pending_admission
-    source_url: null
+    role: microbial and algal growth modelling application
+    status: blocked
+    source_url: "https://github.com/xav1002/MAGMA"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "NOT OSI open-source; repository LICENSE states use/deployment not allowed without MathWorks consent"
+    runtime: "MATLAB App Designer application; installer workflow"
+    notes: "Do not clone, redistribute, package or deploy as an integrated dependency unless explicit permission from MathWorks is obtained. Keep as a literature/reference lead only."
   - id: farmingpy
     name: FarmingPy
-    role: crop model and data-assimilation candidate
+    role: precision-agriculture data and APSIM integration library
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/TwinYields/farmingpy"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "MIT (repository LICENSE inspected)"
+    runtime: "Python package; APSIM and .NET requirements apply to APSIM/ISOBUS workflows"
+    notes: "Not a generic crop physiology model by itself. Scope includes APSIM integration, EO/ISOBUS data and pedotransfer functions; assess fit against GAIAGENESIS crop-process requirements."
   - id: openalea
     name: OpenAlea
-    role: functional-structural plant model framework
+    role: functional-structural plant modelling framework
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/openalea/core"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "CeCILL-C for OpenAlea.Core; each external OpenAlea package has its own licence"
+    runtime: "Python >=3.8 for OpenAlea.Core; package ecosystem has additional dependencies"
+    notes: "Do not treat OpenAlea as one monolithic licence/runtime. Select and assess the exact plant model package (e.g. ADEL) separately."
   - id: ai-pomona
-    name: AI-Pomona
-    role: AI agronomy and greenhouse/hydroponics twin candidate
+    name: Pomona (AI-assisted agriculture platform)
+    role: sensor ingest, sensor-quality checks and suggestion-only agronomy support
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/okyanu/pomona"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "Apache-2.0 (repository LICENSE inspected)"
+    runtime: "Python/edge-service stack; exact services and model dependencies require review"
+    notes: "Repository currently describes a software-only, unbench-tested platform with synthetic/fake greenhouse and no actuation. This is not a crop physiology simulator. Treat model weights and datasets as separate assets with separate licences."
   - id: agronaut
     name: Agronaut
-    role: deterministic aquaponics/hydroponics design calculator
+    role: deterministic aquaponics/hydroponics design calculator and agronomy agent
     status: pending_admission
-    source_url: null
+    source_url: "https://github.com/Rekin226/Agronaut"
     revision: null
-    licence: unverified
-    runtime: unverified
+    licence: "MIT (repository LICENSE and pyproject metadata inspected)"
+    runtime: "Python >=3.11; pyproject version observed as 1.4.0"
+    notes: "Current project has aquaponics and experimental field-irrigation tools; verify component scope and any patent/third-party data implications. It is not equivalent to a coupled algae–crop bioregenerative model."
   - id: biosim
     name: BioSim
     role: reference design only
     status: reference_only
     source_url: null
     revision: null
-    licence: unverified
-    runtime: not_applicable
+    licence: "unverified"
+    runtime: "not applicable"
     notes: "Not a runnable core dependency. Reference only."
