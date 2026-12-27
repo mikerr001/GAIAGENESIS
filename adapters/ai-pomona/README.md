@@ -1,5 +1,5 @@
-# Pomona adapter — pending admission and scope review
+# Pomona adapter
 
-The current project identified is [okyanu/pomona](https://github.com/okyanu/pomona), licensed Apache-2.0 at repository level. It describes an edge agriculture platform for MQTT sensor ingest, sensor-quality checks, dashboards and suggestion-only agronomy support. Its README explicitly describes the software as not yet bench-tested and without field data; the demo greenhouse is synthetic.
+**Status:** LINKED; read-only adapter pending.
 
-This is **not a crop physiology simulator or validated digital twin**. Any model weights, datasets and optional external services require their own provenance/licence review. No source has been admitted and no actuation is permitted through this adapter.
+Pomona is a sensor-ingest, sensor-quality and suggestion-oriented agriculture platform, not a dynamic biological process model. Keep any initial adapter read-only. Require sensor identity, timestamps, units, calibration state, quality flags and dataset provenance. No automated actuation or biological state write-back is permitted.

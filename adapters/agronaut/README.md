@@ -1,3 +1,5 @@
-# Agronaut adapter — pending admission
+# Agronaut adapter
 
-No source or executable adapter is included. Verify project identity, URL, revision, exact licence, runtime and redistribution obligations. Candidate role: aquaponics/hydroponics design calculator; do not conflate this scope with algae–crop closure.
+**Status:** LINKED; narrow calculator adapter pending.
+
+Agronaut contains aquaponics/hydroponics design calculations and agronomy-agent functionality. A future adapter should expose only deterministic, independently testable calculations with documented dimensional semantics. It is not a dynamic algae–crop ecosystem simulator.

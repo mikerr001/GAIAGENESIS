@@ -1,3 +1,5 @@
-# FarmingPy adapter — pending admission
+# FarmingPy adapter
 
-No source or executable adapter is included. Verify canonical source, revision, exact licence, Python runtime and redistribution obligations. Determine crop support and calibration domain from upstream documentation.
+**Status:** LINKED; adapter pending.
+
+FarmingPy is a precision-agriculture data and APSIM integration library, not a general crop physiology simulator. The first useful GAIAGENESIS connection should be a narrow, read-only adapter for a named data or APSIM workflow with explicit units, spatial/temporal metadata and provenance. No crop-state coupling is claimed.
