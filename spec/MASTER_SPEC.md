@@ -20,7 +20,7 @@ Develop an evidence-led digital twin for enclosed agriculture in harsh environme
 ## Current implementation baseline
 - Generic inventory, reaction-extent and multi-inventory accounting: IMPLEMENTED / TESTED.
 - Canonical C/N/P/O/H2O state vector and positive-direction resource flux balance: IMPLEMENTED / TESTED as generic elemental transfer accounting.
-- PBR-02 and PBR-02/PBR-04 adapters: IMPLEMENTED / TESTED against pinned source; native concentration/biomass quotas map to canonical elemental mass snapshots.
+- PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06 adapters: IMPLEMENTED / TESTED against pinned source; native concentration/biomass and habitat inventories map to canonical elemental mass snapshots. PBR-03 is Synechococcus-specific; PBR-05 is read-only; PBR-06 is constant-flux.
 - Fixed-step clock and deterministic multi-rate schedule: IMPLEMENTED / TESTED as timekeeping primitives.
 - Scenario/evidence validation, reference-run orchestration, reporting and CLI: IMPLEMENTED / TESTED.
 - SIMOC adapter: IMPLEMENTED; pinned upstream runtime smoke TESTED; licence admission and canonical variable mapping pending.
