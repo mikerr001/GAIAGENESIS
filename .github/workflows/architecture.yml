@@ -1,0 +1,32 @@
+name: Architecture contracts
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  json-contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON schema syntax
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for path in Path("schemas").glob("*.schema.json"):
+              json.loads(path.read_text(encoding="utf-8"))
+              print(f"OK {path}")
+          PY
+      - name: Check planned upstream records
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path("spec/upstream-register.yaml").read_text(encoding="utf-8")
+          required = ["serenity", "simoc-abm", "tubular-photobioreactor-model", "magma", "farmingpy", "openalea", "ai-pomona", "agronaut", "biosim"]
+          missing = [name for name in required if name not in text]
+          if missing:
+              raise SystemExit(f"Missing upstream records: {missing}")
+          print("All planned upstream records are present.")
+          PY
