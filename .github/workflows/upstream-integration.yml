@@ -127,3 +127,56 @@ jobs:
           assert "HEADSPACE_O2_O" in {p["pool_id"] for p in result["result"]["canonical_state"]["pools"]}
           print("PBR-02/PBR-04 adapter smoke:", result["status"], result["result"]["row_count"])
           PY
+
+      - name: Execute PBR-03 Synechococcus circadian phase model
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "pbr03-pinned-source-smoke",
+                     "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr03_synthetic.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="pbr03", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/pbr03/runner.py"), timeout_seconds=300, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["result"]["organism_id"] == "Synechococcus elongatus PCC 7942"
+          assert result["result"]["row_count"] >= 2
+          print("PBR-03 circadian adapter smoke:", result["status"], result["result"]["row_count"])
+          PY
+      - name: Execute PBR-05 read-only supervisory recommendation
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "pbr05-pinned-source-smoke",
+                     "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr05_synthetic.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="pbr05", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/pbr05/runner.py"), timeout_seconds=300, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["result"]["actuator_commands_issued"] is False
+          assert result["result"]["decision"]["automatic_actuation_permitted"] is False
+          print("PBR-05 supervisor adapter smoke:", result["status"], result["result"]["decision"]["mode"])
+          PY
+      - name: Execute PBR-06 habitat inventory model
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "pbr06-pinned-source-smoke",
+                     "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr06_synthetic.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="pbr06", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/pbr06/runner.py"), timeout_seconds=300, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["result"]["engine"] == "PBR-06"
+          assert result["result"]["row_count"] >= 2
+          assert {p["resource_id"] for p in result["result"]["canonical_state"]["pools"]} == {"C", "N", "P", "O", "H2O"}
+          print("PBR-06 habitat adapter smoke:", result["status"], result["result"]["row_count"])
+          PY
