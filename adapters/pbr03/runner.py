@@ -21,7 +21,7 @@ def _validate(c:Any)->dict:
         if k in ("light_prc_hours","dark_prc_hours"):
             if not isinstance(v,list) or any(isinstance(x,bool) or not isinstance(x,(int,float)) or not math.isfinite(x) for x in v): raise ValueError(f"{k} must be a finite numeric array.")
         elif isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v): raise ValueError(f"parameters.{k} must be finite numeric.")
-    if not isinstance(c["transitions"],list): raise ValueError("transitions must be a list.")
+    bins=p["prc_bins"]\n    if isinstance(bins,bool) or not isinstance(bins,int) or bins<4: raise ValueError("prc_bins must be an integer >= 4.")\n    if len(p["light_prc_hours"])!=bins or len(p["dark_prc_hours"])!=bins: raise ValueError("light and dark PRCs must each match prc_bins.")\n    if p["intrinsic_period_hours"]<=0 or p["output_transition_hours"]<=0 or not (0<=p["morning_output_start_hours"]<p["morning_output_end_hours"]<=p["intrinsic_period_hours"]): raise ValueError("PBR-03 phase window or period is invalid.")\n    if not isinstance(c["transitions"],list): raise ValueError("transitions must be a list.")
     for i,t in enumerate(c["transitions"]):
         if not isinstance(t,dict) or set(t)!={"time_hours","light_on"} or isinstance(t["time_hours"],bool) or not isinstance(t["time_hours"],(int,float)) or not math.isfinite(t["time_hours"]) or t["time_hours"]<0 or not isinstance(t["light_on"],bool):
             raise ValueError(f"transitions[{i}] is invalid.")
