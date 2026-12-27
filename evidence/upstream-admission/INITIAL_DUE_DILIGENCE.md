@@ -1,6 +1,6 @@
 # Upstream due-diligence notes — initial pass
 
-This is a source-discovery record, not legal advice and not final source admission. Repository-level licence metadata does not necessarily cover dependencies, data, model weights, binaries or related interfaces. No immutable upstream revisions have been pinned in this pass.
+This is a source-discovery record, not legal advice and not final source admission. Repository-level licence metadata does not necessarily cover dependencies, data, model weights, binaries or related interfaces. Immutable commit references have now been recorded for six accessible upstream repositories in spec/upstream-register.yaml; SERENITY remains inaccessible through the connected GitHub lookup and MAGMA is blocked.
 
 | Candidate | Source | Initial finding | Current decision |
 |---|---|---|---|
@@ -28,3 +28,15 @@ This is a source-discovery record, not legal advice and not final source admissi
 
 ## Admission still required
 For every candidate to be executed: pin immutable commit/release; checksum exact licence file; inspect transitive dependencies, model/data licences and binaries; document supported OS/runtime and build; execute a reproducible upstream smoke test; define native-to-canonical unit mappings; write adapter contract and tests; and record a task receipt. For MAGMA, explicit rights-holder permission is a prerequisite.
+
+
+## Immutable source pins (retrieved 2026-12-27)
+
+- SIMOC-ABM: d77f44f1f76e78de3d4686c34497288f1eadaa6b
+- Tubular PBR model: df3bf78c35f82d0a36711d83884629fb146985c5
+- FarmingPy: 28a1b679bb4a317ca988c49646e9919bba9d6809
+- OpenAlea.Core: 46c8fe91bf9c3262f7628954ea87cfd962af4d8b
+- Pomona: 8b4d18ded78bf0969e06572e5b43ce504f164adf
+- Agronaut: 3879cfad125222185a0f2c20b409742a4aad1014
+
+These pins identify the observed upstream heads; they do not by themselves admit source code for redistribution or establish reproducible builds. Licence-file checksums, dependency inventories, runtime smoke tests and adapter mappings remain outstanding.
