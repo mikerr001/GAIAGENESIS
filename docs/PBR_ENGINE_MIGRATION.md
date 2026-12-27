@@ -17,17 +17,19 @@ The pinned repository has no LICENSE file observed at that commit. Treat it as i
 - PBR-06: lumped habitat inventory accounting for O2, CO2, water, N and P; not an atmosphere safety or occupancy model.
 - Organism evidence keeps Synechococcus elongatus PCC 7942 and Phaeodactylum tricornutum separate. No KaiABC model is assigned to Phaeodactylum.
 
-## Verified adapters
+## Verified adapters and canonical snapshot mapping
 
-PBR-02 requires explicit configuration for every parameter, initial pool, environment and solver option. PBR-02/PBR-04 additionally requires explicit flat-panel geometry, gas transfer, thermal parameters, light inputs and headspace oxygen. Both return time-series rows and exact source revision provenance.
+PBR-02 requires explicit configuration for every parameter, initial pool, environment, solver option, culture volume and liquid density. PBR-02/PBR-04 additionally requires explicit flat-panel geometry, gas transfer, thermal parameters, light inputs and headspace oxygen. Both return time-series rows and exact source revision provenance.
 
-GitHub Actions cloned all seven source submodules, passed 95 tests from the preserved PBR engine suite, and executed both adapters against the pinned source. Each synthetic smoke returned 11 rows.
+The canonical bridge uses the model's declared units: biomass X in g dry weight/L; DIC, dissolved O2, N and P in mmol/L; quotas qC/qN/qP in mmol element/g dry biomass. It converts each dissolved concentration and quota-derived biomass elemental concentration into kg using the relevant molar mass and explicit culture volume. Water mass uses explicit liquid volume and density. PBR-04 headspace O2 is converted from total mmol to elemental oxygen mass. Oxygen is represented as resource O, not as a separate O2 species balance.
 
-PBR-02/PBR-04 enables Beer-Lambert path-average PAR, O2 liquid/headspace transfer and lumped thermal dynamics. CO2 gas transfer remains disabled pending carbonate speciation and alkalinity. Neither adapter includes crop growth, pressure-boundary safety, or biological calibration. Outputs remain ARCH_EXPLORE / NOT_ASSESSED.
+This bridge produces a state snapshot only. It does not infer process fluxes, crop pools, CO2 gas transfer or a conservation claim. PBR-02/PBR-04 CO2 gas transfer remains disabled pending carbonate speciation and alkalinity.
+
+GitHub Actions cloned all seven source submodules, passed 95 tests from the preserved PBR engine suite, and executed both adapters against the pinned source. Each synthetic smoke returned 11 rows. All outputs remain ARCH_EXPLORE / NOT_ASSESSED.
 
 ## Next migration steps
 
-1. Map PBR model outputs into the canonical C/N/P/H2O resource vector only after units, elemental basis, volume/density conversions and evidence status are explicitly reviewed.
+1. Couple mapped PBR snapshots to independently computed crop/process fluxes only after process rates and transfer ownership are explicit.
 2. Integrate PBR-03 circadian outputs only as a distinct organism-scoped subsystem.
 3. Keep PBR-05 read-only and operator-confirmed; never turn its recommendation output into actuator commands.
 4. Map PBR-06 inventories only after units, elemental basis and transfer ownership are explicit.

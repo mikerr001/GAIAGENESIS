@@ -8,6 +8,9 @@ on:
       - "tools/**"
       - "adapters/**"
       - "src/gaiagenesis/adapters/**"
+      - "src/gaiagenesis/coupling/**"
+      - "src/gaiagenesis/state/**"
+      - "configs/pbrbiosphere/**"
       - "pyproject.toml"
       - ".github/workflows/upstream-integration.yml"
   pull_request:
@@ -16,6 +19,9 @@ on:
       - "tools/**"
       - "adapters/**"
       - "src/gaiagenesis/adapters/**"
+      - "src/gaiagenesis/coupling/**"
+      - "src/gaiagenesis/state/**"
+      - "configs/pbrbiosphere/**"
       - "pyproject.toml"
       - ".github/workflows/upstream-integration.yml"
 
@@ -98,6 +104,7 @@ jobs:
           assert result["result"]["engine"] == "PBR-02"
           assert result["provenance"]["source_revision"] == "465946b5557d85f452b0ee6b60eca6a35c85562d"
           assert result["result"]["row_count"] >= 2
+          assert {p["resource_id"] for p in result["result"]["canonical_state"]["pools"]} == {"C", "N", "P", "O", "H2O"}
           print("PBR-02 adapter smoke:", result["status"], result["result"]["row_count"])
           PY
       - name: Execute PBR-02/PBR-04 coupled reactor through its JSON adapter
@@ -117,5 +124,6 @@ jobs:
           assert result["result"]["engine"] == "PBR-02/PBR-04"
           assert result["result"]["row_count"] >= 2
           assert result["result"]["coupling"]["carbon_gas_transfer"] == "DISABLED_PENDING_CARBONATE_SPECIATION"
+          assert "HEADSPACE_O2_O" in {p["pool_id"] for p in result["result"]["canonical_state"]["pools"]}
           print("PBR-02/PBR-04 adapter smoke:", result["status"], result["result"]["row_count"])
           PY

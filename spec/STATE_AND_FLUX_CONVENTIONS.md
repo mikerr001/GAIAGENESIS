@@ -1,14 +1,13 @@
 # Canonical state and flux conventions
 
-**Status:** IMPLEMENTED / TESTED for generic C, N, P and H2O elemental transfer accounting. Biological process rates, calibration and validation are not implemented.
+**Status:** IMPLEMENTED / TESTED for generic C, N, P, O and H2O elemental transfer accounting. Biological process rates, calibration and validation are not implemented.
 
 ## Canonical resource vector v1.0
-
-The initial conserved resource identifiers are:
 
 - C — elemental carbon mass across declared carbon pools.
 - N — elemental nitrogen mass across declared nitrogen pools.
 - P — elemental phosphorus mass across declared phosphorus pools.
+- O — elemental oxygen mass, including oxygen represented by dissolved/headspace O2 pools.
 - H2O — water mass across liquid, crop, algae and other explicitly declared water pools.
 
 Every pool has a stable pool_id, resource_id, non-negative quantity, mass unit, evidence class and optional source ID. Supported mass units are those in the core unit registry. A volume unit such as litres is rejected for elemental balances unless a separately validated density conversion is introduced; the engine never silently converts volume to mass.
@@ -33,4 +32,4 @@ Every balance request declares positive duration and a time unit. Flux rates sup
 
 ## Ownership and maturity
 
-GAIAGENESIS owns this state vector and all sign conventions. External adapters return native results and mapping metadata; they cannot mutate canonical pools directly. The current generic resource-transfer engine is IMPLEMENTED / TESTED. No biological uptake, photosynthesis, growth, respiration, transpiration, mineralization, gas transfer, hydraulics or crop yield is inferred. No module is marked CALIBRATED or VALIDATED.
+GAIAGENESIS owns this state vector and all sign conventions. External adapters return native results and mapping metadata; they cannot mutate canonical pools directly. The generic resource-transfer engine is IMPLEMENTED / TESTED. The PBR mapping layer converts native concentrations and quotas to elemental-mass snapshots, but does not infer fluxes. No biological uptake, photosynthesis, growth, respiration, transpiration, mineralization, gas transfer, hydraulics or crop yield is inferred. No module is marked CALIBRATED or VALIDATED.

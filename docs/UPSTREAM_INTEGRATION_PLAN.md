@@ -4,7 +4,7 @@
 
 | Candidate | Submodule | Scientific/software role | Decision now | Next admission gate |
 |---|---|---|---|---|
-| PBR Digital Biosphere | tools/pbr-digital-biosphere | Internal PBR-02 reduced algae culture model; PBR-02/PBR-04 coupled reactor, carbonate, circadian, supervisory and habitat modules | PBR-02 and PBR-02/PBR-04 adapters IMPLEMENTED; both real runtime smokes TESTED; 95 preserved engine tests pass | Map outputs into canonical resource state only after unit/evidence review; keep CO2 transfer disabled until carbonate model is appropriate |
+| PBR Digital Biosphere | tools/pbr-digital-biosphere | Internal PBR-02 reduced algae culture model; PBR-02/PBR-04 coupled reactor, carbonate, circadian, supervisory and habitat modules | PBR-02 and PBR-02/PBR-04 adapters IMPLEMENTED / TESTED; 95 preserved engine tests pass; native snapshots map to canonical C/N/P/O/H2O pools | Couple snapshots to crop/process fluxes only after independent crop model and transfer rates are specified |
 | SIMOC-ABM | tools/simoc-abm | Python agent-based habitat model | Wrapper IMPLEMENTED; real pinned-runtime smoke TESTED | Review GPL-3.0 redistribution obligations; map native variables and units before coupling |
 | Tubular PBR | tools/tubular-photobioreactor-model | Julia CSTR-PFR model for Dunaliella salina | LINKED; adapter not implemented | Current source is a top-level solve/sensitivity script without a callable parameterized API |
 | FarmingPy | tools/farmingpy | Precision-agriculture data and APSIM integration | LINKED; adapter pending | Select specific APSIM/data workflows; not a generic crop physiology model |
