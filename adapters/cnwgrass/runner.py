@@ -84,5 +84,8 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict
         "execution_profile":"ARCH_EXPLORE","model_scope":"ADEL-Wheat/Soissons field-grown wheat functional-structural model"}}
 def main()->int:
     try: sys.stdout.write(json.dumps(execute_request(json.load(sys.stdin)),sort_keys=True,allow_nan=False)+"\n"); return 0
-    except Exception as exc: sys.stderr.write(f"CNW-Grass adapter failed closed: {type(exc).__name__}: {exc}\n"); return 2
+    except Exception as exc:
+        traceback.print_exc(file=sys.stderr)
+        sys.stderr.write(f"CNW-Grass adapter failed closed: {type(exc).__name__}: {exc}\n")
+        return 2
 if __name__=="__main__": raise SystemExit(main())
