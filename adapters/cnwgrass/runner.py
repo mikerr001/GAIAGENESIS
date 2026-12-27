@@ -1,6 +1,6 @@
 """Isolated CNW-Grass ADEL-Wheat reference-profile adapter."""
 from __future__ import annotations
-import json,math,sys,tempfile,shutil,traceback
+import json,math,sys,tempfile,shutil,traceback,contextlib
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
@@ -50,13 +50,14 @@ def _run_reference(c:dict)->dict[str,Any]:
         work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
         shutil.copytree(input_source,inputs)
         for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
-        cnw_runner.run(simulation_length=c["simulation_stop_hour_exclusive"],forced_start_time=0,run_simu=True,
-          run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
-          show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
-          rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
-          tillers_replications=c["tillers_replications"],heterogeneous_canopy=True,
-          INPUTS_DIRPATH=str(inputs),METEO_FILENAME="meteo_Ljutovac2002.csv",MANAGEMENT_FILENAME="management.csv",
-          OUTPUTS_DIRPATH=str(outputs),POSTPROCESSING_DIRPATH=str(post),GRAPHS_DIRPATH=str(graphs))
+        with contextlib.redirect_stdout(sys.stderr):
+            cnw_runner.run(simulation_length=c["simulation_stop_hour_exclusive"],forced_start_time=0,run_simu=True,
+            run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
+            show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
+            rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
+            tillers_replications=c["tillers_replications"],heterogeneous_canopy=True,
+            INPUTS_DIRPATH=str(inputs),METEO_FILENAME="meteo_Ljutovac2002.csv",MANAGEMENT_FILENAME="management.csv",
+            OUTPUTS_DIRPATH=str(outputs),POSTPROCESSING_DIRPATH=str(post),GRAPHS_DIRPATH=str(graphs))
         import pandas as pd
         frames={}
         for name,filename in TABLES.items():
