@@ -24,4 +24,3 @@
     "evidence_class":{"enum":["MEASURED_PROJECT","MEASURED_EXTERNAL","LITERATURE_SUPPORTED","DERIVED","ESTIMATED","ASSUMED","HYPOTHESIS","SYNTHETIC","UNKNOWN"]},
     "source_id":{"type":"string","minLength":1},"process_id":{"type":"string","minLength":1}}}}}
  }
-}
