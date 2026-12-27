@@ -1,0 +1,6 @@
+{
+  "initial_quantity":{"lower":98.0,"upper":102.0},
+  "input_rate":{"lower":9.0,"upper":11.0},
+  "output_rate":{"lower":7.0,"upper":9.0},
+  "elapsed_time":{"lower":6.5,"upper":7.5}
+}
