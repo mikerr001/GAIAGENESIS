@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaiagenesis.org/schemas/upstream-admission-1.0.0.schema.json",
+  "title": "Upstream project admission record",
+  "type": "object",
+  "required": ["id", "canonical_url", "revision", "licence", "runtime", "redistribution_review", "status"],
+  "properties": {
+    "id": {"type": "string"},
+    "canonical_url": {"type": ["string", "null"], "format": "uri"},
+    "revision": {"type": ["string", "null"]},
+    "licence": {"type": "object", "required": ["spdx_id", "licence_file_sha256", "review_status"], "properties": {
+      "spdx_id": {"type": ["string", "null"]},
+      "licence_file_sha256": {"type": ["string", "null"]},
+      "review_status": {"enum": ["unverified", "in_review", "approved", "blocked"]}
+    }},
+    "runtime": {"type": "object", "required": ["language", "version", "platforms"], "properties": {
+      "language": {"type": ["string", "null"]},
+      "version": {"type": ["string", "null"]},
+      "platforms": {"type": "array", "items": {"type": "string"}}
+    }},
+    "redistribution_review": {"enum": ["unreviewed", "approved", "blocked"]},
+    "status": {"enum": ["pending_admission", "admitted", "blocked", "reference_only"]}
+  },
+  "additionalProperties": true
+}
