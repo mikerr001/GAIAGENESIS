@@ -1,0 +1,77 @@
+schema_version: "1.0.0"
+policy: "No source admission until URL, immutable revision, exact licence, runtime and redistribution obligations are verified."
+projects:
+  - id: serenity
+    name: SERENITY
+    role: design-time greenhouse synthesis and multi-objective optimization
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+    notes: "Lead design-time candidate; do not assume executable runtime."
+  - id: simoc-abm
+    name: SIMOC-ABM
+    role: closed-loop atmosphere and water habitat agent-based model
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: tubular-photobioreactor-model
+    name: Tubular Photobioreactor Model
+    role: tubular algae photobioreactor model
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: magma
+    name: MAGMA
+    role: greenhouse/environment model candidate
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: farmingpy
+    name: FarmingPy
+    role: crop model and data-assimilation candidate
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: openalea
+    name: OpenAlea
+    role: functional-structural plant model framework
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: ai-pomona
+    name: AI-Pomona
+    role: AI agronomy and greenhouse/hydroponics twin candidate
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: agronaut
+    name: Agronaut
+    role: deterministic aquaponics/hydroponics design calculator
+    status: pending_admission
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: unverified
+  - id: biosim
+    name: BioSim
+    role: reference design only
+    status: reference_only
+    source_url: null
+    revision: null
+    licence: unverified
+    runtime: not_applicable
+    notes: "Not a runnable core dependency. Reference only."
