@@ -71,21 +71,17 @@ jobs:
           import sys
           from gaiagenesis.adapters.process import ProcessAdapter
           from simoc_abm.util import load_preset_configuration
-          request = {
-              "contract_version": "1.0.0",
-              "run_id": "simoc-pinned-runtime-smoke",
-              "params": {"config": load_preset_configuration("1h"), "dT": 1, "max_steps": 2},
-          }
+          request = {"contract_version": "1.0.0", "run_id": "simoc-pinned-runtime-smoke",
+                     "params": {"config": load_preset_configuration("1h"), "dT": 1, "max_steps": 2}}
           adapter = ProcessAdapter(adapter_id="simoc-abm", adapter_version="0.1.0",
-              command=(sys.executable, "adapters/simoc-abm/runner.py"),
-              timeout_seconds=300, cwd=Path.cwd())
+              command=(sys.executable, "adapters/simoc-abm/runner.py"), timeout_seconds=300, cwd=Path.cwd())
           result = adapter.run(request)
           assert result["run_id"] == request["run_id"]
           assert result["result"]["engine"] == "SIMOC-ABM"
           assert result["provenance"]["upstream_revision"] == "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
           print("SIMOC runtime smoke:", result["status"], result["result"]["step_num"])
           PY
-      - name: Execute migrated PBR-02 model through its JSON adapter
+      - name: Execute PBR-02 reduced culture model through its JSON adapter
         shell: bash
         run: |
           python - <<'PY'
@@ -96,12 +92,30 @@ jobs:
           request = {"contract_version": "1.0.0", "run_id": "pbr02-pinned-source-smoke",
                      "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr02_synthetic.json").read_text())}}
           adapter = ProcessAdapter(adapter_id="pbr02", adapter_version="0.1.0",
-              command=(sys.executable, "adapters/pbr02/runner.py"),
-              timeout_seconds=300, cwd=Path.cwd())
+              command=(sys.executable, "adapters/pbr02/runner.py"), timeout_seconds=300, cwd=Path.cwd())
           result = adapter.run(request)
           assert result["run_id"] == request["run_id"]
           assert result["result"]["engine"] == "PBR-02"
           assert result["provenance"]["source_revision"] == "465946b5557d85f452b0ee6b60eca6a35c85562d"
           assert result["result"]["row_count"] >= 2
           print("PBR-02 adapter smoke:", result["status"], result["result"]["row_count"])
+          PY
+      - name: Execute PBR-02/PBR-04 coupled reactor through its JSON adapter
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "pbr0204-pinned-source-smoke",
+                     "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr02_pbr04_synthetic.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="pbr02-pbr04", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/pbr02-pbr04/runner.py"), timeout_seconds=300, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["run_id"] == request["run_id"]
+          assert result["result"]["engine"] == "PBR-02/PBR-04"
+          assert result["result"]["row_count"] >= 2
+          assert result["result"]["coupling"]["carbon_gas_transfer"] == "DISABLED_PENDING_CARBONATE_SPECIATION"
+          print("PBR-02/PBR-04 adapter smoke:", result["status"], result["result"]["row_count"])
           PY
