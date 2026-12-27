@@ -27,6 +27,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Verify all pinned upstream submodules are initialized at their recorded commits
         shell: bash
         run: |
@@ -60,11 +63,7 @@ jobs:
           request = {
               "contract_version": "1.0.0",
               "run_id": "simoc-pinned-runtime-smoke",
-              "params": {
-                  "config": load_preset_configuration("1h"),
-                  "dT": 1,
-                  "max_steps": 2,
-              },
+              "params": {"config": load_preset_configuration("1h"), "dT": 1, "max_steps": 2},
           }
           adapter = ProcessAdapter(
               adapter_id="simoc-abm",
