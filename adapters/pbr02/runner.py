@@ -66,7 +66,7 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],Any]
       "diagnostics":[{"severity":"warning","code":"PBR02_REDUCED_MODEL","message":"Well-mixed culture model only; no gas headspace, kLa transfer, flat-panel geometry, crop growth or habitat coupling is executed by this adapter."},
         {"severity":"warning","code":"BIOLOGICAL_EVIDENCE_NOT_ASSESSED","message":"The adapter run is software-executable, but its parameter evidence and predictive validity are not assessed by this run."}],
       "provenance":{"adapter_id":ADAPTER_ID,"adapter_version":ADAPTER_VERSION,"source_repository":"https://github.com/mikerr001/PBR-Digital-Biosphere",
-        "source_revision":SOURCE_REVISION,"source_package_version":"0.2.0","upstream_status":"pending_admission","model_maturity":"IMPLEMENTED","evidence_status":"NOT_ASSESSED","execution_profile":"ARCH_EXPLORE"}}
+        "source_revision":SOURCE_REVISION,"source_package_version":"0.1.0","upstream_status":"pending_admission","model_maturity":"IMPLEMENTED","evidence_status":"NOT_ASSESSED","execution_profile":"ARCH_EXPLORE"}}
 def main()->int:
     try:
         response=execute_request(json.load(sys.stdin)); sys.stdout.write(json.dumps(response,sort_keys=True,allow_nan=False)+"\n"); return 0

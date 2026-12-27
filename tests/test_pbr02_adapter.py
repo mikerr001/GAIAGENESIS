@@ -27,5 +27,5 @@ def test_pbr02_adapter_rejects_missing_parameter_fields():
         execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":cfg}},lambda cfg:FakeFrame())
 def test_pbr02_adapter_rejects_nonpositive_solver_tolerance():
     cfg=config(); cfg["solver"]["rtol"]=0
-    with pytest.raises(ValueError,match="solver method or tolerances"):
+    with pytest.raises(ValueError,match="solver tolerances"):
         execute_request({"contract_version":"1.0.0","run_id":"bad","params":{"config":cfg}},lambda cfg:FakeFrame())
