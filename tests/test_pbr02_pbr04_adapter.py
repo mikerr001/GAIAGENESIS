@@ -12,9 +12,9 @@ class FakeFrame:
     def to_dict(self,orient):
         assert orient=="records"
         return [{"time_days":0.0,"biomass_gDW_L":0.1,"temperature_C":25.0,"geometry_volume_closure_relative_error":0.0,
-          "path_average_PAR_umol_m2_s":100.0,"o2_liquid_to_gas_mmol_day":0.0},
+          "path_average_PAR_umol_m2_s":100.0,"o2_liquid_to_gas_mmol_day":0.0,"headspace_oxygen_mmol":0.1},
          {"time_days":0.5,"biomass_gDW_L":0.11,"temperature_C":25.1,"geometry_volume_closure_relative_error":0.0,
-          "path_average_PAR_umol_m2_s":90.0,"o2_liquid_to_gas_mmol_day":0.01}]
+          "path_average_PAR_umol_m2_s":90.0,"o2_liquid_to_gas_mmol_day":0.01,"headspace_oxygen_mmol":0.11}]
 def request(): return {"contract_version":"1.0.0","run_id":"pbr0204-test","params":{"config":config()}}
 def test_pbr0204_adapter_envelope_and_explicit_disabled_carbon_transfer():
     result=execute_request(request(),lambda c:FakeFrame())
@@ -22,6 +22,8 @@ def test_pbr0204_adapter_envelope_and_explicit_disabled_carbon_transfer():
     assert result["result"]["coupling"]["oxygen_liquid_headspace_transfer"]=="ENABLED"
     assert result["result"]["coupling"]["carbon_gas_transfer"]=="DISABLED_PENDING_CARBONATE_SPECIATION"
     assert result["provenance"]["upstream_status"]=="pending_admission"
+    pools={p["pool_id"]:p for p in result["result"]["canonical_state"]["pools"]}
+    assert pools["HEADSPACE_O2_O"]["resource_id"]=="O"
 def test_pbr0204_adapter_rejects_geometry_field_omission():
     c=config(); del c["geometry"]["headspace_volume_l"]
     with pytest.raises(ValueError,match="geometry must contain exactly"):

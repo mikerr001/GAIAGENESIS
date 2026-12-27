@@ -4,6 +4,7 @@ import hashlib,json,math,sys
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
+from gaiagenesis.coupling.pbr_mapping import pbr02_row_to_state_vector
 SOURCE_REVISION="465946b5557d85f452b0ee6b60eca6a35c85562d"
 BIO_KEYS={"mu_max","decay","k_light","k_n","k_p","k_c","respiration","respiratory_quotient","photosynthetic_quotient","q_c","q_n","q_p"}
 INITIAL_BIO_KEYS={"biomass","dic","oxygen","nitrogen","phosphorus"}
@@ -17,7 +18,7 @@ def _finite_map(values:dict,label:str)->None:
             raise ValueError(f"{label}.{name} must be finite numeric data.")
 def _validate_config(c:Any)->dict:
     required={"duration_days","points","geometry","gas","thermal","parameters","initial_state","environment",
-      "biomass_attenuation_m2_kgdw","incident_irradiance_w_m2","ambient_temperature_c","background_attenuation_m","geometry_tolerance"}
+      "biomass_attenuation_m2_kgdw","incident_irradiance_w_m2","ambient_temperature_c","background_attenuation_m","geometry_tolerance","evidence_class"}
     if not isinstance(c,dict) or set(c)!=required: raise ValueError(f"PBR-02/PBR-04 config must contain exactly: {', '.join(sorted(required))}.")
     if isinstance(c["duration_days"],bool) or not isinstance(c["duration_days"],(int,float)) or not math.isfinite(c["duration_days"]) or c["duration_days"]<=0:
         raise ValueError("duration_days must be finite and > 0.")
@@ -34,6 +35,7 @@ def _validate_config(c:Any)->dict:
     for key in ("biomass_attenuation_m2_kgdw","incident_irradiance_w_m2","ambient_temperature_c","background_attenuation_m","geometry_tolerance"):
         _finite_map({key:c[key]},"config")
     if c["points"]<2: raise ValueError("points must be >= 2.")
+    if c["evidence_class"] not in {"MEASURED_PROJECT","MEASURED_EXTERNAL","LITERATURE_SUPPORTED","DERIVED","ESTIMATED","ASSUMED","HYPOTHESIS","SYNTHETIC","UNKNOWN"}: raise ValueError("evidence_class is not supported.")
     if any(v<0 for v in state["biology"].values()) or state["headspace_oxygen_mmol"]<0: raise ValueError("initial biological and headspace inventories must be non-negative.")
     env=c["environment"]
     if env["irradiance"]<0 or env["day_hours"]<=0 or not 0<=env["photoperiod_hours"]<=env["day_hours"]: raise ValueError("environment light schedule is invalid.")
@@ -85,6 +87,10 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],Any]
         "coupling":{"optics":"ENABLED","oxygen_liquid_headspace_transfer":"ENABLED","lumped_thermal":"ENABLED",
           "carbon_gas_transfer":"DISABLED_PENDING_CARBONATE_SPECIATION","crop_growth":"NOT_INCLUDED"},
         "geometry_volume_closure_relative_error":float(final["geometry_volume_closure_relative_error"]),
+        "canonical_state":pbr02_row_to_state_vector(final,state_id=request["run_id"]+":final",culture_volume_l=c["geometry"]["liquid_volume_l"],
+          liquid_density_kg_m3=c["thermal"]["liquid_density_kg_m3"],quotas_mmol_gdw={k:c["parameters"][k] for k in ("q_c","q_n","q_p")},
+          evidence_class=c["evidence_class"],headspace_oxygen_mmol=final["headspace_oxygen_mmol"]).to_dict(),
+        "canonical_state_mapping":{"basis":"PBR-02 concentrations and biomass quotas converted to elemental mass; PBR-04 headspace O2 converted to elemental oxygen mass.","water":"liquid_volume_l times liquid_density_kg_m3","snapshot_only":True},
         "time_unit":"day"},
       "diagnostics":[
         {"severity":"warning","code":"CO2_TRANSFER_DISABLED","message":"CO2 gas transfer is deliberately disabled: PBR-02 DIC and molecular dissolved CO2 are not interchangeable without carbonate speciation and alkalinity."},

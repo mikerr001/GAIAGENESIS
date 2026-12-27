@@ -1,0 +1,50 @@
+"""Explicit conversion from PBR-02 native concentrations to canonical elemental mass pools."""
+from __future__ import annotations
+import math
+from typing import Any
+from gaiagenesis.core.errors import ModelInputError
+from gaiagenesis.state.vector import StateVector,validate_state_vector
+
+MG_PER_MMOL={"C":12.011,"N":14.007,"P":30.973761998,"O2":31.998}
+def _positive(value:Any,label:str)->float:
+    if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:
+        raise ModelInputError(f"{label} must be finite and greater than zero.")
+    return float(value)
+def _nonnegative(value:Any,label:str)->float:
+    if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<0:
+        raise ModelInputError(f"{label} must be finite and non-negative.")
+    return float(value)
+def _mmol_l_to_kg(value:float,volume_l:float,molecular_mass_mg_mmol:float)->float:
+    return value*volume_l*molecular_mass_mg_mmol/1_000_000.0
+def pbr02_row_to_state_vector(row:dict[str,Any],*,state_id:str,culture_volume_l:float,
+    liquid_density_kg_m3:float,quotas_mmol_gdw:dict[str,float],evidence_class:str="SYNTHETIC",
+    headspace_oxygen_mmol:float|None=None)->StateVector:
+    """Map one PBR row to elemental mass snapshots; this does not infer fluxes."""
+    if not isinstance(row,dict): raise ModelInputError("PBR row must be an object.")
+    required={"biomass_gDW_L","dic_mmolC_L","oxygen_mmol_L","nitrogen_mmol_L","phosphorus_mmol_L"}
+    if not required.issubset(row): raise ModelInputError(f"PBR row is missing fields: {sorted(required-set(row))}.")
+    if not isinstance(state_id,str) or not state_id.strip(): raise ModelInputError("state_id must be a non-empty string.")
+    volume=_positive(culture_volume_l,"culture_volume_l")
+    density=_positive(liquid_density_kg_m3,"liquid_density_kg_m3")
+    if not isinstance(quotas_mmol_gdw,dict) or set(quotas_mmol_gdw)!={"q_c","q_n","q_p"}:
+        raise ModelInputError("quotas_mmol_gdw must contain exactly q_c, q_n and q_p.")
+    q={k:_positive(v,"quotas_mmol_gdw."+k) for k,v in quotas_mmol_gdw.items()}
+    x=_nonnegative(row["biomass_gDW_L"],"biomass_gDW_L")
+    dic=_nonnegative(row["dic_mmolC_L"],"dic_mmolC_L")
+    oxygen=_nonnegative(row["oxygen_mmol_L"],"oxygen_mmol_L")
+    nitrogen=_nonnegative(row["nitrogen_mmol_L"],"nitrogen_mmol_L")
+    phosphorus=_nonnegative(row["phosphorus_mmol_L"],"phosphorus_mmol_L")
+    pools=[
+      {"pool_id":"DIC_C","resource_id":"C","quantity":_mmol_l_to_kg(dic,volume,MG_PER_MMOL["C"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"ALGAE_BIOMASS_C","resource_id":"C","quantity":_mmol_l_to_kg(x*q["q_c"],volume,MG_PER_MMOL["C"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"DISSOLVED_N","resource_id":"N","quantity":_mmol_l_to_kg(nitrogen,volume,MG_PER_MMOL["N"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"ALGAE_BIOMASS_N","resource_id":"N","quantity":_mmol_l_to_kg(x*q["q_n"],volume,MG_PER_MMOL["N"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"DISSOLVED_P","resource_id":"P","quantity":_mmol_l_to_kg(phosphorus,volume,MG_PER_MMOL["P"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"ALGAE_BIOMASS_P","resource_id":"P","quantity":_mmol_l_to_kg(x*q["q_p"],volume,MG_PER_MMOL["P"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"DISSOLVED_O2_O","resource_id":"O","quantity":_mmol_l_to_kg(oxygen,volume,MG_PER_MMOL["O2"]),"unit":"kg","evidence_class":evidence_class},
+      {"pool_id":"CULTURE_WATER","resource_id":"H2O","quantity":volume*density/1000.0,"unit":"kg","evidence_class":evidence_class}
+    ]
+    if headspace_oxygen_mmol is not None:
+        headspace=_nonnegative(headspace_oxygen_mmol,"headspace_oxygen_mmol")
+        pools.append({"pool_id":"HEADSPACE_O2_O","resource_id":"O","quantity":headspace*MG_PER_MMOL["O2"]/1_000_000.0,"unit":"kg","evidence_class":evidence_class})
+    return validate_state_vector({"state_id":state_id,"state_version":"1.0.0","pools":pools})

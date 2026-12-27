@@ -4,6 +4,7 @@ import hashlib,json,math,sys
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
+from gaiagenesis.coupling.pbr_mapping import pbr02_row_to_state_vector
 ADAPTER_ID="pbr02"; ADAPTER_VERSION="0.1.0"
 SOURCE_REVISION="465946b5557d85f452b0ee6b60eca6a35c85562d"
 PARAMETER_KEYS={"mu_max","decay","k_light","k_n","k_p","k_c","respiration","respiratory_quotient","photosynthetic_quotient","q_c","q_n","q_p"}
@@ -15,9 +16,13 @@ def _finite_map(values:dict,label:str)->None:
         if isinstance(number,bool) or not isinstance(number,(int,float)) or not math.isfinite(number):
             raise ValueError(f"{label}.{name} must be finite numeric data.")
 def _validate_config(config:Any)->dict:
-    required={"duration_days","points","initial_state","environment","parameters","solver"}
+    required={"duration_days","points","initial_state","environment","parameters","solver","culture_volume_l","liquid_density_kg_m3","evidence_class"}
     if not isinstance(config,dict) or set(config)!=required: raise ValueError(f"PBR-02 config must contain exactly: {', '.join(sorted(required))}.")
     duration=config["duration_days"]; points=config["points"]
+    for key in ("culture_volume_l","liquid_density_kg_m3"):
+        value=config[key]
+        if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0: raise ValueError(f"{key} must be finite and > 0.")
+    if config["evidence_class"] not in {"MEASURED_PROJECT","MEASURED_EXTERNAL","LITERATURE_SUPPORTED","DERIVED","ESTIMATED","ASSUMED","HYPOTHESIS","SYNTHETIC","UNKNOWN"}: raise ValueError("evidence_class is not supported.")
     if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or duration<=0: raise ValueError("duration_days must be finite and greater than zero.")
     if isinstance(points,bool) or not isinstance(points,int) or points<2: raise ValueError("points must be an integer >= 2.")
     for key,expected in (("initial_state",INITIAL_KEYS),("environment",ENVIRONMENT_KEYS),("parameters",PARAMETER_KEYS),("solver",SOLVER_KEYS)):
@@ -62,6 +67,10 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],Any]
     return {"contract_version":CONTRACT_VERSION,"run_id":request["run_id"],"status":"success",
       "result":{"engine":"PBR-02","model_id":"REDUCED_WELL_MIXED_ALGAL_CULTURE","row_count":len(rows),"rows":rows,"final_state":rows[-1],
         "result_sha256":hashlib.sha256(canonical).hexdigest(),"time_unit":"day",
+        "canonical_state":pbr02_row_to_state_vector(rows[-1],state_id=request["run_id"]+":final",culture_volume_l=config["culture_volume_l"],
+          liquid_density_kg_m3=config["liquid_density_kg_m3"],quotas_mmol_gdw={k:config["parameters"][k] for k in ("q_c","q_n","q_p")},
+          evidence_class=config["evidence_class"]).to_dict(),
+        "canonical_state_mapping":{"basis":"mmol element/L and biomass gDW/L multiplied by mmol element/gDW quotas; mass converted using elemental molar masses.","water":"culture_volume_l times liquid_density_kg_m3","snapshot_only":True},
         "state_units":{"biomass_gDW_L":"g dry weight/L","dic_mmolC_L":"mmol C/L","oxygen_mmol_L":"mmol O2/L","nitrogen_mmol_L":"mmol N/L","phosphorus_mmol_L":"mmol P/L"}},
       "diagnostics":[{"severity":"warning","code":"PBR02_REDUCED_MODEL","message":"Well-mixed culture model only; no gas headspace, kLa transfer, flat-panel geometry, crop growth or habitat coupling is executed by this adapter."},
         {"severity":"warning","code":"BIOLOGICAL_EVIDENCE_NOT_ASSESSED","message":"The adapter run is software-executable, but its parameter evidence and predictive validity are not assessed by this run."}],

@@ -21,6 +21,9 @@ def test_pbr02_adapter_envelope_and_source_provenance():
     assert result["result"]["engine"]=="PBR-02" and result["result"]["row_count"]==2
     assert result["provenance"]["source_revision"]=="465946b5557d85f452b0ee6b60eca6a35c85562d"
     assert result["provenance"]["evidence_status"]=="NOT_ASSESSED"
+    pools={p["pool_id"]:p for p in result["result"]["canonical_state"]["pools"]}
+    assert pools["CULTURE_WATER"]["quantity"]==pytest.approx(0.997)
+    assert pools["DISSOLVED_O2_O"]["resource_id"]=="O"
 def test_pbr02_adapter_rejects_missing_parameter_fields():
     cfg=config(); del cfg["parameters"]["q_c"]
     with pytest.raises(ValueError,match="parameters must contain exactly"):

@@ -6,7 +6,7 @@ from typing import Any
 from gaiagenesis.core.errors import ModelInputError
 from gaiagenesis.core.units import inventory_factor
 
-RESOURCE_IDS={"C","N","P","H2O"}
+RESOURCE_IDS={"C","N","P","O","H2O"}
 EVIDENCE_CLASSES={"MEASURED_PROJECT","MEASURED_EXTERNAL","LITERATURE_SUPPORTED","DERIVED","ESTIMATED","ASSUMED","HYPOTHESIS","SYNTHETIC","UNKNOWN"}
 @dataclass(frozen=True)
 class ResourcePool:

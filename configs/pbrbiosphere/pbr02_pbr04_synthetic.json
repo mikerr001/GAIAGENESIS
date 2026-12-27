@@ -57,5 +57,6 @@
   "incident_irradiance_w_m2": 100,
   "ambient_temperature_c": 25,
   "background_attenuation_m": 0,
-  "geometry_tolerance": 0.05
+  "geometry_tolerance": 0.05,
+  "evidence_class": "SYNTHETIC"
 }
