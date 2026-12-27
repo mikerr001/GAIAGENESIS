@@ -15,7 +15,7 @@ projects:
     role: closed-loop atmosphere and water habitat agent-based model
     status: pending_admission
     source_url: "https://github.com/overthesun/simoc-abm"
-    revision: null
+    revision: "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
     licence: "GPL-3.0 (repository LICENSE and package metadata inspected)"
     runtime: "Python >=3.9; package uses Hatchling"
     notes: "Potential GPL distribution obligations require review. SIMOC-ABM is the backend model; do not assume the broader SIMOC web interface is required."
@@ -24,7 +24,7 @@ projects:
     role: tubular algae photobioreactor process model
     status: pending_admission
     source_url: "https://github.com/Leukwarmpotato/tubular-photobioreactor-model"
-    revision: null
+    revision: "df3bf78c35f82d0a36711d83884629fb146985c5"
     licence: "MIT (repository LICENSE inspected)"
     runtime: "Julia; Project.toml declares DifferentialEquations, OrdinaryDiffEqRosenbrock, DiffEqCallbacks and Plots"
     notes: "Model is specifically a Dunaliella salina tubular CSTR-PFR loop with a 606-state method-of-lines formulation. Applicability to other species or reactor geometries is not established."
@@ -42,7 +42,7 @@ projects:
     role: precision-agriculture data and APSIM integration library
     status: pending_admission
     source_url: "https://github.com/TwinYields/farmingpy"
-    revision: null
+    revision: "28a1b679bb4a317ca988c49646e9919bba9d6809"
     licence: "MIT (repository LICENSE inspected)"
     runtime: "Python package; APSIM and .NET requirements apply to APSIM/ISOBUS workflows"
     notes: "Not a generic crop physiology model by itself. Scope includes APSIM integration, EO/ISOBUS data and pedotransfer functions; assess fit against GAIAGENESIS crop-process requirements."
@@ -51,7 +51,7 @@ projects:
     role: functional-structural plant modelling framework
     status: pending_admission
     source_url: "https://github.com/openalea/core"
-    revision: null
+    revision: "46c8fe91bf9c3262f7628954ea87cfd962af4d8b"
     licence: "CeCILL-C for OpenAlea.Core; each external OpenAlea package has its own licence"
     runtime: "Python >=3.8 for OpenAlea.Core; package ecosystem has additional dependencies"
     notes: "Do not treat OpenAlea as one monolithic licence/runtime. Select and assess the exact plant model package (e.g. ADEL) separately."
@@ -60,7 +60,7 @@ projects:
     role: sensor ingest, sensor-quality checks and suggestion-only agronomy support
     status: pending_admission
     source_url: "https://github.com/okyanu/pomona"
-    revision: null
+    revision: "8b4d18ded78bf0969e06572e5b43ce504f164adf"
     licence: "Apache-2.0 (repository LICENSE inspected)"
     runtime: "Python/edge-service stack; exact services and model dependencies require review"
     notes: "Repository currently describes a software-only, unbench-tested platform with synthetic/fake greenhouse and no actuation. This is not a crop physiology simulator. Treat model weights and datasets as separate assets with separate licences."
@@ -69,7 +69,7 @@ projects:
     role: deterministic aquaponics/hydroponics design calculator and agronomy agent
     status: pending_admission
     source_url: "https://github.com/Rekin226/Agronaut"
-    revision: null
+    revision: "3879cfad125222185a0f2c20b409742a4aad1014"
     licence: "MIT (repository LICENSE and pyproject metadata inspected)"
     runtime: "Python >=3.11; pyproject version observed as 1.4.0"
     notes: "Current project has aquaponics and experimental field-irrigation tools; verify component scope and any patent/third-party data implications. It is not equivalent to a coupled algae–crop bioregenerative model."
