@@ -4,17 +4,23 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gaiagenesis"
-version = "0.5.0.dev0"
-description = "Evidence-led digital-twin framework for enclosed agriculture in harsh environments"
+version = "0.4.0.dev0"
+description = "Evidence-led digital-twin foundation for enclosed agriculture in harsh environments"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
-dependencies = []
+dependencies = ["jsonschema>=4.23,<5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.3,<10", "jsonschema>=4.23,<5"]
+dev = ["pytest>=8.3,<10"]
+
+[project.scripts]
+gaiagenesis = "gaiagenesis.cli.main:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+gaiagenesis = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"
