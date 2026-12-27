@@ -17,6 +17,14 @@ Develop an evidence-led digital twin for enclosed agriculture in harsh environme
 8. Mars is a secondary closure-rigor scenario.
 9. Software tests are not biological or engineering validation.
 
+## Current implementation baseline
+- Generic inventory, reaction-extent and multi-inventory accounting: IMPLEMENTED / TESTED.
+- Canonical C/N/P/H2O state vector and positive-direction resource flux balance: IMPLEMENTED / TESTED as generic elemental transfer accounting.
+- Fixed-step clock and deterministic multi-rate schedule: IMPLEMENTED / TESTED as timekeeping primitives.
+- Scenario/evidence validation, reference-run orchestration, reporting and CLI: IMPLEMENTED / TESTED.
+- SIMOC adapter: IMPLEMENTED; pinned upstream runtime smoke TESTED; licence admission and canonical variable mapping pending.
+- Other upstreams: linked or held according to the upstream register; no untested candidate is represented as integrated.
+
 ## Module contract
 Each module must define: purpose, inputs, outputs, units, state ownership, assumptions, applicable domain, failure behaviour, tests, evidence requirements, maturity label and task receipt.
 

@@ -6,62 +6,52 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 
 ## Current implementation
 
-The branch contains the migrated v0.4.0 software core and the Chapter 15 integration boundary.
-
-- **IMPLEMENTED:** dimensional unit registry, inventory balance, multi-inventory conservative transfer accounting, fixed-step integer clock, deterministic multi-rate schedule, worst-case interval propagation and stoichiometric reaction-extent accounting.
-- **IMPLEMENTED:** scenario/evidence validation, reference-run orchestration, report generation, CLI, synthetic underwater and Kenyan ASAL fixtures.
-- **IMPLEMENTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
+- **IMPLEMENTED / TESTED:** dimensional unit registry, inventory balance, multi-inventory transfer accounting, stoichiometric reaction-extent accounting, fixed-step clock and deterministic multi-rate schedule.
+- **IMPLEMENTED / TESTED:** canonical elemental resource state vector for C, N, P and H2O, positive source-to-destination flux contract, and per-resource conservation audits.
+- **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures and an explicitly synthetic algae-to-crop transfer fixture.
+- **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
 - **IMPLEMENTED / TESTED:** six immutable upstream Git submodules clone at their pinned commits.
-- **IMPLEMENTED / TESTED:** SIMOC-ABM JSON subprocess adapter; actual pinned upstream runtime smoke passed. The adapter requires an explicit SIMOC configuration and returns external model records; it does not write into GAIAGENESIS canonical state.
-- **PENDING:** formal upstream licence admission and native variable/unit mappings; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
-- **NOT IMPLEMENTED / NOT VALIDATED:** coupled algae–crop kinetics, calibrated organism parameters, validated environmental/structural models, field performance or human life-support claims.
+- **IMPLEMENTED / TESTED:** SIMOC-ABM JSON subprocess adapter; actual pinned upstream runtime smoke passed. Licence admission and canonical-variable mapping remain pending.
+- **PENDING:** adapters and formal admission for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
+- **NOT IMPLEMENTED / NOT VALIDATED:** biological uptake/kinetics, calibrated organism parameters, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **129 tests on Ubuntu/Python 3.12 and 129 tests on Windows/Python 3.12**. Wheel and source distribution builds passed on both platforms; clean virtual-environment wheel installs, packaged-schema checks and CLI smoke tests passed. A separate upstream workflow cloned all six submodules at exact pins and executed the SIMOC adapter against the actual pinned runtime.
-
-The recovered v0.4.0 source archive checksum also matches its manifest and its original test suite passed 119 tests locally on Python 3.13.5.
+GitHub Actions previously passed 129 tests on Ubuntu and Windows/Python 3.12, with wheel/sdist builds and clean wheel installs. The new C/N/P/H2O coupling layer is undergoing its own CI run; consult the latest branch workflow before relying on its test count.
 
 ## Clone and initialize
 
-Clone with submodules so the pinned upstream repositories are checked out at their recorded commits:
+    git clone --recurse-submodules https://github.com/mikerr001/GAIAGENESIS.git
+    cd GAIAGENESIS
+    git checkout feature/chapter-15-monorepo-foundation
+    git submodule status
+    python -m pip install -e ".[dev]"
+    python -m pytest
 
-```bash
-git clone --recurse-submodules https://github.com/mikerr001/GAIAGENESIS.git
-cd GAIAGENESIS
-git checkout feature/chapter-15-monorepo-foundation
-git submodule status
-python -m pip install -e ".[dev]"
-python -m pytest
-```
+If already cloned without submodules:
 
-If you already cloned without submodules:
+    git submodule update --init --recursive
 
-```bash
-git submodule update --init --recursive
-```
+Install SIMOC runtime when needed:
 
-To install the SIMOC runtime as well:
+    python -m pip install -e ".[simoc]"
+    python -m pip install -e tools/simoc-abm
 
-```bash
-python -m pip install -e ".[simoc]"
-python -m pip install -e tools/simoc-abm
-```
+## Run the accounting tools
 
-Run the SIMOC adapter from the repository root using a request JSON document on stdin:
+    gaiagenesis validate configs/underwater/reference_scenario.json
+    gaiagenesis network configs/network/two_inventory_transfer.example.json
+    gaiagenesis reaction configs/reactions/water_formation.example.json
+    gaiagenesis couple configs/coupled/algae_crop_synthetic.json
 
-```bash
-python adapters/simoc-abm/runner.py < request.json > result.json
-```
-
-The request `params.config` must be a complete SIMOC `AgentModel.from_config` configuration. The adapter does not silently select a Mars preset. The CI preset is only a runtime smoke fixture, not a GAIAGENESIS scenario.
+The coupled example exercises C/N/P/H2O conservation and explicit algae-to-crop transfer paths. Its rates are synthetic placeholders, not biological parameters or predictions.
 
 ## Architecture and ownership
 
-GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent upstream projects under `tools/`; each adapter under `adapters/` translates between that model's native API and the versioned JSON runner contract. Adapters may not redefine or silently mutate the canonical shared state.
+GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent upstream projects under tools/; adapters under adapters/ translate their native APIs into the versioned JSON runner contract. Adapters may not redefine or silently mutate canonical shared state.
 
-See [Chapter 15 policy](docs/MONOREPO_POLICY.md), [v0.4.0 migration receipt](docs/V040_CORE_MIGRATION.md), [upstream integration plan](docs/UPSTREAM_INTEGRATION_PLAN.md), and [pinned upstream register](spec/upstream-register.yaml).
+See the Chapter 15 policy, coupling contract, v0.4.0 migration receipt, upstream integration plan and pinned upstream register.
 
 ## Scientific and licensing boundaries
 
-A Git submodule is a pinned source link, not proof of scientific applicability. A runtime smoke verifies execution and the adapter boundary only. Software tests do not establish biological performance, crop yield, nutrient uptake, gas exchange, reactor safety, pressure-vessel safety, underwater suitability or field validation.
+A Git submodule is a pinned source link, not proof of scientific applicability. A runtime smoke verifies execution and the adapter boundary only. Generic elemental transfer accounting is not biological kinetics. Software tests do not establish crop yield, nutrient uptake, gas exchange, reactor safety, underwater suitability or field validation.
 
-SIMOC GPL-3.0 redistribution admission remains pending. Tubular PBR is not integrated because its pinned Julia script lacks a callable parameterized API. FarmingPy, OpenAlea.Core, Pomona and Agronaut have distinct data/framework/sensor/calculator roles and need specific adapter scopes. MAGMA is blocked by its checked-in licence terms; SERENITY remains on hold pending repository identity/access verification; BioSim is reference-only. Synthetic examples remain explicitly synthetic.
+SIMOC GPL-3.0 redistribution admission remains pending. Tubular PBR is not integrated because its pinned Julia script lacks a callable parameterized API. FarmingPy, OpenAlea.Core, Pomona and Agronaut have distinct data/framework/sensor/calculator roles and require specific adapter scopes. MAGMA is blocked by its checked-in licence terms; SERENITY remains on hold; BioSim is reference-only.
