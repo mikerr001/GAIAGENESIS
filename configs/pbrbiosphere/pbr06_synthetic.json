@@ -1,0 +1,28 @@
+{
+  "days": 1,
+  "points": 11,
+  "initial": {
+    "oxygen_mmol": 1000,
+    "carbon_dioxide_mmol": 500,
+    "water_l": 100,
+    "nitrogen_mmol": 100,
+    "phosphorus_mmol": 10
+  },
+  "inputs": {
+    "o2_human_consumption_mmol_day": 1,
+    "co2_human_generation_mmol_day": 1,
+    "o2_microbe_consumption_mmol_day": 0,
+    "co2_microbe_generation_mmol_day": 0,
+    "o2_crop_net_mmol_day": 0,
+    "co2_crop_net_mmol_day": 0,
+    "o2_algae_net_mmol_day": 0.8,
+    "co2_algae_net_mmol_day": -0.8,
+    "o2_leak_loss_mmol_day": 0,
+    "co2_leak_loss_mmol_day": 0,
+    "water_net_l_day": 0,
+    "nitrogen_net_mmol_day": 0,
+    "phosphorus_net_mmol_day": 0
+  },
+  "liquid_density_kg_m3": 997,
+  "evidence_class": "SYNTHETIC"
+}

@@ -83,3 +83,26 @@ def pbr02_row_to_state_vector(
             "evidence_class": evidence_class,
         })
     return validate_state_vector({"state_id": state_id, "state_version": "1.0.0", "pools": pools})
+
+
+def habitat_row_to_state_vector(row: dict[str, Any], *, state_id: str,
+    liquid_density_kg_m3: float, evidence_class: str = "SYNTHETIC") -> StateVector:
+    """Map PBR-06 whole-habitat inventories to canonical elemental mass pools."""
+    required = {"oxygen_mmol", "carbon_dioxide_mmol", "water_l", "nitrogen_mmol", "phosphorus_mmol"}
+    if not isinstance(row, dict) or not required.issubset(row):
+        raise ModelInputError("PBR-06 row is missing required habitat inventory fields.")
+    density = _positive(liquid_density_kg_m3, "liquid_density_kg_m3")
+    oxygen = _nonnegative(row["oxygen_mmol"], "oxygen_mmol")
+    co2 = _nonnegative(row["carbon_dioxide_mmol"], "carbon_dioxide_mmol")
+    water = _nonnegative(row["water_l"], "water_l")
+    nitrogen = _nonnegative(row["nitrogen_mmol"], "nitrogen_mmol")
+    phosphorus = _nonnegative(row["phosphorus_mmol"], "phosphorus_mmol")
+    pools = [
+        {"pool_id": "HABITAT_CO2_C", "resource_id": "C", "quantity": co2 * MG_PER_MMOL["C"] / 1_000_000.0, "unit": "kg", "evidence_class": evidence_class},
+        {"pool_id": "HABITAT_O2_O", "resource_id": "O", "quantity": oxygen * MG_PER_MMOL["O2"] / 1_000_000.0, "unit": "kg", "evidence_class": evidence_class},
+        {"pool_id": "HABITAT_CO2_O", "resource_id": "O", "quantity": co2 * MG_PER_MMOL["O2"] / 1_000_000.0, "unit": "kg", "evidence_class": evidence_class},
+        {"pool_id": "HABITAT_N", "resource_id": "N", "quantity": nitrogen * MG_PER_MMOL["N"] / 1_000_000.0, "unit": "kg", "evidence_class": evidence_class},
+        {"pool_id": "HABITAT_P", "resource_id": "P", "quantity": phosphorus * MG_PER_MMOL["P"] / 1_000_000.0, "unit": "kg", "evidence_class": evidence_class},
+        {"pool_id": "HABITAT_WATER", "resource_id": "H2O", "quantity": water * density / 1000.0, "unit": "kg", "evidence_class": evidence_class},
+    ]
+    return validate_state_vector({"state_id": state_id, "state_version": "1.0.0", "pools": pools})
