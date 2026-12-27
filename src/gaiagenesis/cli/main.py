@@ -1,4 +1,4 @@
-"""Command-line entry point for scenario, inventory, network and reaction tools."""
+"""Command-line entry point for scenario, inventory, network and coupled-resource tools."""
 from __future__ import annotations
 import argparse,json,sys
 from pathlib import Path
@@ -7,16 +7,18 @@ from gaiagenesis.core.errors import GAIAGENESISException
 from gaiagenesis.core.runner import canonical_hash,execute_reference_run,write_run
 from gaiagenesis.core.uncertainty import Interval,InventoryUncertaintyInput,propagate_inventory_interval
 from gaiagenesis.coupling.network import run_inventory_network
+from gaiagenesis.coupling.balance import run_coupled_balance
 from gaiagenesis.models.reaction_extent import calculate_reaction_extent
 from gaiagenesis.provenance.registry import read_source_registry
 from gaiagenesis.scenarios.validation import read_scenario
 def build_parser():
-    p=argparse.ArgumentParser(prog="gaiagenesis",description="GAIAGENESIS first-slice tools")
+    p=argparse.ArgumentParser(prog="gaiagenesis",description="GAIAGENESIS analytical and coupling tools")
     sub=p.add_subparsers(dest="command",required=True)
     v=sub.add_parser("validate"); v.add_argument("scenario"); v.add_argument("--source-registry",default="data/source_registry.json")
     s=sub.add_parser("validate-sources"); s.add_argument("registry",nargs="?",default="data/source_registry.json")
     r=sub.add_parser("run"); r.add_argument("scenario"); r.add_argument("--output-dir",default="results/runs/latest"); r.add_argument("--git-commit",default="UNKNOWN"); r.add_argument("--source-registry",default="data/source_registry.json")
     n=sub.add_parser("network"); n.add_argument("model"); n.add_argument("--output",default="results/network/latest.json"); n.add_argument("--source-registry",default="data/source_registry.json")
+    c=sub.add_parser("couple"); c.add_argument("model"); c.add_argument("--output",default="results/coupled/latest.json"); c.add_argument("--source-registry",default="data/source_registry.json")
     x=sub.add_parser("reaction"); x.add_argument("model"); x.add_argument("--output",default="results/reactions/latest.json"); x.add_argument("--source-registry",default="data/source_registry.json")
     b=sub.add_parser("bounds"); b.add_argument("scenario"); b.add_argument("intervals"); b.add_argument("--output",default="results/analysis/inventory-bounds.json"); b.add_argument("--source-registry",default="data/source_registry.json")
     return p
@@ -35,6 +37,10 @@ def main(argv=None):
             model=_json(args.model); result=run_inventory_network(model,source_registry=registry).to_dict()
             result.update({"model_sha256":canonical_hash(model),"software_version":__version__,"output_contract":"gaiagenesis.network-result/1.0"})
             out=_write(result,args.output); print(f"CONSERVATION PASSED: {result['conservation_passed']}"); print(f"OUTPUT: {out.resolve()}"); return 0 if result["conservation_passed"] else 3
+        if args.command=="couple":
+            model=_json(args.model); result=run_coupled_balance(model,source_registry=registry).to_dict()
+            result.update({"model_sha256":canonical_hash(model),"software_version":__version__,"output_contract":"gaiagenesis.coupled-resource-balance/1.0"})
+            out=_write(result,args.output); print(f"RESOURCE CONSERVATION PASSED: {result['conservation_passed']}"); print(f"OUTPUT: {out.resolve()}"); return 0 if result["conservation_passed"] else 3
         if args.command=="reaction":
             model=_json(args.model); result=calculate_reaction_extent(model,source_registry=registry).to_dict()
             result.update({"model_sha256":canonical_hash(model),"software_version":__version__,"output_contract":"gaiagenesis.reaction-extent-result/1.0"})
