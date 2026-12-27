@@ -21,6 +21,17 @@ projects:
     licence: "GPL-3.0 (repository LICENSE and package metadata inspected)"
     runtime: "Python >=3.9; pinned runtime smoke executed under Python 3.12"
     notes: "Real two-step 1h preset smoke passed through isolated GAIAGENESIS adapter. Preset is runtime-only fixture, not a GAIAGENESIS scenario. GPL-3.0 redistribution review and canonical-variable mapping remain pending."
+  - id: pbr-digital-biosphere
+    name: PBR Digital Biosphere
+    role: internal mechanistic algal reactor research engine and PBR-02 through PBR-06 modules
+    status: internal_source_linked
+    submodule_path: "tools/pbr-digital-biosphere"
+    adapter_status: "pbr02_runtime_smoke_pending"
+    source_url: "https://github.com/mikerr001/PBR-Digital-Biosphere"
+    revision: "465946b5557d85f452b0ee6b60eca6a35c85562d"
+    licence: "No LICENSE file observed at pinned revision; internal source use only, rights/redistribution status not independently assessed"
+    runtime: "Python >=3.10; NumPy, SciPy, pandas and Matplotlib"
+    notes: "Source preserved unmodified as an isolated submodule. PBR-02 is a reduced well-mixed culture model; PBR-02/PBR-04 coupled simulation, carbonate chemistry, circadian, supervisory control and habitat balance modules are present but each has distinct applicability and evidence limits. Old src/gaiagenesis package is not imported because the new GAIAGENESIS core owns canonical contracts."
   - id: tubular-photobioreactor-model
     name: Tubular Photobioreactor Model
     role: tubular algae photobioreactor process model

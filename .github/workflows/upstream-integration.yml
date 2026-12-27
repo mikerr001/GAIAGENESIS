@@ -1,4 +1,4 @@
-name: Upstream submodule and SIMOC integration smoke
+name: Upstream submodule and model integration smoke
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
     paths:
       - ".gitmodules"
       - "tools/**"
-      - "adapters/simoc-abm/**"
+      - "adapters/**"
       - "src/gaiagenesis/adapters/**"
       - "pyproject.toml"
       - ".github/workflows/upstream-integration.yml"
@@ -14,15 +14,15 @@ on:
     paths:
       - ".gitmodules"
       - "tools/**"
-      - "adapters/simoc-abm/**"
+      - "adapters/**"
       - "src/gaiagenesis/adapters/**"
       - "pyproject.toml"
       - ".github/workflows/upstream-integration.yml"
 
 jobs:
-  clone-and-smoke-simoc:
+  clone-and-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,25 +30,39 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Verify all pinned upstream submodules are initialized at their recorded commits
+      - name: Verify all pinned source submodules
         shell: bash
         run: |
           git submodule status
           python - <<'PY'
           import subprocess
           lines = subprocess.check_output(["git", "submodule", "status"], text=True).splitlines()
-          if len(lines) != 6:
-              raise SystemExit(f"Expected six direct upstream submodules, found {len(lines)}")
+          if len(lines) != 7:
+              raise SystemExit(f"Expected seven direct source submodules, found {len(lines)}")
           bad = [line for line in lines if not line or line[0] != " "]
           if bad:
               raise SystemExit(f"Submodule revisions are uninitialized, modified or conflicted: {bad}")
-          print("All six upstream links checked out at their pinned revisions.")
+          print("All seven source submodules checked out at their pinned revisions.")
           PY
-      - name: Install GAIAGENESIS and the pinned SIMOC runtime
+      - name: Install GAIAGENESIS and optional model runtimes
         shell: bash
         run: |
-          python -m pip install -e ".[dev,simoc]"
+          python -m pip install -e ".[dev,simoc,pbr]"
           python -m pip install -e tools/simoc-abm
+      - name: Run the preserved PBR engine regression suite
+        shell: bash
+        run: |
+          python - <<'PY'
+          import sys
+          import pytest
+          sys.path.insert(0, "tools/pbr-digital-biosphere/src")
+          raise SystemExit(pytest.main([
+              "-q",
+              "tools/pbr-digital-biosphere/tests",
+              "--ignore=tools/pbr-digital-biosphere/tests/test_gaiagenesis.py",
+              "--ignore=tools/pbr-digital-biosphere/tests/test_gaiagenesis_architecture.py",
+          ]))
+          PY
       - name: Execute SIMOC through the GAIAGENESIS subprocess adapter
         shell: bash
         run: |
@@ -57,24 +71,37 @@ jobs:
           import sys
           from gaiagenesis.adapters.process import ProcessAdapter
           from simoc_abm.util import load_preset_configuration
-
-          # The upstream preset is used only as a package/runtime smoke fixture.
-          # It is not a GAIAGENESIS habitat scenario or a biological validation dataset.
           request = {
               "contract_version": "1.0.0",
               "run_id": "simoc-pinned-runtime-smoke",
               "params": {"config": load_preset_configuration("1h"), "dT": 1, "max_steps": 2},
           }
-          adapter = ProcessAdapter(
-              adapter_id="simoc-abm",
-              adapter_version="0.1.0",
+          adapter = ProcessAdapter(adapter_id="simoc-abm", adapter_version="0.1.0",
               command=(sys.executable, "adapters/simoc-abm/runner.py"),
-              timeout_seconds=300,
-              cwd=Path.cwd(),
-          )
+              timeout_seconds=300, cwd=Path.cwd())
           result = adapter.run(request)
           assert result["run_id"] == request["run_id"]
           assert result["result"]["engine"] == "SIMOC-ABM"
           assert result["provenance"]["upstream_revision"] == "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
-          print("SIMOC adapter runtime smoke:", result["status"], result["result"]["step_num"])
+          print("SIMOC runtime smoke:", result["status"], result["result"]["step_num"])
+          PY
+      - name: Execute migrated PBR-02 model through its JSON adapter
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import sys
+          from gaiagenesis.adapters.process import ProcessAdapter
+          request = {"contract_version": "1.0.0", "run_id": "pbr02-pinned-source-smoke",
+                     "params": {"config": json.loads(Path("configs/pbrbiosphere/pbr02_synthetic.json").read_text())}}
+          adapter = ProcessAdapter(adapter_id="pbr02", adapter_version="0.1.0",
+              command=(sys.executable, "adapters/pbr02/runner.py"),
+              timeout_seconds=300, cwd=Path.cwd())
+          result = adapter.run(request)
+          assert result["run_id"] == request["run_id"]
+          assert result["result"]["engine"] == "PBR-02"
+          assert result["provenance"]["source_revision"] == "465946b5557d85f452b0ee6b60eca6a35c85562d"
+          assert result["result"]["row_count"] >= 2
+          print("PBR-02 adapter smoke:", result["status"], result["result"]["row_count"])
           PY
