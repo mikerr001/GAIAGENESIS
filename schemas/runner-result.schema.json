@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaiagenesis.org/schemas/runner-result-1.0.0.schema.json",
+  "title": "GAIAGENESIS Adapter Runner Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "run_id", "status", "result", "diagnostics", "provenance"],
+  "properties": {
+    "contract_version": {"const": "1.0.0"},
+    "run_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["success", "partial", "failed", "not_run"]},
+    "result": {"type": "object"},
+    "diagnostics": {"type": "array", "items": {"type": "object"}},
+    "provenance": {
+      "type": "object",
+      "required": ["adapter_id", "adapter_version", "upstream_status"],
+      "properties": {
+        "adapter_id": {"type": "string"},
+        "adapter_version": {"type": "string"},
+        "upstream_status": {"enum": ["admitted", "pending_admission", "reference_only"]},
+        "upstream_revision": {"type": ["string", "null"]},
+        "configuration_sha256": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    }
+  }
+}
