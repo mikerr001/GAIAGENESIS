@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def fixture(): return json.loads((ROOT/"configs/coupled/algae_crop_synthetic.json").read_text())
 def test_canonical_resource_vector_balances_c_n_p_and_water():
     result=run_coupled_balance(fixture()).to_dict()
-    assert set(result["resource_balances"])=={"C","N","P","H2O"} and result["conservation_passed"]
+    assert set(result["resource_balances"])=={"C","N","P","O","H2O"} and result["conservation_passed"]
     assert all(abs(v["residual_kg"])<1e-10 for v in result["resource_balances"].values())
     assert result["interpretation"].endswith("NOT_BIOLOGICAL_KINETICS")
 def test_algae_to_crop_resource_transfers_are_explicit():

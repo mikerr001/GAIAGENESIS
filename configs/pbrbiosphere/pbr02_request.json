@@ -36,7 +36,10 @@
         "method": "RK45",
         "rtol": 1e-8,
         "atol": 1e-10
-      }
+      },
+      "culture_volume_l": 1,
+      "liquid_density_kg_m3": 997,
+      "evidence_class": "SYNTHETIC"
     }
   }
 }
