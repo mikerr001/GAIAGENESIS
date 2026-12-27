@@ -11,7 +11,7 @@
 - Versioned JSON request/result schemas.
 - Strict Python envelope validation for adapter requests and results.
 - Fail-closed subprocess runner using JSON stdin/stdout, no shell, timeout, exit-code, JSON and run-ID checks.
-- Unit tests authored for request/result validation and subprocess success/failure paths.
+- Unit tests authored for request/result validation and subprocess success/failure paths; an isolated local scratch harness exercising these paths passed 7 tests.
 - Upstream admission register for all Chapter 15 candidate projects.
 - Initial due-diligence record for SERENITY, SIMOC-ABM, Tubular PBR Model, MAGMA, FarmingPy, OpenAlea, Pomona and Agronaut.
 - MAGMA explicitly blocked pending rights-holder permission.
@@ -20,14 +20,14 @@
 
 ## Not completed
 - Full import of the 0.4.0.dev0 core package snapshot.
-- Immutable revisions and licence-file checksums pinned for all upstreams.
+- Exact licence-file checksums and complete dependency inventories are not yet recorded for all upstreams.
 - Upstream source clones/submodules or container images.
 - Executable upstream-specific adapters and native unit mappings.
 - Cross-model coupling tests and integrated multi-tool runs.
 - Scientific calibration or biological/engineering validation.
 
 ## Verification
-Tests are committed and configured for GitHub Actions, but this receipt does not claim that the remote workflow has completed successfully. No upstream model execution or scientific validation is claimed.
+Tests are committed and configured for GitHub Actions. A local scratch harness for the adapter envelope/process behavior passed 7 tests; the remote GitHub Actions workflow has not reported a run yet. No upstream model execution or scientific validation is claimed.
 
 ## Next gates
 1. Confirm CI passes on this branch.
