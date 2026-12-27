@@ -32,8 +32,8 @@ def main(argv=None):
             reg=read_source_registry(args.registry); print(f"VALID SOURCE REGISTRY: {len(reg['records'])} records"); return 0
         registry=read_source_registry(args.source_registry)
         if args.command=="network":
-            result=run_inventory_network(_json(args.model),source_registry=registry).to_dict()
-            result.update({"model_sha256":canonical_hash(_json(args.model)),"software_version":__version__,"output_contract":"gaiagenesis.network-result/1.0"})
+            model=_json(args.model); result=run_inventory_network(model,source_registry=registry).to_dict()
+            result.update({"model_sha256":canonical_hash(model),"software_version":__version__,"output_contract":"gaiagenesis.network-result/1.0"})
             out=_write(result,args.output); print(f"CONSERVATION PASSED: {result['conservation_passed']}"); print(f"OUTPUT: {out.resolve()}"); return 0 if result["conservation_passed"] else 3
         if args.command=="reaction":
             model=_json(args.model); result=calculate_reaction_extent(model,source_registry=registry).to_dict()
@@ -45,7 +45,9 @@ def main(argv=None):
             bundle=execute_reference_run(scenario,git_commit=args.git_commit); out=write_run(bundle,args.output_dir)
             print(f"COMPLETED: {bundle.run['run_id']}"); print(f"OUTPUT: {out.resolve()}"); return 0
         if args.command=="bounds":
-            raw=_json(args.intervals); required={"initial_quantity","input_rate","output_rate","elapsed_time"}
+            try: raw=_json(args.intervals)
+            except ValueError as exc: raise ValueError(f"Unable to read interval bounds JSON: {exc}") from exc
+            required={"initial_quantity","input_rate","output_rate","elapsed_time"}
             if not isinstance(raw,dict) or set(raw)!=required: raise ValueError(f"Interval bounds must contain exactly: {', '.join(sorted(required))}.")
             for key,val in raw.items():
                 if not isinstance(val,dict) or set(val)!={"lower","upper"}: raise ValueError(f"{key} must contain exactly lower and upper bounds.")
