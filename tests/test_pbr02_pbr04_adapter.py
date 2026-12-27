@@ -11,9 +11,9 @@ def config():
 class FakeFrame:
     def to_dict(self,orient):
         assert orient=="records"
-        return [{"time_days":0.0,"biomass_gDW_L":0.1,"temperature_C":25.0,"geometry_volume_closure_relative_error":0.0,
+        return [{"time_days":0.0,"biomass_gDW_L":0.1,"dic_mmolC_L":2.0,"oxygen_mmol_L":0.2,"nitrogen_mmol_L":1.0,"phosphorus_mmol_L":0.1,"temperature_C":25.0,"geometry_volume_closure_relative_error":0.0,
           "path_average_PAR_umol_m2_s":100.0,"o2_liquid_to_gas_mmol_day":0.0,"headspace_oxygen_mmol":0.1},
-         {"time_days":0.5,"biomass_gDW_L":0.11,"temperature_C":25.1,"geometry_volume_closure_relative_error":0.0,
+         {"time_days":0.5,"biomass_gDW_L":0.11,"dic_mmolC_L":1.99,"oxygen_mmol_L":0.21,"nitrogen_mmol_L":0.99,"phosphorus_mmol_L":0.099,"temperature_C":25.1,"geometry_volume_closure_relative_error":0.0,
           "path_average_PAR_umol_m2_s":90.0,"o2_liquid_to_gas_mmol_day":0.01,"headspace_oxygen_mmol":0.11}]
 def request(): return {"contract_version":"1.0.0","run_id":"pbr0204-test","params":{"config":config()}}
 def test_pbr0204_adapter_envelope_and_explicit_disabled_carbon_transfer():
