@@ -1,0 +1,59 @@
+"""Command-line entry point for scenario, inventory, network and reaction tools."""
+from __future__ import annotations
+import argparse,json,sys
+from pathlib import Path
+from gaiagenesis import __version__
+from gaiagenesis.core.errors import GAIAGENESISException
+from gaiagenesis.core.runner import canonical_hash,execute_reference_run,write_run
+from gaiagenesis.core.uncertainty import Interval,InventoryUncertaintyInput,propagate_inventory_interval
+from gaiagenesis.coupling.network import run_inventory_network
+from gaiagenesis.models.reaction_extent import calculate_reaction_extent
+from gaiagenesis.provenance.registry import read_source_registry
+from gaiagenesis.scenarios.validation import read_scenario
+def build_parser():
+    p=argparse.ArgumentParser(prog="gaiagenesis",description="GAIAGENESIS first-slice tools")
+    sub=p.add_subparsers(dest="command",required=True)
+    v=sub.add_parser("validate"); v.add_argument("scenario"); v.add_argument("--source-registry",default="data/source_registry.json")
+    s=sub.add_parser("validate-sources"); s.add_argument("registry",nargs="?",default="data/source_registry.json")
+    r=sub.add_parser("run"); r.add_argument("scenario"); r.add_argument("--output-dir",default="results/runs/latest"); r.add_argument("--git-commit",default="UNKNOWN"); r.add_argument("--source-registry",default="data/source_registry.json")
+    n=sub.add_parser("network"); n.add_argument("model"); n.add_argument("--output",default="results/network/latest.json"); n.add_argument("--source-registry",default="data/source_registry.json")
+    x=sub.add_parser("reaction"); x.add_argument("model"); x.add_argument("--output",default="results/reactions/latest.json"); x.add_argument("--source-registry",default="data/source_registry.json")
+    b=sub.add_parser("bounds"); b.add_argument("scenario"); b.add_argument("intervals"); b.add_argument("--output",default="results/analysis/inventory-bounds.json"); b.add_argument("--source-registry",default="data/source_registry.json")
+    return p
+def _json(path):
+    try: return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError,json.JSONDecodeError) as exc: raise ValueError(f"Unable to read JSON file {path}: {exc}") from exc
+def _write(data,path):
+    out=Path(path); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8"); return out
+def main(argv=None):
+    args=build_parser().parse_args(argv)
+    try:
+        if args.command=="validate-sources":
+            reg=read_source_registry(args.registry); print(f"VALID SOURCE REGISTRY: {len(reg['records'])} records"); return 0
+        registry=read_source_registry(args.source_registry)
+        if args.command=="network":
+            result=run_inventory_network(_json(args.model),source_registry=registry).to_dict()
+            result.update({"model_sha256":canonical_hash(_json(args.model)),"software_version":__version__,"output_contract":"gaiagenesis.network-result/1.0"})
+            out=_write(result,args.output); print(f"CONSERVATION PASSED: {result['conservation_passed']}"); print(f"OUTPUT: {out.resolve()}"); return 0 if result["conservation_passed"] else 3
+        if args.command=="reaction":
+            model=_json(args.model); result=calculate_reaction_extent(model,source_registry=registry).to_dict()
+            result.update({"model_sha256":canonical_hash(model),"software_version":__version__,"output_contract":"gaiagenesis.reaction-extent-result/1.0"})
+            out=_write(result,args.output); print(f"MASS CLOSURE PASSED: {result['mass_balance_passed']}"); print(f"OUTPUT: {out.resolve()}"); return 0 if result["mass_balance_passed"] else 3
+        scenario=read_scenario(args.scenario,source_registry=registry)
+        if args.command=="validate": print(f"VALID: {scenario['scenario_id']} ({scenario['scenario_family']})"); return 0
+        if args.command=="run":
+            bundle=execute_reference_run(scenario,git_commit=args.git_commit); out=write_run(bundle,args.output_dir)
+            print(f"COMPLETED: {bundle.run['run_id']}"); print(f"OUTPUT: {out.resolve()}"); return 0
+        if args.command=="bounds":
+            raw=_json(args.intervals); required={"initial_quantity","input_rate","output_rate","elapsed_time"}
+            if not isinstance(raw,dict) or set(raw)!=required: raise ValueError(f"Interval bounds must contain exactly: {', '.join(sorted(required))}.")
+            for key,val in raw.items():
+                if not isinstance(val,dict) or set(val)!={"lower","upper"}: raise ValueError(f"{key} must contain exactly lower and upper bounds.")
+            inv=scenario["reference_inventory"]
+            model=InventoryUncertaintyInput(Interval(**raw["initial_quantity"]),Interval(**raw["input_rate"]),Interval(**raw["output_rate"]),inv["rate_unit"],Interval(**raw["elapsed_time"]),inv["time_unit"],inv["inventory_unit"])
+            result=propagate_inventory_interval(model).to_dict(); result.update({"scenario_id":scenario["scenario_id"],"scenario_hash_sha256":canonical_hash(scenario)})
+            out=_write(result,args.output); print(f"FEASIBLE FOR ALL BOUNDS: {result['feasible_for_all_bounds']}"); print(f"OUTPUT: {out.resolve()}"); return 0
+    except (GAIAGENESISException,ValueError,TypeError) as exc:
+        print(f"ERROR: {exc}",file=sys.stderr); return 2
+    return 2
+if __name__=="__main__": raise SystemExit(main())
