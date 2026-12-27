@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gaiagenesis.invalid/schemas/reaction-extent-input.schema.json",
+  "title": "GAIAGENESIS stoichiometric reaction-extent input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reaction_id", "evidence_class", "extent_mol", "species", "stoichiometry", "molar_mass_g_mol"],
+  "properties": {
+    "reaction_id": {"type": "string", "minLength": 1},
+    "evidence_class": {"enum": ["MEASURED_PROJECT", "MEASURED_EXTERNAL", "LITERATURE_SUPPORTED", "DERIVED", "ESTIMATED", "ASSUMED", "HYPOTHESIS", "SYNTHETIC", "UNKNOWN"]},
+    "source_id": {"type": "string", "minLength": 1},
+    "extent_mol": {"type": "number", "minimum": 0},
+    "species": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["species_id", "initial_mol"], "properties": {"species_id": {"type": "string", "minLength": 1}, "initial_mol": {"type": "number", "minimum": 0}}}},
+    "stoichiometry": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "not": {"const": 0}}},
+    "molar_mass_g_mol": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "number", "exclusiveMinimum": 0}}
+  },
+  "allOf": [{"if": {"properties": {"evidence_class": {"enum": ["MEASURED_PROJECT", "MEASURED_EXTERNAL", "LITERATURE_SUPPORTED"]}}}, "then": {"required": ["source_id"]}}]
+}
