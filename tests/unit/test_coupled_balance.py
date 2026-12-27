@@ -11,9 +11,11 @@ def test_canonical_resource_vector_balances_c_n_p_and_water():
     assert set(result["resource_balances"])=={"C","N","P","H2O"} and result["conservation_passed"]
     assert all(abs(v["residual_kg"])<1e-10 for v in result["resource_balances"].values())
     assert result["interpretation"].endswith("NOT_BIOLOGICAL_KINETICS")
-def test_flux_direction_is_positive_source_to_destination():
+def test_algae_to_crop_resource_transfers_are_explicit():
     result=run_coupled_balance(fixture()).to_dict(); pools={p["pool_id"]:p for p in result["final_state"]["pools"]}
-    assert pools["DIC_C"]["quantity"]==pytest.approx(0.9) and pools["ALGAE_C"]["quantity"]==pytest.approx(0.6)
+    assert pools["DIC_C"]["quantity"]==pytest.approx(0.9)
+    assert pools["ALGAE_C"]["quantity"]==pytest.approx(0.59)
+    assert pools["CROP_C"]["quantity"]==pytest.approx(0.31)
 def test_external_resource_inputs_and_outputs_are_explicit():
     data=fixture(); data["fluxes"].extend([
       {"flux_id":"C-EXTERNAL-INPUT","resource_id":"C","source_pool":None,"destination_pool":"DIC_C","rate":0.2,"rate_unit":"kg/day","evidence_class":"SYNTHETIC"},
