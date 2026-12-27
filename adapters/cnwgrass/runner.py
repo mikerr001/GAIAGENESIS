@@ -1,34 +1,21 @@
 """Isolated CNW-Grass ADEL-Wheat reference-profile adapter."""
 from __future__ import annotations
-import json,math,sys,tempfile,shutil,traceback,contextlib,os
+import json,math,sys,tempfile,shutil,traceback,subprocess
 from pathlib import Path
 from typing import Any,Callable
 from gaiagenesis.adapters.contracts import CONTRACT_VERSION,validate_request
 SOURCE_REVISION="b1967a170582bacf99c84646b9c7177ba732ef07"
 SCENARIO_ID="wheat_vegetative_hydraulics_reference"
 TABLES={"axes":"axes_outputs.csv","elements":"elements_outputs.csv","hiddenzones":"hiddenzones_outputs.csv","organs":"organs_outputs.csv","soils":"soils_outputs.csv"}
-@contextlib.contextmanager
-def _redirect_all_model_output():
-    """Route Python and native fd-1 model logs to stderr during execution."""
-    sys.stdout.flush()
-    saved_fd=os.dup(1)
-    try:
-        os.dup2(2,1)
-        with contextlib.redirect_stdout(sys.stderr):
-            yield
-    finally:
-        sys.stderr.flush()
-        os.dup2(saved_fd,1)
-        os.close(saved_fd)
 def _validate(c:Any)->dict:
     required={"scenario_id","simulation_stop_hour_exclusive","stored_times","hydraulics","stomatal_model_name","tillers_replications","heterogeneous_canopy","evidence_class"}
     if not isinstance(c,dict) or set(c)!=required: raise ValueError("CNW-Grass config has invalid fields.")
     if c["scenario_id"]!=SCENARIO_ID: raise ValueError("Only the pinned ADEL-Wheat vegetative hydraulics reference profile is currently admitted.")
     n=c["simulation_stop_hour_exclusive"]
-    if isinstance(n,bool) or not isinstance(n,int) or not 2<=n<=2500: raise ValueError("simulation_stop_hour_exclusive must be an integer from 1 to 2500.")
+    if isinstance(n,bool) or not isinstance(n,int) or not 2<=n<=2500: raise ValueError("simulation_stop_hour_exclusive must be an integer from 2 to 2500.")
     times=c["stored_times"]
-    if not isinstance(times,list) or not times or any(isinstance(t,bool) or not isinstance(t,int) or not 0<=t<=n for t in times) or sorted(set(times))!=times or times[-1]!=(n-1):
-        raise ValueError("stored_times must be sorted unique integer hours ending at simulation_stop_hour_exclusive.")
+    if not isinstance(times,list) or not times or any(isinstance(t,bool) or not isinstance(t,int) or not 0<=t<n for t in times) or sorted(set(times))!=times or times[-1]!=(n-1):
+        raise ValueError("stored_times must be sorted unique integer hours ending at simulation_stop_hour_exclusive - 1.")
     if c["hydraulics"] is not True or c["stomatal_model_name"]!="hydraulics": raise ValueError("The reference profile requires hydraulics=True and stomatal_model_name='hydraulics'.")
     if c["heterogeneous_canopy"] is not True: raise ValueError("The reference profile requires heterogeneous_canopy=True.")
     reps=c["tillers_replications"]
@@ -57,30 +44,23 @@ def _run_reference(c:dict)->dict[str,Any]:
     input_source=source/"example"/"Vegetative_stages_hydraulics"/"inputs"
     if not (source/"src"/"openalea"/"cnwgrass"/"integration"/"runner.py").is_file() or not input_source.is_dir():
         raise RuntimeError("CNW-Grass submodule or pinned reference inputs are not initialized.")
-    sys.path.insert(0,str(source/"src"))
-    # Some OpenAlea imports and the upstream runner emit progress text to stdout.
-    # Keep all upstream console output off the JSON protocol stream.
-    with contextlib.redirect_stdout(sys.stderr):
-        from openalea.cnwgrass.integration import runner as cnw_runner
-        with tempfile.TemporaryDirectory(prefix="gaiagenesis-cnwgrass-") as tmp:
-            work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
-            shutil.copytree(input_source,inputs)
-            for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
-            cnw_runner.run(simulation_length=c["simulation_stop_hour_exclusive"],forced_start_time=0,run_simu=True,
-              run_postprocessing=False,generate_graphs=False,run_from_outputs=False,stored_times=c["stored_times"],
-              show_3Dplant=False,hydraulics=True,stomatal_model_name="hydraulics",drought_trigger=None,
-              rehydration_scenario=None,optimal_growth_option=False,option_static=False,external_soil_model=False,
-              tillers_replications=c["tillers_replications"],heterogeneous_canopy=True,
-              INPUTS_DIRPATH=str(inputs),METEO_FILENAME="meteo_Ljutovac2002.csv",MANAGEMENT_FILENAME="management.csv",
-              OUTPUTS_DIRPATH=str(outputs),POSTPROCESSING_DIRPATH=str(post),GRAPHS_DIRPATH=str(graphs))
-            import pandas as pd
-            frames={}
-            for name,filename in TABLES.items():
-                path=outputs/filename
-                if not path.is_file(): raise RuntimeError(f"CNW-Grass did not produce expected output: {filename}")
-                frames[name]=pd.read_csv(path)
-            return frames
-
+    with tempfile.TemporaryDirectory(prefix="gaiagenesis-cnwgrass-") as tmp:
+        work=Path(tmp); inputs=work/"inputs"; outputs=work/"outputs"; post=work/"postprocessing"; graphs=work/"graphs"
+        shutil.copytree(input_source,inputs)
+        for p in (outputs,post,graphs): p.mkdir(parents=True,exist_ok=True)
+        payload={"config":c,"inputs_dir":str(inputs),"outputs_dir":str(outputs),"post_dir":str(post),"graphs_dir":str(graphs)}
+        worker=Path(__file__).with_name("model_worker.py")
+        completed=subprocess.run([sys.executable,str(worker)],input=json.dumps(payload),text=True,capture_output=True,
+          cwd=str(root),timeout=900,check=False,shell=False)
+        if completed.returncode!=0:
+            raise RuntimeError(f"CNW-Grass model worker exited {completed.returncode}; stderr={completed.stderr[-3000:]}; stdout={completed.stdout[-1000:]}")
+        import pandas as pd
+        frames={}
+        for name,filename in TABLES.items():
+            path=outputs/filename
+            if not path.is_file(): raise RuntimeError(f"CNW-Grass did not produce expected output: {filename}")
+            frames[name]=pd.read_csv(path)
+        return frames
 def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict]|None=None)->dict[str,Any]:
     validate_request(request)
     if set(request["params"])!={"config"}: raise ValueError("CNW-Grass adapter params must contain only config.")
@@ -100,15 +80,9 @@ def execute_request(request:dict[str,Any],simulation_runner:Callable[[dict],dict
         "source_license":"CeCILL-C","model_maturity":"IMPLEMENTED","evidence_status":"NOT_ASSESSED",
         "execution_profile":"ARCH_EXPLORE","model_scope":"ADEL-Wheat/Soissons field-grown wheat functional-structural model"}}
 def main()->int:
-    try:
-        request=json.load(sys.stdin)
-        with _redirect_all_model_output():
-            result=execute_request(request)
-        sys.stdout.write(json.dumps(result,sort_keys=True,allow_nan=False)+"\n")
-        return 0
+    try: sys.stdout.write(json.dumps(execute_request(json.load(sys.stdin)),sort_keys=True,allow_nan=False)+"\n"); return 0
     except Exception as exc:
         traceback.print_exc(file=sys.stderr)
         sys.stderr.write(f"CNW-Grass adapter failed closed: {type(exc).__name__}: {exc}\n")
         return 2
-
 if __name__=="__main__": raise SystemExit(main())
