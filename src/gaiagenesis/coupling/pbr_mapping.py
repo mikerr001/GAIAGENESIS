@@ -21,8 +21,8 @@ def pbr02_row_to_state_vector(row:dict[str,Any],*,state_id:str,culture_volume_l:
     headspace_oxygen_mmol:float|None=None)->StateVector:
     """Map one PBR row to elemental mass snapshots; this does not infer fluxes."""
     if not isinstance(row,dict): raise ModelInputError("PBR row must be an object.")
-    required={"biomass_gDW_L","dic_mmolC_L","oxygen_mmol_L","nitrogen_mmol_L","phosphorus_mmol_L"}
-    if not required.issubset(row): raise ModelInputError(f"PBR row is missing fields: {sorted(required-set(row))}.")
+    required={"biomass_gDW_L","dic_mmolC_L","nitrogen_mmol_L","phosphorus_mmol_L"}
+    if not required.issubset(row): raise ModelInputError(f"PBR row is missing fields: {sorted(required-set(row))}.")\n    oxygen_key="oxygen_mmol_L" if "oxygen_mmol_L" in row else "dissolved_oxygen_mmol_L"\n    if oxygen_key not in row: raise ModelInputError("PBR row is missing dissolved oxygen (oxygen_mmol_L or dissolved_oxygen_mmol_L).")
     if not isinstance(state_id,str) or not state_id.strip(): raise ModelInputError("state_id must be a non-empty string.")
     volume=_positive(culture_volume_l,"culture_volume_l")
     density=_positive(liquid_density_kg_m3,"liquid_density_kg_m3")
@@ -31,7 +31,7 @@ def pbr02_row_to_state_vector(row:dict[str,Any],*,state_id:str,culture_volume_l:
     q={k:_positive(v,"quotas_mmol_gdw."+k) for k,v in quotas_mmol_gdw.items()}
     x=_nonnegative(row["biomass_gDW_L"],"biomass_gDW_L")
     dic=_nonnegative(row["dic_mmolC_L"],"dic_mmolC_L")
-    oxygen=_nonnegative(row["oxygen_mmol_L"],"oxygen_mmol_L")
+    oxygen=_nonnegative(row[oxygen_key],oxygen_key)
     nitrogen=_nonnegative(row["nitrogen_mmol_L"],"nitrogen_mmol_L")
     phosphorus=_nonnegative(row["phosphorus_mmol_L"],"phosphorus_mmol_L")
     pools=[
