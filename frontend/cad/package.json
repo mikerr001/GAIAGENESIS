@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build && node scripts/copy-licenses.mjs"
   },
   "dependencies": {
     "replicad": "file:../../tools/replicad/packages/replicad",
