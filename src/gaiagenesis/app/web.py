@@ -169,7 +169,7 @@ class Handler(BaseHTTPRequestHandler):
     assembly["design_revision_id"]=p["current_design_revision"]
     extension=p.setdefault("extensions",{}).setdefault("gaiagenesis.cad",{}).setdefault("assemblies",{})
     extension[p["current_design_revision"]]=assembly
-    self.store.save(p);return self.send_data(201,{"assembly":assembly})
+    self.store.save(p);return self.send_data(201,{"assembly":assembly,"design_revision_id":p["current_design_revision"]})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="cad-artifacts":
     p=self.store.load(parts[2]);component_id=body.get("component_id");geometry=body.get("geometry")
     if not isinstance(component_id,str) or not isinstance(geometry,dict):raise ValueError("component_id and geometry object are required")
