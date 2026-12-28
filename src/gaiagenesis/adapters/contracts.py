@@ -11,7 +11,7 @@ CONTRACT_VERSION = "1.0.0"
 REQUEST_KEYS = {"contract_version", "run_id", "params", "context"}
 RESULT_KEYS = {"contract_version", "run_id", "status", "result", "diagnostics", "provenance"}
 RESULT_STATUSES = {"success", "partial", "failed", "not_run"}
-UPSTREAM_STATES = {"admitted", "pending_admission", "reference_only"}
+UPSTREAM_STATES = {"admitted", "pending_admission", "reference_only", "not_applicable"}
 
 
 class ContractError(ValueError):
