@@ -25,6 +25,10 @@ on:
       - "pyproject.toml"
       - ".github/workflows/upstream-integration.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   clone-and-smoke:
     runs-on: ubuntu-latest
