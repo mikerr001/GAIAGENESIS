@@ -12,17 +12,18 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** PBR native-state bridge converting biomass quotas and mmol/L concentrations to kg elemental pools, including liquid water and PBR-04 headspace oxygen. PBR-06 habitat inventories also map to canonical pools. These are state snapshots, not inferred fluxes.
 - **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures.
 - **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
-- **IMPLEMENTED / TESTED:** eleven immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
+- **IMPLEMENTED / TESTED:** twelve immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
 - **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
 - **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 reactor adapters executed against pinned source.
 - **IMPLEMENTED / TESTED:** PBR-03 Synechococcus circadian phase adapter, PBR-05 read-only supervisory recommendation adapter and PBR-06 habitat inventory adapter.
 - **IMPLEMENTED / TESTED:** CNW-Grass ADEL-Wheat/Soissons reference adapter and isolated conda runtime smoke. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
 - **IMPLEMENTED / ARCH_EXPLORE:** Energy Cascade AMI subprocess adapter with strict daily-input validation and native-output provenance; canonical resource mapping is explicitly disabled pending equation/unit audit.
 - **IMPLEMENTED / ARCH_EXPLORE:** AquaCrop v7.3 workspace-scoped project-package subprocess adapter; native `.OUT` artefacts are hashed and returned without parsing or canonical flux mapping.
-- **PENDING:** native crop-output parsers and unit audits, parameterization, calibration and validation; coupling PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut. Crop-model source selection is now scenario-specific: AquaCrop v7.3 for soil-based ASAL field scenarios and Energy Cascade AMI for exploratory controlled-environment lettuce work. Neither is yet mapped into canonical resource pools.
+- **IMPLEMENTED / ARCH_EXPLORE:** GreenLight Katzin/Vanthoor tomato subprocess adapter with allow-listed profiles, workspace-contained optional weather inputs, per-run output isolation, native CSV schema/unit metadata checks and explicit disabled canonical resource mapping.
+- **PENDING:** native crop-output parsers and unit audits, parameterization, calibration and validation; coupling PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut. Crop-model source selection is now scenario-specific: AquaCrop v7.3 for soil-based ASAL field scenarios, Energy Cascade AMI for exploratory controlled-environment lettuce work, and GreenLight for greenhouse climate/energy and tomato crop-growth candidate studies. Neither is yet mapped into canonical resource pools.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification baseline:** the previous Python baseline passed **196 tests on Ubuntu/Python 3.12 and 196 tests on Windows/Python 3.12**, including wheel/source builds, clean wheel installs, schema checks and CLI smoke tests. The new CAD runtime/export smoke, crop-model runtime/reference smokes, 11-submodule clone check and added route regression test are running in GitHub Actions; their results are not yet included in that baseline.
+**Verification baseline:** the previous Python baseline passed **196 tests on Ubuntu/Python 3.12 and 196 tests on Windows/Python 3.12**, including wheel/source builds, clean wheel installs, schema checks and CLI smoke tests. The new CAD runtime/export smoke, expanded crop-model runtime/reference smokes, 12-submodule clone check, model registry tests and added route regression tests are running in GitHub Actions; their results are not yet included in that baseline.
 
 ## Clone and initialize
 
@@ -67,7 +68,7 @@ The two crop-model sources are isolated from the core Python package:
 
 These checks do not calibrate either model for Kenya, underwater agriculture or a particular crop cultivar. Native outputs are not yet mapped into canonical C/N/P/O/H2O pools.
 
-## Run the accounting tools
+## Greenhouse/tomato model adapter (optional)\n\nGreenLight is pinned at `tools/greenlight`. Install its heavier dependencies in a separate Python 3.12 environment with `python -m pip install -e tools/greenlight`; do not install them into the core environment unless needed. Run `python scripts/smoke-greenlight.py` for the one-day constant-weather software smoke. For a real scenario, place a GreenLight-formatted weather CSV under `data/workspace` and set `weather_file` to its workspace-relative path in the request. The adapter preserves native output metadata and hashes; it does not emit canonical crop/resource fluxes. See [GreenLight adapter documentation](adapters/greenlight/README.md) and [ADR-0011](docs/architecture/ADR-0011-GREENLIGHT-CEA-MODEL.md).\n\n## Run the accounting tools
 
     gaiagenesis validate configs/underwater/reference_scenario.json
     gaiagenesis network configs/network/two_inventory_transfer.example.json
@@ -87,7 +88,7 @@ The AquaCrop adapter accepts a complete, user-prepared AquaCrop project package 
     python adapters/pbr06/runner.py < configs/pbrbiosphere/pbr06_request.json > results/pbr06.json
     python adapters/cnwgrass/runner.py < configs/cnwgrass/wheat_vegetative_reference_request.json > results/cnwgrass-wheat.json
     python adapters/energy_cascade/runner.py < configs/energy_cascade/ami_synthetic_request.json > results/energy-cascade-ami.json
-    python adapters/aquacrop/runner.py < configs/aquacrop/project_package_request.json > results/aquacrop.json
+    python adapters/aquacrop/runner.py < configs/aquacrop/project_package_request.json > results/aquacrop.json\n    python adapters/greenlight/runner.py < configs/greenlight/constant_weather_smoke_request.json > results/greenlight.json
 
 CNW-Grass currently exposes only the pinned ADEL-Wheat/Soissons reference profile and requires its separate OpenAlea conda environment. It is not a Kenyan ASAL result or underwater crop model. PBR-03 is restricted to Synechococcus elongatus PCC 7942. PBR-05 produces recommendations only and cannot issue actuator commands. PBR-06 is a constant-flux habitat inventory ledger, not a safety model. PBR-02/PBR-04 CO2 gas transfer is deliberately disabled pending suitable carbonate speciation.
 
