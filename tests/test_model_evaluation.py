@@ -126,3 +126,10 @@ def test_evaluate_cli_writes_evidence_metrics_without_assigning_validated_status
     assert result["evaluation"]["evidence_status"] == "NOT_ASSESSED"
     assert "VALIDATED" not in result["evaluation"]
     assert "EVIDENCE METRICS" in capsys.readouterr().out
+
+
+def test_observation_times_must_be_strictly_increasing():
+    data = _evidence()
+    data["variables"][0]["observations"][2]["time"] = 0.5
+    with pytest.raises(ModelInputError, match="strictly increasing"):
+        evaluate_prediction_evidence(data, _registry())
