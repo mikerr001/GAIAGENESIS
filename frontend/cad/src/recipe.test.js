@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { metresToMillimetres, normalizeRecipe } from "./recipe.js";
+import { metresToMillimetres, normalizeRecipe, toProjectGeometry } from "./recipe.js";
 
 describe("GAIAGENESIS CAD recipe boundary", () => {
   it("normalizes SI box dimensions without changing units", () => {
@@ -34,6 +34,21 @@ describe("GAIAGENESIS CAD recipe boundary", () => {
       type: "box",
       dimensions: { length: value, width: 1, height: 1 }
     })).toThrow();
+  });
+
+
+  it("maps a box recipe into the project geometry contract", () => {
+    expect(toProjectGeometry({
+      contract_version: "1.0", units: "m", type: "box",
+      dimensions: { length: 2.4, width: 1.2, height: 1.8 }
+    })).toEqual({ shape: "rectangular", length_m: 2.4, width_m: 1.2, height_m: 1.8 });
+  });
+
+  it("maps cylinder radius to project diameter without unit ambiguity", () => {
+    expect(toProjectGeometry({
+      contract_version: "1.0", units: "m", type: "cylinder",
+      dimensions: { radius: 0.75, height: 2 }
+    })).toEqual({ shape: "cylindrical", diameter_m: 1.5, height_m: 2 });
   });
 
   it("rejects an unknown recipe rather than executing arbitrary code", () => {
