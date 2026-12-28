@@ -126,3 +126,56 @@ def test_project_study_persists_biological_exchange_input_and_result_hash(tmp_pa
     assert receipt["study_type"].endswith("_with_biological_exchange")
     persisted = json.loads(open(outcome["path"], encoding="utf-8").read())
     assert persisted["biological_exchange"]["input"] == biological
+
+
+def test_project_study_persists_validation_evaluation_and_reviewer_gate(tmp_path):
+    project = new_project("Evidence study", "evidence-study", "blank")
+    evidence = {
+        "model_id": "TEST-MODEL",
+        "model_revision": "revision-001",
+        "dataset_id": "holdout-001",
+        "dataset_role": "VALIDATION",
+        "source_id": "DATASET-001",
+        "calibration_dataset_ids": ["calibration-001"],
+        "source_registry": {
+            "registry_version": "1.0",
+            "records": [{
+                "source_id": "DATASET-001",
+                "title": "Synthetic validation fixture",
+                "creator": "GAIAGENESIS tests",
+                "publisher": "GAIAGENESIS tests",
+                "source_type": "DATASET",
+                "publication_date": None,
+                "retrieved_date": None,
+                "url": None,
+                "license_status": "NOT_APPLICABLE",
+                "applicability_domain": "software-test-only",
+                "limitations": ["Synthetic values; not scientific evidence."],
+                "notes": [],
+            }],
+        },
+        "variables": [{
+            "variable_id": "test_variable",
+            "unit": "kg",
+            "observations": [
+                {"observation_id": "o1", "time": 0, "observed": 1.0, "predicted": 1.0},
+                {"observation_id": "o2", "time": 1, "observed": 2.0, "predicted": 2.1},
+            ],
+        }],
+    }
+    criteria = {"test_variable": {"minimum_n": 2, "maximum_mae": 0.2, "maximum_rmse": 0.2}}
+    outcome = execute_design_study(
+        project,
+        tmp_path,
+        validation_evidence_input=evidence,
+        validation_criteria=criteria,
+        validation_reviewer_decision="PENDING",
+    )
+    receipt = outcome["receipt"]
+    record = receipt["model_evaluation"]
+    assert record["input_hash"] == canonical_hash(evidence)
+    assert record["evaluation"]["dataset_role"] == "VALIDATION"
+    assert record["validation_gate"]["status"] == "VALIDATION_CRITERIA_MET_PENDING_REVIEW"
+    assert record["validation_gate"]["maturity_change"] == "NONE"
+    persisted = json.loads(open(outcome["path"], encoding="utf-8").read())
+    assert persisted["model_evaluation"]["evaluation_hash"] == record["evaluation_hash"]
