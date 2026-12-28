@@ -1,24 +1,13 @@
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
 from gaiagenesis.adapters.process import ProcessAdapter
 
 ROOT = Path(__file__).resolve().parents[1]
-request = {
-    "contract_version": "1.0.0",
-    "run_id": "greenlight-constant-weather-smoke",
-    "params": {
-        "config": {
-            "scenario_id": "greenlight_tomato_exploratory",
-            "model_profile": "katzin_2021_greenhouse_tomato",
-            "weather_file": None,
-            "simulation_days": 1,
-            "timeout_seconds": 300,
-        }
-    },
-}
+request = json.loads((ROOT / "configs" / "greenlight" / "constant_weather_smoke_request.json").read_text(encoding="utf-8"))
 adapter = ProcessAdapter(
     adapter_id="greenlight-tomato",
     adapter_version="0.1.0",
