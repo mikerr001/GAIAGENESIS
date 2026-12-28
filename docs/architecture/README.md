@@ -8,7 +8,7 @@ This directory contains the product architecture and implementation planning doc
 |---|---|---|
 | [Master Product & System Architecture v0.3](MASTER_PRODUCT_SYSTEM_ARCHITECTURE_v0.3.md) | Product vision, project lifecycle, Engineering Design Environment, Biosphere Simulation Environment, data/evidence, model ecosystem, UI, deployment, verification, security, workflows, detailed contracts and acceptance criteria | Proposed architecture supplement |
 | [Implementation Blueprint v0.1](IMPLEMENTATION_BLUEPRINT_v0.1.md) | Proposed package boundaries, application service contracts, persistence behaviour, UI-to-service workflow, user stories and build order | Proposed implementation companion |
-| [Architecture Decision Register v0.1](DECISION_REGISTER_v0.1.md) | Explicit proposed decisions, rationale, consequences, alternatives and unresolved choices | Proposed decisions; none marked accepted |
+| [Architecture Decision Register v0.1](DECISION_REGISTER_v0.1.md) | Explicit proposed decisions, rationale, consequences, alternatives and unresolved choices | Proposed decisions; none marked accepted |\n| [Project Schema v1.0](PROJECT_SCHEMA_v1.0.md) | Canonical project package, identity, revision, provenance and validation invariants | Proposed persistence contract; JSON Schema supplied |\n| [Design–Simulation Exchange Contract v0.1](DESIGN_SIMULATION_CONTRACT_v0.1.md) | Immutable design/scenario snapshots, model mappings, time, preflight and result semantics | Proposed integration contract |\n| [First Vertical Slice Plan v0.1](FIRST_VERTICAL_SLICE_PLAN_v0.1.md) | Work packages, acceptance gates, test matrix and first implementation tickets | Proposed delivery plan |
 
 ## Authority and precedence
 
