@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
  def do_PUT(self):
   try:
    body=self.body();parts=[unquote(x) for x in urlparse(self.path).path.strip("/").split("/") if x]
-   if len(parts)==5 and parts[:2]==["api","projects"] and parts[3]=="components":
+   if len(parts)==6 and parts[:2]==["api","projects"] and parts[3]=="components" and parts[5]=="geometry":
     p=self.store.load(parts[2]);g=update_component_geometry(p,parts[4],body);self.store.save(p);return self.send_data(200,{"geometry":g})
    return self.send_data(404,{"error":"Not found"})
   except Exception as e:return self.send_data(400,{"error":str(e)})
