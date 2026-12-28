@@ -173,6 +173,7 @@ class Handler(BaseHTTPRequestHandler):
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="cad-artifacts":
     p=self.store.load(parts[2]);component_id=body.get("component_id");geometry=body.get("geometry")
     if not isinstance(component_id,str) or not isinstance(geometry,dict):raise ValueError("component_id and geometry object are required")
+    if not any(item["component_id"]==component_id for item in current_revision(p)["components"]):raise ValueError("Unknown component for CAD artifact")
     artifact=persist_cad_artifacts(self.data_root,parts[2],component_id,body)
     update_component_geometry(p,component_id,geometry)
     component=next(c for c in current_revision(p)["components"] if c["component_id"]==component_id)
