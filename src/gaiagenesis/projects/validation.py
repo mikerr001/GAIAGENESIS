@@ -54,7 +54,6 @@ def validate_project(project: dict[str, Any]) -> None:
         errors.append("current_design_revision does not reference an existing revision")
 
     component_ids: set[str] = set()
-    port_index: dict[tuple[str, str], dict[str, Any]] = {}
     connection_ids: set[str] = set()
     for revision in project["design_revisions"]:
         components = revision["components"]
@@ -71,8 +70,6 @@ def validate_project(project: dict[str, Any]) -> None:
                 if key in local_ports:
                     errors.append(f"duplicate port ID {port['port_id']} on {component['component_id']}")
                 local_ports[key] = port
-        port_index.update(local_ports)
-
         local_connection_ids = unique_ids(revision["connections"], "connection_id", "connection")
         if connection_ids.intersection(local_connection_ids):
             errors.append("connection IDs must be unique across the project")
@@ -80,10 +77,29 @@ def validate_project(project: dict[str, Any]) -> None:
         for connection in revision["connections"]:
             source = (connection["source_component_id"], connection["source_port_id"])
             target = (connection["target_component_id"], connection["target_port_id"])
-            if source not in local_ports:
+            source_port = local_ports.get(source)
+            target_port = local_ports.get(target)
+            if source_port is None:
                 errors.append(f"connection {connection['connection_id']} has unresolved source port")
-            if target not in local_ports:
+            if target_port is None:
                 errors.append(f"connection {connection['connection_id']} has unresolved target port")
+            if source_port is not None:
+                if source_port["direction"] not in ("out", "bidirectional"):
+                    errors.append(f"connection {connection['connection_id']} source port is not an output")
+                if source_port["domain"] != connection["domain"]:
+                    errors.append(f"connection {connection['connection_id']} source domain mismatch")
+                if source_port["medium"] != connection["medium"]:
+                    errors.append(f"connection {connection['connection_id']} source medium mismatch")
+            if target_port is not None:
+                if target_port["direction"] not in ("in", "bidirectional"):
+                    errors.append(f"connection {connection['connection_id']} target port is not an input")
+                if target_port["domain"] != connection["domain"]:
+                    errors.append(f"connection {connection['connection_id']} target domain mismatch")
+                if target_port["medium"] != connection["medium"]:
+                    errors.append(f"connection {connection['connection_id']} target medium mismatch")
+            if source_port is not None and target_port is not None:
+                if source_port["domain"] != target_port["domain"] or source_port["medium"] != target_port["medium"]:
+                    errors.append(f"connection {connection['connection_id']} connects incompatible ports")
 
         parent = revision.get("parent_revision_id")
         if parent and parent not in revision_ids:
