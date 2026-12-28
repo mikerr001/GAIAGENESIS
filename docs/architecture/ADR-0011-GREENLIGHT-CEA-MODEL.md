@@ -1,6 +1,6 @@
 # ADR-0011: Admit GreenLight as an optional controlled-environment model candidate
 
-- **Status:** Accepted for optional upstream integration and evaluation; not admitted as a validated production model.
+- **Status:** Accepted for optional upstream integration and evaluation; adapter and runtime smoke implemented; not admitted as a validated production model.
 - **Date:** 2026-12-29
 - **Upstream:** [davkat1/GreenLight](https://github.com/davkat1/GreenLight)
 - **Pinned revision:** `d6282a1e60734a21502993366816c0acb4397e48`
@@ -26,7 +26,7 @@ The pinned upstream project:
 
 ## Decision
 
-Pin GreenLight as an optional upstream candidate for greenhouse climate/energy and tomato crop-growth studies. Preserve its source unchanged under `tools/greenlight`. Any GAIAGENESIS adapter must run in an isolated environment and invoke its documented API or CLI through a bounded subprocess contract.
+Pin GreenLight as an optional upstream candidate for greenhouse climate/energy and tomato crop-growth studies. Preserve its source unchanged under `tools/greenlight`. The GAIAGENESIS adapter runs the documented Python API through the standard bounded subprocess contract. Its optional dependencies remain isolated from the core package.
 
 Retain the existing scenario-specific model split:
 
@@ -48,8 +48,8 @@ The package's dependency footprint is heavier than the GAIAGENESIS core. Keep it
 
 1. Confirm the exact submodule commit and BSD-3-Clause-Clear notice in the checkout.
 2. Create a dedicated optional Python environment and run the upstream test suite.
-3. Run the pinned default/reference model headlessly through a GAIAGENESIS adapter.
-4. Verify output schema, finite values, time vector, solver success and deterministic provenance.
+3. Run the pinned default/reference model headlessly through the GAIAGENESIS adapter. **Implemented:** constant-weather one-day runtime smoke.
+4. Verify output schema, finite values, time vector, solver success and deterministic provenance. **Implemented:** native CSV metadata and finite/monotonic output validation.
 5. Trace key crop and greenhouse outputs to the cited equations and units.
 6. Add scenario input contracts for weather, greenhouse structure, ventilation, heating/cooling, lighting and crop parameters.
 7. Acquire quality-controlled Kenya-relevant weather inputs before any Kenya scenario result is interpreted.
@@ -60,4 +60,4 @@ The package's dependency footprint is heavier than the GAIAGENESIS core. Keep it
 - One additional pinned submodule is added; upstream source remains independent.
 - Optional greenhouse/crop capability expands, but the default application remains lightweight.
 - The model portfolio is now explicit about crop and scenario specialisation.
-- The next implementation task is a headless GreenLight adapter and reproducible reference smoke, followed by model-output/unit audit.
+- The headless adapter and reproducible constant-weather runtime smoke are implemented. The next task is model-output/unit audit and scenario-weather input integration.
