@@ -14,6 +14,8 @@ from gaiagenesis.projects.studies import preflight, execute_design_study
 from gaiagenesis.projects.requirements import add_requirement, update_scenario
 from gaiagenesis.models.registry import list_models
 from gaiagenesis.projects.cad_artifacts import persist_cad_artifacts
+from gaiagenesis.projects.cad_sketches import solve_sketch
+from gaiagenesis.projects.cad_assemblies import validate_assembly
 
 HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIAGENESIS Engineering Preview</title>
 <style>
@@ -110,6 +112,9 @@ class Handler(BaseHTTPRequestHandler):
      if not target.is_relative_to(artifact_root) or not target.is_file():return self.send_data(404,{"error":"CAD artifact file not found"})
      kind="application/step" if filename.endswith(".step") else "model/stl" if filename.endswith(".stl") else "application/json" if filename.endswith(".json") else "application/octet-stream"
      return self.send_data(200,target.read_bytes(),kind)
+    if parts[3]=="assemblies":
+     records=project.get("extensions",{}).get("gaiagenesis.cad",{}).get("assemblies",{})
+     return self.send_data(200,{"assemblies":records})
     if parts[3]=="geometry":return self.send_data(200,geometry_report(project))
     if parts[3]=="preflight":return self.send_data(200,preflight(project,parse_qs(parsed.query).get("scenario_id",[None])[0]))
     if parts[3]=="runs":
@@ -135,6 +140,8 @@ class Handler(BaseHTTPRequestHandler):
  def do_POST(self):
   try:
    body=self.body();parts=[unquote(x) for x in urlparse(self.path).path.strip("/").split("/") if x]
+   if parts==["api","sketch","solve"]:
+    return self.send_data(200,solve_sketch(body))
    if parts==["api","import"]:
     p=body;self.store.create(p);return self.send_data(201,{"project":p})
    if parts==["api","projects"]:
@@ -147,6 +154,22 @@ class Handler(BaseHTTPRequestHandler):
     p=self.store.load(parts[2]);c=add_component(p,body["category"],body.get("name") or None);self.store.save(p);return self.send_data(201,{"component":c})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="connections":
     p=self.store.load(parts[2]);c=connect_components(p,body["source_component_id"],body["source_port_id"],body["target_component_id"],body["target_port_id"]);self.store.save(p);return self.send_data(201,{"connection":c})
+   if len(parts)==6 and parts[:2]==["api","projects"] and parts[3]=="components" and parts[5]=="sketches":
+    p=self.store.load(parts[2]);sketch=body.get("sketch",body);solution=solve_sketch(sketch)
+    create_design_revision(p,"Add constrained sketch","Stored a 2-D sketch definition and solver receipt.")
+    component=next((item for item in current_revision(p)["components"] if item["component_id"]==parts[4]),None)
+    if component is None:raise ValueError("Unknown component for sketch")
+    component.setdefault("parameters",{}).setdefault("cad_sketches",[]).append({"sketch":sketch,"solution":solution})
+    self.store.save(p);return self.send_data(201,{"solution":solution,"design_revision_id":p["current_design_revision"]})
+   if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="assemblies":
+    p=self.store.load(parts[2]);component_ids={item["component_id"] for item in current_revision(p)["components"]}
+    assembly=validate_assembly(body,component_ids)
+    create_design_revision(p,"Define CAD assembly","Stored validated rigid-body placements and assembly mate definitions.")
+    assembly["assembly_id"]="assembly-"+__import__("uuid").uuid4().hex[:10]
+    assembly["design_revision_id"]=p["current_design_revision"]
+    extension=p.setdefault("extensions",{}).setdefault("gaiagenesis.cad",{}).setdefault("assemblies",{})
+    extension[p["current_design_revision"]]=assembly
+    self.store.save(p);return self.send_data(201,{"assembly":assembly})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="cad-artifacts":
     p=self.store.load(parts[2]);component_id=body.get("component_id");geometry=body.get("geometry")
     if not isinstance(component_id,str) or not isinstance(geometry,dict):raise ValueError("component_id and geometry object are required")
