@@ -47,7 +47,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install model runtime dependencies
-        run: python -m pip install numpy pandas
+      - name: Install GAIAGENESIS and model runtime dependencies
+        run: |
+          python -m pip install -e .
+          python -m pip install numpy pandas
       - name: Run controlled-environment lettuce model smoke
         run: python scripts/smoke-energy-cascade.py
