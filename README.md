@@ -78,6 +78,8 @@ These checks do not calibrate either model for Kenya, underwater agriculture or 
 
 All adapters consume a versioned JSON request on stdin and return a versioned JSON result on stdout:
 
+The AquaCrop adapter accepts a complete, user-prepared AquaCrop project package located under `data/workspace` (or `GAIAGENESIS_WORKSPACE`). Build the pinned Fortran executable with `make -C tools/aquacrop/src -j2 bin`, or set `GAIAGENESIS_AQUACROP_EXECUTABLE` to a compatible AquaCrop v7.3 executable. For a software smoke only, copy the upstream Ottawa testcase to `data/workspace/aquacrop_projects/ottawa_reference`; that dataset is not Kenyan calibration evidence.
+
     python adapters/pbr02/runner.py < configs/pbrbiosphere/pbr02_request.json > results/pbr02.json
     python adapters/pbr02-pbr04/runner.py < configs/pbrbiosphere/pbr02_pbr04_request.json > results/pbr02-pbr04.json
     python adapters/pbr03/runner.py < configs/pbrbiosphere/pbr03_request.json > results/pbr03.json
