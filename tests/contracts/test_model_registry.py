@@ -13,7 +13,8 @@ def test_registry_exposes_scenario_specific_crop_models_with_explicit_limits():
     assert {"ENERGY_CASCADE_AMI_LETTUCE", "KATZIN_2021_GREENHOUSE_TOMATO", "PBR-02", "PBR-03"} <= ids
     greenlight = get_model("KATZIN_2021_GREENHOUSE_TOMATO")
     assert greenlight["canonical_mapping"].startswith("disabled")
-    assert greenlight["maturity"] == "ARCH_EXPLORE"
+    assert greenlight["maturity"] == "IMPLEMENTED"
+    assert greenlight["execution_profile"] == "ARCH_EXPLORE"
 
 
 def test_registry_capability_filter_is_exact_and_deterministic():
@@ -72,3 +73,10 @@ def test_registry_covers_core_pbr_and_habitat_adapters_without_overstating_scope
     assert "Synechococcus elongatus PCC 7942" in all_models["PBR-03"]["crop_or_subject"]
     assert "Recommendations only; never issues actuator commands." in all_models["PBR-05"]["limitations"]
     assert "no phosphorus state" in all_models["CNW_GRASS_ADEL_WHEAT"]["canonical_mapping"]
+
+
+def test_registry_uses_maturity_labels_separately_from_execution_profile():
+    allowed_maturity = {"IMPLEMENTED", "TESTED", "CALIBRATED", "VALIDATED"}
+    for model in list_models():
+        assert model["maturity"] in allowed_maturity
+        assert model["execution_profile"] in {"ARCH_EXPLORE", "ACCOUNTING_ONLY"}
