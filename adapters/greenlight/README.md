@@ -42,7 +42,9 @@ Example:
 }
 \`\`\`
 
-Run through the generic subprocess boundary:
+Run through the bounded generic subprocess boundary. `ProcessAdapter` applies the smaller of its global timeout and the request's `timeout_seconds`; use `gaiagenesis run-model KATZIN_2021_GREENHOUSE_TOMATO REQUEST.json --timeout 300` for a registry-controlled invocation. The lower-level runner script is available for adapter development but does not impose an independent process timeout.
+
+Example request:
 
 \`\`\`bash
 python -m pip install -e ".[dev]"
