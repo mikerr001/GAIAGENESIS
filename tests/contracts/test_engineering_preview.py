@@ -77,6 +77,11 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
     try:
         status, created = request("/api/projects", "POST", {"name":"Web Demo","project_id":"web-demo","template":"underwater","objective":"Prototype"})
         assert status == 201
+        status, requirement = request("/api/projects/web-demo/requirements", "POST", {"statement":"The enclosure shall be inspectable.","category":"operability","priority":"must"})
+        assert status == 201
+        scenario_id = created["project"]["scenarios"][0]["scenario_id"]
+        status, scenario = request(f"/api/projects/web-demo/scenarios/{scenario_id}", "PUT", {"boundary_conditions":{"depth":{"value":8,"unit":"m","evidence_class":"ASSUMED"}},"time_basis":"24-hour day"})
+        assert status == 200
         component = created["project"]["design_revisions"][0]["components"][0]
         status, updated = request(f"/api/projects/web-demo/components/{component['component_id']}/geometry", "PUT", {"shape":"rectangular","length_m":4,"width_m":2,"height_m":1})
         assert status == 200
@@ -84,8 +89,18 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert report["components"][0]["envelope_volume_m3"] == 8
         status, run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":created["project"]["scenarios"][0]["scenario_id"]})
         assert status == 201
+        status, revision = request("/api/projects/web-demo/revisions", "POST", {"label":"Geometry variant","change_summary":"Second design iteration"})
+        assert status == 201
+        status, updated = request(f"/api/projects/web-demo/components/{component['component_id']}/geometry", "PUT", {"shape":"rectangular","length_m":5,"width_m":2,"height_m":1})
+        assert status == 200
+        status, second_run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":scenario_id})
+        assert status == 201
         status, history = request("/api/projects/web-demo/runs")
-        assert len(history["runs"]) == 1
+        assert len(history["runs"]) == 2
+        left, right = history["runs"][0]["run_id"], history["runs"][1]["run_id"]
+        status, comparison = request(f"/api/projects/web-demo/compare?left={left}&right={right}")
+        assert status == 200
+        assert comparison["difference_m3"] != 0
     finally:
         server.shutdown()
         server.server_close()
