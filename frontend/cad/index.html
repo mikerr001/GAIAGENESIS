@@ -36,11 +36,32 @@
         <select id="project-select"><option value="">Choose project</option></select>
         <label for="component-select">Target component</label>
         <select id="component-select" disabled><option value="">Choose component</option></select>
-        <button id="save-project" class="secondary" disabled>Save geometry to component</button>
+        <label for="solver-mesh-file">Optional solver mesh (.msh, .vtu, .inp)</label>
+        <input id="solver-mesh-file" type="file" accept=".msh,.vtu,.inp">
+        <label for="solver-mesh-units">Solver mesh units</label>
+        <select id="solver-mesh-units"><option value="m">metres</option><option value="mm">millimetres</option></select>
+        <label for="solver-mesh-coordinates">Coordinate system</label>
+        <input id="solver-mesh-coordinates" value="right-handed Cartesian XYZ">
+        <button id="save-project" class="secondary" disabled>Persist STEP B-rep + STL + optional solver mesh</button>
       </div>
+      <details class="project-save">
+        <summary>Constrained 2-D sketch solver</summary>
+        <p class="muted">Point/line constraints: fixed, coincident, horizontal, vertical, distance, horizontal_distance, vertical_distance, equal_length and angle (radians).</p>
+        <textarea id="sketch-json" rows="12" style="width:100%;background:#0d1721;color:#e8f0f5">{"contract_version":"1.0","units":"m","points":[{"point_id":"p1","x":0,"y":0},{"point_id":"p2","x":1,"y":0}],"constraints":[{"constraint_id":"anchor","type":"fixed","points":["p1"],"value":{"x":0,"y":0}},{"constraint_id":"length","type":"distance","points":["p1","p2"],"value":1}]}</textarea>
+        <button id="solve-sketch" class="secondary">Solve sketch</button>
+        <button id="save-sketch" class="secondary">Save sketch to selected component</button>
+        <pre id="sketch-result">No sketch solved.</pre>
+      </details>
+      <details class="project-save">
+        <summary>Assembly definition</summary>
+        <p class="muted">Rigid-body placements and mate definitions. Mate constraints are retained but the 3-D assembly solver is not yet implemented.</p>
+        <textarea id="assembly-json" rows="10" style="width:100%;background:#0d1721;color:#e8f0f5">{"contract_version":"1.0","units":"m","placements":[],"mates":[]}</textarea>
+        <button id="save-assembly" class="secondary">Validate and save assembly definition</button>
+        <pre id="assembly-result">No assembly saved.</pre>
+      </details>
       <div id="status" role="status" aria-live="polite">Initialising geometry kernel…</div>
       <div id="metrics" class="metrics"></div>
-      <p class="warning">This workbench is an isolated geometry preview. It does not yet save solids into project revisions or calculate structural, thermal, pressure, buoyancy or biological performance.</p>
+      <p class="warning">STEP B-rep files can be persisted into immutable project revisions. STL is a derived tessellation; optional solver meshes are stored byte-for-byte with declared units and remain unverified. No structural, thermal, pressure, buoyancy or biological performance is inferred.</p>
     </section>
     <section class="viewport">
       <div id="scene" aria-label="Interactive 3D geometry viewport"></div>
