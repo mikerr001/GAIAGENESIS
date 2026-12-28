@@ -36,3 +36,11 @@ A 16 GB device cannot reasonably contain every upstream model, large datasets, C
 
 ## Next engineering gate
 Inspect the live-build HDD image layout and implement a deterministic persistence partition/filesystem in the image-generation pipeline. Then boot it twice in QEMU with a sentinel file and publish only the verified artifact.
+
+
+## Build correction
+
+The CI builder pins all live-build bootstrap, chroot, security, and runtime mirrors
+to Debian's official Bookworm archive endpoints. This avoids inheriting an
+Ubuntu runner mirror configuration. The image remains a candidate until a
+successful build, partition inspection, and persistence boot test are recorded.
