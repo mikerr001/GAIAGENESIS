@@ -74,7 +74,7 @@ def test_biological_exchange_records_organism_process_and_balances_elements():
 def test_biological_exchange_does_not_infer_rates_or_default_stoichiometry():
     data = _input()
     del data["processes"][0]["fluxes"][0]["rate"]
-    with pytest.raises(ModelInputError, match="exactly"):
+    with pytest.raises(ModelInputError, match="either rate/rate_unit or rate_samples"):
         run_biological_exchange(data)
 
 
