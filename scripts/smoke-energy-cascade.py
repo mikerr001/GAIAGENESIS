@@ -33,7 +33,7 @@ request = {
 adapter = ProcessAdapter(
     adapter_id="energy-cascade-ami",
     adapter_version="0.1.0",
-    command=(sys.executable, "adapters/energy-cascade/runner.py"),
+    command=(sys.executable, "adapters/energy_cascade/runner.py"),
     timeout_seconds=300,
     cwd=ROOT,
 )
