@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import traceback
@@ -73,6 +74,21 @@ def _executable(root: Path) -> Path:
     return executable
 
 
+def _validate_project_references(package: Path, list_file: Path) -> None:
+    entries = [line.strip() for line in list_file.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    if not entries:
+        raise ValueError("AquaCrop ListProjects.txt contains no project entries.")
+    for entry in entries:
+        if Path(entry).name != entry or "/" in entry or "\\" in entry or not entry.upper().endswith(".PRM"):
+            raise ValueError(f"Unsafe AquaCrop project-list entry: {entry!r}")
+        prm = package / "LIST" / entry
+        if prm.is_symlink() or not prm.is_file():
+            raise ValueError(f"AquaCrop project file is missing or unsafe: {entry}")
+        text = prm.read_text(encoding="utf-8-sig", errors="replace")
+        if "../" in text or "..\\" in text or re.search(r"(?m)^\s*(?:[A-Za-z]:[\\/]|/|\\\\)", text):
+            raise ValueError(f"AquaCrop project {entry} contains an absolute or parent-traversal file path.")
+
+
 def _hash_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -135,6 +151,9 @@ def execute_request(
     output_dir = package / "OUTP"
     if not list_file.is_file() or not list_file.read_text(encoding="utf-8-sig").strip():
         raise ValueError("AquaCrop package must contain LIST/ListProjects.txt with at least one project.")
+    _validate_project_references(package, list_file)
+    if output_dir.is_symlink():
+        raise ValueError("AquaCrop OUTP path cannot be a symlink.")
     if not output_dir.exists():
         output_dir.mkdir(parents=True)
     if not output_dir.is_dir():
