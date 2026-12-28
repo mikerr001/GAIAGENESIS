@@ -119,6 +119,36 @@ def _download_one(source: dict, destination: Path, timeout: float, max_bytes: in
     }
 
 
+def verify_retrieval_manifest(output_dir: str | Path = "data/raw/research") -> dict:
+    """Recompute hashes for every archived raw file without modifying it."""
+    root = Path(output_dir)
+    manifest_path = root / "retrieval_manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ModelInputError(f"Unable to read retrieval manifest: {exc}") from exc
+    if manifest.get("schema_version") != "gaiagenesis.research-data-retrieval/1.0":
+        raise ModelInputError("Unsupported research retrieval manifest schema.")
+    checked = []
+    for index, record in enumerate(manifest.get("records", [])):
+        dataset_id, filename = record.get("dataset_id"), record.get("file_name")
+        if not isinstance(dataset_id, str) or Path(dataset_id).name != dataset_id:
+            raise ModelInputError(f"Manifest record {index} has an unsafe dataset_id.")
+        if not isinstance(filename, str) or Path(filename).name != filename:
+            raise ModelInputError(f"Manifest record {index} has an unsafe file_name.")
+        path = root / dataset_id / filename
+        if not path.is_file() or path.is_symlink():
+            raise ModelInputError(f"Archived dataset file is missing or unsafe: {path}")
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        size = path.stat().st_size
+        if digest != record.get("sha256") or size != record.get("bytes"):
+            raise ModelInputError(f"Checksum or byte-count mismatch for {dataset_id}.")
+        checked.append({"dataset_id": dataset_id, "file_name": filename, "bytes": size, "sha256": digest})
+    if not checked:
+        raise ModelInputError("Retrieval manifest contains no dataset records.")
+    return {"status": "ALL_RAW_FILES_VERIFIED", "checked_count": len(checked), "records": checked}
+
+
 def fetch_research_datasets(
     dataset_ids: list[str],
     *,
