@@ -93,7 +93,7 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert status == 200
         status, report = request("/api/projects/web-demo/geometry")
         assert report["components"][0]["envelope_volume_m3"] == 8
-        status, run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":created["project"]["scenarios"][0]["scenario_id"]})
+        status, run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":created["project"]["scenarios"][0]["scenario_id"], "coupled_balance":synthetic_balance_model()})
         assert status == 201
         status, revision = request("/api/projects/web-demo/revisions", "POST", {"label":"Geometry variant","change_summary":"Second design iteration"})
         assert status == 201
@@ -161,3 +161,33 @@ def test_run_receipt_hash_is_reproducible(tmp_path):
     without_hash = dict(receipt)
     digest = without_hash.pop("receipt_sha256")
     assert digest == canonical_hash(without_hash)
+
+
+def synthetic_balance_model():
+    return {
+        "model_id": "synthetic-algae-crop-carbon-ledger",
+        "duration": 1,
+        "time_unit": "day",
+        "state": {
+            "state_id": "synthetic-carbon-state",
+            "state_version": "1.0",
+            "pools": [
+                {"pool_id": "dic-carbon", "resource_id": "C", "quantity": 1, "unit": "kg", "evidence_class": "SYNTHETIC"},
+                {"pool_id": "algae-carbon", "resource_id": "C", "quantity": 0.5, "unit": "kg", "evidence_class": "SYNTHETIC"},
+                {"pool_id": "crop-carbon", "resource_id": "C", "quantity": 0.3, "unit": "kg", "evidence_class": "SYNTHETIC"},
+            ],
+        },
+        "fluxes": [
+            {"flux_id": "dic-to-algae", "resource_id": "C", "source_pool": "dic-carbon", "destination_pool": "algae-carbon", "rate": 0.1, "rate_unit": "kg/day", "evidence_class": "SYNTHETIC", "process_id": "algae-loop"},
+            {"flux_id": "algae-to-crop", "resource_id": "C", "source_pool": "algae-carbon", "destination_pool": "crop-carbon", "rate": 0.01, "rate_unit": "kg/day", "evidence_class": "SYNTHETIC", "process_id": "algae-crop-transfer"},
+        ],
+    }
+
+
+def test_design_study_executes_canonical_resource_accounting(tmp_path):
+    project = new_project("Coupled ledger", "coupled-ledger", "underwater")
+    result = execute_design_study(project, tmp_path, coupled_balance_input=synthetic_balance_model())
+    accounting = result["receipt"]["resource_accounting"]
+    assert accounting["result"]["conservation_passed"] is True
+    assert accounting["result"]["interpretation"] == "ELEMENTAL_RESOURCE_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"
+    assert accounting["input_hash"] == __import__("gaiagenesis.projects.studies", fromlist=["canonical_hash"]).canonical_hash(synthetic_balance_model())
