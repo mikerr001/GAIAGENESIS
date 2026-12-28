@@ -64,6 +64,8 @@ CNW-Grass currently exposes only the pinned ADEL-Wheat/Soissons reference profil
 
 GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent source projects under tools/; adapters under adapters/ translate their native APIs into the versioned JSON runner contract. Adapters may not redefine or silently mutate canonical shared state.
 
+**Expanded product architecture:** [Master Product & System Architecture v0.3](docs/architecture/MASTER_PRODUCT_SYSTEM_ARCHITECTURE_v0.3.md). This is a detailed architecture supplement on the feature branch; it expands the product vision into project workflows, Engineering Design and Biosphere Simulation environments, data/evidence contracts, model integration, UI behaviour, run lifecycle, acceptance tests and a staged implementation backlog. It does not replace or silently supersede the existing scientific Master Specification.
+
 See the Chapter 15 policy, coupling contract, PBR engine migration note, v0.4.0 migration receipt, upstream integration plan and pinned upstream register.
 
 ## Scientific and licensing boundaries
