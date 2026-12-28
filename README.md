@@ -70,14 +70,17 @@ These checks do not calibrate either model for Kenya, underwater agriculture or 
 
 ## Greenhouse/tomato model adapter (optional)\n\nGreenLight is pinned at `tools/greenlight`. Install its heavier dependencies in a separate Python 3.12 environment with `python -m pip install -e tools/greenlight`; do not install them into the core environment unless needed. Run `python scripts/smoke-greenlight.py` for the one-day constant-weather software smoke. For a real scenario, place a GreenLight-formatted weather CSV under `data/workspace` and set `weather_file` to its workspace-relative path in the request. The adapter preserves native output metadata and hashes; it does not emit canonical crop/resource fluxes. See [GreenLight adapter documentation](adapters/greenlight/README.md) and [ADR-0011](docs/architecture/ADR-0011-GREENLIGHT-CEA-MODEL.md).\n\n## Run the accounting tools
 
-    gaiagenesis models --scenario-domain controlled_environment\n    gaiagenesis validate configs/underwater/reference_scenario.json
+    gaiagenesis models --scenario-domain controlled_environment
+    gaiagenesis run-model ENERGY_CASCADE_AMI_LETTUCE configs/energy_cascade/ami_synthetic_request.json --timeout 300 --output results/energy-cascade.json
+    gaiagenesis run-model KATZIN_2021_GREENHOUSE_TOMATO configs/greenlight/constant_weather_smoke_request.json --timeout 300 --output results/greenlight.json
+    gaiagenesis validate configs/underwater/reference_scenario.json
     gaiagenesis network configs/network/two_inventory_transfer.example.json
     gaiagenesis reaction configs/reactions/water_formation.example.json
     gaiagenesis couple configs/coupled/algae_crop_synthetic.json
 
 ## Run isolated model adapters
 
-All adapters consume a versioned JSON request on stdin and return a versioned JSON result on stdout:
+All adapters consume a versioned JSON request on stdin and return a versioned JSON result on stdout. The `gaiagenesis run-model MODEL_ID REQUEST.json` command resolves only adapter paths admitted by the model registry, applies a bounded subprocess timeout, validates the result envelope, and can save a result receipt. Optional model runtimes must be installed in the active Python environment; GreenLight remains separate from the core install:
 
 The AquaCrop adapter accepts a complete, user-prepared AquaCrop project package located under `data/workspace` (or `GAIAGENESIS_WORKSPACE`). Build the pinned Fortran executable with `make -C tools/aquacrop/src -j2 bin`, or set `GAIAGENESIS_AQUACROP_EXECUTABLE` to a compatible AquaCrop v7.3 executable. For a software smoke only, copy the upstream Ottawa testcase to `data/workspace/aquacrop_projects/ottawa_reference`; that dataset is not Kenyan calibration evidence.
 
