@@ -76,3 +76,21 @@ def test_thermal_rc_registry_adapter_executes_json_contract():
     assert result["run_id"] == request["run_id"]
     assert result["result"]["energy_terms_j"]["energy_balance_passed"]
     assert result["provenance"]["execution_profile"] == "ARCH_EXPLORE"
+
+
+def test_thermal_rc_runs_through_registered_project_model_runner(tmp_path):
+    from pathlib import Path
+    from gaiagenesis.orchestrator.model_runner import run_registered_model
+
+    request = {
+        "contract_version": "1.0.0",
+        "run_id": "thermal-project-study-test",
+        "params": {"config": _input()},
+    }
+    result = run_registered_model(
+        "GAIAGENESIS_THERMAL_RC_V1",
+        request,
+        repository_root=Path(__file__).resolve().parents[1],
+    )
+    assert result["status"] == "success"
+    assert result["result"]["energy_terms_j"]["energy_balance_passed"] is True
