@@ -192,6 +192,7 @@ def execute_design_study(
             "input_hash": canonical_hash(biological_exchange_input),
             "input": deepcopy(biological_exchange_input),
             "result": biological_result,
+            "result_hash": canonical_hash(biological_result),
             "maturity": "IMPLEMENTED",
             "execution_profile": "ACCOUNTING_ONLY",
             "evidence_status": "NOT_ASSESSED",
