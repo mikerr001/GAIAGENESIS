@@ -31,3 +31,6 @@
 [submodule "tools/energy-cascade-models"]
 	path = tools/energy-cascade-models
 	url = https://github.com/donaldscoon/Energy_Cascade_Models.git
+[submodule "tools/greenlight"]
+	path = tools/greenlight
+	url = https://github.com/davkat1/GreenLight.git
