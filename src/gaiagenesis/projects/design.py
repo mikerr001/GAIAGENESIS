@@ -3,12 +3,14 @@ import math
 from copy import deepcopy
 from uuid import uuid4
 from gaiagenesis.projects.factory import now_iso, add_component_to_project
+from gaiagenesis.projects.catalogue import component_definition
 from gaiagenesis.projects.validation import validate_project
 
 def current_revision(project):
  return next(r for r in project["design_revisions"] if r["revision_id"]==project["current_design_revision"])
 
 def add_component(project,category,name=None):
+ component_definition(category)  # fail before changing the revision history
  revision=current_revision(project)
  if revision["components"] or revision["connections"]:
   create_design_revision(project,f"Add {category}","Auto-forked before editing the prior design snapshot.")
