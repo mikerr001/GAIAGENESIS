@@ -34,8 +34,8 @@ class ProcessAdapter:
             raise ValueError("adapter_version must be non-empty")
         if not self.command or any(not part for part in self.command):
             raise ValueError("command must be a non-empty argument sequence")
-        if self.timeout_seconds <= 0:
-            raise ValueError("timeout_seconds must be positive")
+        if not math.isfinite(self.timeout_seconds) or self.timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be finite and positive")
 
     def run(self, request: dict) -> dict:
         validate_request(request)
