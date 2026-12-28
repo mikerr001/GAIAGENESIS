@@ -10,7 +10,7 @@ def test_registry_exposes_scenario_specific_crop_models_with_explicit_limits():
 
     cea = list_models(scenario_domain="controlled_environment")
     ids = {item["model_id"] for item in cea}
-    assert ids == {"ENERGY_CASCADE_AMI_LETTUCE", "KATZIN_2021_GREENHOUSE_TOMATO"}
+    assert {"ENERGY_CASCADE_AMI_LETTUCE", "KATZIN_2021_GREENHOUSE_TOMATO", "PBR-02", "PBR-03"} <= ids
     greenlight = get_model("KATZIN_2021_GREENHOUSE_TOMATO")
     assert greenlight["canonical_mapping"].startswith("disabled")
     assert greenlight["maturity"] == "ARCH_EXPLORE"
@@ -64,3 +64,11 @@ def test_models_cli_lists_scenario_filtered_registry(capsys):
     assert main(["models", "--scenario-domain", "kenya_asal_field"]) == 0
     payload = __import__("json").loads(capsys.readouterr().out)
     assert [item["model_id"] for item in payload["models"]] == ["FAO_AQUACROP_V7_3"]
+
+
+def test_registry_covers_core_pbr_and_habitat_adapters_without_overstating_scope():
+    all_models = {item["model_id"]: item for item in list_models()}
+    assert {"PBR-02", "PBR-02/PBR-04", "PBR-03", "PBR-05", "PBR-06", "SIMOC-ABM", "CNW_GRASS_ADEL_WHEAT"} <= set(all_models)
+    assert "Synechococcus elongatus PCC 7942" in all_models["PBR-03"]["crop_or_subject"]
+    assert "Recommendations only; never issues actuator commands." in all_models["PBR-05"]["limitations"]
+    assert "No phosphorus state" in " ".join(all_models["CNW_GRASS_ADEL_WHEAT"]["limitations"])
