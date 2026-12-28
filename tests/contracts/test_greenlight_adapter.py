@@ -46,7 +46,7 @@ def test_greenlight_adapter_preserves_native_metadata_and_disables_resource_mapp
     assert result["provenance"]["source_revision"] == "d6282a1e60734a21502993366816c0acb4397e48"
     assert result["provenance"]["weather_input_mode"] == "MODEL_DEFAULT_CONSTANT_WEATHER"
     assert result["provenance"]["execution_profile"] == "ARCH_EXPLORE"
-    assert result["provenance"]["upstream_status"] == "admitted_optional_candidate"
+    assert result["provenance"]["upstream_status"] == "admitted"
 
 
 def test_greenlight_adapter_hashes_workspace_weather_and_rejects_outside_paths(tmp_path, monkeypatch):
