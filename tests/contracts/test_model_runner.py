@@ -43,3 +43,22 @@ def test_registered_model_runner_rejects_missing_or_unsafe_adapter(tmp_path, mon
     })
     with pytest.raises(ValueError, match="analytical-core-only"):
         model_runner.run_registered_model("core", {"contract_version": "1.0.0", "run_id": "r", "params": {}}, repository_root=tmp_path)
+
+
+def test_run_model_cli_writes_registered_adapter_receipt(tmp_path, monkeypatch, capsys):
+    import json
+    from gaiagenesis.cli.main import main
+
+    request_path = tmp_path / "request.json"
+    request_path.write_text(json.dumps({
+        "contract_version": "1.0.0", "run_id": "cli-run", "params": {}
+    }), encoding="utf-8")
+    output_path = tmp_path / "result.json"
+    monkeypatch.setattr(model_runner, "run_registered_model", lambda model_id, request, timeout_seconds: {
+        "contract_version": "1.0.0", "run_id": request["run_id"], "status": "success",
+        "result": {}, "diagnostics": [],
+        "provenance": {"adapter_id": model_id, "adapter_version": "0.1.0", "upstream_status": "admitted"},
+    })
+    assert main(["run-model", "fixture", str(request_path), "--output", str(output_path)]) == 0
+    assert json.loads(output_path.read_text(encoding="utf-8"))["run_id"] == "cli-run"
+    assert "MODEL RUN: cli-run (success)" in capsys.readouterr().out
