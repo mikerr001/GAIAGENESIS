@@ -74,7 +74,6 @@ def validate_project(project: dict[str, Any]) -> None:
         errors.append("current_design_revision does not reference an existing revision")
 
     component_ids: set[str] = set()
-    connection_ids: set[str] = set()
     for revision in project["design_revisions"]:
         components = revision["components"]
         current_components = unique_ids(components, "component_id", "component")
@@ -88,10 +87,7 @@ def validate_project(project: dict[str, Any]) -> None:
                 if key in local_ports:
                     errors.append(f"duplicate port ID {port['port_id']} on {component['component_id']}")
                 local_ports[key] = port
-        local_connection_ids = unique_ids(revision["connections"], "connection_id", "connection")
-        if connection_ids.intersection(local_connection_ids):
-            errors.append("connection IDs must be unique across the project")
-        connection_ids.update(local_connection_ids)
+        unique_ids(revision["connections"], "connection_id", "connection")
         for connection in revision["connections"]:
             source = (connection["source_component_id"], connection["source_port_id"])
             target = (connection["target_component_id"], connection["target_port_id"])
