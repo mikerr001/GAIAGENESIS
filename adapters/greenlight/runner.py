@@ -235,7 +235,7 @@ def execute_request(
         "provenance": {
             "adapter_id": "greenlight-tomato",
             "adapter_version": "0.1.0",
-            "upstream_status": "admitted_optional_candidate",
+            "upstream_status": "admitted",
             "source_repository": SOURCE_REPOSITORY,
             "source_revision": SOURCE_REVISION,
             "source_license": "BSD-3-Clause-Clear",
