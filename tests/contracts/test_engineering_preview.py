@@ -119,7 +119,7 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert status == 200
         assert comparison["difference_m3"] != 0
         assert comparison["resource_comparison_status"] == "AVAILABLE"
-        assert abs(comparison["resource_pool_differences_kg"]["crop-carbon"]) == pytest.approx(0.01)
+        assert comparison["resource_pool_differences_kg"]["crop-carbon"] == pytest.approx(0.01)
     finally:
         server.shutdown()
         server.server_close()
