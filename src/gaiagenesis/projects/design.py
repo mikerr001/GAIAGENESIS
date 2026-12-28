@@ -42,11 +42,17 @@ def update_component_geometry(project,component_id,geometry):
 def geometry_report(project):
  revision=current_revision(project); rows=[]
  for c in revision["components"]:
-  g=c.get("geometry",{}); shape=g.get("shape"); volume=None
-  if shape in ("rectangular","box"): volume=g["length_m"]*g["width_m"]*g["height_m"]
-  elif shape=="cylindrical": volume=math.pi*(g["diameter_m"]/2)**2*g["height_m"]
-  rows.append({"component_id":c["component_id"],"name":c["name"],"category":c["category"],"shape":shape,"envelope_volume_m3":volume,"geometry_status":"IMPLEMENTED" if volume is not None else "NOT_DEFINED"})
- return {"revision_id":revision["revision_id"],"component_count":len(rows),"connection_count":len(revision["connections"]),"components":rows,"total_component_envelope_volume_m3":sum(r["envelope_volume_m3"] or 0 for r in rows),"interpretation":"GEOMETRIC_ENVELOPE_SUM_ONLY_NOT_USABLE_VOLUME_OR_PACKING_OR_STRUCTURAL_ANALYSIS"}
+  g=c.get("geometry",{}); shape=g.get("shape"); volume=None; area=None
+  if shape in ("rectangular","box"):
+   length,width,height=g["length_m"],g["width_m"],g["height_m"]
+   volume=length*width*height
+   area=2*(length*width+length*height+width*height)
+  elif shape=="cylindrical":
+   diameter,height=g["diameter_m"],g["height_m"]; radius=diameter/2
+   volume=math.pi*radius*radius*height
+   area=2*math.pi*radius*(height+radius)
+  rows.append({"component_id":c["component_id"],"name":c["name"],"category":c["category"],"shape":shape,"envelope_volume_m3":volume,"envelope_surface_area_m2":area,"geometry_status":"IMPLEMENTED" if volume is not None else "NOT_DEFINED"})
+ return {"revision_id":revision["revision_id"],"component_count":len(rows),"connection_count":len(revision["connections"]),"components":rows,"total_component_envelope_volume_m3":sum(r["envelope_volume_m3"] or 0 for r in rows),"total_component_envelope_surface_area_m2":sum(r["envelope_surface_area_m2"] or 0 for r in rows),"interpretation":"GEOMETRIC_ENVELOPE_SUM_ONLY_NOT_USABLE_VOLUME_OR_PACKING_OR_STRUCTURAL_ANALYSIS"}
 
 def create_design_revision(project,label,change_summary=""):
  previous=current_revision(project); new=deepcopy(previous); new["revision_id"]=f"design-{uuid4().hex[:10]}"; new["parent_revision_id"]=previous["revision_id"]; new["created_at"]=now_iso(); new["label"]=label; new["change_summary"]=change_summary
