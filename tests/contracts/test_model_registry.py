@@ -25,3 +25,34 @@ def test_registry_capability_filter_is_exact_and_deterministic():
 def test_registry_rejects_unknown_model_id():
     with pytest.raises(KeyError):
         get_model("NOT_A_REAL_MODEL")
+
+
+def test_model_registry_is_exposed_by_local_application_api(tmp_path):
+    import json
+    import threading
+    from http.server import ThreadingHTTPServer
+    from urllib.request import urlopen
+
+    from gaiagenesis.app.web import Handler
+    from gaiagenesis.projects.store import ProjectStore
+
+    class TestHandler(Handler):
+        store = ProjectStore(tmp_path / "projects")
+        data_root = tmp_path
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), TestHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urlopen(f"http://127.0.0.1:{server.server_port}/api/models", timeout=5) as response:
+            payload = json.loads(response.read())
+        assert response.status == 200
+        assert {item["model_id"] for item in payload["models"]} >= {
+            "FAO_AQUACROP_V7_3",
+            "ENERGY_CASCADE_AMI_LETTUCE",
+            "KATZIN_2021_GREENHOUSE_TOMATO",
+        }
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=5)
