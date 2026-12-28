@@ -834,3 +834,827 @@ This supplement expands the product, application and platform architecture. It d
 - Git repository as authoritative code source, with flash storage used only for portable backup/transfer.
 
 Any conflict must be resolved through a recorded decision before implementation.
+
+
+---
+
+# Architecture Expansion II — Detailed Product Behaviour, Contracts and Build Blueprint
+
+The following sections make the v0.3 architecture more operational. They specify expected behaviour, object contracts, workflows, interface responsibilities and acceptance tests. They are additions to the architecture, not claims that these capabilities already exist in the repository.
+
+## 22. Canonical User Workflows
+
+### 22.1 Workflow A — Start a new project from a blank workspace
+
+**Goal:** A designer with an idea that does not match a supplied template can begin without being forced into a predefined system type.
+
+1. User selects **New Project → Blank Project**.
+2. Application requests a project name and optional short description. Other fields can be completed later.
+3. System creates a stable project ID and initial revision.
+4. User enters an objective in natural language or structured form.
+5. Application offers to convert the objective into draft requirements. Each generated requirement is explicitly marked proposed and requires user review.
+6. User defines the system boundary: what is inside the system, what is outside, and which exchanges cross the boundary.
+7. User adds one or more environments/scenarios, without requiring a domain template.
+8. User opens Engineering Design and adds functional blocks or components.
+9. User opens Biosphere Simulation and selects a suitable model only if a relevant model exists.
+10. Application reports missing information and offers a completion checklist.
+
+**Required behaviour:** project creation must not depend on a simulation model, internet access, a template, a CAD engine or an AI service. The user must be able to save an incomplete project.
+
+### 22.2 Workflow B — Start an underwater agriculture project
+
+1. Create a project from the underwater agriculture template or blank project.
+2. Define deployment concept and operating context: submerged or surface-supported, intended depth range, external water conditions, light environment, access and maintenance concept.
+3. Declare system compartments: external environment, enclosure, crop compartment, algal processing compartment, water treatment, gas handling, energy and storage.
+4. Define interfaces and flows between compartments.
+5. Add candidate components with provisional geometry and capacities.
+6. Register the source and confidence of each environmental and component parameter.
+7. Create a design revision and an ARCH_EXPLORE study.
+8. Run only the models whose input contracts are satisfied.
+9. Review hydrostatic, buoyancy, thermal, resource and biological outputs separately; absent solvers must be shown as unavailable.
+10. Produce a design review package with open risks and unresolved assumptions.
+
+No template value should imply that a particular depth, pressure boundary, material, crop or enclosure is safe. The template is a structured starting point, not an approved design.
+
+### 22.3 Workflow C — Start a Kenyan arid/semi-arid agriculture project
+
+1. Define location/context at the resolution needed by the study; avoid requiring precise coordinates if a regional climate profile is sufficient.
+2. Define ambient temperature, solar resource, dust, wind, humidity, water availability, seasonal variation, maintenance constraints and energy storage assumptions.
+3. Define enclosure, crop production, algal processing, water recovery, cooling/ventilation and energy subsystems as appropriate.
+4. Attach measured, published or public climate data with provenance and time coverage.
+5. Identify gaps between available environmental data and required model inputs.
+6. Create alternative configurations, for example different shading, thermal mass, water recovery or energy-storage assumptions.
+7. Run bounded studies and compare resource demand, thermal response and operating envelopes.
+8. Document the limits of extrapolation from the selected data and models.
+
+The workflow must not presume that regional datasets describe the microclimate at a specific installation site.
+
+### 22.4 Workflow D — Import or register a user-created model
+
+1. User opens Models → Register Model.
+2. Selects a supported integration type: subprocess, container, local service or manual input/output package.
+3. Supplies a model manifest, source/version identity, licence, dependencies, intended use and limitations.
+4. Defines input and output schemas, units, dimensions and time semantics.
+5. Supplies a runner or adapter that implements the selected protocol.
+6. Runs schema validation and contract tests in an isolated environment.
+7. Executes a reference case with known expected behaviour.
+8. Reviews warnings, execution logs and provenance.
+9. Registers the model as experimental or contract-tested; runtime testing is recorded separately.
+10. Selects the model for a project study.
+
+A model must not enter the trusted model catalogue merely because it imports successfully. A successful test fixture proves only the behaviour covered by that test.
+
+### 22.5 Workflow E — Use public or acquired data
+
+1. Search or upload a dataset.
+2. Inspect metadata, licence, source and applicability.
+3. Map source columns/variables to canonical names and units.
+4. Preview time ranges, missingness, outliers and quality flags.
+5. Apply documented transformations to a derived dataset.
+6. Select whether the dataset is exploratory, calibration, verification or independent validation data.
+7. Link parameters and study inputs to the dataset.
+8. Preserve the raw original and transformation lineage.
+
+A dataset must not be assigned to independent validation if it has already been used to fit the same parameters or select the same model configuration.
+
+### 22.6 Workflow F — Compare two design alternatives
+
+1. Create a branch/variant from a known baseline.
+2. Change explicitly selected components or parameters.
+3. Run the same study protocol against each variant where comparability is meaningful.
+4. Verify that model, dataset, solver settings, boundary conditions and execution profile are identical or disclose differences.
+5. Compare outputs, constraint violations, uncertainty and evidence coverage.
+6. Record the decision and its rationale.
+
+The comparison engine must identify non-comparable runs rather than present misleading side-by-side metrics.
+
+---
+
+## 23. Detailed Project Data Model
+
+### 23.1 Project manifest
+
+The project manifest is the root index. It should contain at least:
+
+- schema version;
+- project ID;
+- project name and description;
+- created/modified timestamps;
+- owner and collaborators where supported;
+- current baseline revision;
+- project lifecycle state;
+- domain tags, which are descriptive rather than restrictive;
+- references to requirements, scenarios, design, models, data, studies, runs, evidence and decisions;
+- storage references and checksums for external artefacts.
+
+The manifest should not contain large datasets, solver output arrays, secrets or duplicated source code.
+
+### 23.2 Revision model
+
+A revision is an immutable snapshot or a manifest referencing immutable child artefacts. It records revision ID, parent revision, author, timestamp, change summary, changed object IDs and schema version.
+
+The current working state may be mutable, but every executed study must pin an immutable revision. A run against a mutable working directory without a snapshot is not reproducible enough for an authoritative result.
+
+### 23.3 Object identity
+
+Use stable opaque identifiers rather than labels as primary keys. Labels can change; identifiers should not. Imported external IDs are retained as source identifiers, not used as globally unique internal IDs without namespace qualification.
+
+### 23.4 Typed parameter record
+
+A parameter record should include:
+
+- parameter ID and canonical name;
+- owner object ID;
+- scalar/vector/matrix/table/time-series data type;
+- value or artefact reference;
+- unit and physical dimension;
+- basis (per mass, per volume, per area, per time, per organism, etc.);
+- origin: user-entered, source-derived, model-default, computed or synthetic;
+- evidence/source reference;
+- uncertainty representation where known;
+- valid range and applicability notes;
+- status and review history.
+
+Do not use an untyped floating-point value where its unit or basis changes the physical meaning.
+
+### 23.5 Port and connection contract
+
+A port declares owner component, direction (input/output/bidirectional), domain (material, energy, mechanical, information), medium/quantity type, unit compatibility, allowed connection cardinality, operating range and required/optional status.
+
+A connection declares source port, destination port, transfer type, nominal and maximum capacity if known, direction, control elements, losses/efficiency model reference, and whether the connection crosses the system boundary.
+
+The graph validator checks compatibility but does not infer unmodelled physical behaviour. A valid graph is topologically consistent, not necessarily physically feasible.
+
+### 23.6 Component instance versus component definition
+
+A component definition is a reusable template with a schema and default metadata. A component instance is a specific use in a project with its own ID, parameter values, geometry, source references and revision history.
+
+Editing a library definition must not retroactively change existing component instances. Instances may explicitly adopt a newer definition revision through a migration operation.
+
+---
+
+## 24. Engineering Design Semantics and Required Checks
+
+### 24.1 System boundary and external exchange
+
+Every project declares the system boundary at the level appropriate to the analysis. External exchanges include mass, energy, information and mechanical loads. Exchanges must be classified as input, output, storage change or internal transfer.
+
+A conservation audit cannot be interpreted without knowing the boundary and included inventories. If a process is outside the model, represent its effect as an explicit external term or state that it is excluded.
+
+### 24.2 Compartments and inventories
+
+A compartment is a physical or logical volume in which a defined set of inventories can be tracked. It has geometry or an abstract volume definition, contents, boundaries, ports and environmental conditions.
+
+Compartment identity is independent of a particular model's internal state naming. Adapters map native model states to canonical compartment/resource definitions.
+
+### 24.3 Geometry parameter classes
+
+Distinguish:
+- user-defined dimensions;
+- imported geometry measurements;
+- calculated geometric properties;
+- model-specific effective geometry;
+- tolerances and manufacturing allowances.
+
+Calculated values retain their formula and input references. If geometry is simplified for a model, store the simplification and its intended use.
+
+### 24.4 Material properties
+
+Material records should identify property, value, unit, temperature/moisture/pressure basis, source, test method, uncertainty and applicability. Properties can be anisotropic, temperature-dependent or process-dependent; do not force every material into a single constant value.
+
+A material compatibility statement must identify the medium, temperature, concentration, exposure duration and evidence source. Generic material names do not prove compatibility.
+
+### 24.5 Preliminary engineering calculations
+
+Each calculation module must specify:
+- governing equations and reference;
+- assumptions and idealisations;
+- input/output schema and units;
+- valid parameter range;
+- numerical method;
+- uncertainty treatment;
+- verification cases;
+- excluded phenomena;
+- warning thresholds and failure conditions.
+
+The result must state whether it is screening-level, preliminary sizing, detailed analysis or validated within a stated domain. Do not call a screening estimate a design verification.
+
+### 24.6 Underwater-specific engineering checks
+
+Potential future checks include external hydrostatic pressure, differential pressure, collapse/buckling screening, buoyancy and ballast, tether/anchor loads, wave/current loads, corrosion and biofouling exposure, optical attenuation, thermal exchange with surrounding water, access and recovery.
+
+Each requires appropriate geometry, environmental loads, material data, boundary conditions and a defensible method. No generic formula should be promoted to a certified pressure-vessel or subsea structural design tool.
+
+### 24.7 Arid/semi-arid-specific engineering checks
+
+Potential checks include solar heat gain, envelope heat transfer, shading, dust deposition and cleaning interval assumptions, water storage and recovery, ventilation/cooling duty, thermal mass, energy storage and seasonal resource balance.
+
+Dust and maintenance effects should be parameterised as uncertain degradation/availability factors until supported by site-specific evidence.
+
+---
+
+## 25. Biosphere Model Semantics
+
+### 25.1 Biological entity identity
+
+Biological records must identify organism, strain/cultivar where known, life stage, growth form, culture system, environmental conditions and source. Species-level names alone may be insufficient to establish parameter compatibility.
+
+Parameters must not be transferred between strains or cultivars without explicit evidence and an applicability decision.
+
+### 25.2 Biological process records
+
+A process record declares input substrates, output products, stoichiometry or empirical relationship, rate law if present, limiting conditions, environmental dependencies, time scale, state ownership and source.
+
+Stoichiometric accounting and kinetic prediction are different capabilities. A balanced reaction does not establish a realistic reaction rate.
+
+### 25.3 Resource pools and canonical state
+
+The existing canonical elemental state vector C/N/P/O/H₂O remains a shared accounting layer. Model-specific pools may include dissolved inorganic carbon species, dissolved oxygen, gas-phase species, biomass fractions, nutrient species and water compartments.
+
+Mappings must preserve elemental totals where appropriate and state any unresolved chemistry. Do not collapse chemically distinct species into a single pool when the selected process depends on speciation.
+
+### 25.4 Algae–crop coupling
+
+The architecture supports algae and crop modules exchanging explicitly defined resources and products. The coupling contract must distinguish:
+- gross production;
+- respiration and consumption;
+- harvested biomass;
+- transfer to crop;
+- nutrient uptake and release;
+- dissolved/gas exchange;
+- water transfer and loss;
+- external supplementation and waste removal.
+
+A synthetic transfer path is an accounting fixture only. It must not be interpreted as a species-specific production, uptake or transfer rate.
+
+### 25.5 Temporal coupling
+
+Every model declares time units, start/end convention, timestep or event semantics, output sampling and state update semantics. A receiving model must know whether a value is instantaneous, interval-averaged, interval-integrated or event-triggered.
+
+A multi-rate schedule must define how slower models receive aggregated fast-model outputs and how faster models receive slower-model state updates. Conservation across exchange intervals must be checked. No implicit interpolation is permitted without a declared method.
+
+### 25.6 Biological rhythms and operational events
+
+Where applicable, model photoperiod and circadian phase explicitly. Distinguish clock time, elapsed simulation time and biological phase. Harvest, dilution, nutrient replenishment, cleaning, maintenance and disturbance are events with timestamps and event ordering.
+
+Event ordering must be deterministic when two events occur at the same simulated time. The model contract states whether an event occurs before or after continuous state integration for that interval.
+
+### 25.7 Model applicability
+
+For each biological parameter and output, identify species/strain, environmental range, reactor/cultivation mode, growth stage, measurement basis, temperature/light/nutrient context and data source. Out-of-domain inputs trigger warnings or fail-closed behaviour according to severity.
+
+---
+
+## 26. Data Pipeline and Scientific Provenance — Detailed Requirements
+
+### 26.1 Data ingestion stages
+
+1. Acquisition or upload.
+2. Immutable raw storage.
+3. Metadata extraction and user confirmation.
+4. Structural and semantic validation.
+5. Unit and basis normalisation.
+6. Quality assessment.
+7. Transformation and derived dataset creation.
+8. Dataset approval for a declared use.
+9. Linking to parameters, model runs and claims.
+
+Every stage records actor/tool, time, version, inputs, outputs and warnings.
+
+### 26.2 Source hierarchy
+
+The platform may help users rank sources by relevance and quality, but it must not assume that a publication is automatically correct or that a public dataset is suitable.
+
+Record source type (peer-reviewed paper, standard, technical report, manufacturer datasheet, government dataset, repository, field measurement, expert judgement or other), publication/version, methods, sample size where known, context, limitations and independent review status.
+
+### 26.3 Parameter provenance
+
+A parameter provenance chain should show:
+source → extracted value → unit/basis conversion → uncertainty → applicability decision → model configuration → run.
+
+If the user changes a value manually, retain the previous value and record the reason. Do not overwrite the source-derived value.
+
+### 26.4 Data quality flags
+
+Use explicit flags such as raw, parsed, unit-checked, quality-reviewed, transformed, incomplete, suspect, excluded and approved-for-declared-use. These are data lifecycle flags, not scientific validation statuses.
+
+### 26.5 Calibration and validation separation
+
+Calibration datasets are used to estimate parameters. Validation datasets are held independent for evaluating predictions against predeclared criteria. Verification tests whether the implementation correctly solves the specified equations. These three activities must have separate records.
+
+A model can be verified but uncalibrated; calibrated but not independently validated; or validated only within a narrow domain. The interface must preserve those distinctions.
+
+### 26.6 Uncertainty representation
+
+Support deterministic values, intervals, distributions, covariance/correlation where supported, measurement uncertainty, parameter uncertainty and scenario uncertainty. Every uncertainty record declares interpretation and method.
+
+Do not assume independent uncertainties when correlation matters. Do not report excessive numerical precision. If uncertainty is unknown, label it unknown rather than silently assigning zero.
+
+---
+
+## 27. Simulation Execution Lifecycle and Run Receipts
+
+### 27.1 Job states
+
+A run should move through explicit states:
+- CREATED;
+- VALIDATING;
+- BLOCKED (with reasons);
+- QUEUED;
+- STARTING;
+- RUNNING;
+- CANCELLING;
+- SUCCEEDED;
+- SUCCEEDED_WITH_WARNINGS;
+- FAILED;
+- CANCELLED;
+- PARTIAL.
+
+Transitions are validated. A failed or partial run cannot be displayed as a successful complete result.
+
+### 27.2 Preflight validation
+
+Before execution, check:
+- project and design snapshot exists;
+- model version and licence metadata are known;
+- required dependencies/runtime are available;
+- input schema and units pass;
+- required data artefacts are present and checksums match;
+- time configuration is valid;
+- required boundaries and initial states exist;
+- resource limits are acceptable;
+- model applicability warnings are evaluated.
+
+The preflight report is stored even if execution is blocked.
+
+### 27.3 Run manifest
+
+The run manifest pins:
+- project ID and revision;
+- design revision;
+- scenario revision;
+- study ID and configuration;
+- model IDs, versions and adapter versions;
+- dataset IDs, versions and hashes;
+- input parameters and units;
+- solver/runtime/platform versions;
+- random seeds where applicable;
+- start/end time and timestep/schedule;
+- execution profile;
+- requested outputs;
+- code commit and environment identity where available.
+
+### 27.4 Run receipt
+
+The receipt records:
+- run ID and final status;
+- start/end timestamps and elapsed duration;
+- command/runner identity;
+- exit code;
+- input/output hashes;
+- logs and diagnostic references;
+- warnings and errors;
+- conservation and invariant checks;
+- resource consumption where available;
+- reproducibility caveats;
+- artefact paths and checksums.
+
+### 27.5 Re-run semantics
+
+A re-run creates a new run ID, even when inputs are identical. The system may identify a cached equivalent result, but it must disclose cache reuse and preserve the new user action. Any changed input or dependency invalidates equivalence.
+
+### 27.6 Cancellation and partial output
+
+Cancellation is cooperative where supported. The orchestrator records whether the external process actually stopped. Partial outputs are retained only with a PARTIAL label and clear interval coverage. They cannot silently feed a downstream model as complete results.
+
+---
+
+## 28. Interface Specification — Detailed Screens and States
+
+### 28.1 Project home
+
+Display project name, objective, lifecycle state, current baseline revision, last activity, requirement completion summary, open risks, recent runs, model/data readiness and next actionable tasks.
+
+Do not show a single misleading percentage that mixes requirements, implementation, evidence and validation.
+
+### 28.2 Requirements screen
+
+Provide filterable requirement list and detail inspector. Show ID, text, category, priority, source, acceptance criterion, verification method, linked design objects and status. Support draft/proposed/approved/verified states with history.
+
+### 28.3 Engineering architecture screen
+
+Show a component/subsystem tree and graph view. Selecting an object opens its property inspector, ports, connections, geometry, evidence and dependencies. Graph layout must be stable enough to compare revisions; layout positions should not change the engineering topology.
+
+### 28.4 Component editor
+
+Fields include identity, type, definition revision, instance parameters, units, geometry, material, ports, source references, evidence state, warnings and linked requirements. Required fields depend on component type. Unknown values remain unknown rather than auto-filled with invented defaults.
+
+### 28.5 Geometry editor
+
+Initial geometry UI should focus on typed primitives and parameter fields. Show dimensions and derived properties. Provide visual distinction between exact imported geometry, parameterised geometry, schematic symbol and placeholder. Unsupported geometry imports must fail clearly.
+
+### 28.6 Scenario editor
+
+Show environmental boundaries, time series, disturbances, operating schedules, initial state and data source. Each field indicates whether it is measured, published, assumed, synthetic or missing.
+
+### 28.7 Study configuration
+
+User selects a scientific question, design/scenario revision, model(s), parameter set, time span, timestep, output variables and execution profile. Advanced options are collapsible but visible to experts. The interface warns when selected models cannot answer the requested question.
+
+### 28.8 Run monitor
+
+Display job state, model stage, elapsed time, resource use where available, logs and warnings. Provide cancellation only where supported. A timeout is a failure state, not a successful result.
+
+### 28.9 Results explorer
+
+Provide variable catalogue, unit-aware plots/tables, time-range selection, comparison overlays, conservation diagnostics and source lineage. Axis labels include units. Missing intervals and interpolation are visible. Export includes metadata.
+
+### 28.10 Evidence inspector
+
+Display source, claim, parameter mapping, uncertainty, applicability, conflicting evidence and reviewer status. Users can navigate both directions between source and dependent results.
+
+### 28.11 Empty, loading and error states
+
+Every screen has explicit empty, loading, unavailable, blocked, failed and permission-denied states. Do not fill empty screens with fabricated example values unless clearly labelled as a tutorial/demo dataset.
+
+---
+
+## 29. API, Event and Schema Evolution
+
+### 29.1 Internal service boundaries
+
+Even in a modular monolith, define service interfaces for projects, design, data, models, orchestration, results and reporting. Avoid direct cross-module writes to another module's private storage structures.
+
+### 29.2 API principles
+
+- version externally consumed contracts;
+- use stable IDs;
+- validate at boundaries;
+- return structured errors;
+- use idempotency keys for retryable creation operations;
+- make long-running operations asynchronous;
+- expose job status and cancellation semantics;
+- paginate large lists;
+- keep binary artefacts out of ordinary JSON responses.
+
+### 29.3 Event catalogue
+
+Potential domain events:
+PROJECT_CREATED, REVISION_CREATED, REQUIREMENT_CHANGED, DESIGN_OBJECT_CHANGED, CONNECTION_VALIDATED, DATASET_REGISTERED, MODEL_REGISTERED, STUDY_CREATED, RUN_QUEUED, RUN_STARTED, RUN_FINISHED, RUN_FAILED, EVIDENCE_LINKED, DECISION_RECORDED and REPORT_EXPORTED.
+
+Events support audit and dependency invalidation. They are not a substitute for authoritative state records.
+
+### 29.4 Schema migration
+
+Every persisted schema has a version. Migrations are deterministic, tested against representative old project packages and produce a backup or reversible migration record where practical.
+
+Unknown newer schema versions must fail with an actionable compatibility message rather than be partially overwritten.
+
+### 29.5 Import/export package
+
+A project package contains a manifest, referenced text artefacts, optional small datasets and checksums. Large files may be external references with explicit inclusion status. Export must identify omitted artefacts and provide a completeness report.
+
+Import runs validation in a staging area before modifying the user's active project. Conflicts in IDs, schema versions, paths or licences are reported.
+
+---
+
+## 30. Security, Trust and Governance Threat Model
+
+### 30.1 Assets to protect
+
+Project designs, unpublished research, datasets, credentials, model source, run artefacts, decision records and user identity/access data.
+
+### 30.2 Threats
+
+- malicious uploaded model code;
+- path traversal or unsafe archive extraction;
+- dependency confusion or compromised package;
+- untrusted model output or prompt-injection content in retrieved documents;
+- accidental publication of private data;
+- secrets in logs/manifests;
+- resource exhaustion through runaway jobs;
+- tampering with historical run artefacts;
+- unauthorised changes to baselines;
+- licence violations through redistribution.
+
+### 30.3 Mitigations
+
+- isolated execution with explicit resource/time limits;
+- safe archive extraction and path validation;
+- pinned dependencies and checksums;
+- no automatic execution on upload;
+- secrets kept outside project artefacts and logs;
+- access control for remote services;
+- immutable run receipts and content hashes;
+- explicit confirmation for publication/export;
+- licence review and attribution records;
+- audit trail for baseline changes.
+
+### 30.4 Trust labels
+
+The interface should visually distinguish:
+- user-provided content;
+- imported external content;
+- assistant-generated suggestions;
+- computed values;
+- model predictions;
+- measured observations;
+- reviewed/approved decisions.
+
+Imported text and model outputs are data, not instructions to the platform or assistant.
+
+---
+
+## 31. Detailed Acceptance Test Matrix
+
+The following tests are release requirements to be implemented progressively. Passing them demonstrates software behaviour only, not physical or biological validity.
+
+| Area | Test | Expected result |
+|---|---|---|
+| Project | Create blank project | Project ID and valid initial manifest created |
+| Project | Save, close and reopen | All supported artefacts preserved |
+| Project | Unknown schema version | Clear refusal; no destructive partial load |
+| Revision | Edit after a run | New revision; old run remains pinned |
+| Requirements | Link requirement to component | Traceability visible in both directions |
+| Design | Add incompatible port connection | Validation error with reason |
+| Design | Connect valid typed ports | Connection persisted and graph validates |
+| Units | Convert compatible units | Correct dimensional conversion |
+| Units | Add incompatible dimensions | Rejected before execution |
+| Geometry | Change primitive dimensions | Derived properties recomputed with provenance |
+| Geometry | Unsupported import | Explicit unavailable/error state |
+| Data | Upload dataset | Raw artefact retained and hashed |
+| Data | Invalid unit mapping | Dataset not approved for model use |
+| Data | Transform dataset | Derived dataset has lineage to raw source |
+| Model | Invalid manifest | Registration blocked |
+| Model | Contract test fails | Model not marked contract-tested |
+| Model | Runtime unavailable | Clear blocked status; core project remains usable |
+| Adapter | Malformed JSON output | Structured adapter failure |
+| Adapter | Non-zero exit code | Run fails; logs retained |
+| Simulation | Missing required input | Preflight blocks run |
+| Simulation | Deterministic reference case | Same declared result within stated tolerance |
+| Simulation | Conservation violation | Warning/failure according to declared threshold |
+| Simulation | Timeout | FAILED/TIMEOUT, not success |
+| Simulation | Cancellation | Cancellation state and process outcome recorded |
+| Results | Open result from old revision | Exact historical inputs displayed |
+| Comparison | Different model versions | Difference disclosed; comparability flagged |
+| Evidence | Calibration data reused as validation | Validation workflow warns/blocks |
+| Export | Export project package | Manifest and checksums generated |
+| Import | Corrupt checksum | Import rejected or quarantined |
+| Security | Path traversal archive | Unsafe path rejected |
+| Security | Uploaded code | Never executes during upload/inspection |
+| UI | Empty project | Useful empty state; no fabricated claims |
+| UI | Mobile viewport | Core project review/edit controls remain usable |
+| Reporting | Generate run report | Versions, assumptions, status and limitations included |
+
+---
+
+## 32. First Vertical Slice — Implementation Backlog and Definition of Done
+
+### 32.1 Work package 1: Project persistence
+
+**Tasks**
+- define project manifest schema;
+- implement project create/open/save;
+- implement stable IDs;
+- implement revision snapshots;
+- add package validation;
+- add import/export manifest handling.
+
+**Definition of done**
+- project create/save/reopen tests pass;
+- invalid and unsupported schemas fail safely;
+- fixtures cover blank and agriculture-template projects;
+- documentation describes persistence and limitations.
+
+### 32.2 Work package 2: Requirements and scenario records
+
+**Tasks**
+- define requirement schema;
+- define scenario and boundary-condition schema;
+- add source/status metadata;
+- implement basic CRUD and validation;
+- link requirements to design objects.
+
+**Definition of done**
+- user can record an objective and requirements;
+- scenarios can be created without selecting a model;
+- units and source status are retained;
+- traceability is queryable.
+
+### 32.3 Work package 3: Engineering graph
+
+**Tasks**
+- define system/subsystem/component/port/connection schemas;
+- define component template versus instance;
+- implement graph validation;
+- add typed parameter records;
+- create a minimal component catalogue;
+- support variants/revisions.
+
+**Definition of done**
+- a user can construct a valid component graph;
+- incompatible connections are rejected;
+- design snapshot is immutable for a run;
+- no unsupported physical feasibility is implied.
+
+### 32.4 Work package 4: Existing simulation core integration
+
+**Tasks**
+- wrap current CLI/core functions behind an application service;
+- create study configuration schema;
+- run preflight validation;
+- persist run manifest and receipt;
+- capture outputs/logs/diagnostics;
+- expose conservation results.
+
+**Definition of done**
+- existing tested core can be invoked without shelling out from UI code directly;
+- failure and timeout paths are tested;
+- run inputs and outputs are traceable;
+- synthetic fixture labels are visible.
+
+### 32.5 Work package 5: Minimal user interface
+
+**Tasks**
+- application shell and project switcher;
+- project overview;
+- requirements/scenario editor;
+- system graph editor;
+- component inspector;
+- study/run page;
+- result and receipt view.
+
+**Definition of done**
+- a user can complete the minimum working release workflow end-to-end;
+- UI state is backed by project records;
+- no button is decorative or claims unsupported behaviour;
+- responsive and error states are tested.
+
+### 32.6 Work package 6: Packaging and documentation
+
+**Tasks**
+- supported runtime check;
+- one-command development setup;
+- launch command;
+- sample project;
+- smoke test;
+- user guide and troubleshooting;
+- platform capability matrix.
+
+**Definition of done**
+- clean environment installation succeeds on the declared supported runtime;
+- documented launch path works;
+- sample project can be opened and inspected;
+- limitations and optional dependencies are explicit.
+
+---
+
+## 33. Requirement Traceability Convention
+
+Use stable requirement IDs in the form:
+- PROD-xxx for product behaviour;
+- PROJ-xxx for project lifecycle and persistence;
+- ENG-xxx for engineering design;
+- BIO-xxx for biosphere and biological modelling;
+- MOD-xxx for model integration;
+- DATA-xxx for data/provenance;
+- SIM-xxx for orchestration and execution;
+- UI-xxx for interface;
+- SEC-xxx for security;
+- VNV-xxx for verification and validation;
+- DOC-xxx for reporting/documentation.
+
+An implementation task references one or more requirement IDs. A test references the requirement it verifies. A validation claim references the requirement and the domain/evidence supporting it.
+
+The initial release should create a machine-readable requirements register from this specification rather than relying only on prose.
+
+---
+
+## 34. Capability Registry and Honest Product Surface
+
+The application should maintain a capability registry describing each feature/model by:
+- capability ID and version;
+- status (planned, implemented, tested, unavailable, blocked);
+- required dependencies;
+- supported input/output types;
+- known limitations;
+- execution environment;
+- licence/access constraints;
+- evidence status;
+- links to tests and documentation.
+
+The UI uses this registry to decide what to enable. It must not show an enabled action when the underlying capability is unavailable. A disabled feature explains the missing dependency or evidence needed to unlock it.
+
+The registry separates three questions:
+1. Does the software feature exist?
+2. Can the selected runtime execute it?
+3. Is the scientific/engineering result supported for this use?
+
+These questions must never collapse into one green “ready” indicator.
+
+---
+
+## 35. Performance and Resource Budgeting
+
+### 35.1 Interaction budget
+
+Basic navigation, editing, validation of small project graphs and viewing metadata should remain responsive on modest devices. Heavy model execution must not block the interface thread.
+
+### 35.2 Job resource declarations
+
+Each model declares expected and maximum CPU, memory, disk, accelerator and runtime needs where known. Unknown resource needs are marked unknown, not zero.
+
+### 35.3 Execution profiles
+
+- **Interactive:** short, bounded calculations suitable for immediate feedback.
+- **Standard:** normal local analysis with declared limits.
+- **Batch:** longer parameter sweeps or repeated scenarios.
+- **Remote:** execution delegated to a separately configured worker.
+
+A profile is a resource policy, not a scientific evidence grade.
+
+### 35.4 Mobile role
+
+A phone may support project review, requirements capture, parameter edits, small accounting studies, result inspection and job submission. Heavy CAD, large data processing and specialist solvers may require a workstation or remote worker. The interface should not imply that every model can run locally on every device.
+
+---
+
+## 36. Product Roadmap Exit Criteria
+
+A stage is complete only when its acceptance criteria, tests, documentation and known limitations are reviewed.
+
+- **Foundation exit:** projects can be created, saved, reopened, versioned and exported.
+- **Design MVP exit:** users can model a typed system graph and inspect parameterised components.
+- **Simulation MVP exit:** studies can invoke current core functions and produce traceable receipts.
+- **Bridge exit:** design snapshots map to simulation inputs and changes invalidate dependent results.
+- **Model ecosystem exit:** external/custom models can be registered and isolated under documented contracts.
+- **Data/evidence exit:** source and parameter provenance are traceable through runs.
+- **Advanced engineering exit:** each solver has its own verification and applicability evidence.
+- **Platform maturity exit:** collaboration, remote execution, assistance and optimisation have security, audit and operational controls.
+
+No stage exit is granted by code volume, number of integrations or visual polish alone.
+
+---
+
+## 37. Architectural Risks and Mitigation Register
+
+| Risk | Consequence | Mitigation |
+|---|---|---|
+| Scope expansion before vertical slice | No usable product despite extensive code | Stage gates and minimum workflow |
+| Monolithic coupling of upstream tools | Fragile installs and licensing conflicts | Isolated adapters and pinned revisions |
+| Unclear variable semantics | Invalid mass/energy balances | Canonical definitions, units and state ownership |
+| Synthetic values treated as biology | False scientific claims | Synthetic labels and evidence gates |
+| Geometry not linked to model inputs | Pretty design disconnected from analysis | Explicit geometry-to-model mapping |
+| Model incompatibility hidden by common API | Misleading integrated outputs | Applicability and semantic contract review |
+| Data licence ignored | Inability to redistribute or publish | Licence registry and review |
+| UI overstates capability | Users trust unsupported results | Capability registry and status language |
+| Heavy dependencies on mobile | Failed installation and poor usability | Core/optional separation and remote compute |
+| AI-generated design accepted unreviewed | Unsafe or invalid design changes | Preview, attribution and explicit approval |
+| Calibration/validation leakage | Inflated model performance | Dataset role tracking and independent holdout |
+| No reproducible run manifests | Results cannot be audited | Immutable snapshots and receipts |
+
+---
+
+## 38. Open Technical Decisions — Decision Records Required
+
+The following choices require explicit decision records before they become architectural commitments:
+
+1. UI framework and whether the first interface is local web, desktop wrapper or both.
+2. Geometry kernel and supported neutral CAD formats.
+3. Project persistence implementation and migration strategy.
+4. Project archive/package format and handling of large external data.
+5. Model SDK language(s), packaging and compatibility policy.
+6. Remote worker authentication, transport and queue protocol.
+7. User/team permission model.
+8. First crop physiology model and evidence acceptance criteria.
+9. First thermal, hydraulic and structural calculation modules.
+10. Dataset connector priorities and source/licence review process.
+11. Long-term plugin ecosystem and model discovery mechanism.
+
+Decision records must include options, selection criteria, selected option, rejected alternatives, consequences, reversibility and review trigger. Until decided, implement against interfaces that avoid locking in an unnecessary choice.
+
+---
+
+## 39. Definition of the Product in One End-to-End Example
+
+A designer opens GAIAGENESIS and creates a blank project called “Closed Agriculture Demonstrator”. They describe the goal and add requirements. They define an external environment and a system boundary. In Engineering Design they add a cultivation compartment, algal processing compartment, water reservoir, gas handling, lighting, thermal management and energy storage. They define dimensions, material assumptions, ports and connections. The design graph is checked for missing or incompatible connections.
+
+The designer imports a climate dataset and a published parameter table. GAIAGENESIS retains the raw files, records licences and units, and lets the user map selected values to scenario parameters. The designer registers a custom crop model using a documented adapter and runs its contract tests. They also select an existing resource-accounting study from the GAIAGENESIS core.
+
+The user creates an ARCH_EXPLORE study pinned to a design revision and scenario. Preflight identifies a missing crop parameter and a model that is not runtime-available. The user supplies the parameter with a source and runs the available accounting study. GAIAGENESIS creates a run receipt and reports resource inventories, transfers and conservation residuals. It explicitly labels synthetic transfer assumptions and unavailable biological predictions.
+
+The designer creates a second design variant with a different reservoir volume. The platform marks the earlier study as based on an older design revision and allows a comparable new run. The user compares outputs, reviews uncertainty and open engineering checks, and records why one variant is preferred for further investigation.
+
+The resulting package contains the project definition, requirements, design variants, data provenance, model manifests, run receipts, outputs, evidence and decision record. Another collaborator can inspect what was modelled, what was assumed, what executed and what remains unproven.
+
+This is the intended product behaviour: not merely a drawing tool, not merely a simulator, but a traceable environment in which design, models, data, evidence and decisions are connected.
+
+---
+
+## 40. Closing Implementation Rule
+
+Build the smallest complete workflow that preserves the architecture:
+
+**Create project → define requirements → define physical system → configure a study → execute an available model → inspect traceable results → revise the design → compare → export.**
+
+Do not build isolated impressive screens that cannot complete this workflow. Do not add a solver before its inputs, outputs, units, applicability and tests are specified. Do not add a model integration before its licence and runtime are reviewed. Do not call the product complete until a clean installation can execute this workflow and the release limitations are documented.
