@@ -4,8 +4,10 @@ Native outputs are preserved. No canonical C/N/P/O/H2O fluxes are inferred.
 """
 from __future__ import annotations
 
+import contextlib
 import csv
 import hashlib
+import io
 import json
 import math
 import os
@@ -233,7 +235,7 @@ def execute_request(
         "provenance": {
             "adapter_id": "greenlight-tomato",
             "adapter_version": "0.1.0",
-            "upstream_status": "pending_admission",
+            "upstream_status": "admitted_optional_candidate",
             "source_repository": SOURCE_REPOSITORY,
             "source_revision": SOURCE_REVISION,
             "source_license": "BSD-3-Clause-Clear",
@@ -250,7 +252,13 @@ def execute_request(
 def main() -> int:
     try:
         request = json.load(sys.stdin)
-        sys.stdout.write(json.dumps(execute_request(request), sort_keys=True, allow_nan=False) + "\n")
+        captured = io.StringIO()
+        with contextlib.redirect_stdout(captured):
+            result = execute_request(request)
+        chatter = captured.getvalue()
+        if chatter:
+            sys.stderr.write("GreenLight runtime output:\n" + chatter)
+        sys.stdout.write(json.dumps(result, sort_keys=True, allow_nan=False) + "\n")
         return 0
     except Exception as exc:
         traceback.print_exc(file=sys.stderr)
