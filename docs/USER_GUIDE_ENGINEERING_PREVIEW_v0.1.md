@@ -136,9 +136,9 @@ These values are geometric envelope quantities only. They do not calculate inter
 
 ## 7. Design revisions
 
-Use **Create revision snapshot** before a distinct design iteration. The new revision copies the current component and connection graph, records its parent revision and becomes the current design.
+Use **Create revision snapshot** to make an explicit design variant. In addition, component additions after the initial empty revision, each typed connection, and each geometry update automatically fork a new revision before the edit. This keeps prior design snapshots unchanged, although it can create several small revisions during a sequence of edits. The new revision copies the current component and connection graph, records its parent revision and becomes the current design.
 
-A run pins the exact design revision and scenario using canonical SHA-256 hashes. Editing the current project later does not rewrite a previously stored run receipt.
+A run stores the complete design-revision snapshot, scenario snapshot and optional resource-accounting input, as well as canonical SHA-256 hashes. Later edits do not rewrite the stored run receipt.
 
 ## 8. Run a study
 
