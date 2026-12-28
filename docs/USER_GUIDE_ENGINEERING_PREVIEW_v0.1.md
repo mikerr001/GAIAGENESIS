@@ -114,7 +114,7 @@ On the Design tab, add components from the current starter catalogue:
 - pump;
 - gas exchange;
 - energy source;
-- sensor.
+- sensor and controller.
 
 Each component has a versioned definition, typed ports and a geometry record. The port contract includes direction, domain and medium. A connection is accepted only when source/target directions and domain/medium are compatible.
 
