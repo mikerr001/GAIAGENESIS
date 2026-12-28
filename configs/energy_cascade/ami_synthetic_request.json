@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "energy-cascade-ami-synthetic-example",
+  "params": {
+    "config": {
+      "scenario_id": "cea_lettuce_ami_exploratory",
+      "initial_total_crop_biomass_native": 0.0,
+      "canopy_closure_diagnostic_days": 22.0,
+      "forcing": [
+        {"t": 14, "TEMP": 21.0, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 15, "TEMP": 21.2, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 16, "TEMP": 21.4, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 17, "TEMP": 21.6, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 18, "TEMP": 21.8, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 19, "TEMP": 22.0, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3},
+        {"t": 20, "TEMP": 22.2, "RH": 65.0, "PPFD": 350.0, "CO2": 420.0, "H": 12.0, "P_ATM": 101.3}
+      ]
+    }
+  }
+}
