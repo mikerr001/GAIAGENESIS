@@ -72,3 +72,9 @@ def test_process_adapter_rejects_invalid_request_timeout_before_spawn(monkeypatc
     }
     with pytest.raises(AdapterExecutionError, match="finite positive"):
         adapter.run(request)
+
+
+@pytest.mark.parametrize("timeout", [0, -1, float("nan"), float("inf")])
+def test_process_adapter_rejects_invalid_global_timeout(timeout):
+    with pytest.raises(ValueError, match="finite and positive"):
+        ProcessAdapter("fake", "0.1.0", ("fake-runner",), timeout_seconds=timeout)
