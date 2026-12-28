@@ -47,7 +47,7 @@
       <details class="project-save">
         <summary>Constrained 2-D sketch solver</summary>
         <p class="muted">Point/line constraints: fixed, coincident, horizontal, vertical, distance, horizontal_distance, vertical_distance, equal_length and angle (radians).</p>
-        <textarea id="sketch-json" rows="12" style="width:100%;background:#0d1721;color:#e8f0f5">{"contract_version":"1.0","units":"m","points":[{"point_id":"p1","x":0,"y":0},{"point_id":"p2","x":1,"y":0}],"constraints":[{"constraint_id":"anchor","type":"fixed","points":["p1"],"value":{"x":0,"y":0}},{"constraint_id":"length","type":"distance","points":["p1","p2"],"value":1}]}</textarea>
+        <textarea id="sketch-json" rows="12" style="width:100%;background:#0d1721;color:#e8f0f5">{"contract_version":"1.0","units":"m","points":[{"point_id":"p1","x":0,"y":0},{"point_id":"p2","x":1,"y":0}],"segments":[{"segment_id":"edge-1","points":["p1","p2"]}],"constraints":[{"constraint_id":"anchor","type":"fixed","points":["p1"],"value":{"x":0,"y":0}},{"constraint_id":"length","type":"distance","points":["p1","p2"],"value":1}]}</textarea>
         <button id="solve-sketch" class="secondary">Solve sketch</button>
         <button id="save-sketch" class="secondary">Save sketch to selected component</button>
         <pre id="sketch-result">No sketch solved.</pre>
