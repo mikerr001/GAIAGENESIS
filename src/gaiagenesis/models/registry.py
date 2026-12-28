@@ -238,6 +238,29 @@ _MODELS = (
         optional_runtime="Isolated OpenAlea conda environment",
         limitations=("Field/soil wheat reference profile; not lettuce, hydroponic or underwater crop physiology.", "Not calibrated or validated for Kenyan ASAL."),
     ),
+    ModelDescriptor(
+        model_id="GAIAGENESIS_THERMAL_RC_V1",
+        display_name="GAIAGENESIS single-zone thermal RC screening",
+        engine="Python standard library",
+        scenario_domains=("generic", "underwater_candidate", "kenya_asal_candidate"),
+        crop_or_subject=("single thermal zone",),
+        capabilities=("lumped_thermal_energy_balance", "transient_temperature_screening"),
+        native_time_basis="seconds",
+        execution_status="adapter_implemented",
+        maturity="IMPLEMENTED",
+        execution_profile="ARCH_EXPLORE",
+        canonical_mapping="thermal energy output only; no elemental resource flux mapping",
+        source_repository=None,
+        source_revision=None,
+        source_license="MIT project licence",
+        adapter_path="adapters/thermal_rc/runner.py",
+        optional_runtime="Python standard library",
+        limitations=(
+            "Single well-mixed zone with constant declared UA, thermal capacitance, ambient temperature and heat loads.",
+            "No radiation, moisture, evapotranspiration, multi-zone airflow, thermal bridges, structural response or CFD.",
+            "No calibration or validation evidence is bundled; inputs must be supplied with provenance.",
+        ),
+    ),
 )
 
 def list_models(*, scenario_domain: str | None = None, capability: str | None = None) -> list[dict]:
