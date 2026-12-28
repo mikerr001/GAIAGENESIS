@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from gaiagenesis.core.errors import ModelInputError
 from gaiagenesis.coupling.biological_exchange import run_biological_exchange
 
 
@@ -73,7 +74,7 @@ def test_biological_exchange_records_organism_process_and_balances_elements():
 def test_biological_exchange_does_not_infer_rates_or_default_stoichiometry():
     data = _input()
     del data["processes"][0]["fluxes"][0]["rate"]
-    with pytest.raises(ValueError, match="exactly"):
+    with pytest.raises(ModelInputError, match="exactly"):
         run_biological_exchange(data)
 
 
