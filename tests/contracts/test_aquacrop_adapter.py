@@ -69,3 +69,16 @@ def test_aquacrop_adapter_fails_closed_when_executable_is_missing(tmp_path, monk
     monkeypatch.setenv("GAIAGENESIS_AQUACROP_EXECUTABLE", str(tmp_path / "missing-aquacrop"))
     with pytest.raises(RuntimeError, match="executable is not available"):
         execute_request(_request(), process_runner=lambda *args: None)
+
+
+def test_aquacrop_adapter_rejects_project_file_path_traversal(tmp_path, monkeypatch):
+    workspace = tmp_path / "workspace"
+    package = _package(workspace)
+    (package / "LIST" / "Demo.PRM").write_text("../outside.dat\\n", encoding="utf-8")
+    executable = tmp_path / "aquacrop"
+    executable.write_text("test executable marker", encoding="utf-8")
+    executable.chmod(0o755)
+    monkeypatch.setenv("GAIAGENESIS_WORKSPACE", str(workspace))
+    monkeypatch.setenv("GAIAGENESIS_AQUACROP_EXECUTABLE", str(executable))
+    with pytest.raises(ValueError, match="absolute or parent-traversal"):
+        execute_request(_request(), process_runner=lambda *args: None)
