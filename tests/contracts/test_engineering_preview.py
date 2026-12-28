@@ -95,6 +95,7 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert report["components"][0]["envelope_volume_m3"] == 8
         status, run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":created["project"]["scenarios"][0]["scenario_id"], "coupled_balance":synthetic_balance_model()})
         assert status == 201
+        assert run["receipt"]["resource_accounting"]["result"]["conservation_passed"] is True
         status, revision = request("/api/projects/web-demo/revisions", "POST", {"label":"Geometry variant","change_summary":"Second design iteration"})
         assert status == 201
         status, updated = request(f"/api/projects/web-demo/components/{component['component_id']}/geometry", "PUT", {"shape":"rectangular","length_m":5,"width_m":2,"height_m":1})
