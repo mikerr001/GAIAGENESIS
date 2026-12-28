@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/tools/aquacrop/src"
 CASE="$ROOT/tools/aquacrop/testcase"
+trap 'make -C "$SRC" clean >/dev/null 2>&1 || true' EXIT
 WORKSPACE="$ROOT/data/workspace"
 PACKAGE="$WORKSPACE/aquacrop_projects/upstream_ottawa"
 
