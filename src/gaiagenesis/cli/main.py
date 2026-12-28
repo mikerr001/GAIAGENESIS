@@ -27,6 +27,7 @@ def build_parser():
     ds=sub.add_parser("datasets",help="List and retrieve approved public research datasets"); dss=ds.add_subparsers(dest="datasets_command",required=True)
     dl=dss.add_parser("list"); dl.add_argument("--catalog",default="data/research_dataset_catalog.json")
     df=dss.add_parser("fetch"); df.add_argument("dataset_ids",nargs="+"); df.add_argument("--catalog",default="data/research_dataset_catalog.json"); df.add_argument("--output-dir",default="data/raw/research"); df.add_argument("--timeout",type=float,default=30.0); df.add_argument("--max-bytes",type=int,default=10*1024*1024)
+    dv=dss.add_parser("verify"); dv.add_argument("--output-dir",default="data/raw/research")
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
@@ -57,6 +58,11 @@ def main(argv=None):
             if args.datasets_command=="list":
                 catalog=read_dataset_catalog(args.catalog)
                 print(json.dumps({"sources":catalog["sources"]},indent=2,sort_keys=True))
+                return 0
+            if args.datasets_command=="verify":
+                from gaiagenesis.research.dataset_ingestion import verify_retrieval_manifest
+                result=verify_retrieval_manifest(args.output_dir)
+                print(json.dumps(result,indent=2,sort_keys=True))
                 return 0
             result=fetch_research_datasets(
                 args.dataset_ids, catalog_path=args.catalog, output_dir=args.output_dir,
