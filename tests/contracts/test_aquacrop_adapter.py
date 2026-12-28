@@ -37,6 +37,7 @@ def test_aquacrop_adapter_runs_workspace_project_and_hashes_native_outputs(tmp_p
     package = _package(workspace)
     executable = tmp_path / "aquacrop"
     executable.write_text("test executable marker", encoding="utf-8")
+    executable.chmod(0o755)
     monkeypatch.setenv("GAIAGENESIS_WORKSPACE", str(workspace))
     monkeypatch.setenv("GAIAGENESIS_AQUACROP_EXECUTABLE", str(executable))
 
