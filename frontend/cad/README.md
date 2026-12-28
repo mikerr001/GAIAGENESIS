@@ -29,10 +29,12 @@ The static application is emitted to `frontend/cad/dist`. Start the Python previ
 - Exact B-rep geometry is tessellated for a lightweight Three.js viewport.
 - STEP and binary STL export are available.
 - Recipe validation rejects non-finite, non-positive, excessive and unsupported inputs.
-- The Python domain model remains authoritative; this preview does not yet persist kernel solids to design revisions.
+- The CAD workbench loads project and component lists from the local GAIAGENESIS API and can save a validated box/cylinder parameter recipe into the selected component.
+- Saving geometry uses the existing project geometry endpoint, which forks a new immutable design revision; the exact solid/mesh remains a derived browser artifact, not the project source of truth.
+- CAD-to-project exchange is tested for SI dimensions, including cylinder radius-to-diameter conversion.
 
 ## Boundaries
 
-This is an initial geometry vertical slice, not a general-purpose CAD application. It does not yet provide constrained sketches, feature history, assemblies, parametric editing of existing components, project persistence, or solver mesh generation. It makes no structural, thermal, pressure, buoyancy, fluid, biological or life-support claims.
+This is an initial geometry vertical slice, not a general-purpose CAD application. It does not yet provide constrained sketches, feature history, assemblies, Boolean feature editing, parametric editing of existing solids, persistent B-rep storage, or solver mesh generation. It makes no structural, thermal, pressure, buoyancy, fluid, biological or life-support claims.
 
 The Replicad package is MIT-licensed. Its OpenCascade WebAssembly dependency is LGPL-2.1-only; preserve its notices and complete a distribution review before publishing bundled binaries.
