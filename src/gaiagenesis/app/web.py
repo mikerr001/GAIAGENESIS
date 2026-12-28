@@ -81,6 +81,7 @@ class Handler(BaseHTTPRequestHandler):
       return self.send_data(503,b"<!doctype html><title>CAD workbench not built</title><h1>CAD workbench not built</h1><p>Run the build steps in frontend/cad/README.md, then reload this page.</p>","text/html; charset=utf-8")
      return self.send_data(404,{"error":"CAD asset not found"})
     kind=mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+    if target.suffix.lower()==".wasm":kind="application/wasm"
     return self.send_data(200,target.read_bytes(),kind)
    if parsed.path=="/":return self.send_data(200,HTML.encode(),"text/html; charset=utf-8")
    if parsed.path=="/api/projects":return self.send_data(200,{"projects":self.store.list(),"catalogue":component_categories()})
