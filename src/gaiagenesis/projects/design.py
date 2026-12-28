@@ -9,6 +9,9 @@ def current_revision(project):
  return next(r for r in project["design_revisions"] if r["revision_id"]==project["current_design_revision"])
 
 def add_component(project,category,name=None):
+ revision=current_revision(project)
+ if revision["components"] or revision["connections"]:
+  create_design_revision(project,f"Add {category}","Auto-forked before editing the prior design snapshot.")
  item=add_component_to_project(project,category,name); validate_project(project); return item
 
 def connect_components(project,source_component_id,source_port_id,target_component_id,target_port_id):
@@ -20,6 +23,8 @@ def connect_components(project,source_component_id,source_port_id,target_compone
  if source["direction"] not in ("out","bidirectional"): raise ValueError("Source port must be output or bidirectional")
  if target["direction"] not in ("in","bidirectional"): raise ValueError("Target port must be input or bidirectional")
  if (source["domain"],source["medium"])!=(target["domain"],target["medium"]): raise ValueError("Ports are incompatible: domain and medium must match")
+ create_design_revision(project,"Connect components","Auto-forked before adding a typed connection.")
+ revision=current_revision(project)
  connection={"connection_id":f"connection-{uuid4().hex[:10]}","source_component_id":source_component_id,"source_port_id":source_port_id,"target_component_id":target_component_id,"target_port_id":target_port_id,"domain":source["domain"],"medium":source["medium"],"status":"connected"}
  revision["connections"].append(connection)
  try: validate_project(project)
@@ -37,7 +42,9 @@ def update_component_geometry(project,component_id,geometry):
   value=geometry.get(key)
   if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0: raise ValueError(f"{key} must be finite and positive, in metres")
   values[key]=float(value)
- component["geometry"]={"shape":shape,**values}; project["updated_at"]=now_iso(); return component["geometry"]
+ create_design_revision(project,f"Edit geometry: {component['name']}","Auto-forked before changing component dimensions.")
+ component=next(c for c in current_revision(project)["components"] if c["component_id"]==component_id)
+ component["geometry"]={"shape":shape,**values}; project["updated_at"]=now_iso(); validate_project(project); return component["geometry"]
 
 def geometry_report(project):
  revision=current_revision(project); rows=[]
