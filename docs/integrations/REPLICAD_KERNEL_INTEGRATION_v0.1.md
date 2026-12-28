@@ -1,6 +1,6 @@
 # Replicad Geometry Kernel Integration Contract v0.1
 
-**Status:** Integration contract adopted; browser adapter implementation pending.
+**Status:** First browser-worker vertical slice implemented for box and cylinder primitives; project-revision persistence, broader feature recipes, and solver geometry exchange remain pending.
 **Related decision:** [ADR-0009](../architecture/ADR-0009-REPLICAD-CAD-KERNEL.md).
 **Pinned upstream:** `tools/replicad` at `7904f46d3f08f16198c8a218ae5df37cbb23d20d` (v1.2.2).
 
