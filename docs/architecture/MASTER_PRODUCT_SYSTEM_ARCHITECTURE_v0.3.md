@@ -2089,3 +2089,366 @@ GAIAGENESIS should make it easier to turn an engineering objective into a struct
 It does not promise that every conceivable system can be designed or simulated automatically. The platform's breadth comes from extensible contracts and specialist integrations, while the trustworthiness of each result comes from explicit model scope, data provenance, verification, calibration and validation.
 
 The user remains the designer and decision-maker. GAIAGENESIS supplies structured tools, computation, evidence organisation and technical assistance so that design choices become more transparent, testable and reproducible.
+
+
+---
+
+# Architecture Expansion IV — Domain Template Blueprints
+
+These templates demonstrate how the general project architecture is instantiated for the first GAIAGENESIS application domains. They specify what a template should ask users to define; they do not prescribe universal dimensions, species, operating setpoints or safety limits.
+
+## 51. Template Design Rules
+
+### 51.1 Templates are project generators, not separate applications
+
+Underwater agriculture, Kenyan arid/semi-arid agriculture and future templates use the same project manifest, requirements, design graph, model registry, dataset registry, study, run and evidence contracts.
+
+A template may provide:
+- suggested requirements;
+- subsystem/component definitions;
+- candidate interfaces and flow types;
+- scenario parameter groups;
+- model discovery hints;
+- data-source categories;
+- hazard prompts;
+- study examples;
+- report structure.
+
+A template must not create hidden model assumptions or lock the project into a fixed topology.
+
+### 51.2 Template parameter provenance
+
+Every prefilled value must carry one of:
+- illustrative placeholder;
+- user-confirmed assumption;
+- source-derived value;
+- measured value;
+- model-derived value.
+
+If the value is only a prompt or unknown, leave it unset. Template installation must preserve the distinction.
+
+### 51.3 Template versioning
+
+Each template has an ID, version, supported platform schema range, change notes, source references, included component-definition versions and migration notes. Creating a project copies a template revision into the project or pins it immutably; later template updates must not silently change existing projects.
+
+---
+
+## 52. Underwater Enclosed Agriculture Template
+
+### 52.1 Intended use and exclusions
+
+Purpose: help designers structure an underwater enclosed-agriculture concept and explore its environmental, resource, process and engineering requirements.
+
+The template is suitable for concept definition, system decomposition, resource accounting and supported exploratory analyses. It is not an underwater habitat certification package, pressure-vessel design tool, subsea installation approval or validated crop-production predictor.
+
+### 52.2 Project setup questions
+
+The template should request, progressively:
+- intended project purpose and production objective;
+- deployment concept and whether the system is submerged, surface-supported or hybrid;
+- intended depth range and source of depth information;
+- site/environment description and data coverage;
+- expected operational duration and maintenance access concept;
+- enclosure concept and pressure boundary;
+- crop and algal candidates, with evidence/source status;
+- intended energy and communication arrangements;
+- recovery, inspection and emergency access concept;
+- system boundary and external exchanges.
+
+Unknown answers remain explicit unknowns. The user may save and continue without completing all fields.
+
+### 52.3 Suggested subsystem decomposition
+
+1. External marine environment.
+2. Enclosure and pressure boundary.
+3. Structural frame and support.
+4. Buoyancy, ballast and anchoring.
+5. Crop cultivation compartment.
+6. Algal cultivation/resource-processing compartment.
+7. Water storage, circulation and treatment.
+8. Gas handling and atmosphere management.
+9. Lighting and optical pathway.
+10. Thermal management.
+11. Energy generation, storage and distribution.
+12. Sensors and supervisory monitoring.
+13. Access, maintenance and recovery.
+14. Communications and data logging, if required.
+
+These are suggested functional groups. A project may merge, split, omit or add subsystems.
+
+### 52.4 Environment and boundary-condition catalogue
+
+The scenario editor should support, where relevant:
+- depth and pressure profile;
+- surrounding water temperature and temporal variation;
+- salinity and water chemistry;
+- current, wave and tidal conditions;
+- light spectrum/intensity and attenuation with depth;
+- turbidity and seasonal/episodic variation;
+- biological fouling exposure;
+- corrosion environment;
+- external biological/chemical hazards;
+- access, weather window and maintenance constraints.
+
+Each variable includes value/time series, unit, spatial and temporal resolution, source, uncertainty, applicability and whether it is a boundary condition, disturbance or derived output.
+
+### 52.5 Enclosure design parameters
+
+Potential parameters include:
+- geometry, dimensions and enclosed volume;
+- pressure boundary definition;
+- wall/panel material and thickness;
+- seals, joints, hatches and penetrations;
+- window/transparent area and optical properties;
+- internal/external pressure boundary conditions;
+- thermal properties;
+- corrosion and fouling assumptions;
+- support and attachment interfaces;
+- inspection and replaceable-part access.
+
+The platform must not supply generic “safe thickness” values. Pressure and structural design require appropriate material allowables, geometry, loads, standards and competent review.
+
+### 52.6 Resource and process loops
+
+The template should provide a visual starting graph for the user to customise:
+
+**Water loop:** external/source water → intake or stored supply → treatment/conditioning → crop and algal processes → collection/drainage → recovery or waste/export.
+
+**Gas loop:** gas inventory → crop/algal compartments → gas exchange/conditioning → return, storage or external exchange.
+
+**Nutrient loop:** nutrient storage/preparation → crop/algal uptake → biomass/waste streams → recovery/processing → reuse or controlled export.
+
+**Energy loop:** generation/import → conversion/distribution → pumps, lighting, sensing, control and thermal loads → storage/curtailment/loss.
+
+**Biomass loop:** crop/algal growth → harvest → processing/storage/use/export; residues may be routed to a separately modelled recovery process.
+
+The graph must show all external inputs, outputs, storage changes and unmodelled processes. A closed-loop diagram is not proof of closure or steady-state operation.
+
+### 52.7 Underwater operating scenarios
+
+Suggested scenario families:
+- deployment and commissioning;
+- nominal operation;
+- reduced energy availability;
+- reduced light availability;
+- elevated external temperature;
+- fouling/optical degradation;
+- pump or circulation interruption;
+- partial subsystem outage;
+- maintenance and recovery;
+- shutdown and preservation.
+
+Scenario names are not simulation capabilities. Each scenario only runs when a model supports the required variables and event semantics.
+
+### 52.8 Underwater hazard prompts
+
+The template asks users to consider flooding, leakage, differential pressure, collapse/buckling, buoyancy loss, ballast error, tether/anchor loading, electrical ingress, corrosion, fouling, loss of access, gas accumulation, thermal excursion and sensor/control faults.
+
+Each prompt creates an unassessed hazard record until the user supplies a method and review. The presence of a prompt is not a completed hazard analysis.
+
+### 52.9 Suggested first studies
+
+- inventory and conservation audit of declared water/nutrient/gas pathways;
+- geometry-derived internal volume and exposed-area calculations;
+- preliminary energy demand inventory;
+- sensitivity to uncertain environmental boundaries;
+- scenario comparison for declared operating profiles;
+- preliminary maintenance/access review.
+
+Pressure, structural, CFD, biological production and full energy/thermal studies appear as unavailable until their corresponding model and evidence requirements are met.
+
+### 52.10 Template exit package
+
+The initial underwater concept package should include objective, requirements, site/environment assumptions, system boundary, architecture graph, component schedule, parameter/source register, scenario definitions, study results and receipts, hazard register, unresolved questions and review actions.
+
+---
+
+## 53. Kenyan Arid and Semi-Arid Agriculture Template
+
+### 53.1 Intended use and exclusions
+
+Purpose: help designers develop enclosed or semi-enclosed agricultural systems under hot, dry, dusty, water-constrained and variable-energy conditions.
+
+The template supports structured scenario definition and exploratory resource/thermal/energy analysis where models exist. It is not a universal Kenyan climate model, site-specific crop recommendation engine or validated yield predictor.
+
+### 53.2 Project setup questions
+
+Request:
+- project objective and intended production system;
+- broad site/location context and elevation where known;
+- seasonal operating period and intended service life;
+- water source, reliability and quality;
+- energy source, availability and storage assumptions;
+- crop and algal candidates with evidence status;
+- enclosure type and maintenance capability;
+- dust exposure and cleaning resources;
+- available measurements and public datasets;
+- system boundary and external exchanges.
+
+Avoid demanding precise GPS coordinates where regional climate context is sufficient. Site-specific engineering requires appropriately resolved local data.
+
+### 53.3 Suggested subsystem decomposition
+
+1. External climate and site.
+2. Enclosure and shading.
+3. Crop cultivation compartment.
+4. Algal resource-processing compartment, if used.
+5. Water intake, storage and treatment.
+6. Irrigation/hydroponic distribution.
+7. Drainage, collection and water recovery.
+8. Ventilation and thermal management.
+9. Lighting and optical control.
+10. Energy generation, conversion and storage.
+11. Dust filtration and cleaning.
+12. Sensors and supervisory monitoring.
+13. Maintenance, spares and human operation.
+14. Biomass harvest and post-harvest handling.
+
+### 53.4 Environment and boundary-condition catalogue
+
+Where relevant:
+- ambient dry-bulb temperature;
+- relative humidity and vapour pressure;
+- solar irradiance and spectral assumptions;
+- wind speed/direction;
+- dust concentration/deposition or a documented proxy;
+- rainfall and seasonal availability;
+- water-source flow, quality and reliability;
+- soil/site properties if relevant;
+- diurnal and seasonal temperature cycles;
+- extreme-event profiles;
+- maintenance access and spare-part constraints.
+
+Every dataset includes geographic coverage, measurement period, resolution, source, quality flags and uncertainty. A regional weather station is not automatically representative of the enclosure microclimate.
+
+### 53.5 Enclosure and process parameters
+
+Potential parameters:
+- floor/wall/roof area and volume;
+- orientation and shading;
+- envelope material and thermal properties;
+- optical transmittance and degradation;
+- ventilation openings and airflow;
+- infiltration/leakage assumptions;
+- thermal mass;
+- cooling/heating equipment and rated conditions;
+- crop area, canopy and spacing;
+- reservoir/storage volume;
+- irrigation flow and schedule;
+- filter and dust-cleaning assumptions;
+- maintenance interval and downtime.
+
+Manufacturer ratings must be interpreted at their stated test conditions. Rated capacity is not necessarily delivered capacity under site conditions.
+
+### 53.6 Water loop
+
+Represent:
+- source availability and quality;
+- intake and pre-treatment;
+- storage and reserve policy;
+- conditioning and nutrient preparation;
+- crop/algal use;
+- transpiration/evaporation;
+- condensate capture where applicable;
+- drainage and recovery;
+- cleaning and filter backwash;
+- waste, discharge and losses.
+
+Water balance must distinguish withdrawals, internal recirculation, evaporation, transpiration, recovered condensate, treatment reject and external discharge. Recirculated water is not a new external supply.
+
+### 53.7 Thermal and energy loop
+
+Represent:
+- incident solar energy;
+- transmitted/absorbed energy;
+- internal biological and equipment heat;
+- envelope conduction and convection;
+- ventilation and infiltration;
+- evaporative cooling where applicable;
+- active cooling/heating;
+- energy generation and conversion;
+- battery/storage state;
+- electrical loads, standby loads and losses.
+
+The system must report both thermal and electrical quantities with correct dimensions. A thermal load cannot be compared directly with electrical storage capacity without an explicit conversion model and efficiency.
+
+### 53.8 Dust and maintenance representation
+
+Dust effects may be represented initially as user-defined degradation or maintenance scenarios:
+- optical transmittance reduction;
+- filter pressure-drop increase;
+- sensor fouling;
+- heat-exchanger performance reduction;
+- cleaning water/energy demand;
+- maintenance downtime.
+
+These effects must be labelled assumed unless site measurements or suitable literature support them. Do not treat one generic dust coefficient as valid for all locations and materials.
+
+### 53.9 Operating scenarios
+
+Suggested scenario families:
+- typical seasonal operation;
+- hot-day/high-solar condition;
+- hot-night/limited cooling;
+- low solar or prolonged cloud;
+- water-supply interruption;
+- dust event and cleaning;
+- filter blockage;
+- pump failure;
+- energy-storage depletion;
+- maintenance downtime;
+- crop/algal module outage.
+
+Each scenario defines duration, initial state, event ordering, disturbances and recovery actions.
+
+### 53.10 Suggested first studies
+
+- water inventory and recovery balance;
+- thermal load screening with declared assumptions;
+- energy demand and storage inventory;
+- dust/maintenance sensitivity;
+- scenario comparison across seasonal profiles;
+- component capacity and operating-envelope checks;
+- uncertainty analysis for climate and water availability.
+
+Crop yield prediction is unavailable until an appropriate crop model and domain-specific evidence are selected.
+
+### 53.11 Template exit package
+
+The initial ASAL concept package includes project objective, regional/site context, climate and water data provenance, system boundary, architecture graph, component and material assumptions, operating schedules, resource balances, energy/thermal studies, maintenance scenarios, hazard prompts, evidence status and unresolved site measurements.
+
+---
+
+## 54. Generic Custom-System Template
+
+The generic template is the foundation of the product's broader applicability.
+
+It asks only for:
+- objective;
+- system boundary;
+- environment;
+- functions/subsystems;
+- components and interfaces;
+- relevant material/energy/information exchanges;
+- model/data needs;
+- requirements and acceptance criteria.
+
+It does not assume crop compartments, algae, water loops or a particular environment. Domain-specific features are added as optional packages. This prevents the platform's core data model from becoming a hard-coded agriculture wizard.
+
+---
+
+## 55. Template Verification Criteria
+
+Every template must pass:
+- schema validation;
+- project creation and reopen;
+- no fabricated default values;
+- correct source/status labels for all prefilled content;
+- component and port reference validation;
+- no broken model/data references;
+- template-version pinning;
+- export/import round trip;
+- mobile/desktop layout review;
+- review by a domain-competent person before claims of technical completeness.
+
+A template can be software-tested while remaining scientifically unvalidated. The template release record must state both statuses.
