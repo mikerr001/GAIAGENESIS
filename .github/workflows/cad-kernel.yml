@@ -15,6 +15,10 @@ on:
       - "frontend/cad/**"
       - ".github/workflows/cad-kernel.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-cad-workbench:
     runs-on: ubuntu-latest
