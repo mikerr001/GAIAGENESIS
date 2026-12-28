@@ -17,6 +17,10 @@ on:
       - "configs/cnwgrass/**"
       - ".github/workflows/cnwgrass-integration.yml"
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   cnwgrass-runtime:
     runs-on: ubuntu-latest
