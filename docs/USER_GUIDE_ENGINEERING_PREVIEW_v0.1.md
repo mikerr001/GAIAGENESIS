@@ -134,6 +134,14 @@ Dimensions are metres and must be finite and positive. The report calculates:
 
 These values are geometric envelope quantities only. They do not calculate internal usable volume, wall thickness, mass, packing, headspace, structural strength, pressure loading, heat transfer or manufacturability.
 
+### Optional exact-solid CAD workbench
+
+A separate Replicad/OpenCascade browser workbench is available at `/cad/` after its optional Node build. From the repository root, initialise the pinned submodule and run:
+- Windows: `scripts\\build-cad.bat`
+- Linux/macOS: `sh scripts/build-cad.sh`
+
+The build requires Node.js 24.19.0 or newer. The workbench currently creates exact box and cylinder solids in a worker, renders them in a Three.js viewport, and exports STEP and binary STL. Its current output is a derived preview: it is **not yet persisted into the project's immutable design revisions**, and it does not create solver meshes or calculate physical performance.
+
 ## 7. Design revisions
 
 Use **Create revision snapshot** to make an explicit design variant. In addition, component additions after the initial empty revision, each typed connection, and each geometry update automatically fork a new revision before the edit. This keeps prior design snapshots unchanged, although it can create several small revisions during a sequence of edits. The new revision copies the current component and connection graph, records its parent revision and becomes the current design.
@@ -204,7 +212,7 @@ The server is a local development service. The API is not a hardened multi-user 
 ## 12. Known limitations
 
 Not implemented in this preview:
-- general-purpose 2D/3D parametric CAD, sketch constraints, assemblies or export to STEP/STL;
+- project-integrated parametric CAD (sketch constraints, assemblies, feature history, immutable revision persistence, CAD-to-solver mesh exchange); the separate optional workbench currently supports only box/cylinder solids and STEP/STL export;
 - mesh generation, CFD, FEA, structural, hydrostatic or thermal solvers;
 - hydraulic network pressure/flow solving from the design graph;
 - dynamic biological growth, crop physiology, algal kinetics or gas-transfer models;
@@ -213,7 +221,7 @@ Not implemented in this preview:
 - model plug-in sandboxing, arbitrary user code execution or multi-user collaboration;
 - role-based access, authentication or public deployment hardening.
 
-The existing GAIAGENESIS accounting engines and upstream model adapters remain separate capabilities. They are not automatically invoked by this design-inspection study.
+The existing GAIAGENESIS accounting engines and upstream model adapters remain separate capabilities. AquaCrop v7.3 is pinned for soil-based field/ASAL scenarios and Energy Cascade Models for exploratory controlled-environment lettuce work; both have isolated smoke workflows but neither is yet wired into this preview or mapped into canonical resource fluxes. They are not automatically invoked by this design-inspection study.
 
 ## 13. Evidence and capability vocabulary
 
