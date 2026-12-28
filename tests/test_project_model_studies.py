@@ -91,3 +91,38 @@ def test_model_timeout_is_bounded_in_preflight():
     result = preflight(project, selected_models=selected)
     assert not result["ready"]
     assert any("timeout_seconds" in item for item in result["blockers"])
+
+
+def test_project_study_persists_biological_exchange_input_and_result_hash(tmp_path):
+    from pathlib import Path
+
+    project = new_project("Biological exchange", "bio-exchange-study", "underwater")
+    source = json.loads((Path(__file__).resolve().parents[1] / "configs/coupled/algae_crop_synthetic.json").read_text())
+    biological = {
+        "model_id": "synthetic-organism-exchange",
+        "duration": source["duration"],
+        "time_unit": source["time_unit"],
+        "state": source["state"],
+        "processes": [{
+            "process_id": "algae-carbon-transfer",
+            "organism_id": "algae-1",
+            "taxon": "Synechococcus elongatus PCC 7942",
+            "process_type": "algae_photosynthesis",
+            "evidence_class": "SYNTHETIC",
+            "fluxes": [{
+                "flux_id": "dic-fixation",
+                "resource_id": "C",
+                "source_pool": "DIC_C",
+                "destination_pool": "ALGAE_C",
+                "rate": 0.1,
+                "rate_unit": "kg/day",
+            }],
+        }],
+    }
+    outcome = execute_design_study(project, tmp_path, biological_exchange_input=biological)
+    receipt = outcome["receipt"]
+    assert receipt["biological_exchange"]["input_hash"] == canonical_hash(biological)
+    assert receipt["biological_exchange"]["result"]["conservation_passed"] is True
+    assert receipt["study_type"].endswith("_with_biological_exchange")
+    persisted = json.loads(open(outcome["path"], encoding="utf-8").read())
+    assert persisted["biological_exchange"]["input"] == biological
