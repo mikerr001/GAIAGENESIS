@@ -12,7 +12,7 @@ from gaiagenesis.projects.cad_artifacts import persist_cad_artifacts
 def _payload():
     step = b"ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\nENDSEC;\nEND-ISO-10303-21;\n"
     stl = b"GAIAGENESIS binary STL fixture".ljust(84, b"\0")
-    mesh = b"$MeshFormat\n2.2 0 8\n$EndMeshFormat\n"
+    mesh = b"$MeshFormat\n2.2 0 8\n$EndMeshFormat\n$Nodes\n3\n1 0 0 0\n2 1 0 0\n3 0 1 0\n$EndNodes\n$Elements\n1\n1 2 0 1 2 3\n$EndElements\n"
     return {
         "kernel": "replicad",
         "kernel_version": "1.2.2",
