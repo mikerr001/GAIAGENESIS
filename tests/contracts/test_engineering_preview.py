@@ -103,7 +103,9 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert status == 201
         status, updated = request(f"/api/projects/web-demo/components/{component['component_id']}/geometry", "PUT", {"shape":"rectangular","length_m":5,"width_m":2,"height_m":1})
         assert status == 200
-        status, second_run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":scenario_id})
+        alternate_model = synthetic_balance_model()
+        alternate_model["fluxes"][1]["rate"] = 0.02
+        status, second_run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":scenario_id, "coupled_balance":alternate_model})
         assert status == 201
         status, history = request("/api/projects/web-demo/runs")
         assert len(history["runs"]) == 2
@@ -111,6 +113,8 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         status, comparison = request(f"/api/projects/web-demo/compare?left={left}&right={right}")
         assert status == 200
         assert comparison["difference_m3"] != 0
+        assert comparison["resource_comparison_status"] == "AVAILABLE"
+        assert comparison["resource_pool_differences_kg"]["crop-carbon"] > 0
     finally:
         server.shutdown()
         server.server_close()
