@@ -83,7 +83,7 @@ class Handler(BaseHTTPRequestHandler):
     if parts[3]=="geometry":return self.send_data(200,geometry_report(project))
     if parts[3]=="preflight":return self.send_data(200,preflight(project,parse_qs(parsed.query).get("scenario_id",[None])[0]))
     if parts[3]=="runs":
-     d=self.data_root/pid/"runs";runs=[json.loads(p.read_text()) for p in sorted(d.glob("run-*.json"))] if d.exists() else []
+     d=self.data_root/pid/"runs";runs=[json.loads(p.read_text()) for p in d.glob("run-*.json")] if d.exists() else [];runs.sort(key=lambda r:r["created_at"])
      return self.send_data(200,{"runs":runs})
     if parts[3]=="compare":
      from re import fullmatch
