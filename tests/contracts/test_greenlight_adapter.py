@@ -46,6 +46,7 @@ def test_greenlight_adapter_preserves_native_metadata_and_disables_resource_mapp
     assert result["provenance"]["source_revision"] == "d6282a1e60734a21502993366816c0acb4397e48"
     assert result["provenance"]["weather_input_mode"] == "MODEL_DEFAULT_CONSTANT_WEATHER"
     assert result["provenance"]["execution_profile"] == "ARCH_EXPLORE"
+    assert result["provenance"]["upstream_status"] == "admitted_optional_candidate"
 
 
 def test_greenlight_adapter_hashes_workspace_weather_and_rejects_outside_paths(tmp_path, monkeypatch):
@@ -110,3 +111,24 @@ def test_greenlight_output_parser_checks_metadata_and_finite_monotonic_time(tmp_
     )
     with pytest.raises(ValueError, match="non-finite"):
         _read_output(output)
+
+
+def test_greenlight_worker_keeps_stdout_json_only(tmp_path, monkeypatch, capsys):
+    import io
+    import json
+    import sys
+    from adapters.greenlight import runner
+
+    monkeypatch.setenv("GAIAGENESIS_WORKSPACE", str(tmp_path / "workspace"))
+
+    def noisy_model(config):
+        print("GreenLight library diagnostic")
+        return _native_result()
+
+    monkeypatch.setattr(runner, "_run_model", noisy_model)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(_request())))
+    assert runner.main() == 0
+    captured = capsys.readouterr()
+    payload = json.loads(captured.out)
+    assert payload["status"] == "success"
+    assert "GreenLight library diagnostic" in captured.err
