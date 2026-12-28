@@ -63,7 +63,7 @@ To build the optional CAD workbench, initialise the pinned Replicad submodule an
 
 The two crop-model sources are isolated from the core Python package:
 - AquaCrop v7.3 field/ASAL engine (Fortran): `bash scripts/smoke-aquacrop.sh` (requires GNU Fortran and Make; compiles source and compares the upstream Ottawa reference outputs).
-- Energy Cascade AMI lettuce model: install `numpy` and `pandas`, then run `python scripts/smoke-energy-cascade.py` (synthetic runtime fixture only).
+- Energy Cascade AMI lettuce model: install the optional extra with `python -m pip install -e ".[energy-cascade]"`, then run `python scripts/smoke-energy-cascade.py` (synthetic runtime fixture only).
 
 These checks do not calibrate either model for Kenya, underwater agriculture or a particular crop cultivar. Native outputs are not yet mapped into canonical C/N/P/O/H2O pools.
 
