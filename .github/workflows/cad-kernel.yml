@@ -43,5 +43,9 @@ jobs:
         run: npm test --prefix frontend/cad
       - name: Build browser workbench
         run: npm run build --prefix frontend/cad
-      - name: Verify static entry point
-        run: test -s frontend/cad/dist/index.html
+      - name: Verify static entry point and third-party licences
+        run: |
+          test -s frontend/cad/dist/index.html
+          test -s frontend/cad/dist/third-party-licenses/Replicad-MIT.txt
+          test -s frontend/cad/dist/third-party-licenses/replicad-opencascadejs-LGPL-2.1-only.txt
+          test -s frontend/cad/dist/third-party-licenses/Three.js-MIT.txt
