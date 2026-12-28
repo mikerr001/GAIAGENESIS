@@ -58,3 +58,16 @@ def test_sketch_rejects_invalid_units_and_nonfinite_coordinates():
         validate_sketch({"contract_version": "1.0", "units": "mm", "points": [{"point_id": "a", "x": 0, "y": 0}], "constraints": []})
     with pytest.raises(ValueError, match="finite"):
         validate_sketch({"contract_version": "1.0", "units": "m", "points": [{"point_id": "a", "x": float("nan"), "y": 0}], "constraints": []})
+
+
+def test_sketch_validates_line_segment_references():
+    sketch = {
+        "contract_version": "1.0", "units": "m",
+        "points": [{"point_id": "a", "x": 0, "y": 0}, {"point_id": "b", "x": 1, "y": 0}],
+        "segments": [{"segment_id": "edge", "points": ["a", "b"]}],
+        "constraints": [{"constraint_id": "horizontal-edge", "type": "horizontal", "points": ["a", "b"]}],
+    }
+    assert solve_sketch(sketch)["status"] == "UNDER_CONSTRAINED"
+    sketch["segments"][0]["points"] = ["a", "missing"]
+    with pytest.raises(ValueError, match="existing points"):
+        validate_sketch(sketch)
