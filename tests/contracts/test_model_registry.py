@@ -88,3 +88,13 @@ def test_registry_exposes_lumped_thermal_screening_with_arch_explore_profile():
     assert model["maturity"] == "IMPLEMENTED"
     assert model["execution_profile"] == "ARCH_EXPLORE"
     assert "No calibration or validation evidence" in " ".join(model["limitations"])
+
+
+def test_registry_exposes_engineering_screening_without_claiming_structural_solver():
+    model = get_model("GAIAGENESIS_ENGINEERING_SCREENING_V1")
+    assert {"hydrostatic_pressure_screening", "buoyancy_screening", "darcy_weisbach_pipe_loss"} <= set(model["capabilities"])
+    assert model["maturity"] == "IMPLEMENTED"
+    assert model["execution_profile"] == "ARCH_EXPLORE"
+    limitations = " ".join(model["limitations"]).lower()
+    assert "structural analysis" in limitations
+    assert "cavitation" in limitations
