@@ -17,10 +17,10 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 reactor adapters executed against pinned source.
 - **IMPLEMENTED / TESTED:** PBR-03 Synechococcus circadian phase adapter, PBR-05 read-only supervisory recommendation adapter and PBR-06 habitat inventory adapter.
 - **IMPLEMENTED / TESTED:** CNW-Grass ADEL-Wheat/Soissons reference adapter and isolated conda runtime smoke. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
-- **PENDING:** crop physiology model selection and integration; coupling mapped PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
+- **PENDING:** crop-model adapters, source-equation/unit audits, parameterization, calibration and validation; coupling PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut. Crop-model source selection is now scenario-specific: AquaCrop v7.3 for soil-based ASAL field scenarios and Energy Cascade AMI for exploratory controlled-environment lettuce work. Neither is yet mapped into canonical resource pools.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **196 tests on Ubuntu/Python 3.12 and 196 tests on Windows/Python 3.12** (engineering preview and project services included). Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all eleven source submodules, passed **95 tests** from the preserved PBR engine, and completed six real-runtime adapter smokes: SIMOC, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06. CNW-Grass also passed its separate isolated conda runtime smoke.
+**Verification baseline:** the previous Python baseline passed **196 tests on Ubuntu/Python 3.12 and 196 tests on Windows/Python 3.12**, including wheel/source builds, clean wheel installs, schema checks and CLI smoke tests. The new CAD runtime/export smoke, crop-model runtime/reference smokes, 11-submodule clone check and added route regression test are running in GitHub Actions; their results are not yet included in that baseline.
 
 ## Clone and initialize
 
@@ -56,6 +56,14 @@ The included study is a bounded engineering-graph and geometry inspection with o
 Full instructions, API routes, evidence labels and limitations are in the [Engineering Preview User Guide](docs/USER_GUIDE_ENGINEERING_PREVIEW_v0.1.md).
 
 To build the optional CAD workbench, initialise the pinned Replicad submodule and run `scripts\\build-cad.bat` on Windows or `sh scripts/build-cad.sh` on Linux/macOS (Node.js 24.19.0 or newer). Then open http://127.0.0.1:8765/cad/ while the Python preview is running. The Python core and accounting engine do not require Node.js.
+
+## Scenario crop-model smoke checks
+
+The two crop-model sources are isolated from the core Python package:
+- AquaCrop v7.3 field/ASAL engine (Fortran): `bash scripts/smoke-aquacrop.sh` (requires GNU Fortran and Make; compiles source and compares the upstream Ottawa reference outputs).
+- Energy Cascade AMI lettuce model: install `numpy` and `pandas`, then run `python scripts/smoke-energy-cascade.py` (synthetic runtime fixture only).
+
+These checks do not calibrate either model for Kenya, underwater agriculture or a particular crop cultivar. Native outputs are not yet mapped into canonical C/N/P/O/H2O pools.
 
 ## Run the accounting tools
 
