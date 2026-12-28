@@ -28,7 +28,7 @@ Every flux must declare:
 - process ID;
 - evidence class and source ID where required.
 
-The accounting engine checks pool existence, resource identity, dimensional compatibility, pool overdraw and conservation residuals. External exchanges are explicit. Rates are constant over the declared study interval in this first implementation.
+The accounting engine checks pool existence, resource identity, dimensional compatibility, pool overdraw and conservation residuals. External exchanges are explicit. A flux may be a constant declared rate or a sampled rate series. Sampled rates use a zero-order hold from each timestamp to the next, must exactly cover the study interval, use one consistent mass/time unit and are integrated to a mean interval rate for the inventory ledger. Extrapolation beyond supplied samples is rejected. The raw series and integrated mass are retained in the receipt.
 
 ### 1.3 What this does not calculate
 
@@ -47,7 +47,7 @@ Future multi-rate coupling must:
 4. bound interpolation error and reject extrapolation beyond available data;
 5. retain raw trajectories and all resampling transformations in the run receipt.
 
-The integer-tick MultiRatePlan is a deterministic schedule skeleton, not a model executor.
+The integer-tick MultiRatePlan is a deterministic schedule skeleton, not a model executor. The rate aggregation utility integrates piecewise-constant flux samples across a declared interval; it does not interpolate solver states or execute native solvers.
 
 ## 2. Multiphysics model boundary
 
@@ -68,7 +68,16 @@ The current implementation uses explicit Euler integration and rejects timesteps
 
 The model is IMPLEMENTED, ARCH_EXPLORE, and NOT_ASSESSED. It requires user-supplied parameters and evidence. It is not a multi-zone greenhouse model, radiation solver, moisture/evapotranspiration model, airflow solver, pressure-vessel calculation, structural solver, CFD or FEA.
 
-### 2.2 Specialist solver adapter contract
+### 2.2 Static fluid and deployment screening
+
+The registered engineering screening adapter includes three SI-based calculations:
+- hydrostatic gauge and absolute pressure from depth, fluid density, gravity and atmospheric pressure;
+- Archimedean buoyancy and static net vertical force from displaced volume, fluid density, system mass and gravity;
+- steady single-pipe Darcy-Weisbach major/minor pressure loss using user-supplied friction and minor-loss coefficients.
+
+These are first-principles screening equations, not structural or safety solvers. They do not model pressure-vessel collapse, buckling, tether/anchor loading, stability moments, pump curves, pipe networks, transients, cavitation or two-phase flow.
+
+### 2.3 Specialist solver adapter contract
 
 Future thermal, fluid, structural and optical models must be separate registered adapters. Each adapter must declare:
 - source repository, exact revision and licence;
@@ -83,7 +92,7 @@ Future thermal, fluid, structural and optical models must be separate registered
 
 A mesh import check is not a mesh quality check. A successful solver process exit is not convergence evidence. A converged numerical solution is not validation against physical measurements.
 
-### 2.3 Required next integrations
+### 2.4 Required next integrations
 
 - Thermal: add time-varying boundary forcing, envelope layer properties, radiative exchange and zone coupling only when each equation and parameter source is documented.
 - Fluid: choose a maintained, compatible solver and define geometry/mesh, fluid properties, boundary conditions and pressure/flow outputs.
