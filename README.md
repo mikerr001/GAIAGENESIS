@@ -15,6 +15,8 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** project study workflows can select registered model adapters, preflight their requests, execute through the allow-listed runner, and persist self-contained receipts with exact request/result hashes, pinned source metadata and explicit evidence status.
 - **IMPLEMENTED / TESTED:** organism/process exchange ledger accepts explicitly declared algae/crop process fluxes, species/taxon identifiers, evidence classes and source references; it reuses the canonical C/N/P/O/H2O conservation audit and persists input/result hashes in project study receipts. It does not infer growth rates, stoichiometry or biological kinetics.
 - **IMPLEMENTED / ARCH_EXPLORE:** GAIAGENESIS_THERMAL_RC_V1 single-zone transient thermal screening adapter solves a declared lumped energy balance, reports temperature trajectories and energy residuals, and is selectable through project studies. It is not a validated enclosure or multiphysics solver.
+- **IMPLEMENTED / ARCH_EXPLORE:** GAIAGENESIS_ENGINEERING_SCREENING_V1 provides static hydrostatic pressure, Archimedean buoyancy and steady single-pipe Darcy-Weisbach pressure-loss screening with explicit SI inputs. It does not perform structural analysis, network hydraulics or CFD.
+- **IMPLEMENTED / TESTED:** sampled organism-process fluxes can be integrated across explicit study windows using zero-order hold, strict time coverage and no extrapolation; raw samples and integrated mass are retained in study receipts.
 - **IMPLEMENTED / TESTED:** evidence-linked model evaluation separates CALIBRATION and independent VALIDATION dataset IDs, computes bias/MAE/RMSE/R2 diagnostics and supports user-declared acceptance criteria with an explicit reviewer state. Metrics never automatically promote maturity to CALIBRATED or VALIDATED.
 - **IMPLEMENTED / TESTS ADDED — CI PENDING:** Replicad STEP B-rep and derived STL artifacts are persisted content-addressably and attached to immutable project revisions; optional ASCII Gmsh/VTU/Abaqus mesh files are stored with explicit units and coordinate-system metadata after format/connectivity checks.
 - **IMPLEMENTED / TESTS ADDED — CI PENDING:** constrained 2-D point/line sketches support fixed, coincident, horizontal/vertical, distance, equal-length and angle constraints through a damped Gauss-Newton solver with residual and degrees-of-freedom reporting.
@@ -85,6 +87,8 @@ These checks do not calibrate either model for Kenya, underwater agriculture or 
     gaiagenesis reaction configs/reactions/water_formation.example.json
     gaiagenesis couple configs/coupled/algae_crop_synthetic.json
     gaiagenesis run-model GAIAGENESIS_THERMAL_RC_V1 configs/thermal/thermal_rc_synthetic_request.json --output results/thermal-rc.json
+    gaiagenesis run-model GAIAGENESIS_ENGINEERING_SCREENING_V1 configs/engineering_screening/underwater_hydrostatic_screen_request.json --output results/hydrostatic.json
+    gaiagenesis run-model GAIAGENESIS_ENGINEERING_SCREENING_V1 configs/engineering_screening/underwater_buoyancy_screen_request.json --output results/buoyancy.json
     gaiagenesis evaluate configs/evidence/synthetic_demo_prediction_evidence.json --source-registry configs/evidence/synthetic_demo_source_registry.json --output results/evidence/evaluation.json
 
 ## Run isolated model adapters
