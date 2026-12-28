@@ -137,3 +137,21 @@ def test_browser_root_serves_real_application(tmp_path):
         server.shutdown()
         server.server_close()
         thread.join(timeout=3)
+
+
+def test_preflight_blocks_invalid_component_geometry():
+    project = new_project("Invalid geometry", "invalid-geometry", "blank")
+    component = add_component(project, "enclosure")
+    component["geometry"] = {"shape": "rectangular", "length_m": 2, "width_m": 1}
+    result = preflight(project)
+    assert result["ready"] is False
+    assert any("height_m" in item for item in result["blockers"])
+
+
+def test_run_receipt_hash_is_reproducible(tmp_path):
+    from gaiagenesis.projects.studies import canonical_hash
+    project = new_project("Receipt", "receipt-lab", "underwater")
+    receipt = execute_design_study(project, tmp_path)["receipt"]
+    without_hash = dict(receipt)
+    digest = without_hash.pop("receipt_sha256")
+    assert digest == canonical_hash(without_hash)
