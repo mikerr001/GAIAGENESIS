@@ -260,6 +260,7 @@ _MODELS = (
             "No radiation, moisture, evapotranspiration, multi-zone airflow, thermal bridges, structural response or CFD.",
             "No calibration or validation evidence is bundled; inputs must be supplied with provenance.",
         ),
+    ),
     ModelDescriptor(
         model_id="GAIAGENESIS_ENGINEERING_SCREENING_V1",
         display_name="GAIAGENESIS hydrostatic, buoyancy and pipe-loss screening",
@@ -282,7 +283,6 @@ _MODELS = (
             "Steady single-pipe Darcy-Weisbach screening; no pump/network solver, transients, cavitation or two-phase flow.",
             "No calibration or validation evidence is bundled.",
         ),
-    ),
     ),
 )
 
