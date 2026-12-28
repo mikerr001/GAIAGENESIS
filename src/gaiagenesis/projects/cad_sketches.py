@@ -34,6 +34,19 @@ def validate_sketch(sketch: dict[str, Any]) -> dict[str, Any]:
         point_ids.add(point["point_id"])
         _finite(point.get("x"), "point.x")
         _finite(point.get("y"), "point.y")
+    segments = sketch.get("segments", [])
+    if not isinstance(segments, list):
+        raise ValueError("Sketch segments must be an array")
+    segment_ids = set()
+    for segment in segments:
+        if not isinstance(segment, dict) or not isinstance(segment.get("segment_id"), str) or not segment["segment_id"]:
+            raise ValueError("Each sketch segment requires a segment_id")
+        if segment["segment_id"] in segment_ids:
+            raise ValueError("Sketch segment IDs must be unique")
+        segment_ids.add(segment["segment_id"])
+        refs = segment.get("points")
+        if not isinstance(refs, list) or len(refs) != 2 or refs[0] == refs[1] or any(ref not in point_ids for ref in refs):
+            raise ValueError(f"Segment {segment['segment_id']} must reference two distinct existing points")
     constraints = sketch.get("constraints", [])
     if not isinstance(constraints, list):
         raise ValueError("Sketch constraints must be an array")
