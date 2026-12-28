@@ -13,7 +13,7 @@ This directory contains the product architecture and implementation planning doc
 | [Design–Simulation Exchange Contract v0.1](DESIGN_SIMULATION_CONTRACT_v0.1.md) | Immutable design/scenario snapshots, model mappings, time, preflight and result semantics | Proposed integration contract |
 | [First Vertical Slice Plan v0.1](FIRST_VERTICAL_SLICE_PLAN_v0.1.md) | Work packages, acceptance gates, test matrix and first implementation tickets | Proposed delivery plan |
 | [ADR-0009: Replicad CAD kernel](ADR-0009-REPLICAD-CAD-KERNEL.md) | Selection and safeguards for the browser parametric solid-geometry kernel | Accepted selection; integration in progress |
-| [Replicad Geometry Kernel Integration Contract v0.1](../integrations/REPLICAD_KERNEL_INTEGRATION_v0.1.md) | Versioned SI geometry request/result boundary, allow-listed feature recipes and acceptance tests | Adopted contract; adapter pending |
+| [Replicad Geometry Kernel Integration Contract v0.1](../integrations/REPLICAD_KERNEL_INTEGRATION_v0.1.md) | Versioned SI geometry request/result boundary, allow-listed feature recipes and acceptance tests | Initial box/cylinder worker implemented; project integration in progress |
 
 ## Authority and precedence
 
