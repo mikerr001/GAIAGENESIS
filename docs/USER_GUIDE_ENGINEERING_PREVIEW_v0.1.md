@@ -140,7 +140,11 @@ A separate Replicad/OpenCascade browser workbench is available at `/cad/` after 
 - Windows: `scripts\\build-cad.bat`
 - Linux/macOS: `sh scripts/build-cad.sh`
 
-The build requires Node.js 24.19.0 or newer. The workbench currently creates exact box and cylinder solids in a worker, renders them in a Three.js viewport, and exports STEP and binary STL. Its current output is a derived preview: it is **not yet persisted into the project's immutable design revisions**, and it does not create solver meshes or calculate physical performance.
+The build requires Node.js 24.19.0 or newer. The workbench creates exact box and cylinder solids in a worker, renders them in a Three.js viewport, exports STEP and binary STL, and persists STEP B-rep plus derived STL artifacts against immutable project revisions. Choose a project and component, then use **Persist STEP B-rep + STL**. An optional Gmsh (.msh), VTK UnstructuredGrid (.vtu) or Abaqus (.inp) mesh can be imported with declared units and coordinate system. Imported solver meshes are byte-preserved and labelled IMPORTED_UNVERIFIED; the application does not generate or quality-check meshes.
+
+The constrained sketch panel accepts a JSON sketch in metres, containing points, optional line segments and constraints. It supports fixed, coincident, horizontal, vertical, distance, horizontal-distance, vertical-distance, equal-length and angle constraints. **Solve sketch** reports residuals, estimated degrees of freedom and SOLVED / UNDER_CONSTRAINED / OVER_CONSTRAINED_OR_UNSOLVED. **Save sketch** stores the definition and solver receipt on the selected component in a new design revision. This is a limited 2-D numerical point/line solver; it does not yet create OpenCascade faces, wires or extrusions.
+
+The assembly panel is pre-populated with identity placements for the current project components. It accepts validated 4x4 rigid-body transforms and mate definitions. **Validate and save assembly definition** stores the definition under the current immutable design revision. Mate constraints are retained but the 3-D assembly solver is not implemented; there is no motion, interference, contact or structural analysis.
 
 ## 7. Design revisions
 
@@ -158,7 +162,13 @@ On the Study tab:
 4. Resolve any blocking project or geometry errors.
 5. Execute the design inspection.
 
-The study checks project integrity and computes geometry. It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The packaged default UI example covers synthetic C, N, P, O and H2O pools and transfers. It produces an immutable JSON receipt with:
+The study checks project integrity and computes geometry. In addition, the Study tab lists registered models with executable adapters. Select one or more models and provide a JSON object keyed by model ID; each value may contain params, context and timeout_seconds. Use the matching adapter request fixture under configs/ as the reference for the model-specific params and context. Run preflight to reject unknown models, analytical-only registry entries, invalid parameter object shapes and invalid timeouts before execution.
+
+Selected adapters run sequentially through the allow-listed JSON subprocess runner. The Runs tab displays each model's status, maturity, execution profile and request/result hashes; expand the full receipt to inspect native outputs, exact inputs, pinned source metadata and errors. A failed adapter is recorded as failed; it is not converted into a successful empty result. Some models require optional dependencies or separate upstream runtimes and will fail clearly if those runtimes are not available in the active Python environment.
+
+This layer preserves native model outputs. It does not synchronize different model clocks, infer C/N/P/O/H2O fluxes, or automatically couple crop and algae outputs. Model run evidence remains NOT_ASSESSED unless a separate calibration/validation process is attached. See the [Project Simulation Execution Contract](architecture/PROJECT_SIMULATION_EXECUTION_CONTRACT_v0.1.md).
+
+It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The packaged default UI example covers synthetic C, N, P, O and H2O pools and transfers. It produces an immutable JSON receipt with:
 - run ID and timestamp;
 - project, revision and scenario IDs;
 - pinned input hashes;
@@ -166,6 +176,7 @@ The study checks project integrity and computes geometry. It can also apply an o
 - preflight diagnostics;
 - geometry report;
 - optional resource-accounting result and input hash;
+- each registered model's exact request, native result, request/result hashes, source revision, maturity and execution status;
 - explicit limitations;
 - receipt SHA-256.
 
@@ -201,9 +212,16 @@ The local application exposes the following JSON routes for its own UI and local
 | POST | `/api/projects/{id}/connections` | Add a typed connection |
 | POST | `/api/projects/{id}/revisions` | Create a design revision |
 | PUT | `/api/projects/{id}/scenarios/{scenario}` | Update boundary conditions |
-| GET | `/api/projects/{id}/preflight` | Run preflight |
+| GET | `/api/projects/{id}/preflight` | Run geometry/project preflight |
+| POST | `/api/projects/{id}/preflight` | Preflight selected registered models |
+| POST | `/api/sketch/solve` | Solve a 2-D constrained sketch |
+| POST | `/api/projects/{id}/components/{component}/sketches` | Store sketch and solve receipt in a new revision |
+| POST | `/api/projects/{id}/assemblies` | Validate and store an assembly definition |
+| GET | `/api/projects/{id}/assemblies` | List revision-keyed assembly definitions |
+| POST | `/api/projects/{id}/cad-artifacts` | Persist STEP/STL and optional solver mesh artifacts |
+| GET | `/api/projects/{id}/cad-artifacts/{artifact_id}/{filename}` | Retrieve an allow-listed CAD artifact |
 | GET | `/api/projects/{id}/geometry` | Calculate geometry report |
-| POST | `/api/projects/{id}/runs` | Execute design inspection |
+| POST | `/api/projects/{id}/runs` | Execute geometry/accounting and selected registered models |
 | GET | `/api/projects/{id}/runs` | List run receipts |
 | GET | `/api/projects/{id}/compare?left={run}&right={run}` | Compare two geometry receipts |
 
@@ -212,8 +230,9 @@ The server is a local development service. The API is not a hardened multi-user 
 ## 12. Known limitations
 
 Not implemented in this preview:
-- project-integrated parametric CAD (sketch constraints, assemblies, feature history, immutable revision persistence, CAD-to-solver mesh exchange); the separate optional workbench currently supports only box/cylinder solids and STEP/STL export;
-- mesh generation, CFD, FEA, structural, hydrostatic or thermal solvers;
+- full feature-history parametric CAD, sketch-to-solid feature generation and general-purpose surface/solid modelling beyond box/cylinder recipes;
+- 3-D assembly mate solving, kinematics, interference/contact analysis and tolerance stack-up;
+- solver mesh generation, mesh topology/quality validation, STEP-to-mesh consistency checking, CFD, FEA, structural, hydrostatic or thermal solvers;
 - hydraulic network pressure/flow solving from the design graph;
 - dynamic biological growth, crop physiology, algal kinetics or gas-transfer models;
 - fully coupled time-dependent algae–crop nutrient, carbon, oxygen and water dynamics;
@@ -221,7 +240,7 @@ Not implemented in this preview:
 - model plug-in sandboxing, arbitrary user code execution or multi-user collaboration;
 - role-based access, authentication or public deployment hardening.
 
-The existing GAIAGENESIS accounting engines and upstream model adapters remain separate capabilities. AquaCrop v7.3 is pinned for soil-based field/ASAL scenarios and Energy Cascade Models for exploratory controlled-environment lettuce work; both have isolated smoke workflows but neither is yet wired into this preview or mapped into canonical resource fluxes. They are not automatically invoked by this design-inspection study.
+The existing GAIAGENESIS accounting engines and upstream model adapters remain separate capabilities. Registered adapters can now be selected and executed from project studies, but native outputs are not yet mapped into canonical resource fluxes and no automatic cross-model coupling is performed. AquaCrop v7.3 remains a soil-based field/ASAL model; Energy Cascade AMI is exploratory controlled-environment lettuce work; GreenLight is a tomato greenhouse model; CNW-Grass is a field/soil wheat reference. Their software execution does not establish underwater, hydroponic, Kenyan ASAL or biological validity.
 
 ## 13. Evidence and capability vocabulary
 
