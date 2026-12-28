@@ -40,6 +40,17 @@ Install optional PBR and SIMOC runtimes:
     python -m pip install -e ".[simoc,pbr]"
     python -m pip install -e tools/simoc-abm
 
+## Launch the Engineering Preview
+
+Install the package, then start the local browser workspace:
+
+    python -m pip install -e ".[dev]"
+    gaiagenesis serve
+
+Open http://127.0.0.1:8765 in a browser. The preview supports underwater, Kenya ASAL and blank project templates; component catalogue selection; typed port connections; metre-based rectangular, box and cylindrical envelope geometry; project persistence; preflight; and immutable design-inspection run receipts. Data is stored under data/workspace by default. The server binds to 127.0.0.1 and is not intended to be exposed to a public network.
+
+The included study is a bounded engineering-graph and geometry inspection. It is not a general CAD kernel, dynamic biosphere simulator, CFD/FEA solver or validated digital twin. The result's maturity is IMPLEMENTED; it does not imply CALIBRATED or VALIDATED.
+
 ## Run the accounting tools
 
     gaiagenesis validate configs/underwater/reference_scenario.json
