@@ -15,6 +15,7 @@ from gaiagenesis.coupling.balance import run_coupled_balance
 from gaiagenesis.coupling.biological_exchange import run_biological_exchange
 from gaiagenesis.models.registry import get_model
 from gaiagenesis.orchestrator.model_runner import run_registered_model
+from gaiagenesis.verification.model_evaluation import evaluate_prediction_evidence, evaluate_validation_gate
 
 
 def canonical_hash(value):
@@ -144,6 +145,9 @@ def execute_design_study(
     selected_models=None,
     repository_root=None,
     biological_exchange_input=None,
+    validation_evidence_input=None,
+    validation_criteria=None,
+    validation_reviewer_decision="PENDING",
 ):
     check = preflight(project, scenario_id, selected_models)
     if not check["ready"]:
@@ -199,6 +203,21 @@ def execute_design_study(
         }
         receipt["study_type"] += "_with_biological_exchange"
         receipt["limitations"].extend(biological_result["limitations"])
+    if validation_evidence_input is not None:
+        evaluation = evaluate_prediction_evidence(validation_evidence_input)
+        evidence_record = {
+            "input_hash": canonical_hash(validation_evidence_input),
+            "input": deepcopy(validation_evidence_input),
+            "evaluation": evaluation,
+            "evaluation_hash": canonical_hash(evaluation),
+        }
+        if validation_criteria is not None:
+            gate = evaluate_validation_gate(evaluation, validation_criteria, validation_reviewer_decision)
+            evidence_record["validation_gate"] = gate
+            evidence_record["criteria_hash"] = canonical_hash(validation_criteria)
+        receipt["model_evaluation"] = evidence_record
+        receipt["limitations"].extend(evaluation["limitations"])
+        receipt["study_type"] += "_with_model_evidence_evaluation"
     if selected_models:
         receipt["model_runs"] = _execute_selected_models(selected_models, study_run_id, repository_root)
         receipt["study_type"] += "_with_registered_models"
