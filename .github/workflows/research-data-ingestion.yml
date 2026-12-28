@@ -37,21 +37,7 @@ jobs:
             BCODMO-807402 BCODMO-807026 BCODMO-807010 \
             BCODMO-806998 BCODMO-808174 BCODMO-807327
       - name: Verify retrieval manifest and raw files
-        run: |
-          python - <<'PY'
-          import hashlib, json
-          from pathlib import Path
-          root = Path("data/raw/research")
-          manifest = json.loads((root / "retrieval_manifest.json").read_text())
-          assert len(manifest["records"]) == 6
-          for record in manifest["records"]:
-              path = Path(record["path"])
-              assert path.is_file()
-              assert path.stat().st_size == record["bytes"]
-              assert hashlib.sha256(path.read_bytes()).hexdigest() == record["sha256"]
-              assert record["status"] in {"DOWNLOADED_RAW_UNMODIFIED", "ALREADY_PRESENT_NOT_OVERWRITTEN"}
-          print("Six source files retrieved and SHA-256 verified.")
-          PY
+        run: python -m gaiagenesis.cli.main datasets verify
       - name: Preserve raw data and retrieval provenance
         uses: actions/upload-artifact@v4
         with:
