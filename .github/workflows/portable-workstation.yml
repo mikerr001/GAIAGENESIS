@@ -37,6 +37,8 @@ jobs:
             --ignore-system-defaults \
             --distribution bookworm \
             --architectures amd64 \
+            --linux-packages linux-image-amd64 \
+            --linux-flavours amd64 \
             --binary-images hdd \
             --debian-installer none \
             --archive-areas "main contrib non-free-firmware" \
