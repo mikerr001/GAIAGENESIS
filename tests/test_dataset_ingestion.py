@@ -157,3 +157,24 @@ def test_retrieval_manifest_detects_modified_raw_file(tmp_path):
     (root / "retrieval_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ModelInputError, match="Checksum or byte-count mismatch"):
         verify_retrieval_manifest(root)
+
+
+
+def test_cli_lists_approved_dataset_catalog(tmp_path, capsys):
+    from gaiagenesis.cli.main import main
+
+    catalog = _catalog(tmp_path)
+    assert main(["datasets", "list", "--catalog", str(catalog)]) == 0
+    output = json.loads(capsys.readouterr().out)
+    assert output["sources"][0]["dataset_id"] == "BCODMO-807402"
+
+
+def test_repository_evidence_registry_validates():
+    from gaiagenesis.provenance.registry import read_source_registry
+
+    registry = read_source_registry("data/research_source_registry.json")
+    assert len(registry["records"]) == 6
+    assert {record["source_id"] for record in registry["records"]} >= {
+        "BCODMO-807402", "BCODMO-807026", "BCODMO-807010",
+        "BCODMO-806998", "BCODMO-808174", "BCODMO-807327",
+    }
