@@ -32,3 +32,16 @@ def test_pending_upstream_cannot_be_misrepresented_as_admitted():
     }
     with pytest.raises(ContractError, match="upstream_status"):
         validate_result(result)
+
+
+def test_native_gaiagenesis_adapter_can_declare_upstream_not_applicable():
+    result = {
+        "contract_version": "1.0.0", "run_id": "thermal", "status": "success",
+        "result": {}, "diagnostics": [],
+        "provenance": {
+            "adapter_id": "GAIAGENESIS_THERMAL_RC_V1",
+            "adapter_version": "0.1.0",
+            "upstream_status": "not_applicable",
+        },
+    }
+    assert validate_result(result, expected_run_id="thermal") is result
