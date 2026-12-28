@@ -1,0 +1,113 @@
+from __future__ import annotations
+
+import io
+import json
+from pathlib import Path
+from unittest.mock import patch
+
+import pytest
+
+from gaiagenesis.core.errors import ModelInputError
+from gaiagenesis.research.dataset_ingestion import (
+    fetch_research_datasets,
+    read_dataset_catalog,
+)
+
+
+def _catalog(tmp_path):
+    source = {
+        "dataset_id": "BCODMO-807402",
+        "title": "Measured chlorophyll, particulate organic carbon and nitrogen",
+        "doi": "10.26008/1912/bco-dmo.807402.1",
+        "license": "CC-BY-4.0",
+        "organism": "Synechococcus elongatus CCMP1629",
+        "source_url": "https://www.bco-dmo.org/dataset/807402",
+        "download_url": "https://datadocs.bco-dmo.org/dataset/807402/file/jAABjOgiGqJ9g8/4A_CHN_Chl.csv",
+        "file_name": "4A_CHN_Chl.csv",
+        "data_role": "cellular_carbon_nitrogen_chlorophyll",
+        "limitations": ["CCMP1629 only; not PCC 7942."],
+    }
+    path = tmp_path / "catalog.json"
+    path.write_text(json.dumps({"schema_version": "gaiagenesis.research-dataset-catalog/1.0", "sources": [source]}), encoding="utf-8")
+    return path
+
+
+class _Response:
+    def __init__(self, content, url):
+        self._content = content
+        self._stream = io.BytesIO(content)
+        self.headers = {"Content-Length": str(len(content))}
+        self.url = url
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+    def geturl(self):
+        return self.url
+
+    def read(self, size=-1):
+        return self._stream.read(size)
+
+
+def test_catalog_rejects_non_allowlisted_download_host(tmp_path):
+    path = _catalog(tmp_path)
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["sources"][0]["download_url"] = "https://evil.example/data.csv"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ModelInputError, match="allow-listed"):
+        read_dataset_catalog(path)
+
+
+def test_download_preserves_bytes_and_records_sha256(tmp_path):
+    import hashlib
+
+    catalog = _catalog(tmp_path)
+    payload = b"sample_id,value\nA,1.25\nB,2.50\n"
+    source_url = "https://datadocs.bco-dmo.org/dataset/807402/file/jAABjOgiGqJ9g8/4A_CHN_Chl.csv"
+    with patch("gaiagenesis.research.dataset_ingestion.build_opener") as opener_factory:
+        opener = opener_factory.return_value
+        opener.open.return_value = _Response(payload, source_url)
+        result = fetch_research_datasets(
+            ["BCODMO-807402"], catalog_path=catalog, output_dir=tmp_path / "raw"
+        )
+    saved = tmp_path / "raw" / "BCODMO-807402" / "4A_CHN_Chl.csv"
+    assert saved.read_bytes() == payload
+    record = result["retrieval"]["records"][0]
+    assert record["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert record["status"] == "DOWNLOADED_RAW_UNMODIFIED"
+    assert (tmp_path / "raw" / "retrieval_manifest.json").exists()
+
+
+def test_download_does_not_overwrite_existing_raw_file(tmp_path):
+    catalog = _catalog(tmp_path)
+    target = tmp_path / "raw" / "BCODMO-807402" / "4A_CHN_Chl.csv"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"already archived")
+    with patch("gaiagenesis.research.dataset_ingestion.build_opener") as opener_factory:
+        result = fetch_research_datasets(
+            ["BCODMO-807402"], catalog_path=catalog, output_dir=tmp_path / "raw"
+        )
+        opener_factory.assert_not_called()
+    assert result["retrieval"]["records"][0]["status"] == "ALREADY_PRESENT_NOT_OVERWRITTEN"
+
+
+def test_unknown_dataset_id_is_rejected(tmp_path):
+    catalog = _catalog(tmp_path)
+    with pytest.raises(ModelInputError, match="Unknown dataset IDs"):
+        fetch_research_datasets(["NOT-APPROVED"], catalog_path=catalog, output_dir=tmp_path / "raw")
+
+
+def test_download_size_limit_is_enforced_and_partial_file_removed(tmp_path):
+    catalog = _catalog(tmp_path)
+    payload = b"123456789"
+    source_url = "https://datadocs.bco-dmo.org/dataset/807402/file/jAABjOgiGqJ9g8/4A_CHN_Chl.csv"
+    with patch("gaiagenesis.research.dataset_ingestion.build_opener") as opener_factory:
+        opener_factory.return_value.open.return_value = _Response(payload, source_url)
+        with pytest.raises(ModelInputError, match="download limit"):
+            fetch_research_datasets(
+                ["BCODMO-807402"], catalog_path=catalog, output_dir=tmp_path / "raw", max_bytes=5
+            )
+    assert not (tmp_path / "raw" / "BCODMO-807402" / "4A_CHN_Chl.csv").exists()
