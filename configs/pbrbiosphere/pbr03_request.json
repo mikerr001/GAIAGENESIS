@@ -1,0 +1,62 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "pbr03-example",
+  "params": {
+    "config": {
+      "organism_id": "Synechococcus elongatus PCC 7942",
+      "duration_hours": 72,
+      "sample_interval_hours": 1,
+      "evidence_class": "SYNTHETIC",
+      "transitions": [
+        {
+          "time_hours": 12,
+          "light_on": false
+        },
+        {
+          "time_hours": 24,
+          "light_on": true
+        },
+        {
+          "time_hours": 36,
+          "light_on": false
+        },
+        {
+          "time_hours": 48,
+          "light_on": true
+        },
+        {
+          "time_hours": 60,
+          "light_on": false
+        }
+      ],
+      "parameters": {
+        "intrinsic_period_hours": 24,
+        "initial_phase_hours": 6,
+        "prc_bins": 8,
+        "light_prc_hours": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "dark_prc_hours": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "morning_output_start_hours": 4,
+        "morning_output_end_hours": 10,
+        "output_transition_hours": 0.5
+      }
+    }
+  }
+}

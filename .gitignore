@@ -1,0 +1,25 @@
+# Python environments and build products
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local engineering workspaces and generated run outputs
+data/workspace/
+results/
+runs/
+*.gaiagenesis.local.json
+
+# Editor and operating-system metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

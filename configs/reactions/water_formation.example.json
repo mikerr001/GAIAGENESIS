@@ -1,0 +1,6 @@
+{
+  "reaction_id":"SYNTHETIC-WATER-FORMATION","evidence_class":"SYNTHETIC","extent_mol":1.0,
+  "species":[{"species_id":"H2","initial_mol":4.0},{"species_id":"O2","initial_mol":1.0},{"species_id":"H2O","initial_mol":0.0}],
+  "stoichiometry":{"H2":-2.0,"O2":-1.0,"H2O":2.0},
+  "molar_mass_g_mol":{"H2":2.01588,"O2":31.9988,"H2O":18.01528}
+}

@@ -1,0 +1,30 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "pbr05-example",
+  "params": {
+    "config": {
+      "evidence_class": "SYNTHETIC",
+      "limits": {
+        "temperature_low_c": 20,
+        "temperature_high_c": 30,
+        "dissolved_o2_low_mmol_l": 0.1,
+        "dissolved_o2_high_mmol_l": 0.3,
+        "par_low_umol_m2_s": 50,
+        "par_high_umol_m2_s": 200,
+        "max_light_fraction": 1,
+        "max_gas_flow_fraction": 1,
+        "max_cooling_fraction": 1,
+        "deadband_fraction": 0.05,
+        "max_sensor_age_s": 30
+      },
+      "snapshot": {
+        "temperature_c": 25,
+        "dissolved_o2_mmol_l": 0.2,
+        "par_umol_m2_s": 100,
+        "age_s": 1,
+        "valid": true,
+        "alarm": false
+      }
+    }
+  }
+}

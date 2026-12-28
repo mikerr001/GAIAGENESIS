@@ -1,0 +1,53 @@
+{
+  "model_id": "SYNTHETIC-ORGANISM-PROCESS-EXCHANGE",
+  "duration": 1,
+  "time_unit": "day",
+  "state": {
+    "state_id": "synthetic-organism-exchange-state",
+    "state_version": "1.0",
+    "pools": [
+      {"pool_id": "DIC_C", "resource_id": "C", "quantity": 1.0, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "ALGAE_C", "resource_id": "C", "quantity": 0.5, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "CROP_C", "resource_id": "C", "quantity": 0.3, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "NUTRIENT_N", "resource_id": "N", "quantity": 0.1, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "ALGAE_N", "resource_id": "N", "quantity": 0.02, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "CROP_N", "resource_id": "N", "quantity": 0.01, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "PHOSPHATE_P", "resource_id": "P", "quantity": 0.01, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "ALGAE_P", "resource_id": "P", "quantity": 0.003, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "CROP_P", "resource_id": "P", "quantity": 0.002, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "ALGAE_O", "resource_id": "O", "quantity": 0.02, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "CROP_O", "resource_id": "O", "quantity": 0.01, "unit": "kg", "evidence_class": "SYNTHETIC"},
+      {"pool_id": "RESERVOIR_WATER", "resource_id": "H2O", "quantity": 100.0, "unit": "kg", "evidence_class": "SYNTHETIC"}
+    ]
+  },
+  "processes": [
+    {
+      "process_id": "algae-carbon-uptake",
+      "organism_id": "algae-compartment-1",
+      "taxon": "Synechococcus elongatus PCC 7942",
+      "process_type": "algae_photosynthesis",
+      "evidence_class": "SYNTHETIC",
+      "model_id": "PBR-02",
+      "model_revision": "synthetic-fixture-only",
+      "notes": "Illustrative constant flux; not a measured or calibrated biological rate.",
+      "fluxes": [
+        {"flux_id": "dic-carbon-to-algae", "resource_id": "C", "source_pool": "DIC_C", "destination_pool": "ALGAE_C", "rate": 0.1, "rate_unit": "kg/day"},
+        {"flux_id": "nutrient-n-to-algae", "resource_id": "N", "source_pool": "NUTRIENT_N", "destination_pool": "ALGAE_N", "rate": 0.01, "rate_unit": "kg/day"},
+        {"flux_id": "phosphate-to-algae", "resource_id": "P", "source_pool": "PHOSPHATE_P", "destination_pool": "ALGAE_P", "rate": 0.001, "rate_unit": "kg/day"}
+      ]
+    },
+    {
+      "process_id": "algae-biomass-to-crop",
+      "organism_id": "crop-compartment-1",
+      "taxon": "Lactuca sativa",
+      "process_type": "biomass_transfer",
+      "evidence_class": "SYNTHETIC",
+      "notes": "Illustrative transfer only; does not imply that raw algae biomass is directly crop-available.",
+      "fluxes": [
+        {"flux_id": "algae-carbon-to-crop", "resource_id": "C", "source_pool": "ALGAE_C", "destination_pool": "CROP_C", "rate": 0.01, "rate_unit": "kg/day"},
+        {"flux_id": "algae-nitrogen-to-crop", "resource_id": "N", "source_pool": "ALGAE_N", "destination_pool": "CROP_N", "rate": 0.001, "rate_unit": "kg/day"},
+        {"flux_id": "algae-phosphorus-to-crop", "resource_id": "P", "source_pool": "ALGAE_P", "destination_pool": "CROP_P", "rate": 0.0001, "rate_unit": "kg/day"}
+      ]
+    }
+  ]
+}

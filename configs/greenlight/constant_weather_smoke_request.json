@@ -1,0 +1,13 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "greenlight-constant-weather-smoke",
+  "params": {
+    "config": {
+      "scenario_id": "greenlight_tomato_exploratory",
+      "model_profile": "katzin_2021_greenhouse_tomato",
+      "weather_file": null,
+      "simulation_days": 1,
+      "timeout_seconds": 300
+    }
+  }
+}

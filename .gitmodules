@@ -1,0 +1,36 @@
+[submodule "tools/simoc-abm"]
+	path = tools/simoc-abm
+	url = https://github.com/overthesun/simoc-abm.git
+[submodule "tools/tubular-photobioreactor-model"]
+	path = tools/tubular-photobioreactor-model
+	url = https://github.com/Leukwarmpotato/tubular-photobioreactor-model.git
+[submodule "tools/farmingpy"]
+	path = tools/farmingpy
+	url = https://github.com/TwinYields/farmingpy.git
+[submodule "tools/openalea-core"]
+	path = tools/openalea-core
+	url = https://github.com/openalea/core.git
+[submodule "tools/pomona"]
+	path = tools/pomona
+	url = https://github.com/okyanu/pomona.git
+[submodule "tools/agronaut"]
+	path = tools/agronaut
+	url = https://github.com/Rekin226/Agronaut.git
+[submodule "tools/pbr-digital-biosphere"]
+	path = tools/pbr-digital-biosphere
+	url = https://github.com/mikerr001/PBR-Digital-Biosphere.git
+[submodule "tools/cnwgrass"]
+	path = tools/cnwgrass
+	url = https://github.com/openalea/cnwgrass.git
+[submodule "tools/replicad"]
+	path = tools/replicad
+	url = https://github.com/sgenoud/replicad.git
+[submodule "tools/aquacrop"]
+	path = tools/aquacrop
+	url = https://github.com/KUL-RSDA/AquaCrop.git
+[submodule "tools/energy-cascade-models"]
+	path = tools/energy-cascade-models
+	url = https://github.com/donaldscoon/Energy_Cascade_Models.git
+[submodule "tools/greenlight"]
+	path = tools/greenlight
+	url = https://github.com/davkat1/GreenLight.git

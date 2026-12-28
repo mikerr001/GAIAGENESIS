@@ -1,0 +1,4 @@
+# Install the pinned upstream package in a dedicated environment:
+#   python -m pip install -e tools/greenlight
+# GreenLight's pyproject declares NumPy, numexpr, SciPy, pandas, Matplotlib and tkcalendar.
+# These dependencies are intentionally not part of the GAIAGENESIS core install.

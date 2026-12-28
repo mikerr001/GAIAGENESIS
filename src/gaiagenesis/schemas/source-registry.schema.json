@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"GAIAGENESIS evidence source registry","type":"object","additionalProperties":false,"required":["registry_version","records"],
+ "properties":{"registry_version":{"const":"1.0"},"records":{"type":"array","items":{"type":"object","additionalProperties":false,
+ "required":["source_id","title","creator","publisher","source_type","publication_date","retrieved_date","url","license_status","applicability_domain","limitations"],
+ "properties":{"source_id":{"type":"string","minLength":1,"pattern":"^[A-Za-z0-9][A-Za-z0-9._:-]*$"},"title":{"type":"string","minLength":1},"creator":{"type":"string","minLength":1},"publisher":{"type":"string","minLength":1},
+ "source_type":{"enum":["DATASET","JOURNAL_ARTICLE","PREPRINT","STANDARD","TECHNICAL_REPORT","MANUAL","PROJECT_MEASUREMENT","OTHER"]},
+ "publication_date":{"type":["string","null"],"format":"date"},"retrieved_date":{"type":["string","null"],"format":"date"},"url":{"type":["string","null"],"format":"uri"},
+ "doi":{"type":["string","null"]},"version":{"type":["string","null"]},"license_status":{"enum":["OPEN","RESTRICTED","UNKNOWN","NOT_APPLICABLE"]},
+ "license_name":{"type":["string","null"]},"checksum_sha256":{"type":["string","null"],"pattern":"^[a-fA-F0-9]{64}$"},"applicability_domain":{"type":"string","minLength":1},
+ "limitations":{"type":"array","items":{"type":"string"}},"notes":{"type":"array","items":{"type":"string"}}}}}}
+}

@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$id":"https://gaiagenesis.org/schemas/simoc-adapter-params-1.0.0.schema.json",
+ "title":"SIMOC-ABM adapter parameters",
+ "type":"object","additionalProperties":false,"required":["config"],
+ "properties":{
+  "config":{"type":"object","minProperties":1,"description":"Complete native SIMOC AgentModel.from_config keyword configuration; no GAIAGENESIS defaults are injected."},
+  "dT":{"type":"integer","minimum":1,"default":1,"description":"SIMOC time increment in its native hour time base."},
+  "max_steps":{"type":"integer","minimum":1,"default":24}
+ }
+}

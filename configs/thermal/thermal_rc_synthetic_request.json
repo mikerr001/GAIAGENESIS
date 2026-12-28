@@ -1,0 +1,17 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "thermal-rc-synthetic-smoke",
+  "params": {
+    "config": {
+      "model_id": "single-zone-enclosure-thermal-screen",
+      "initial_temperature_c": 25.0,
+      "ambient_temperature_c": 35.0,
+      "thermal_capacitance_j_per_k": 2500000.0,
+      "envelope_ua_w_per_k": 45.0,
+      "internal_heat_w": 180.0,
+      "hvac_heat_w": -100.0,
+      "duration_s": 3600.0,
+      "time_step_s": 60.0
+    }
+  }
+}

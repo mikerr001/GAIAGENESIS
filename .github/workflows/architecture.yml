@@ -1,0 +1,71 @@
+name: Architecture and package verification
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package and tests
+        shell: bash
+        run: python -m pip install -e ".[dev]"
+      - name: Run complete regression suite
+        shell: bash
+        run: python -m pytest -q
+      - name: Validate JSON schema syntax
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          for path in Path("schemas").glob("*.schema.json"):
+              schema = json.loads(path.read_text(encoding="utf-8"))
+              Draft202012Validator.check_schema(schema)
+              print(f"OK {path}")
+          PY
+      - name: Check planned upstream records
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          text = Path("spec/upstream-register.yaml").read_text(encoding="utf-8")
+          required = ["serenity", "simoc-abm", "tubular-photobioreactor-model", "magma", "farmingpy", "openalea", "ai-pomona", "agronaut", "biosim"]
+          missing = [name for name in required if name not in text]
+          if missing:
+              raise SystemExit(f"Missing upstream records: {missing}")
+          print("All planned upstream records are present.")
+          PY
+      - name: Build wheel and source distribution
+        shell: bash
+        run: python -m build
+      - name: Install wheel in clean virtual environment and smoke test
+        shell: bash
+        run: |
+          python - <<'PY'
+          import glob, os, pathlib, subprocess, venv
+          env = pathlib.Path(".venv-wheel-check")
+          venv.EnvBuilder(with_pip=True).create(env)
+          python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+          wheel = glob.glob("dist/*.whl")[0]
+          subprocess.run([str(python), "-m", "pip", "install", wheel], check=True)
+          subprocess.run([str(python), "-c", "import gaiagenesis; from gaiagenesis.verification.evidence_registry import validate_source_registry; validate_source_registry({'registry_version':'1.0','records':[]}); print(gaiagenesis.__version__)"], check=True)
+          subprocess.run([str(python), "-m", "gaiagenesis.cli.main", "validate", "configs/underwater/reference_scenario.json"], check=True)
+          PY

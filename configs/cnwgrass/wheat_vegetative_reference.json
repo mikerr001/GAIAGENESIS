@@ -1,0 +1,15 @@
+{
+  "scenario_id": "wheat_vegetative_hydraulics_reference",
+  "stored_times": [
+    24
+  ],
+  "hydraulics": true,
+  "stomatal_model_name": "hydraulics",
+  "tillers_replications": {
+    "T1": 0.5,
+    "T2": 0.5
+  },
+  "heterogeneous_canopy": true,
+  "evidence_class": "UNKNOWN",
+  "simulation_stop_hour_exclusive": 25
+}

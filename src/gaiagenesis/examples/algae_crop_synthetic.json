@@ -1,0 +1,201 @@
+{
+  "model_id": "SYNTHETIC-COUPLED-ALGAE-CROP-RESOURCE-ACCOUNTING",
+  "duration": 1,
+  "time_unit": "day",
+  "state": {
+    "state_id": "SYNTHETIC-ALGAE-CROP-STATE",
+    "state_version": "1.0",
+    "pools": [
+      {
+        "pool_id": "DIC_C",
+        "resource_id": "C",
+        "quantity": 1,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "ALGAE_C",
+        "resource_id": "C",
+        "quantity": 0.5,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "CROP_C",
+        "resource_id": "C",
+        "quantity": 0.3,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "NUTRIENT_N",
+        "resource_id": "N",
+        "quantity": 0.1,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "ALGAE_N",
+        "resource_id": "N",
+        "quantity": 0.02,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "CROP_N",
+        "resource_id": "N",
+        "quantity": 0.01,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "PHOSPHATE_P",
+        "resource_id": "P",
+        "quantity": 0.01,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "ALGAE_P",
+        "resource_id": "P",
+        "quantity": 0.003,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "CROP_P",
+        "resource_id": "P",
+        "quantity": 0.002,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "RESERVOIR_WATER",
+        "resource_id": "H2O",
+        "quantity": 100,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "ALGAE_WATER",
+        "resource_id": "H2O",
+        "quantity": 10,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "CROP_WATER",
+        "resource_id": "H2O",
+        "quantity": 20,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "ALGAE_O",
+        "resource_id": "O",
+        "quantity": 0.02,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      },
+      {
+        "pool_id": "CROP_O",
+        "resource_id": "O",
+        "quantity": 0.01,
+        "unit": "kg",
+        "evidence_class": "SYNTHETIC"
+      }
+    ]
+  },
+  "fluxes": [
+    {
+      "flux_id": "C-DIC-TO-ALGAE",
+      "resource_id": "C",
+      "source_pool": "DIC_C",
+      "destination_pool": "ALGAE_C",
+      "rate": 0.1,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-loop"
+    },
+    {
+      "flux_id": "C-ALGAE-TO-CROP",
+      "resource_id": "C",
+      "source_pool": "ALGAE_C",
+      "destination_pool": "CROP_C",
+      "rate": 0.01,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-crop-coupling"
+    },
+    {
+      "flux_id": "N-TO-ALGAE",
+      "resource_id": "N",
+      "source_pool": "NUTRIENT_N",
+      "destination_pool": "ALGAE_N",
+      "rate": 0.01,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-loop"
+    },
+    {
+      "flux_id": "N-ALGAE-TO-CROP",
+      "resource_id": "N",
+      "source_pool": "ALGAE_N",
+      "destination_pool": "CROP_N",
+      "rate": 0.001,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-crop-coupling"
+    },
+    {
+      "flux_id": "P-TO-ALGAE",
+      "resource_id": "P",
+      "source_pool": "PHOSPHATE_P",
+      "destination_pool": "ALGAE_P",
+      "rate": 0.001,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-loop"
+    },
+    {
+      "flux_id": "P-ALGAE-TO-CROP",
+      "resource_id": "P",
+      "source_pool": "ALGAE_P",
+      "destination_pool": "CROP_P",
+      "rate": 0.0001,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-crop-coupling"
+    },
+    {
+      "flux_id": "WATER-TO-ALGAE",
+      "resource_id": "H2O",
+      "source_pool": "RESERVOIR_WATER",
+      "destination_pool": "ALGAE_WATER",
+      "rate": 5,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "hydraulic-loop"
+    },
+    {
+      "flux_id": "WATER-TO-CROP",
+      "resource_id": "H2O",
+      "source_pool": "RESERVOIR_WATER",
+      "destination_pool": "CROP_WATER",
+      "rate": 2,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "hydraulic-loop"
+    },
+    {
+      "flux_id": "O-ALGAE-TO-CROP",
+      "resource_id": "O",
+      "source_pool": "ALGAE_O",
+      "destination_pool": "CROP_O",
+      "rate": 0.002,
+      "rate_unit": "kg/day",
+      "evidence_class": "SYNTHETIC",
+      "process_id": "algae-crop-coupling"
+    }
+  ]
+}

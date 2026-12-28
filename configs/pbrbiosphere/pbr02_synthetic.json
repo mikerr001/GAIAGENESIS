@@ -1,0 +1,39 @@
+{
+  "duration_days": 0.5,
+  "points": 11,
+  "initial_state": {
+    "biomass": 0.1,
+    "dic": 2,
+    "oxygen": 0.2,
+    "nitrogen": 1,
+    "phosphorus": 0.1
+  },
+  "environment": {
+    "temperature_c": 25,
+    "irradiance": 100,
+    "photoperiod_hours": 12,
+    "day_hours": 24
+  },
+  "parameters": {
+    "mu_max": 0.35,
+    "decay": 0.01,
+    "k_light": 100,
+    "k_n": 0.1,
+    "k_p": 0.01,
+    "k_c": 0.2,
+    "respiration": 0.5,
+    "respiratory_quotient": 1,
+    "photosynthetic_quotient": 1,
+    "q_c": 35,
+    "q_n": 8,
+    "q_p": 0.8
+  },
+  "solver": {
+    "method": "RK45",
+    "rtol": 1e-8,
+    "atol": 1e-10
+  },
+  "culture_volume_l": 1,
+  "liquid_density_kg_m3": 997,
+  "evidence_class": "SYNTHETIC"
+}

@@ -1,0 +1,68 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "pbr02-pbr04-example",
+  "params": {
+    "config": {
+      "duration_days": 0.5,
+      "points": 11,
+      "geometry": {
+        "width_m": 0.1,
+        "height_m": 0.1,
+        "optical_path_m": 0.1,
+        "liquid_volume_l": 1,
+        "headspace_volume_l": 0.2,
+        "illuminated_faces": 2
+      },
+      "gas": {
+        "kla_o2_per_day": 0.1,
+        "kla_co2_per_day": 0,
+        "henry_o2_mmol_l_bar": 1.3,
+        "henry_co2_mmol_l_bar": 33
+      },
+      "thermal": {
+        "liquid_density_kg_m3": 997,
+        "liquid_heat_capacity_j_kg_k": 4180,
+        "overall_heat_transfer_w_k": 0.1,
+        "absorbed_fraction": 0.2,
+        "metabolic_heat_w": 0
+      },
+      "parameters": {
+        "mu_max": 0.35,
+        "decay": 0.01,
+        "k_light": 100,
+        "k_n": 0.1,
+        "k_p": 0.01,
+        "k_c": 0.2,
+        "respiration": 0.5,
+        "respiratory_quotient": 1,
+        "photosynthetic_quotient": 1,
+        "q_c": 35,
+        "q_n": 8,
+        "q_p": 0.8
+      },
+      "initial_state": {
+        "biology": {
+          "biomass": 0.1,
+          "dic": 2,
+          "oxygen": 0.2,
+          "nitrogen": 1,
+          "phosphorus": 0.1
+        },
+        "headspace_oxygen_mmol": 0.1,
+        "temperature_c": 25
+      },
+      "environment": {
+        "temperature_c": 25,
+        "irradiance": 100,
+        "photoperiod_hours": 12,
+        "day_hours": 24
+      },
+      "biomass_attenuation_m2_kgdw": 0.2,
+      "incident_irradiance_w_m2": 100,
+      "ambient_temperature_c": 25,
+      "background_attenuation_m": 0,
+      "geometry_tolerance": 0.05,
+      "evidence_class": "SYNTHETIC"
+    }
+  }
+}

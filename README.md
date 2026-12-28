@@ -1,1 +1,122 @@
 # GAIAGENESIS
+
+**Evidence-led digital-twin framework for coupled algae–crop resource cycling in harsh environments.**
+
+This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as container, not code-level fusion**. Underwater and Kenyan arid/semi-arid enclosure scenarios are co-primary; Mars is a secondary closure-rigor scenario.
+
+## Current implementation
+
+- **IMPLEMENTED / TESTED:** dimensional unit registry, inventory balance, multi-inventory transfer accounting, stoichiometric reaction-extent accounting, fixed-step clock and deterministic multi-rate schedule.
+- **IMPLEMENTED / TESTED:** canonical elemental resource state vector for C, N, P, O and H2O, positive source-to-destination flux contract, and per-resource conservation audits.
+- **IMPLEMENTED / TESTED:** explicit synthetic algae-to-crop transfer paths for carbon, nitrogen, phosphorus, oxygen and water.
+- **IMPLEMENTED / TESTED:** PBR native-state bridge converting biomass quotas and mmol/L concentrations to kg elemental pools, including liquid water and PBR-04 headspace oxygen. PBR-06 habitat inventories also map to canonical pools. These are state snapshots, not inferred fluxes.
+- **IMPLEMENTED / TESTED:** scenario/evidence validation, reference-run orchestration, reporting, CLI, synthetic underwater/Kenyan ASAL fixtures.
+- **IMPLEMENTED / TESTED:** versioned JSON adapter envelope and fail-closed subprocess runner.
+- **IMPLEMENTED / TESTED:** project study workflows can select registered model adapters, preflight their requests, execute through the allow-listed runner, and persist self-contained receipts with exact request/result hashes, pinned source metadata and explicit evidence status.
+- **IMPLEMENTED / TESTS ADDED — CI PENDING:** Replicad STEP B-rep and derived STL artifacts are persisted content-addressably and attached to immutable project revisions; optional ASCII Gmsh/VTU/Abaqus mesh files are stored with explicit units and coordinate-system metadata after format/connectivity checks.
+- **IMPLEMENTED / TESTS ADDED — CI PENDING:** constrained 2-D point/line sketches support fixed, coincident, horizontal/vertical, distance, equal-length and angle constraints through a damped Gauss-Newton solver with residual and degrees-of-freedom reporting.
+- **IMPLEMENTED / TESTS ADDED — CI PENDING:** versioned assembly definitions validate rigid-body transforms and preserve mate definitions by design revision; 3-D mate solving remains not implemented.
+- **IMPLEMENTED / TESTED:** twelve immutable Git submodules, including the existing PBR Digital Biosphere source, clone at their pinned commits.
+- **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
+- **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 reactor adapters executed against pinned source.
+- **IMPLEMENTED / TESTED:** PBR-03 Synechococcus circadian phase adapter, PBR-05 read-only supervisory recommendation adapter and PBR-06 habitat inventory adapter.
+- **IMPLEMENTED / TESTED:** CNW-Grass ADEL-Wheat/Soissons reference adapter and isolated conda runtime smoke. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
+- **IMPLEMENTED / ARCH_EXPLORE:** Energy Cascade AMI subprocess adapter with strict daily-input validation and native-output provenance; canonical resource mapping is explicitly disabled pending equation/unit audit.
+- **IMPLEMENTED / ARCH_EXPLORE:** AquaCrop v7.3 workspace-scoped project-package subprocess adapter; native `.OUT` artefacts are hashed and returned without parsing or canonical flux mapping.
+- **IMPLEMENTED / ARCH_EXPLORE:** GreenLight Katzin/Vanthoor tomato subprocess adapter with allow-listed profiles, workspace-contained optional weather inputs, per-run output isolation, native CSV schema/unit metadata checks and explicit disabled canonical resource mapping.
+- **PENDING:** native crop-output parsers and unit audits, parameterization, calibration and validation; coupling PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut. Crop-model source selection is now scenario-specific: AquaCrop v7.3 for soil-based ASAL field scenarios, Energy Cascade AMI for exploratory controlled-environment lettuce work, and GreenLight for greenhouse climate/energy and tomato crop-growth candidate studies. Neither is yet mapped into canonical resource pools.
+- **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
+
+**Verification:** **259 tests passed on Ubuntu/Python 3.12 and 259 tests passed on Windows/Python 3.12**, including wheel/source builds, clean wheel installs, schema checks and CLI smoke tests. The 12-submodule clone/pin check, PBR regression suite (95 passed), AquaCrop reference run, Energy Cascade seven-day smoke, GreenLight upstream unit suite (12 passed) and GreenLight one-day constant-weather adapter smoke passed. The Replicad CAD build passed 12 recipe tests, generated exact box/cylinder solids, exported STEP/STL and verified third-party licence files. CAD artifact, sketch solver, assembly definition, HTTP API, model study receipt and model registry tests are included in the 259-test suite.
+
+## Clone and initialize
+
+    git clone --recurse-submodules https://github.com/mikerr001/GAIAGENESIS.git
+    cd GAIAGENESIS
+    git checkout feature/chapter-15-monorepo-foundation
+    git submodule status
+    python -m pip install -e ".[dev]"
+    python -m pytest
+
+If already cloned without submodules:
+
+    git submodule update --init --recursive
+
+Install optional PBR and SIMOC runtimes:
+
+    python -m pip install -e ".[simoc,pbr]"
+    python -m pip install -e tools/simoc-abm
+
+## Launch the Engineering Preview
+
+Install the package, then start the local browser workspace:
+
+On Windows with Python 3.12 installed, run `scripts\\run-preview-windows.bat`. On Linux/macOS with Python 3.12 or 3.13, run `sh scripts/run-preview.sh`. Or install manually:
+
+    python -m pip install -e .
+    gaiagenesis serve
+
+Open http://127.0.0.1:8765 in a browser. The current Termux Python 3.14 environment is outside the declared support range; use the Windows launcher or a Python 3.12/3.13 Linux environment. The preview supports underwater, Kenya ASAL and blank project templates; requirement authoring; a versioned component catalogue; typed port connections; a schematic topology view; metre-based rectangular, box and cylindrical envelope geometry; scenario boundary-condition authoring; immutable design revisions; preflight; immutable design-inspection and selected-model run receipts; optional canonical C/N/P/O/H2O inventory-transfer accounting with conservation audits; and geometry and optional resource-pool comparison between runs. Data is stored under data/workspace by default. The server binds to 127.0.0.1 and is not intended to be exposed to a public network.
+
+The included study is a bounded engineering-graph and geometry inspection with optional user-specified canonical resource accounting. The optional Replicad CAD workbench provides an exact-solid preview for box and cylinder primitives plus STEP/STL export after its separate Node build. It persists STEP B-rep and derived STL artifacts against immutable project revisions. The workbench also exposes a limited 2-D constrained sketch solver, versioned assembly definitions and byte-preserving import of Gmsh/VTU/Abaqus solver meshes. Imported meshes are format/connectivity-checked but not quality- or solver-validated; assembly mates are stored but not solved; sketch-to-solid feature generation and downstream FEA/CFD remain future work. This release is not a dynamic biosphere simulator, CFD/FEA solver or validated digital twin. The result's maturity is IMPLEMENTED; it does not imply CALIBRATED or VALIDATED.
+
+Full instructions, API routes, evidence labels and limitations are in the [Engineering Preview User Guide](docs/USER_GUIDE_ENGINEERING_PREVIEW_v0.1.md).
+
+To build the optional CAD workbench, initialise the pinned Replicad submodule and run `scripts\\build-cad.bat` on Windows or `sh scripts/build-cad.sh` on Linux/macOS (Node.js 24.19.0 or newer). Then open http://127.0.0.1:8765/cad/ while the Python preview is running. The Python core and accounting engine do not require Node.js.
+
+## Scenario crop-model smoke checks
+
+The two crop-model sources are isolated from the core Python package:
+- AquaCrop v7.3 field/ASAL engine (Fortran): `bash scripts/smoke-aquacrop.sh` (requires GNU Fortran and Make; compiles source and compares the upstream Ottawa reference outputs).
+- Energy Cascade AMI lettuce model: install the optional extra with `python -m pip install -e ".[energy-cascade]"`, then run `python scripts/smoke-energy-cascade.py` (synthetic runtime fixture only).
+
+These checks do not calibrate either model for Kenya, underwater agriculture or a particular crop cultivar. Native outputs are not yet mapped into canonical C/N/P/O/H2O pools.
+
+## Greenhouse/tomato model adapter (optional)\n\nGreenLight is pinned at `tools/greenlight`. Install its heavier dependencies in a separate Python 3.12 environment with `python -m pip install -e tools/greenlight`; do not install them into the core environment unless needed. Run `python scripts/smoke-greenlight.py` for the one-day constant-weather software smoke. For a real scenario, place a GreenLight-formatted weather CSV under `data/workspace` and set `weather_file` to its workspace-relative path in the request. The adapter preserves native output metadata and hashes; it does not emit canonical crop/resource fluxes. See [GreenLight adapter documentation](adapters/greenlight/README.md) and [ADR-0011](docs/architecture/ADR-0011-GREENLIGHT-CEA-MODEL.md).\n\n## Run the accounting tools
+
+    gaiagenesis models --scenario-domain controlled_environment
+    gaiagenesis run-model ENERGY_CASCADE_AMI_LETTUCE configs/energy_cascade/ami_synthetic_request.json --timeout 300 --output results/energy-cascade.json
+    gaiagenesis run-model KATZIN_2021_GREENHOUSE_TOMATO configs/greenlight/constant_weather_smoke_request.json --timeout 300 --output results/greenlight.json
+    gaiagenesis validate configs/underwater/reference_scenario.json
+    gaiagenesis network configs/network/two_inventory_transfer.example.json
+    gaiagenesis reaction configs/reactions/water_formation.example.json
+    gaiagenesis couple configs/coupled/algae_crop_synthetic.json
+
+## Run isolated model adapters
+
+All adapters consume a versioned JSON request on stdin and return a versioned JSON result on stdout. The `gaiagenesis run-model MODEL_ID REQUEST.json` command resolves only adapter paths admitted by the model registry, applies a bounded subprocess timeout, validates the result envelope, and can save a result receipt. Optional model runtimes must be installed in the active Python environment; GreenLight remains separate from the core install:
+
+The AquaCrop adapter accepts a complete, user-prepared AquaCrop project package located under `data/workspace` (or `GAIAGENESIS_WORKSPACE`). Build the pinned Fortran executable with `make -C tools/aquacrop/src -j2 bin`, or set `GAIAGENESIS_AQUACROP_EXECUTABLE` to a compatible AquaCrop v7.3 executable. For a software smoke only, copy the upstream Ottawa testcase to `data/workspace/aquacrop_projects/ottawa_reference`; that dataset is not Kenyan calibration evidence.
+
+    python adapters/pbr02/runner.py < configs/pbrbiosphere/pbr02_request.json > results/pbr02.json
+    python adapters/pbr02-pbr04/runner.py < configs/pbrbiosphere/pbr02_pbr04_request.json > results/pbr02-pbr04.json
+    python adapters/pbr03/runner.py < configs/pbrbiosphere/pbr03_request.json > results/pbr03.json
+    python adapters/pbr05/runner.py < configs/pbrbiosphere/pbr05_request.json > results/pbr05.json
+    python adapters/pbr06/runner.py < configs/pbrbiosphere/pbr06_request.json > results/pbr06.json
+    python adapters/cnwgrass/runner.py < configs/cnwgrass/wheat_vegetative_reference_request.json > results/cnwgrass-wheat.json
+    python adapters/energy_cascade/runner.py < configs/energy_cascade/ami_synthetic_request.json > results/energy-cascade-ami.json
+    python adapters/aquacrop/runner.py < configs/aquacrop/project_package_request.json > results/aquacrop.json\n    python adapters/greenlight/runner.py < configs/greenlight/constant_weather_smoke_request.json > results/greenlight.json
+
+CNW-Grass currently exposes only the pinned ADEL-Wheat/Soissons reference profile and requires its separate OpenAlea conda environment. It is not a Kenyan ASAL result or underwater crop model. PBR-03 is restricted to Synechococcus elongatus PCC 7942. PBR-05 produces recommendations only and cannot issue actuator commands. PBR-06 is a constant-flux habitat inventory ledger, not a safety model. PBR-02/PBR-04 CO2 gas transfer is deliberately disabled pending suitable carbonate speciation.
+
+## Project simulation workflows
+
+The Engineering Preview study tab can select one or more registered model adapters, submit model-specific parameter JSON, preflight selections and save model request/result hashes and pinned source provenance in project run receipts. The current layer preserves each model's native output; it does not automatically synchronize model clocks or infer canonical algae-crop resource fluxes. See [the project simulation execution contract](docs/architecture/PROJECT_SIMULATION_EXECUTION_CONTRACT_v0.1.md).
+
+## Architecture and ownership
+
+GAIAGENESIS owns canonical shared state, simulation clock, flux sign conventions, coupling, orchestration, evidence governance and reporting. External models remain independent source projects under tools/; adapters under adapters/ translate their native APIs into the versioned JSON runner contract. Adapters may not redefine or silently mutate canonical shared state.
+
+**CAD kernel:** [Replicad](https://github.com/sgenoud/replicad) v1.2.2 is pinned at `tools/replicad` (MIT; its OpenCascade WebAssembly dependency is LGPL-2.1-only). The optional browser workbench builds exact box/cylinder solids in a worker, renders them, exports STEP/STL and persists those files against immutable project revisions. It also exposes the limited 2-D sketch solver, assembly definitions and solver-mesh file exchange with ASCII format/connectivity checks. It does not yet solve 3-D assembly mates, generate solver meshes or run FEA/CFD. See [ADR-0009](docs/architecture/ADR-0009-REPLICAD-CAD-KERNEL.md), [the v0.1 integration contract](docs/integrations/REPLICAD_KERNEL_INTEGRATION_v0.1.md) and [the v0.2 CAD geometry contract](docs/architecture/CAD_GEOMETRY_INTEGRATION_CONTRACT_v0.2.md).
+
+**Scenario-specific crop models:** [AquaCrop v7.3](https://github.com/KUL-RSDA/AquaCrop) is pinned for soil-based field/ASAL scenarios (BSD-3-Clause), and [Energy Cascade Models](https://github.com/donaldscoon/Energy_Cascade_Models) is pinned as an exploratory controlled-environment lettuce model (MIT). Their adapters, unit audits and scientific validation are still in progress. See [ADR-0010](docs/architecture/ADR-0010-SCENARIO-CROP-MODELS.md) and [the crop model integration contract](docs/integrations/CROP_MODEL_SCENARIO_BOUNDARY_v0.1.md).
+
+**Expanded architecture documentation:** start at [docs/architecture/README.md](docs/architecture/README.md). The [Master Product & System Architecture v0.3](docs/architecture/MASTER_PRODUCT_SYSTEM_ARCHITECTURE_v0.3.md) defines the project-centric product, Engineering Design and Biosphere Simulation environments, workflows, data/evidence contracts, model integration, UI behaviour, run lifecycle, acceptance criteria and staged roadmap. The [Implementation Blueprint v0.1](docs/architecture/IMPLEMENTATION_BLUEPRINT_v0.1.md) translates that architecture into proposed package boundaries, application services, persistence behaviour, user stories and build order. The [Architecture Decision Register v0.1](docs/architecture/DECISION_REGISTER_v0.1.md) records proposed choices, alternatives and unresolved decisions; none are marked accepted. These are proposed supplements and do not silently supersede the existing scientific Master Specification.
+
+See the Chapter 15 policy, coupling contract, PBR engine migration note, v0.4.0 migration receipt, upstream integration plan and pinned upstream register.
+
+## Scientific and licensing boundaries
+
+A Git submodule is a pinned source link, not proof of scientific applicability. A runtime smoke verifies execution and the adapter boundary only. Generic elemental transfer accounting is not biological kinetics. Software tests do not establish crop yield, nutrient uptake, gas exchange, reactor safety, underwater suitability or field validation.
+
+The PBR source repository has no LICENSE file at the pinned revision; treat it as internal source. SIMOC GPL-3.0 redistribution admission remains pending. Tubular PBR is not integrated because its pinned Julia script lacks a callable parameterized API. FarmingPy, OpenAlea.Core, Pomona and Agronaut have distinct data/framework/sensor/calculator roles and require specific adapter scopes. MAGMA is blocked by its checked-in licence terms; SERENITY remains on hold; BioSim is reference-only.

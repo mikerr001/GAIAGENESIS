@@ -1,0 +1,120 @@
+schema_version: "1.0.0"
+policy: "A repository URL and visible licence are preliminary due-diligence findings only. Source admission requires immutable revision, exact licence file checksum, runtime/build verification, redistribution review and adapter contract tests."
+projects:
+  - id: serenity
+    name: SERENITY
+    role: design-time greenhouse synthesis and multi-objective optimization
+    status: pending_admission
+    source_url: "https://github.com/LuciePoulet/SERENITY"
+    revision: null
+    licence: "unverified"
+    runtime: "unverified; paper describes OSMOSE/EPFL optimization workflow"
+    notes: "Project identity corroborated by EU CORDIS and ELGRA abstract. Repository accessibility and exact licence still need inspection. Candidate lead design-time tool, not assumed executable."
+  - id: simoc-abm
+    name: SIMOC-ABM
+    role: closed-loop atmosphere and water habitat agent-based model
+    status: pending_admission
+    submodule_path: "tools/simoc-abm"
+    adapter_status: "tested_runtime_smoke"
+    source_url: "https://github.com/overthesun/simoc-abm"
+    revision: "d77f44f1f76e78de3d4686c34497288f1eadaa6b"
+    licence: "GPL-3.0 (repository LICENSE and package metadata inspected)"
+    runtime: "Python >=3.9; pinned runtime smoke executed under Python 3.12"
+    notes: "Real two-step 1h preset smoke passed through isolated GAIAGENESIS adapter. Preset is runtime-only fixture, not a GAIAGENESIS scenario. GPL-3.0 redistribution review and canonical-variable mapping remain pending."
+  - id: pbr-digital-biosphere
+    name: PBR Digital Biosphere
+    role: internal mechanistic algal reactor research engine and PBR-02 through PBR-06 modules
+    status: internal_source_linked
+    submodule_path: "tools/pbr-digital-biosphere"
+    adapter_status: "pbr02_pbr03_pbr04_pbr05_pbr06_runtime_smokes_passed"
+    source_url: "https://github.com/mikerr001/PBR-Digital-Biosphere"
+    revision: "465946b5557d85f452b0ee6b60eca6a35c85562d"
+    licence: "No LICENSE file observed at pinned revision; internal source use only, rights/redistribution status not independently assessed"
+    runtime: "Python >=3.10; NumPy, SciPy, pandas and Matplotlib"
+    notes: "Preserved unmodified as isolated source. Preserved PBR regression suite: 95 passed. PBR-02 and PBR-02/PBR-04 adapters returned 11 rows; PBR-03 Synechococcus phase adapter returned 73 rows; PBR-05 read-only supervisor returned NORMAL; PBR-06 habitat ledger returned 11 rows. Native PBR states map to canonical C/N/P/O/H2O snapshots. CO2 transfer is disabled in PBR-02/PBR-04 pending carbonate speciation; evidence remains NOT_ASSESSED. Legacy src/gaiagenesis package is not imported."
+  - id: tubular-photobioreactor-model
+    name: Tubular Photobioreactor Model
+    role: tubular algae photobioreactor process model
+    status: pending_admission
+    submodule_path: "tools/tubular-photobioreactor-model"
+    adapter_status: "blocked_on_callable_api"
+    source_url: "https://github.com/Leukwarmpotato/tubular-photobioreactor-model"
+    revision: "df3bf78c35f82d0a36711d83884629fb146985c5"
+    licence: "MIT (repository LICENSE inspected)"
+    runtime: "Julia; Project.toml declares DifferentialEquations, OrdinaryDiffEqRosenbrock, DiffEqCallbacks and Plots"
+    notes: "Model is specifically a Dunaliella salina tubular CSTR-PFR loop with a 606-state method-of-lines formulation. Its top-level script runs solve/sensitivity plots on inclusion and has no callable parameterized API. Applicability to other species/geometries is unproven."
+  - id: magma
+    name: MAGMA
+    role: microbial and algal growth modelling application
+    status: blocked
+    source_url: "https://github.com/xav1002/MAGMA"
+    revision: null
+    licence: "NOT OSI open-source; repository LICENSE states use/deployment not allowed without MathWorks consent"
+    runtime: "MATLAB App Designer application; installer workflow"
+    notes: "Do not clone, redistribute, package or deploy as an integrated dependency unless explicit permission from MathWorks is obtained. Keep as a literature/reference lead only."
+  - id: farmingpy
+    name: FarmingPy
+    role: precision-agriculture data and APSIM integration library
+    status: pending_admission
+    submodule_path: "tools/farmingpy"
+    adapter_status: "pending"
+    source_url: "https://github.com/TwinYields/farmingpy"
+    revision: "28a1b679bb4a317ca988c49646e9919bba9d6809"
+    licence: "MIT (repository LICENSE inspected)"
+    runtime: "Python package; APSIM and .NET requirements apply to APSIM/ISOBUS workflows"
+    notes: "Not a generic crop physiology model by itself. Scope includes APSIM integration, EO/ISOBUS data and pedotransfer functions; assess fit against GAIAGENESIS crop-process requirements."
+  - id: openalea
+    name: OpenAlea
+    role: functional-structural plant modelling framework
+    status: pending_admission
+    submodule_path: "tools/openalea-core"
+    adapter_status: "pending_model_package_selection"
+    source_url: "https://github.com/openalea/core"
+    revision: "46c8fe91bf9c3262f7628954ea87cfd962af4d8b"
+    licence: "CeCILL-C for OpenAlea.Core; each external OpenAlea package has its own licence"
+    runtime: "Python >=3.8 for OpenAlea.Core; package ecosystem has additional dependencies"
+    notes: "Do not treat OpenAlea as one monolithic licence/runtime. Select and assess the exact plant model package (e.g. ADEL) separately."
+  - id: ai-pomona
+    name: Pomona (AI-assisted agriculture platform)
+    role: sensor ingest, sensor-quality checks and suggestion-only agronomy support
+    status: pending_admission
+    submodule_path: "tools/pomona"
+    adapter_status: "pending_read_only_sensor_mapping"
+    source_url: "https://github.com/okyanu/pomona"
+    revision: "8b4d18ded78bf0969e06572e5b43ce504f164adf"
+    licence: "Apache-2.0 (repository LICENSE inspected)"
+    runtime: "Python/edge-service stack; exact services and model dependencies require review"
+    notes: "Software-only, unbench-tested platform with synthetic/fake greenhouse and no actuation. Not a crop physiology simulator. Model weights and datasets are separate assets with separate licences."
+  - id: agronaut
+    name: Agronaut
+    role: deterministic aquaponics/hydroponics design calculator and agronomy agent
+    status: pending_admission
+    submodule_path: "tools/agronaut"
+    adapter_status: "pending_calculator_scope"
+    source_url: "https://github.com/Rekin226/Agronaut"
+    revision: "3879cfad125222185a0f2c20b409742a4aad1014"
+    licence: "MIT (repository LICENSE and pyproject metadata inspected)"
+    runtime: "Python >=3.11; pyproject version observed as 1.4.0"
+    notes: "Current project has aquaponics and experimental field-irrigation tools; verify component scope and any patent/third-party data implications. Not equivalent to a coupled algae–crop model."
+  - id: biosim
+    name: BioSim
+    role: reference design only
+    status: reference_only
+    source_url: null
+    revision: null
+    licence: "unverified"
+    runtime: "not applicable"
+    notes: "Not a runnable core dependency. Reference only."
+
+- id: cnwgrass
+  name: CNW-Grass (OpenAlea)
+  repository: https://github.com/openalea/cnwgrass
+  submodule_path: tools/cnwgrass
+  observed_revision: b1967a170582bacf99c84646b9c7177ba732ef07
+  license: CeCILL-C
+  language: Python
+  runtime: Python >=3.10; OpenAlea conda stack (MTG, PlantGL, L-Py, Caribu, ADEL, ASTK, widgets), NumPy, pandas, SciPy
+  role: ADEL-Wheat/Soissons functional-structural field crop model; candidate for ASAL wheat reference profile
+  status: PENDING_ADMISSION
+  adapter_status: IMPLEMENTED_CONTRACT_TESTED_RUNTIME_SMOKE_PENDING
+  notes: "Development metadata says Planning. Reference profile uses field soil/root hydraulics and Ljutovac2002 meteorology; not hydroponic, not underwater, not Kenyan ASAL. Exposes C/N/water processes; no phosphorus state. Native output tables are preserved without inferred unit conversion. Requires separate CeCILL-C admission review."

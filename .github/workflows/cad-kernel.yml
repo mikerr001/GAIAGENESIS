@@ -1,0 +1,57 @@
+name: Replicad CAD workbench build
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".gitmodules"
+      - "tools/replicad"
+      - "frontend/cad/**"
+      - ".github/workflows/cad-kernel.yml"
+  pull_request:
+    paths:
+      - ".gitmodules"
+      - "tools/replicad"
+      - "frontend/cad/**"
+      - ".github/workflows/cad-kernel.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-cad-workbench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialise only the pinned Replicad source
+        run: git submodule update --init tools/replicad
+      - name: Verify upstream pin
+        shell: bash
+        run: |
+          expected="$(git ls-tree HEAD tools/replicad | awk '{print $3}')"
+          actual="$(git -C tools/replicad rev-parse HEAD)"
+          test "$expected" = "$actual"
+          test "$actual" = "7904f46d3f08f16198c8a218ae5df37cbb23d20d"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.19.0"
+      - name: Build pinned Replicad package from source
+        run: |
+          npm install --prefix tools/replicad/packages/replicad --workspaces=false
+          npm run build --prefix tools/replicad/packages/replicad --workspaces=false
+      - name: Install CAD workbench dependencies
+        run: npm install --prefix frontend/cad
+      - name: Run CAD recipe contract tests
+        run: npm test --prefix frontend/cad
+      - name: Build browser workbench
+        run: npm run build --prefix frontend/cad
+      - name: Execute OpenCascade geometry and export smoke
+        run: node frontend/cad/scripts/kernel-smoke.mjs
+      - name: Verify static entry point and third-party licences
+        run: |
+          test -s frontend/cad/dist/index.html
+          test -s frontend/cad/dist/third-party-licenses/Replicad-MIT.txt
+          test -s frontend/cad/dist/third-party-licenses/replicad-opencascadejs-LGPL-2.1-only.txt
+          test -s frontend/cad/dist/third-party-licenses/Three.js-MIT.txt

@@ -1,0 +1,12 @@
+{
+  "model_id":"SYNTHETIC-TWO-INVENTORY-TRANSFER","duration":1,"time_unit":"day",
+  "inventories":[
+    {"inventory_id":"STORE-A","initial_quantity":10,"unit":"kg","evidence_class":"SYNTHETIC"},
+    {"inventory_id":"STORE-B","initial_quantity":2,"unit":"kg","evidence_class":"SYNTHETIC"}
+  ],
+  "flows":[
+    {"flow_id":"TRANSFER-A-TO-B","source_inventory":"STORE-A","destination_inventory":"STORE-B","rate":3,"rate_unit":"kg/day","evidence_class":"SYNTHETIC"},
+    {"flow_id":"EXTERNAL-INPUT","source_inventory":null,"destination_inventory":"STORE-A","rate":0.5,"rate_unit":"kg/day","evidence_class":"SYNTHETIC"},
+    {"flow_id":"EXTERNAL-OUTPUT","source_inventory":"STORE-B","destination_inventory":null,"rate":0.25,"rate_unit":"kg/day","evidence_class":"SYNTHETIC"}
+  ]
+}
