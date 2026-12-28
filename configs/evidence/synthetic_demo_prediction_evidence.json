@@ -1,0 +1,19 @@
+{
+  "model_id": "DEMO-MODEL",
+  "model_revision": "synthetic-demo-0",
+  "dataset_id": "synthetic-demo-calibration",
+  "dataset_role": "CALIBRATION",
+  "source_id": "SYNTHETIC-DEMO-DATASET",
+  "calibration_dataset_ids": [],
+  "variables": [
+    {
+      "variable_id": "demo_output",
+      "unit": "arbitrary_unit",
+      "observations": [
+        {"observation_id": "demo-1", "time": 0, "observed": 1.0, "predicted": 1.1},
+        {"observation_id": "demo-2", "time": 1, "observed": 2.0, "predicted": 1.9},
+        {"observation_id": "demo-3", "time": 2, "observed": 3.0, "predicted": 3.1}
+      ]
+    }
+  ]
+}
