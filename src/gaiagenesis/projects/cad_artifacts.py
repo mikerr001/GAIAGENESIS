@@ -9,6 +9,7 @@ import tempfile
 import os
 from pathlib import Path
 from typing import Any
+from gaiagenesis.projects.mesh_exchange import validate_solver_mesh
 
 _ID = re.compile(r"^[a-z][a-z0-9_-]{2,63}$")
 _MESH_FORMATS = {"msh": ".msh", "vtu": ".vtu", "abaqus_inp": ".inp"}
@@ -83,6 +84,11 @@ def persist_cad_artifacts(
         if mesh.get("units") not in ("m", "mm") or not isinstance(mesh.get("coordinate_system"), str) or not mesh["coordinate_system"]:
             raise ValueError("solver mesh units and coordinate_system are required")
         mesh_bytes = _decode(mesh.get("content_base64"), "solver_mesh.content_base64")
+        mesh_validation = validate_solver_mesh(mesh_format, mesh_bytes)
+        for field in ("node_count", "element_count"):
+            declared = mesh.get(field)
+            if declared is not None and declared != mesh_validation[field]:
+                raise ValueError(f"solver_mesh.{field} does not match parsed mesh content")
         mesh_record = {
             "format": mesh_format,
             "filename": "solver_mesh" + _MESH_FORMATS[mesh_format],
@@ -95,7 +101,8 @@ def persist_cad_artifacts(
             "node_count": mesh.get("node_count"),
             "producer": mesh.get("producer"),
             "producer_version": mesh.get("producer_version"),
-            "status": "IMPORTED_UNVERIFIED",
+            "status": mesh_validation["status"],
+            "validation": mesh_validation,
         }
         for field in ("element_count", "node_count"):
             value = mesh_record[field]
@@ -118,11 +125,11 @@ def persist_cad_artifacts(
         "display_mesh": {"filename": "display.stl", "format": "STL_BINARY", "sha256": stl_hash, "bytes": len(stl), "role": "DERIVED_TESSELLATION"},
         "solver_mesh": mesh_record,
         "maturity": "IMPLEMENTED",
-        "solver_mesh_status": "IMPORTED_UNVERIFIED" if mesh_record else "NOT_PROVIDED",
+        "solver_mesh_status": mesh_record["status"] if mesh_record else "NOT_PROVIDED",
         "limitations": [
             "STEP is stored as the neutral B-rep exchange; kernel-specific feature history and parametric constraints are not encoded by this artifact alone.",
             "STL is a derived tessellation and is not authoritative geometry.",
-            "Optional solver mesh is stored byte-for-byte; element quality, topology, boundary groups, units consistency and solver suitability are not validated.",
+            "Optional solver mesh is stored byte-for-byte and its supported ASCII format/connectivity is checked; element quality, boundary groups, STEP consistency and solver suitability are not validated.",
         ],
     }
     root = Path(data_root).resolve() / project_id / "cad" / "artifacts" / artifact_hash
