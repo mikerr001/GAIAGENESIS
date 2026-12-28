@@ -138,7 +138,7 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
         "state": deepcopy(data["state"]),
         "fluxes": flattened,
     }
-    result = run_coupled_balance(balance_input, source_registry=source_registry or data.get("source_registry")).to_dict()
+    result = run_coupled_balance(balance_input, source_registry=source_registry if source_registry is not None else data.get("source_registry")).to_dict()
     return {
         "model_id": data["model_id"],
         "duration": data["duration"],
