@@ -71,4 +71,4 @@ def test_registry_covers_core_pbr_and_habitat_adapters_without_overstating_scope
     assert {"PBR-02", "PBR-02/PBR-04", "PBR-03", "PBR-05", "PBR-06", "SIMOC-ABM", "CNW_GRASS_ADEL_WHEAT"} <= set(all_models)
     assert "Synechococcus elongatus PCC 7942" in all_models["PBR-03"]["crop_or_subject"]
     assert "Recommendations only; never issues actuator commands." in all_models["PBR-05"]["limitations"]
-    assert "No phosphorus state" in " ".join(all_models["CNW_GRASS_ADEL_WHEAT"]["limitations"])
+    assert "no phosphorus state" in all_models["CNW_GRASS_ADEL_WHEAT"]["canonical_mapping"]
