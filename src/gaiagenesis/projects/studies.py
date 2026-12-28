@@ -12,6 +12,7 @@ from uuid import uuid4
 from gaiagenesis.projects.design import geometry_report
 from gaiagenesis.projects.validation import validate_project
 from gaiagenesis.coupling.balance import run_coupled_balance
+from gaiagenesis.coupling.biological_exchange import run_biological_exchange
 from gaiagenesis.models.registry import get_model
 from gaiagenesis.orchestrator.model_runner import run_registered_model
 
@@ -142,6 +143,7 @@ def execute_design_study(
     coupled_balance_input=None,
     selected_models=None,
     repository_root=None,
+    biological_exchange_input=None,
 ):
     check = preflight(project, scenario_id, selected_models)
     if not check["ready"]:
@@ -184,6 +186,18 @@ def execute_design_study(
         receipt["limitations"].append(
             "Resource ledger applies user-specified constant fluxes; it does not calculate biological rates, growth, photosynthesis, nutrient uptake or gas-transfer kinetics."
         )
+    if biological_exchange_input is not None:
+        biological_result = run_biological_exchange(biological_exchange_input).copy()
+        receipt["biological_exchange"] = {
+            "input_hash": canonical_hash(biological_exchange_input),
+            "input": deepcopy(biological_exchange_input),
+            "result": biological_result,
+            "maturity": "IMPLEMENTED",
+            "execution_profile": "ACCOUNTING_ONLY",
+            "evidence_status": "NOT_ASSESSED",
+        }
+        receipt["study_type"] += "_with_biological_exchange"
+        receipt["limitations"].extend(biological_result["limitations"])
     if selected_models:
         receipt["model_runs"] = _execute_selected_models(selected_models, study_run_id, repository_root)
         receipt["study_type"] += "_with_registered_models"
