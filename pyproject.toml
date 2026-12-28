@@ -22,7 +22,7 @@ gaiagenesis = "gaiagenesis.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-gaiagenesis = ["schemas/*.json"]
+gaiagenesis = ["schemas/*.json", "examples/*.json"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"
