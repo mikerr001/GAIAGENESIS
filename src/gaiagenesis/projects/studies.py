@@ -1,5 +1,5 @@
 """Deterministic engineering design inspection and immutable run receipts."""
-import hashlib,json
+import hashlib,json,math
 from datetime import datetime,timezone
 from pathlib import Path
 from uuid import uuid4
@@ -15,6 +15,14 @@ def preflight(project,scenario_id=None):
  blockers=[]; warnings=["This preview computes geometry and engineering graph integrity only.","No biological growth, gas exchange kinetics, crop yield, thermal dynamics, CFD, FEA or life-support performance is simulated."]
  if scenario is None: blockers.append("No matching scenario exists.")
  if not revision["components"]: warnings.append("The current design contains no components.")
+ for component in revision["components"]:
+  geometry=component.get("geometry",{});shape=geometry.get("shape")
+  if not geometry:warnings.append(f"Component {component['component_id']} has no geometry.");continue
+  required=("length_m","width_m","height_m") if shape in ("rectangular","box") else ("diameter_m","height_m") if shape=="cylindrical" else None
+  if required is None:blockers.append(f"Component {component['component_id']} uses unsupported geometry shape {shape!r}.");continue
+  for key in required:
+   value=geometry.get(key)
+   if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:blockers.append(f"Component {component['component_id']} requires a finite positive {key} in metres.")
  return {"ready":not blockers,"blockers":blockers,"warnings":warnings,"design_revision_id":revision["revision_id"],"scenario_id":scenario["scenario_id"] if scenario else None,"design_hash":canonical_hash(revision),"scenario_hash":canonical_hash(scenario) if scenario else None}
 
 def execute_design_study(project,output_root,scenario_id=None):
