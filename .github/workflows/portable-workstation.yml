@@ -34,11 +34,13 @@ jobs:
         working-directory: tools/portable-workstation
         run: |
           sudo lb config \
+            --ignore-system-defaults \
             --distribution bookworm \
             --architectures amd64 \
             --binary-images hdd \
             --debian-installer none \
             --archive-areas "main contrib non-free-firmware" \
+            --keyring-packages debian-archive-keyring \
             --mirror-bootstrap "https://deb.debian.org/debian/" \
             --mirror-chroot "https://deb.debian.org/debian/" \
             --mirror-chroot-security "https://security.debian.org/debian-security/" \
