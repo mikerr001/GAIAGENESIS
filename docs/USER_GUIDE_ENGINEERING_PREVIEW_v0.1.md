@@ -150,7 +150,7 @@ On the Study tab:
 4. Resolve any blocking project or geometry errors.
 5. Execute the design inspection.
 
-The study checks project integrity and computes geometry. It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The default UI example is synthetic carbon-only accounting. It produces an immutable JSON receipt with:
+The study checks project integrity and computes geometry. It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The packaged default UI example covers synthetic C, N, P, O and H2O pools and transfers. It produces an immutable JSON receipt with:
 - run ID and timestamp;
 - project, revision and scenario IDs;
 - pinned input hashes;
