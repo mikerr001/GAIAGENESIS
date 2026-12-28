@@ -102,7 +102,7 @@ def persist_cad_artifacts(
             if value is not None and (isinstance(value, bool) or not isinstance(value, int) or value < 0):
                 raise ValueError(f"solver_mesh.{field} must be a non-negative integer")
     artifact_hash = hashlib.sha256(
-        (step_hash + stl_hash + (mesh_record["sha256"] if mesh_record else "") + input_hash).encode("ascii")
+        (project_id + ":" + component_id + ":" + step_hash + stl_hash + (mesh_record["sha256"] if mesh_record else "") + input_hash).encode("ascii")
     ).hexdigest()
     manifest = {
         "contract": "gaiagenesis.cad-artifact/1.0",
