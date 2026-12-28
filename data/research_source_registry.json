@@ -1,0 +1,149 @@
+{
+  "registry_version": "1.0",
+  "records": [
+    {
+      "source_id": "BCODMO-807402",
+      "title": "Series 4A: chlorophyll, particulate organic carbon and particulate organic nitrogen",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/807402",
+      "doi": "10.26008/1912/bco-dmo.807402.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    },
+    {
+      "source_id": "BCODMO-807026",
+      "title": "Series 4A: nitrate and phosphate nutrient measurements",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/807026",
+      "doi": "10.26008/1912/bco-dmo.807026.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    },
+    {
+      "source_id": "BCODMO-807010",
+      "title": "Series 4A: dissolved inorganic carbon measurements",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/807010",
+      "doi": "10.26008/1912/bco-dmo.807010.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    },
+    {
+      "source_id": "BCODMO-806998",
+      "title": "Series 4A: pH measurements",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/806998",
+      "doi": "10.26008/1912/bco-dmo.806998.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    },
+    {
+      "source_id": "BCODMO-808174",
+      "title": "Series 4A: raw fluorescence readings for photophysiology",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/808174",
+      "doi": "10.26008/1912/bco-dmo.808174.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    },
+    {
+      "source_id": "BCODMO-807327",
+      "title": "Series 4A: cell abundance and size by flow cytometry",
+      "creator": "Passow, U.; Laws, E.; D'Souza, N.",
+      "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
+      "source_type": "DATASET",
+      "publication_date": "2020-08-31",
+      "retrieved_date": null,
+      "url": "https://www.bco-dmo.org/dataset/807327",
+      "doi": "10.26008/1912/bco-dmo.807327.1",
+      "version": "Version 1",
+      "license_status": "OPEN",
+      "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "checksum_sha256": null,
+      "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
+      "limitations": [
+        "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
+        "No parameter or flux inference until raw files, units, sample identifiers and experimental structure are reviewed."
+      ],
+      "notes": [
+        "Dataset-specific attribution and DOI must accompany derivatives.",
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+      ]
+    }
+  ]
+}
