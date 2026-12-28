@@ -156,3 +156,20 @@ def test_project_integrity_rejects_connection_medium_mismatch():
     project["design_revisions"][0]["connections"][0]["medium"] = "carbon_dioxide"
     with pytest.raises(ProjectValidationError, match="source medium mismatch"):
         validate_project(project)
+
+
+def test_project_integrity_rejects_revision_ancestry_cycle():
+    project = minimal_project()
+    project["design_revisions"][0]["parent_revision_id"] = "design-r0002"
+    project["design_revisions"].append({
+        "revision_id": "design-r0002",
+        "parent_revision_id": "design-r0001",
+        "created_at": "2026-12-29T09:00:00Z",
+        "label": "Second concept",
+        "components": [],
+        "connections": [],
+        "maturity": "concept",
+    })
+    project["current_design_revision"] = "design-r0002"
+    with pytest.raises(ProjectValidationError, match="cycle"):
+        validate_project(project)
