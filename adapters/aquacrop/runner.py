@@ -210,6 +210,7 @@ def execute_request(
         "provenance": {
             "adapter_id": "aquacrop",
             "adapter_version": "0.1.0",
+            "upstream_status": "pending_admission",
             "source_repository": SOURCE_REPOSITORY,
             "source_revision": SOURCE_REVISION,
             "source_license": "BSD-3-Clause",
