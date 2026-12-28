@@ -1658,3 +1658,434 @@ Build the smallest complete workflow that preserves the architecture:
 **Create project → define requirements → define physical system → configure a study → execute an available model → inspect traceable results → revise the design → compare → export.**
 
 Do not build isolated impressive screens that cannot complete this workflow. Do not add a solver before its inputs, outputs, units, applicability and tests are specified. Do not add a model integration before its licence and runtime are reviewed. Do not call the product complete until a clean installation can execute this workflow and the release limitations are documented.
+
+
+---
+
+# Architecture Expansion III — Reference Contracts and Operational Detail
+
+The examples in this expansion are illustrative contract shapes. They are not yet authoritative JSON Schemas, executable configurations or evidence that a corresponding application feature exists. The implementation must convert approved shapes into versioned schemas and tests.
+
+## 41. Reference Project Package and Object Examples
+
+### 41.1 Illustrative root manifest
+
+A project manifest should be compact and refer to other artefacts by stable ID and path/reference. The following is a conceptual example; exact field names are subject to schema review.
+
+```json
+{
+  "schema_version": "1.0",
+  "project_id": "prj_example_001",
+  "name": "Closed Agriculture Demonstrator",
+  "description": "Exploratory enclosed-agriculture design study",
+  "lifecycle_state": "exploration",
+  "created_at": "2026-01-01T00:00:00Z",
+  "updated_at": "2026-01-01T00:00:00Z",
+  "current_revision_id": "rev_0001",
+  "domain_tags": ["enclosed-agriculture", "custom"],
+  "artefacts": {
+    "requirements": "requirements/index.json",
+    "scenarios": "scenarios/index.json",
+    "design": "design/system.json",
+    "models": "models/registry.json",
+    "datasets": "data/registry.json",
+    "studies": "studies/index.json",
+    "runs": "runs/index.json",
+    "evidence": "evidence/index.json",
+    "decisions": "decisions/index.json"
+  }
+}
+```
+
+The project loader validates the schema version, resolves referenced paths safely, checks required artefacts and reports optional/missing artefacts. It must not silently generate scientific parameters to repair an incomplete project.
+
+### 41.2 Illustrative component instance
+
+```json
+{
+  "component_id": "cmp_crop_chamber_01",
+  "definition": {
+    "type_id": "enclosure.compartment",
+    "definition_version": "0.1"
+  },
+  "label": "Crop chamber",
+  "parameters": {
+    "internal_length": {"value": 2.0, "unit": "m", "origin": "user_assumption"},
+    "internal_width": {"value": 1.0, "unit": "m", "origin": "user_assumption"},
+    "internal_height": {"value": 1.5, "unit": "m", "origin": "user_assumption"}
+  },
+  "geometry": {
+    "kind": "rectangular_prism",
+    "coordinate_frame": "project_frame",
+    "dimensions_ref": "parameters"
+  },
+  "ports": ["port_air_in", "port_air_out", "port_water_in", "port_drain"],
+  "evidence_status": "ARCH_EXPLORE",
+  "revision": 1
+}
+```
+
+A component definition provides the parameter schema and port template. The instance contains project-specific values and geometry. In a real schema, parameter names and IDs must be typed, and port records must be fully defined rather than merely referenced by illustrative strings.
+
+### 41.3 Illustrative typed connection
+
+```json
+{
+  "connection_id": "con_air_supply_01",
+  "source_port_id": "port_air_handler_out",
+  "destination_port_id": "port_crop_chamber_air_in",
+  "domain": "material_flow",
+  "medium": "gas_mixture",
+  "direction": "source_to_destination",
+  "capacity": {
+    "value": 0.02,
+    "unit": "m3/s",
+    "origin": "user_assumption"
+  },
+  "model_ref": null,
+  "status": "proposed"
+}
+```
+
+The capacity above is an arbitrary illustrative value and must never be copied into a real design as a recommended flow rate.
+
+### 41.4 Illustrative requirement
+
+```json
+{
+  "requirement_id": "ENG-REQ-001",
+  "statement": "The design shall expose a defined maintenance access route to each replaceable process module.",
+  "category": "maintainability",
+  "priority": "high",
+  "status": "proposed",
+  "verification_method": "design_review",
+  "acceptance_criterion": "Access route and replacement envelope are represented in the approved layout.",
+  "source_refs": [],
+  "linked_object_ids": [],
+  "notes": "Project-specific access dimensions remain to be defined."
+}
+```
+
+Requirements should be written so they can be evaluated. Avoid vague requirements such as “easy to maintain” without an observable criterion.
+
+### 41.5 Illustrative study definition
+
+```json
+{
+  "study_id": "std_resource_balance_001",
+  "question": "Does the declared accounting network conserve the tracked elemental inventories?",
+  "project_revision_id": "rev_0001",
+  "scenario_id": "scn_reference_001",
+  "model_refs": ["model.gaiagenesis.inventory-network"],
+  "execution_profile": "interactive",
+  "evidence_profile": "ARCH_EXPLORE",
+  "time": {
+    "mode": "static",
+    "start": null,
+    "end": null,
+    "step": null
+  },
+  "requested_outputs": [
+    "inventory_before",
+    "inventory_after",
+    "external_inputs",
+    "external_outputs",
+    "conservation_residuals"
+  ]
+}
+```
+
+A static accounting study is not a dynamic crop growth simulation. The UI must make the study type clear.
+
+---
+
+## 42. Canonical Quantity and Variable Dictionary
+
+### 42.1 Variable identity
+
+A variable is more than a name and a number. It has a canonical ID, display name, definition, physical dimension, unit, basis, state/flux/rate classification, owner, temporal semantics and mapping to native model variables.
+
+### 42.2 Required distinctions
+
+- **State/inventory:** amount present at a point in time.
+- **Concentration:** amount per defined volume or mass basis.
+- **Flux:** amount transferred over an interval or through a boundary, with declared interval semantics.
+- **Rate:** amount per unit time.
+- **Capacity:** maximum permitted or rated throughput/storage under stated conditions.
+- **Demand:** requested rate or amount under a defined scenario.
+- **Availability:** amount/rate accessible under constraints.
+- **Efficiency:** dimensionless ratio with explicit numerator and denominator.
+- **Yield/productivity:** output per declared basis and time period.
+- **Residual:** difference between independently computed balance terms.
+
+These terms must not be interchanged in labels, plots or APIs.
+
+### 42.3 Canonical elemental inventory
+
+The shared C/N/P/O/H₂O state vector represents conserved elemental or water inventories within declared boundaries. It does not replace species-resolved chemistry where required. Each inventory record must declare whether its value is elemental mass, molar amount, water mass, or another explicit basis.
+
+### 42.4 Sign convention
+
+Internal transfer is positive from source to destination. For a source inventory, the transfer contributes a negative change; for a destination inventory, a positive change. External input and external output are separately represented. A sign conversion at an adapter boundary must be explicit and tested.
+
+### 42.5 Balance equation contract
+
+For a declared inventory over an interval:
+
+`inventory_{end} = inventory_{start} + external_inputs - external_outputs + internal_net_change`
+
+For a closed set of modelled inventories, internal transfers should cancel when summed over the system. Any non-zero residual must be explained by declared numerical tolerance, untracked pools, transformations, boundary terms or a model defect.
+
+Chemical reactions redistribute elements among chemical species; they do not create or destroy elemental totals. Reaction extent, stoichiometry and rate are separate quantities.
+
+### 42.6 Basis conversion
+
+Converting concentration to inventory requires an explicit volume or mass basis and, where needed, density. Converting biomass quotas to elemental mass requires biomass amount and quota basis. Conversion metadata must include source value, source unit, basis, factors, assumptions and target unit.
+
+No adapter may infer a missing culture volume, density, biomass amount or elemental composition silently.
+
+---
+
+## 43. Model Capability and Applicability Contract
+
+### 43.1 Capability declaration
+
+Each model declares the questions it can answer and the questions it cannot answer. Examples:
+- inventory ledger: tracks declared transfers and checks conservation;
+- reduced reactor model: estimates selected reactor states under stated assumptions;
+- crop model: predicts selected crop outputs for a defined crop/system/domain;
+- structural solver: computes specified mechanical response under stated loads and boundary conditions.
+
+A model's domain label must be precise enough to prevent broad claims such as “models agriculture” or “models underwater systems.”
+
+### 43.2 Input applicability
+
+For every required input, specify acceptable type, unit, basis, range, missing-value behaviour and whether the range is evidence-backed or merely a software constraint.
+
+Software bounds prevent invalid execution; scientific applicability ranges describe where evidence supports use. They are not the same.
+
+### 43.3 Output interpretation
+
+Each output declares:
+- physical meaning;
+- unit and basis;
+- whether measured, calculated, predicted or assumed;
+- whether it is instantaneous, interval-based or cumulative;
+- uncertainty availability;
+- valid interpretation;
+- known failure modes.
+
+A model returning a numeric value does not establish that the value is meaningful outside its applicability domain.
+
+### 43.4 Model card minimum
+
+The model card must include identity, source, licence, version, purpose, theory/method, assumptions, input/output variables, validation evidence, known limitations, computational requirements, integration method and citations.
+
+### 43.5 Adapter contract test categories
+
+- manifest/schema conformance;
+- required input enforcement;
+- unit and basis checks;
+- deterministic reference input/output;
+- error handling and exit codes;
+- timeout and cancellation;
+- malformed output handling;
+- provenance completeness;
+- no fabricated fields;
+- conservation checks where relevant;
+- version compatibility.
+
+---
+
+## 44. Engineering Design Review and Hazard Workflow
+
+### 44.1 Review stages
+
+A design review should progress through:
+1. purpose and requirements review;
+2. system boundary and interface review;
+3. functional architecture review;
+4. component and parameter review;
+5. geometry and access review;
+6. operating environment review;
+7. hazard identification;
+8. analysis and evidence review;
+9. open-action review;
+10. disposition and baseline decision.
+
+### 44.2 Hazard record
+
+A hazard record should contain hazard ID, initiating condition, hazardous event, consequence, affected subsystem, severity/likelihood method, existing safeguards, additional actions, owner, status and evidence.
+
+Risk matrices are screening tools. They must not imply precise risk quantification if input likelihood and severity are qualitative.
+
+### 44.3 Failure mode analysis
+
+A future FMEA capability may capture component/function, failure mode, cause, local/system effect, detection method, severity, occurrence, detectability, mitigation, responsible owner and verification evidence.
+
+Risk priority numbers should not be treated as objective truth or used without documenting the scoring method and limitations.
+
+### 44.4 Underwater hazard categories
+
+Potential categories include flooding/leakage, loss of buoyancy, anchoring/tether failure, differential pressure, enclosure damage, electrical ingress, corrosion, loss of access/recovery, gas accumulation, thermal excursion and sensor/control failure.
+
+### 44.5 Enclosed terrestrial/agricultural hazard categories
+
+Potential categories include overheating, condensation, water contamination, nutrient imbalance, gas imbalance, pump failure, loss of lighting, power interruption, dust ingress, filter blockage, leakage, fire/electrical hazards and maintenance error.
+
+The platform may help structure hazard analysis; it does not certify the resulting safety case.
+
+---
+
+## 45. Data Visualisation and Result Interpretation Rules
+
+### 45.1 Plot metadata
+
+Every plotted series includes variable ID, display name, unit, basis, source run, model, scenario, design revision and temporal semantics. Axis transformations and aggregation methods are disclosed.
+
+### 45.2 Comparisons
+
+A comparison must show whether runs share:
+- same design or declared variant relationship;
+- same model and adapter version;
+- same scenario and boundary conditions;
+- same dataset revisions;
+- same timestep/solver settings;
+- same execution profile;
+- same output definitions.
+
+Differences are highlighted before numerical interpretation.
+
+### 45.3 Uncertainty plots
+
+If intervals are shown, label their meaning: min/max bounds, confidence interval, credible interval, prediction interval, scenario envelope or sensitivity range. Do not use a shaded band without stating what it represents.
+
+### 45.4 Conservation diagnostics
+
+Show starting inventory, external inputs, external outputs, ending inventory, residual, normalisation basis and tolerance. A percentage residual must disclose its denominator and behaviour near zero.
+
+### 45.5 Spatial outputs
+
+Spatial fields must identify coordinate reference system, units, mesh/grid resolution, interpolation method, missing regions and whether the data are measured or simulated. A rendered surface must not imply greater resolution or certainty than the source data.
+
+---
+
+## 46. Collaboration and Review Model
+
+### 46.1 Initial roles
+
+- **Owner:** controls project membership and baseline release.
+- **Editor:** edits project artefacts and creates studies.
+- **Reviewer:** comments on a specified revision and evidence package.
+- **Viewer:** reads permitted project artefacts and reports.
+
+These are initial role concepts; exact permissions and implementation are a later decision.
+
+### 46.2 Review object
+
+A review is tied to an immutable revision and includes scope, reviewer, date, comments, findings, requested changes and disposition. A review of an earlier revision does not automatically approve a later one.
+
+### 46.3 Concurrent editing
+
+The first local MVP may be single-writer. If concurrent editing is introduced, use explicit conflict detection and object-level merge semantics. Do not silently use last-write-wins for scientific parameters, model configuration or design topology.
+
+### 46.4 Decision authority
+
+The assistant can prepare review material and identify inconsistencies. Only an authorised human can approve a baseline or sign off a safety-critical design.
+
+---
+
+## 47. Backup, Synchronisation and Project Portability
+
+### 47.1 Separate code from project data
+
+The Git repository is authoritative for platform source code and versioned specifications. User project data, large datasets and generated runs require a project storage and backup strategy distinct from the source repository.
+
+### 47.2 Portable project package
+
+A package should include manifest, schemas or schema version references, project artefacts, small included data, hashes, dependency/model references and a completeness report. External data may be referenced by URI/content hash where legal and accessible.
+
+### 47.3 Backup rules
+
+- maintain at least one independent backup of important project data;
+- verify backups by restore tests, not merely by confirming that a copy exists;
+- preserve checksums;
+- include schema/version metadata;
+- do not treat a synchronised folder as the only backup;
+- clearly identify excluded large artefacts and inaccessible external dependencies.
+
+### 47.4 Offline operation
+
+Offline mode can support local project edits and installed model execution. Remote data discovery, cloud execution, external APIs and shared collaboration may be unavailable. The application must queue no hidden destructive operations while offline; queued actions are explicit and inspectable.
+
+---
+
+## 48. Documentation and Research Reproducibility Package
+
+A publication/research export should be able to include:
+- research question and hypotheses;
+- design and scenario revisions;
+- model cards and exact versions;
+- data citations and licences;
+- parameter table and provenance;
+- methods and execution settings;
+- run receipts and logs;
+- outputs and analysis scripts where available;
+- uncertainty and sensitivity methods;
+- verification/validation evidence;
+- limitations, exclusions and unresolved assumptions;
+- decision history.
+
+The export must not claim independent reproducibility if proprietary dependencies, unavailable datasets or non-deterministic services prevent it.
+
+---
+
+## 49. Release Readiness Checklist
+
+Before a release is called usable, review:
+
+**Product**
+- [ ] A new user can create and reopen a blank project.
+- [ ] The user can define a system without selecting a template.
+- [ ] The user can distinguish design artefacts from simulation results.
+- [ ] Unavailable capabilities are clearly identified.
+
+**Engineering**
+- [ ] Components, parameters, ports and connections are typed.
+- [ ] Geometry-derived values preserve provenance.
+- [ ] Invalid connections and units are rejected.
+- [ ] Design revisions are immutable once referenced by a run.
+
+**Simulation**
+- [ ] Study configuration pins all relevant versions.
+- [ ] Preflight reports missing or incompatible inputs.
+- [ ] Failures, timeouts and partial results are explicit.
+- [ ] Conservation diagnostics use declared boundaries and tolerances.
+
+**Data and evidence**
+- [ ] Raw datasets are preserved.
+- [ ] Licences and source metadata are recorded.
+- [ ] Transformations are traceable.
+- [ ] Calibration and validation datasets are distinguished.
+
+**Operations**
+- [ ] Installation and launch are documented.
+- [ ] Optional dependencies are isolated.
+- [ ] Backup and restore are tested.
+- [ ] Logs do not contain secrets.
+
+**Scientific integrity**
+- [ ] Synthetic data are labelled.
+- [ ] Model applicability is visible.
+- [ ] Software tests are not presented as scientific validation.
+- [ ] No safety-critical claim is made without appropriate evidence and review.
+
+---
+
+## 50. Final Product Boundary and Promise
+
+GAIAGENESIS should make it easier to turn an engineering objective into a structured, analysable, evidence-linked design. It provides a workspace for physical system definition, a simulation environment for supported models, a data and evidence layer, and assistance for navigating the design process.
+
+It does not promise that every conceivable system can be designed or simulated automatically. The platform's breadth comes from extensible contracts and specialist integrations, while the trustworthiness of each result comes from explicit model scope, data provenance, verification, calibration and validation.
+
+The user remains the designer and decision-maker. GAIAGENESIS supplies structured tools, computation, evidence organisation and technical assistance so that design choices become more transparent, testable and reproducible.
