@@ -32,7 +32,7 @@ def _payload():
     }
 
 
-def test_persists_step_brep_stl_and_unverified_solver_mesh(tmp_path):
+def test_persists_step_brep_stl_and_connectivity_checked_solver_mesh(tmp_path):
     payload = _payload()
     artifact = persist_cad_artifacts(tmp_path, "cad-project", "reactor-unit", payload)
     root = tmp_path / "cad-project" / "cad" / "artifacts" / artifact["artifact_sha256"]
@@ -43,6 +43,9 @@ def test_persists_step_brep_stl_and_unverified_solver_mesh(tmp_path):
     manifest = json.loads((root / "manifest.json").read_text())
     assert manifest["brep"]["role"] == "AUTHORITATIVE_NEUTRAL_BREP"
     assert manifest["solver_mesh_status"] == "FORMAT_AND_CONNECTIVITY_CHECKED"
+    assert manifest["solver_mesh"]["node_count"] == 3
+    assert manifest["solver_mesh"]["element_count"] == 1
+    assert manifest["solver_mesh"]["validation"]["element_types"] == {"2": 1}
     assert manifest["solver_mesh"]["sha256"] == hashlib.sha256(base64.b64decode(payload["solver_mesh"]["content_base64"])).hexdigest()
 
 
@@ -73,4 +76,11 @@ def test_solver_mesh_requires_explicit_supported_format_and_units(tmp_path):
     payload = _payload()
     payload["solver_mesh"]["units"] = "unknown"
     with pytest.raises(ValueError, match="units"):
+        persist_cad_artifacts(tmp_path, "cad-project", "reactor-unit", payload)
+
+
+def test_artifact_rejects_declared_mesh_count_mismatch(tmp_path):
+    payload = _payload()
+    payload["solver_mesh"]["node_count"] = 4
+    with pytest.raises(ValueError, match="does not match parsed mesh content"):
         persist_cad_artifacts(tmp_path, "cad-project", "reactor-unit", payload)
