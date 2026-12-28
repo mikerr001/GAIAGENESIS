@@ -1,0 +1,13 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "underwater-buoyancy-screen-demo",
+  "params": {
+    "config": {
+      "operation": "buoyancy",
+      "displaced_volume_m3": 1.0,
+      "fluid_density_kg_m3": 1025.0,
+      "system_mass_kg": 800.0,
+      "gravity_m_s2": 9.80665
+    }
+  }
+}
