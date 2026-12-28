@@ -10,6 +10,7 @@ from gaiagenesis.projects.factory import new_project
 from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report, create_design_revision
 from gaiagenesis.projects.studies import preflight, execute_design_study
 from gaiagenesis.projects.store import ProjectStore
+from gaiagenesis.projects.requirements import add_requirement, update_scenario
 from gaiagenesis.app.web import Handler
 
 
@@ -85,6 +86,38 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         assert status == 201
         status, history = request("/api/projects/web-demo/runs")
         assert len(history["runs"]) == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
+def test_requirement_and_scenario_authoring_round_trip():
+    project = new_project("Requirements", "requirements-lab", "kenya_asal")
+    requirement = add_requirement(project, "The system shall record water inventory.", "functional", "must")
+    scenario = project["scenarios"][0]
+    updated = update_scenario(project, scenario["scenario_id"], {
+        "ambient_temperature": {"value": 38, "unit": "degC", "evidence_class": "ASSUMED"},
+        "solar_irradiance": {"value": 650, "unit": "W/m2", "evidence_class": "ASSUMED"},
+    }, "24-hour operating day")
+    ProjectStore._encode(project)
+    assert requirement["priority"] == "must"
+    assert updated["boundary_conditions"]["ambient_temperature"]["value"] == 38
+    assert updated["time_basis"] == "24-hour operating day"
+
+
+def test_browser_root_serves_real_application(tmp_path):
+    store = ProjectStore(tmp_path / "projects")
+    handler = type("TestHandler", (Handler,), {"store": store, "data_root": tmp_path})
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with urlopen(f"http://127.0.0.1:{server.server_port}/", timeout=3) as response:
+            page = response.read().decode("utf-8")
+            assert response.status == 200
+            assert "GAIAGENESIS" in page
+            assert "Engineering design" in page
     finally:
         server.shutdown()
         server.server_close()
