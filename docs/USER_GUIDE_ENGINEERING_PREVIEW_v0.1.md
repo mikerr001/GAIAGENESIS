@@ -173,6 +173,7 @@ This layer preserves native model outputs. It does not synchronize different mod
 The Study tab has an optional organism/process exchange JSON field. Start with configs/coupled/biological_exchange_synthetic.json. Each process must identify its organism ID, taxon, process type and evidence class, and provide explicit fluxes with source/destination pools, resource identity, rate and unit. A measured or literature-supported process must include a source ID and a source registry (the source registry may be embedded in the input).
 
 The exchange ledger uses the same canonical C/N/P/O/H2O state vector and conservation audit. The input and result are stored in the project run receipt with SHA-256 hashes. It does not infer photosynthesis, growth, nutrient uptake, gas exchange, respiration, crop demand, elemental quotas or biological stoichiometry. The synthetic example is not a rate recommendation. A conservation pass means the declared bookkeeping closes; it is not evidence that the process is biologically feasible.
+A flux may be a constant rate or a sampled rate series. For a sampled series, timestamps are in seconds from the start of the study, use zero-order hold from one sample to the next, and must cover the entire study window exactly. Extrapolation and mixed rate units are rejected. The receipt retains the raw samples and integrated mass. This is time aggregation, not a coupled biological ODE solver.
 
 ### Thermal screening model
 
@@ -195,6 +196,7 @@ gaiagenesis evaluate configs/evidence/synthetic_demo_prediction_evidence.json --
 The demonstration dataset is synthetic and must not be used as real evidence. For real data, provide a dataset source record, exact model revision, dataset ID, dataset role, variable units, observation times and paired observed/predicted values. VALIDATION records must identify calibration dataset IDs that do not include the validation dataset ID. The evaluation computes bias, MAE, RMSE, normalized RMSE and R-squared where defined.
 
 An optional criteria file can be passed with `--criteria`; reviewer state is set with `--reviewer-decision PENDING|APPROVED|REJECTED`. A threshold pass does not change model maturity. Independent review and release authority remain required before any VALIDATED claim.
+The Study tab also accepts the same prediction-evidence JSON and optional criteria JSON directly. Include the source_registry object inside the evidence JSON, then execute the study to store the evidence input, source record, metrics, criteria and reviewer decision in the project run receipt. The Run history shows the evaluation summary and whether the gate is pending, passed or failed.
 
 It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The packaged default UI example covers synthetic C, N, P, O and H2O pools and transfers. It produces an immutable JSON receipt with:
 - run ID and timestamp;
