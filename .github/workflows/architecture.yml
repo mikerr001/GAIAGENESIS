@@ -69,3 +69,29 @@ jobs:
           subprocess.run([str(python), "-c", "import gaiagenesis; from gaiagenesis.verification.evidence_registry import validate_source_registry; validate_source_registry({'registry_version':'1.0','records':[]}); print(gaiagenesis.__version__)"], check=True)
           subprocess.run([str(python), "-m", "gaiagenesis.cli.main", "validate", "configs/underwater/reference_scenario.json"], check=True)
           PY
+
+  research-data-retrieval:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/chapter-15-monorepo-foundation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GAIAGENESIS
+        run: python -m pip install .
+      - name: Retrieve approved BCO-DMO source files
+        run: |
+          python -m gaiagenesis.cli.main datasets fetch \
+            BCODMO-807402 BCODMO-807026 BCODMO-807010 \
+            BCODMO-806998 BCODMO-808174 BCODMO-807327
+      - name: Verify source bytes and retrieval manifest
+        run: python -m gaiagenesis.cli.main datasets verify
+      - name: Preserve raw source files and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaiagenesis-approved-research-data
+          path: data/raw/research/
+          if-no-files-found: error
+          retention-days: 30
