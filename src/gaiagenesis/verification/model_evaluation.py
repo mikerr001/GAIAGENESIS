@@ -70,6 +70,7 @@ def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str
         ids: set[str] = set()
         residuals = []
         observed_values = []
+        previous_time = None
         for obs_index, obs in enumerate(observations):
             if not isinstance(obs, dict) or set(obs) != {"observation_id", "time", "observed", "predicted"}:
                 raise ModelInputError(f"variables[{index}].observations[{obs_index}] has invalid fields.")
@@ -77,7 +78,10 @@ def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str
             if not isinstance(oid, str) or not oid.strip() or oid in ids:
                 raise ModelInputError("Observation IDs must be unique and non-empty within a variable.")
             ids.add(oid)
-            _number(obs["time"], "observation time")
+            current_time = _number(obs["time"], "observation time")
+            if previous_time is not None and current_time <= previous_time:
+                raise ModelInputError("Observation times must be strictly increasing within each variable.")
+            previous_time = current_time
             observed = _number(obs["observed"], "observed value")
             predicted = _number(obs["predicted"], "predicted value")
             observed_values.append(observed)
