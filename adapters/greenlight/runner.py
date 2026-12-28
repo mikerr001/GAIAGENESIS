@@ -1,8 +1,6 @@
 """Optional, isolated adapter for the pinned GreenLight greenhouse/tomato model.
 
-The adapter returns GreenLight-native outputs and metadata only. It does not
-translate crop growth, gas exchange, water or energy into canonical GAIAGENESIS
-resource fluxes.
+Native outputs are preserved. No canonical C/N/P/O/H2O fluxes are inferred.
 """
 from __future__ import annotations
 
@@ -13,7 +11,6 @@ import math
 import os
 import re
 import sys
-import tempfile
 import traceback
 from pathlib import Path
 from typing import Any, Callable
@@ -97,9 +94,7 @@ def _read_output(path: Path) -> dict[str, Any]:
         rows = list(csv.reader(stream))
     if len(rows) < 5:
         raise ValueError("GreenLight output must contain three metadata rows and at least two numeric rows.")
-    columns = rows[0]
-    descriptions = rows[1]
-    units = rows[2]
+    columns, descriptions, units = rows[:3]
     if not columns or columns[0] != "Time" or len(descriptions) != len(columns) or len(units) != len(columns):
         raise ValueError("GreenLight output header, description and unit rows are inconsistent.")
     numeric_rows = []
@@ -136,36 +131,40 @@ def _run_model(config: dict[str, Any]) -> dict[str, Any]:
         import greenlight
     except ImportError as exc:
         raise RuntimeError(
-            "GreenLight runtime is not installed in this adapter environment. "
-            "Install adapters/greenlight/requirements.txt in an isolated Python environment."
+            "GreenLight runtime is not installed. Install adapters/greenlight/requirements.txt "
+            "together with the pinned tools/greenlight checkout in an isolated Python environment."
         ) from exc
 
     root = Path(__file__).resolve().parents[2]
-    source = root / "tools" / "greenlight"
-    models = source / "greenlight" / "models"
+    models = root / "tools" / "greenlight" / "greenlight" / "models"
     definition = models / PROFILES[config["model_profile"]]
     if not definition.is_file():
         raise RuntimeError("Pinned GreenLight model definitions are not initialised.")
     workspace = _workspace(root)
     weather = _safe_weather(workspace, config["weather_file"]) if config["weather_file"] else None
-    run_dir = workspace / "greenlight_runs"
-    run_dir.mkdir(parents=True, exist_ok=True)
-    if run_dir.is_symlink():
+
+    run_id = config["run_id"]
+    if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", run_id):
+        raise ValueError("run_id must be a safe 1-80 character artifact identifier.")
+    run_root = workspace / "greenlight_runs"
+    run_root.mkdir(parents=True, exist_ok=True)
+    if run_root.is_symlink():
         raise ValueError("GreenLight run directory cannot be a symlink.")
-    output_dir = run_dir / "active"
-    if output_dir.exists():
-        raise RuntimeError("GreenLight active output directory already exists; refusing to overwrite.")
+    output_dir = run_root / run_id
+    if output_dir.exists() or output_dir.is_symlink():
+        raise RuntimeError("GreenLight run output already exists; refusing to overwrite.")
     output_dir.mkdir()
     output_file = output_dir / "simulation.csv"
-    model_base = models
-    model_relative = definition.relative_to(models).as_posix()
+
+    prompt = [
+        definition.relative_to(models).as_posix(),
+        {"options": {"t_start": "0", "t_end": str(config["simulation_days"] * 86400)}},
+    ]
+    if weather is not None:
+        prompt.append(str(weather))
     model = greenlight.GreenLight(
-        base_path=str(model_base),
-        input_prompt=[
-            model_relative,
-            {"options": {"t_start": "0", "t_end": str(config["simulation_days"] * 86400)}},
-            str(weather),
-        ],
+        base_path=str(models),
+        input_prompt=prompt,
         output_path=str(output_file),
     )
     model.load()
@@ -174,10 +173,9 @@ def _run_model(config: dict[str, Any]) -> dict[str, Any]:
     if not output_file.is_file():
         raise RuntimeError("GreenLight completed without writing its requested simulation CSV.")
     parsed = _read_output(output_file)
-    digest = _sha256(output_file)
     return {
-        "output_path": output_file,
-        "output_sha256": digest,
+        "output_relative_path": output_file.relative_to(workspace).as_posix(),
+        "output_sha256": _sha256(output_file),
         "output_size_bytes": output_file.stat().st_size,
         **parsed,
     }
@@ -192,9 +190,12 @@ def execute_request(
         raise ValueError("GreenLight adapter params must contain only config.")
     config = _validate_config(request["params"]["config"])
     workspace = _workspace(Path(__file__).resolve().parents[2])
-    weather = _safe_weather(workspace, config["weather_file"])
-    result = (simulation_runner or _run_model)(config)
-    if not isinstance(result, dict) or not {"row_count", "columns", "time_start", "time_end"} <= set(result):
+    weather = _safe_weather(workspace, config["weather_file"]) if config["weather_file"] else None
+    execution_config = {**config, "run_id": request["run_id"]}
+    result = (simulation_runner or _run_model)(execution_config)
+
+    required_result = {"row_count", "columns", "time_start", "time_end"}
+    if not isinstance(result, dict) or not required_result <= set(result):
         raise ValueError("GreenLight simulation runner returned an incomplete result.")
     if isinstance(result["row_count"], bool) or not isinstance(result["row_count"], int) or result["row_count"] < 2:
         raise ValueError("GreenLight simulation must return at least two output rows.")
@@ -206,8 +207,9 @@ def execute_request(
         raise ValueError("GreenLight time range must be finite.")
     if result["time_end"] <= result["time_start"]:
         raise ValueError("GreenLight time range must be strictly increasing.")
+
     input_hash = _sha256(weather) if weather is not None else "NO_EXTERNAL_WEATHER_FILE_CONSTANT_MODEL_DEFAULTS"
-    native_output = {key: value for key, value in result.items() if key != "output_path"}
+    native_output = dict(result)
     return {
         "contract_version": CONTRACT_VERSION,
         "run_id": request["run_id"],
@@ -235,7 +237,8 @@ def execute_request(
             "source_repository": SOURCE_REPOSITORY,
             "source_revision": SOURCE_REVISION,
             "source_license": "BSD-3-Clause-Clear",
-            "input_weather_sha256": input_hash,\n            "weather_input_mode": "EXTERNAL_WORKSPACE_CSV" if weather is not None else "MODEL_DEFAULT_CONSTANT_WEATHER",
+            "input_weather_sha256": input_hash,
+            "weather_input_mode": "EXTERNAL_WORKSPACE_CSV" if weather is not None else "MODEL_DEFAULT_CONSTANT_WEATHER",
             "model_profile": config["model_profile"],
             "model_maturity": "IMPLEMENTED",
             "evidence_status": "NOT_ASSESSED",
