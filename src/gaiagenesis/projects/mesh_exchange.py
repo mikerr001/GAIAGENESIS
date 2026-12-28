@@ -174,7 +174,6 @@ def _vtu(text: str) -> dict[str, Any]:
             if item.attrib.get("format", "ascii").lower() != "ascii":
                 raise ValueError("Only ASCII VTK DataArray encoding is supported")
             arrays[item.attrib.get("Name", item.attrib.get("name", ""))] = item
-    point_array = next((item for item in arrays.values() if item.attrib.get("NumberOfComponents", "1") == "3" and item in list(piece.iter())), None)
     points_container = next((item for item in piece.iter() if item.tag.split("}")[-1] == "Points"), None)
     if points_container is None:
         raise ValueError("VTK mesh contains no Points section")
@@ -201,12 +200,13 @@ def _vtu(text: str) -> dict[str, Any]:
         raise ValueError("VTK Cells arrays are incomplete or inconsistent")
     previous = 0
     types = Counter()
+    vtk_arity = {1: 1, 3: 2, 5: 3, 9: 4, 10: 4, 11: 8, 12: 8, 13: 6, 14: 5, 21: 6, 22: 8, 24: 10, 25: 20}
     for offset, cell_type in zip(offsets, cell_types):
         if offset <= previous or offset > len(connectivity):
             raise ValueError("VTK cell offsets are not strictly increasing")
         nodes = connectivity[previous:offset]
-        if len(nodes) < 2 or len(set(nodes)) != len(nodes) or any(node < 0 or node >= expected_points for node in nodes):
-            raise ValueError("VTK cell has invalid point connectivity")
+        if len(nodes) != vtk_arity.get(cell_type, -1) or len(set(nodes)) != len(nodes) or any(node < 0 or node >= expected_points for node in nodes):
+            raise ValueError("VTK cell has invalid point connectivity or node count")
         if cell_type not in _VTK_CELL_NAMES:
             raise ValueError(f"Unsupported VTK cell type: {cell_type}")
         types[_VTK_CELL_NAMES[cell_type]] += 1
