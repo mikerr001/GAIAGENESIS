@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import "./style.css";
+import { toProjectGeometry } from "./recipe.js";
 
 const byId = id => document.getElementById(id);
 const status = byId("status");
@@ -192,9 +193,7 @@ async function loadProjectComponents() {
 
 async function saveGeometryToProject() {
   if (!latestRecipe || !byId("project-select").value || !byId("component-select").value) return;
-  const geometry = latestRecipe.type === "box"
-    ? { shape: "rectangular", length_m: latestRecipe.dimensions.length, width_m: latestRecipe.dimensions.width, height_m: latestRecipe.dimensions.height }
-    : { shape: "cylindrical", diameter_m: latestRecipe.dimensions.radius * 2, height_m: latestRecipe.dimensions.height };
+  const geometry = toProjectGeometry(latestRecipe);
   const projectId = byId("project-select").value;
   const componentId = byId("component-select").value;
   byId("save-project").disabled = true;
