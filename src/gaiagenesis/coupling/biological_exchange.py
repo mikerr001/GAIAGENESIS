@@ -11,6 +11,8 @@ from typing import Any
 
 from gaiagenesis.core.errors import ModelInputError
 from gaiagenesis.coupling.balance import run_coupled_balance
+from gaiagenesis.core.units import time_factor
+from gaiagenesis.timing.aggregation import integrate_rate_samples
 
 _PROCESS_TYPES = {
     "algae_photosynthesis",
@@ -46,6 +48,12 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
     flux_ids: set[str] = set()
     flattened: list[dict[str, Any]] = []
     process_records: list[dict[str, Any]] = []
+    try:
+        duration_seconds = float(data["duration"]) * time_factor(data["time_unit"])
+    except (TypeError, ValueError, KeyError) as exc:
+        raise ModelInputError(f"Invalid biological exchange duration/time_unit: {exc}") from exc
+    if not math.isfinite(duration_seconds) or duration_seconds <= 0:
+        raise ModelInputError("Biological exchange duration must be finite and positive.")
     for index, process in enumerate(processes):
         required_process = {
             "process_id", "organism_id", "taxon", "process_type",
@@ -72,22 +80,39 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
         fluxes = process["fluxes"]
         if not isinstance(fluxes, list) or not fluxes:
             raise ModelInputError(f"processes[{index}].fluxes must be a non-empty list.")
+        flux_integrations = []
         for flux_index, flux in enumerate(fluxes):
-            required_flux = {
-                "flux_id", "resource_id", "source_pool", "destination_pool", "rate", "rate_unit",
-            }
-            if not isinstance(flux, dict) or set(flux) != required_flux:
+            flux_base = {"flux_id", "resource_id", "source_pool", "destination_pool"}
+            static_fields = flux_base | {"rate", "rate_unit"}
+            sampled_fields = flux_base | {"rate_samples"}
+            if not isinstance(flux, dict) or set(flux) not in (static_fields, sampled_fields):
                 raise ModelInputError(
-                    f"processes[{index}].fluxes[{flux_index}] must contain exactly "
-                    + ", ".join(sorted(required_flux))
-                    + "."
+                    f"processes[{index}].fluxes[{flux_index}] must contain identity/endpoints and either rate/rate_unit or rate_samples."
                 )
             fid = flux["flux_id"]
             if not isinstance(fid, str) or not fid.strip() or fid in flux_ids:
                 raise ModelInputError("Biological exchange flux IDs must be globally unique and non-empty.")
             flux_ids.add(fid)
+            if "rate_samples" in flux:
+                integration = integrate_rate_samples(
+                    flux["rate_samples"], start_time_s=0.0, end_time_s=duration_seconds
+                )
+                normalized_flux = {
+                    key: deepcopy(value) for key, value in flux.items() if key != "rate_samples"
+                }
+                normalized_flux.update({
+                    "rate": integration["average_rate_kg_per_s"],
+                    "rate_unit": "kg/s",
+                })
+                flux_integrations.append({
+                    "flux_id": fid,
+                    "source_samples": deepcopy(flux["rate_samples"]),
+                    "integration": integration,
+                })
+            else:
+                normalized_flux = deepcopy(flux)
             flattened.append({
-                **deepcopy(flux),
+                **normalized_flux,
                 "evidence_class": process["evidence_class"],
                 "source_id": source_id,
                 "process_id": pid,
@@ -103,6 +128,7 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
             "model_revision": process.get("model_revision"),
             "notes": process.get("notes"),
             "flux_ids": [flux["flux_id"] for flux in fluxes],
+            "flux_integrations": flux_integrations,
         })
     balance_input = {
         "model_id": data["model_id"],
