@@ -8,6 +8,7 @@ This directory contains the product architecture and implementation planning doc
 |---|---|---|
 | [Master Product & System Architecture v0.3](MASTER_PRODUCT_SYSTEM_ARCHITECTURE_v0.3.md) | Product vision, project lifecycle, Engineering Design Environment, Biosphere Simulation Environment, data/evidence, model ecosystem, UI, deployment, verification, security, workflows, detailed contracts and acceptance criteria | Proposed architecture supplement |
 | [Implementation Blueprint v0.1](IMPLEMENTATION_BLUEPRINT_v0.1.md) | Proposed package boundaries, application service contracts, persistence behaviour, UI-to-service workflow, user stories and build order | Proposed implementation companion |
+| [Architecture Decision Register v0.1](DECISION_REGISTER_v0.1.md) | Explicit proposed decisions, rationale, consequences, alternatives and unresolved choices | Proposed decisions; none marked accepted |
 
 ## Authority and precedence
 
