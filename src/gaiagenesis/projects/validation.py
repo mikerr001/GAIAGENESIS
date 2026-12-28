@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from importlib.resources import files
 from typing import Any
 
@@ -33,6 +34,25 @@ def validate_project(project: dict[str, Any]) -> None:
         f"schema at {list(error.absolute_path)}: {error.message}"
         for error in validator.iter_errors(project)
     ]
+    if errors:
+        raise ProjectValidationError(errors)
+
+    timestamp_paths = [("created_at",), ("updated_at",)]
+    timestamp_paths.extend(
+        ("design_revisions", index, "created_at")
+        for index in range(len(project["design_revisions"]))
+    )
+    for path in timestamp_paths:
+        value: Any = project
+        for part in path:
+            value = value[part]
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+            if parsed.tzinfo is None or parsed.utcoffset() is None:
+                raise ValueError("timezone offset is required")
+        except (TypeError, ValueError) as exc:
+            errors.append(f"timestamp at {list(path)} must be a valid timezone-aware ISO-8601 datetime: {exc}")
+
     if errors:
         raise ProjectValidationError(errors)
 
