@@ -5,13 +5,13 @@
 
 ## 1. What this preview is
 
-The preview is a local-first browser application for authoring an enclosed-agriculture engineering project. It lets a user create a project, record requirements and environment conditions, assemble a typed component graph, define simple component envelopes, preserve design revisions, run a deterministic geometry/graph inspection, and compare run receipts.
+The preview is a local-first browser application for authoring an enclosed-agriculture engineering project. It lets a user create a project, record requirements and environment conditions, assemble a typed component graph, define simple component envelopes, preserve design revisions, run a deterministic geometry/graph inspection, optionally execute the existing canonical elemental inventory-transfer ledger using user-specified constant fluxes, and compare run receipts.
 
 The product has two planned connected environments:
 - **Engineering Design:** physical system definition, component graph, geometry and requirements.
 - **Biosphere Simulation:** resource/process models, biological dynamics, environmental coupling and time-dependent studies.
 
-This preview implements a limited first portion of Engineering Design plus a deterministic design-inspection study. It does not yet implement the full Biosphere Simulation environment.
+This preview implements a limited first portion of Engineering Design plus deterministic geometry/graph inspection and an optional canonical resource-accounting execution. It does not yet implement dynamic biological or environmental models and is not the full Biosphere Simulation environment.
 
 ## 2. Supported runtime
 
@@ -150,13 +150,14 @@ On the Study tab:
 4. Resolve any blocking project or geometry errors.
 5. Execute the design inspection.
 
-The study checks project integrity and computes geometry. It produces an immutable JSON receipt with:
+The study checks project integrity and computes geometry. It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The default UI example is synthetic carbon-only accounting. It produces an immutable JSON receipt with:
 - run ID and timestamp;
 - project, revision and scenario IDs;
 - pinned input hashes;
 - software version;
 - preflight diagnostics;
 - geometry report;
+- optional resource-accounting result and input hash;
 - explicit limitations;
 - receipt SHA-256.
 
