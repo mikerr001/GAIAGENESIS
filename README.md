@@ -20,7 +20,7 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **PENDING:** crop physiology model selection and integration; coupling mapped PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** GitHub Actions passed **164 tests on Ubuntu/Python 3.12 and 164 tests on Windows/Python 3.12**. Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all eight source submodules, passed **95 tests** from the preserved PBR engine, and completed six real-runtime adapter smokes: SIMOC, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06. CNW-Grass has a separate optional conda runtime workflow; it is pending.
+**Verification:** GitHub Actions passed **193 tests on Ubuntu/Python 3.12 and 193 tests on Windows/Python 3.12** (engineering preview and project services included). Wheel and source-distribution builds, clean wheel installs, packaged-schema checks and CLI smoke tests passed on both platforms. The upstream workflow cloned all eight source submodules, passed **95 tests** from the preserved PBR engine, and completed six real-runtime adapter smokes: SIMOC, PBR-02, PBR-02/PBR-04, PBR-03, PBR-05 and PBR-06. CNW-Grass also passed its separate isolated conda runtime smoke.
 
 ## Clone and initialize
 
