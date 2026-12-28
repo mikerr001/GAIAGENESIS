@@ -188,10 +188,13 @@ def synthetic_balance_model():
     }
 
 
-def test_design_study_executes_canonical_resource_accounting(tmp_path):
+def test_design_study_executes_packaged_canonical_resource_accounting(tmp_path):
+    from importlib.resources import files
     project = new_project("Coupled ledger", "coupled-ledger", "underwater")
-    result = execute_design_study(project, tmp_path, coupled_balance_input=synthetic_balance_model())
+    model = json.loads(files("gaiagenesis.examples").joinpath("algae_crop_synthetic.json").read_text(encoding="utf-8"))
+    result = execute_design_study(project, tmp_path, coupled_balance_input=model)
     accounting = result["receipt"]["resource_accounting"]
     assert accounting["result"]["conservation_passed"] is True
     assert accounting["result"]["interpretation"] == "ELEMENTAL_RESOURCE_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"
-    assert accounting["input_hash"] == canonical_hash(synthetic_balance_model())
+    assert {pool["resource_id"] for pool in model["state"]["pools"]} == {"C", "N", "P", "O", "H2O"}
+    assert accounting["input_hash"] == canonical_hash(model)
