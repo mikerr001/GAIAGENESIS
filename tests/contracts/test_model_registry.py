@@ -80,3 +80,11 @@ def test_registry_uses_maturity_labels_separately_from_execution_profile():
     for model in list_models():
         assert model["maturity"] in allowed_maturity
         assert model["execution_profile"] in {"ARCH_EXPLORE", "ACCOUNTING_ONLY"}
+
+
+def test_registry_exposes_lumped_thermal_screening_with_arch_explore_profile():
+    model = get_model("GAIAGENESIS_THERMAL_RC_V1")
+    assert model["adapter_path"] == "adapters/thermal_rc/runner.py"
+    assert model["maturity"] == "IMPLEMENTED"
+    assert model["execution_profile"] == "ARCH_EXPLORE"
+    assert "No calibration or validation evidence" in " ".join(model["limitations"])
