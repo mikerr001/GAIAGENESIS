@@ -94,3 +94,40 @@ def test_measured_process_requires_source_id():
     data["processes"][0]["evidence_class"] = "MEASURED_PROJECT"
     with pytest.raises(ValueError, match="requires source_id"):
         run_biological_exchange(data)
+
+
+def test_biological_exchange_integrates_time_varying_model_fluxes_without_extrapolation():
+    data = _input()
+    data["processes"][0]["fluxes"][0] = {
+        "flux_id": "dic-to-algae-sampled",
+        "resource_id": "C",
+        "source_pool": "DIC_C",
+        "destination_pool": "ALGAE_C",
+        "rate_samples": [
+            {"time_s": 0, "rate": 0.1, "rate_unit": "kg/day"},
+            {"time_s": 43200, "rate": 0.2, "rate_unit": "kg/day"},
+            {"time_s": 86400, "rate": 0.2, "rate_unit": "kg/day"},
+        ],
+    }
+    result = run_biological_exchange(data)
+    integration = result["processes"][0]["flux_integrations"][0]["integration"]
+    assert integration["integrated_mass_kg"] == pytest.approx(0.15)
+    pools = {item["pool_id"]: item for item in result["result"]["final_state"]["pools"]}
+    assert pools["DIC_C"]["quantity"] == pytest.approx(0.85)
+    assert pools["ALGAE_C"]["quantity"] == pytest.approx(0.65)
+
+
+def test_biological_exchange_rejects_flux_series_that_do_not_cover_study_window():
+    data = _input()
+    data["processes"][0]["fluxes"][0] = {
+        "flux_id": "dic-to-algae-sampled",
+        "resource_id": "C",
+        "source_pool": "DIC_C",
+        "destination_pool": "ALGAE_C",
+        "rate_samples": [
+            {"time_s": 10, "rate": 0.1, "rate_unit": "kg/day"},
+            {"time_s": 86400, "rate": 0.2, "rate_unit": "kg/day"},
+        ],
+    }
+    with pytest.raises(ModelInputError, match="begin exactly"):
+        run_biological_exchange(data)
