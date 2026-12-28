@@ -66,6 +66,8 @@ def read_dataset_catalog(path: str | Path) -> dict:
 
 def _download_one(source: dict, destination: Path, timeout: float, max_bytes: int) -> dict:
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.parent.is_symlink() or destination.is_symlink():
+        raise ModelInputError(f"Refusing symlink in research dataset archive path: {destination}")
     if destination.exists():
         digest = hashlib.sha256(destination.read_bytes()).hexdigest()
         return {
@@ -122,6 +124,8 @@ def _download_one(source: dict, destination: Path, timeout: float, max_bytes: in
 def verify_retrieval_manifest(output_dir: str | Path = "data/raw/research") -> dict:
     """Recompute hashes for every archived raw file without modifying it."""
     root = Path(output_dir)
+    if root.exists() and root.is_symlink():
+        raise ModelInputError("Research data output directory must not be a symlink.")
     manifest_path = root / "retrieval_manifest.json"
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -136,8 +140,9 @@ def verify_retrieval_manifest(output_dir: str | Path = "data/raw/research") -> d
             raise ModelInputError(f"Manifest record {index} has an unsafe dataset_id.")
         if not isinstance(filename, str) or Path(filename).name != filename:
             raise ModelInputError(f"Manifest record {index} has an unsafe file_name.")
-        path = root / dataset_id / filename
-        if not path.is_file() or path.is_symlink():
+        dataset_dir = root / dataset_id
+        path = dataset_dir / filename
+        if dataset_dir.is_symlink() or not path.is_file() or path.is_symlink():
             raise ModelInputError(f"Archived dataset file is missing or unsafe: {path}")
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         size = path.stat().st_size
@@ -173,11 +178,17 @@ def fetch_research_datasets(
     root = Path(output_dir)
     if root.exists() and root.is_symlink():
         raise ModelInputError("Research data output directory must not be a symlink.")
+    root.mkdir(parents=True, exist_ok=True)
+    resolved_root = root.resolve()
     results = []
     for dataset_id in dataset_ids:
         source = records[dataset_id]
-        target = root / dataset_id / source["file_name"]
-        if target.resolve().parent != (root / dataset_id).resolve():
+        dataset_dir = root / dataset_id
+        if dataset_dir.exists() and dataset_dir.is_symlink():
+            raise ModelInputError(f"Refusing symlink dataset directory: {dataset_dir}")
+        dataset_dir.mkdir(parents=True, exist_ok=True)
+        target = dataset_dir / source["file_name"]
+        if target.parent.resolve() != (resolved_root / dataset_id):
             raise ModelInputError("Resolved research dataset path escapes its dataset directory.")
         results.append(_download_one(source, target, float(timeout), max_bytes))
     provenance = {
