@@ -92,3 +92,67 @@ def test_project_integrity_rejects_unresolved_connection_port():
     }]
     with pytest.raises(ProjectValidationError, match="unresolved source port"):
         validate_project(project)
+
+
+def _connected_project():
+    project = minimal_project()
+    project["design_revisions"][0]["components"] = [
+        {
+            "component_id": "pump-001",
+            "definition_id": "generic-pump",
+            "definition_version": "1.0.0",
+            "name": "Transfer pump",
+            "category": "pump",
+            "parameters": {},
+            "ports": [{
+                "port_id": "outlet-001",
+                "name": "Outlet",
+                "direction": "out",
+                "domain": "material",
+                "medium": "water",
+            }],
+        },
+        {
+            "component_id": "tank-001",
+            "definition_id": "generic-reservoir",
+            "definition_version": "1.0.0",
+            "name": "Reservoir",
+            "category": "reservoir",
+            "parameters": {},
+            "ports": [{
+                "port_id": "inlet-001",
+                "name": "Inlet",
+                "direction": "in",
+                "domain": "material",
+                "medium": "water",
+            }],
+        },
+    ]
+    project["design_revisions"][0]["connections"] = [{
+        "connection_id": "connection-001",
+        "source_component_id": "pump-001",
+        "source_port_id": "outlet-001",
+        "target_component_id": "tank-001",
+        "target_port_id": "inlet-001",
+        "domain": "material",
+        "medium": "water",
+    }]
+    return project
+
+
+def test_project_integrity_accepts_compatible_typed_connection():
+    validate_project(_connected_project())
+
+
+def test_project_integrity_rejects_connection_from_input_port():
+    project = _connected_project()
+    project["design_revisions"][0]["components"][0]["ports"][0]["direction"] = "in"
+    with pytest.raises(ProjectValidationError, match="source port is not an output"):
+        validate_project(project)
+
+
+def test_project_integrity_rejects_connection_medium_mismatch():
+    project = _connected_project()
+    project["design_revisions"][0]["connections"][0]["medium"] = "carbon_dioxide"
+    with pytest.raises(ProjectValidationError, match="source medium mismatch"):
+        validate_project(project)
