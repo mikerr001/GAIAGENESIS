@@ -165,7 +165,7 @@ The receipt is not a biological simulation result. Its maturity is `IMPLEMENTED`
 
 ## 9. Compare runs
 
-The Runs tab lists stored receipts. When at least two runs exist, select a pair to compare their total component envelope volumes. The comparison is explicitly labelled as a geometry-report comparison; it is not a performance comparison or optimisation result.
+The Runs tab lists stored receipts. When at least two runs exist, select a pair to compare total component envelope volumes. If both runs include resource-accounting results, the comparison also reports per-pool final-mass differences and aggregate resource-total differences. This is a comparison of the supplied accounting inputs and outputs, not biological performance or an optimisation result.
 
 ## 10. Import and export
 
