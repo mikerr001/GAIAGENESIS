@@ -43,10 +43,10 @@ def validate_project(project: dict[str, Any]) -> None:
             errors.append(f"duplicate {label} IDs: {', '.join(duplicates)}")
         return set(values)
 
-    requirement_ids = unique_ids(project["requirements"], "requirement_id", "requirement")
+    unique_ids(project["requirements"], "requirement_id", "requirement")
     revision_ids = unique_ids(project["design_revisions"], "revision_id", "revision")
     scenario_ids = unique_ids(project["scenarios"], "scenario_id", "scenario")
-    study_ids = unique_ids(project["studies"], "study_id", "study")
+    unique_ids(project["studies"], "study_id", "study")
     dataset_ids = unique_ids(project["datasets"], "dataset_id", "dataset")
     evidence_ids = unique_ids(project["evidence"], "evidence_id", "evidence")
 
@@ -58,10 +58,8 @@ def validate_project(project: dict[str, Any]) -> None:
     for revision in project["design_revisions"]:
         components = revision["components"]
         current_components = unique_ids(components, "component_id", "component")
-        if component_ids.intersection(current_components):
-            # Component IDs may be reused across immutable revisions only when they
-            # refer to the same logical component; uniqueness is revision-scoped.
-            pass
+        # Component IDs may be reused across immutable revisions to represent the
+        # same logical component; uniqueness is enforced within each snapshot.
         component_ids.update(current_components)
         local_ports: dict[tuple[str, str], dict[str, Any]] = {}
         for component in components:
@@ -106,6 +104,20 @@ def validate_project(project: dict[str, Any]) -> None:
             errors.append(f"revision {revision['revision_id']} has unresolved parent {parent}")
         if parent == revision["revision_id"]:
             errors.append(f"revision {revision['revision_id']} cannot parent itself")
+
+    parent_by_revision = {
+        revision["revision_id"]: revision.get("parent_revision_id")
+        for revision in project["design_revisions"]
+    }
+    for revision_id in parent_by_revision:
+        visited: set[str] = set()
+        cursor: str | None = revision_id
+        while cursor is not None and cursor in parent_by_revision:
+            if cursor in visited:
+                errors.append(f"revision ancestry contains a cycle at {cursor}")
+                break
+            visited.add(cursor)
+            cursor = parent_by_revision[cursor]
 
     for scenario in project["scenarios"]:
         for dataset_id in scenario.get("dataset_refs", []):
