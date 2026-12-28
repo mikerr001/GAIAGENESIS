@@ -39,11 +39,15 @@ def _validate_config(value: Any) -> dict[str, Any]:
     if profile not in PROFILES:
         raise ValueError(f"model_profile must be one of {sorted(PROFILES)}.")
     relative = value["weather_file"]
-    if not isinstance(relative, str) or not relative.strip():
-        raise ValueError("weather_file must be a workspace-relative CSV path.")
-    rel = Path(relative)
-    if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts) or rel.suffix.lower() != ".csv":
-        raise ValueError("weather_file must be a clean workspace-relative .csv path.")
+    if relative is None:
+        normalized_weather = None
+    else:
+        if not isinstance(relative, str) or not relative.strip():
+            raise ValueError("weather_file must be null or a workspace-relative CSV path.")
+        rel = Path(relative)
+        if rel.is_absolute() or any(part in {"", ".", ".."} for part in rel.parts) or rel.suffix.lower() != ".csv":
+            raise ValueError("weather_file must be null or a clean workspace-relative .csv path.")
+        normalized_weather = rel.as_posix()
     days = value["simulation_days"]
     if isinstance(days, bool) or not isinstance(days, int) or not 1 <= days <= 365:
         raise ValueError("simulation_days must be an integer from 1 to 365.")
@@ -53,7 +57,7 @@ def _validate_config(value: Any) -> dict[str, Any]:
     return {
         "scenario_id": value["scenario_id"],
         "model_profile": profile,
-        "weather_file": rel.as_posix(),
+        "weather_file": normalized_weather,
         "simulation_days": days,
         "timeout_seconds": timeout,
     }
@@ -143,7 +147,7 @@ def _run_model(config: dict[str, Any]) -> dict[str, Any]:
     if not definition.is_file():
         raise RuntimeError("Pinned GreenLight model definitions are not initialised.")
     workspace = _workspace(root)
-    weather = _safe_weather(workspace, config["weather_file"])
+    weather = _safe_weather(workspace, config["weather_file"]) if config["weather_file"] else None
     run_dir = workspace / "greenlight_runs"
     run_dir.mkdir(parents=True, exist_ok=True)
     if run_dir.is_symlink():
@@ -202,7 +206,7 @@ def execute_request(
         raise ValueError("GreenLight time range must be finite.")
     if result["time_end"] <= result["time_start"]:
         raise ValueError("GreenLight time range must be strictly increasing.")
-    input_hash = _sha256(weather)
+    input_hash = _sha256(weather) if weather is not None else "NO_EXTERNAL_WEATHER_FILE_CONSTANT_MODEL_DEFAULTS"
     native_output = {key: value for key, value in result.items() if key != "output_path"}
     return {
         "contract_version": CONTRACT_VERSION,
@@ -231,7 +235,7 @@ def execute_request(
             "source_repository": SOURCE_REPOSITORY,
             "source_revision": SOURCE_REVISION,
             "source_license": "BSD-3-Clause-Clear",
-            "input_weather_sha256": input_hash,
+            "input_weather_sha256": input_hash,\n            "weather_input_mode": "EXTERNAL_WORKSPACE_CSV" if weather is not None else "MODEL_DEFAULT_CONSTANT_WEATHER",
             "model_profile": config["model_profile"],
             "model_maturity": "IMPLEMENTED",
             "evidence_status": "NOT_ASSESSED",
