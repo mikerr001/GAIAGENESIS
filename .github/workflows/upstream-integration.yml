@@ -47,12 +47,12 @@ jobs:
           python - <<'PY'
           import subprocess
           lines = subprocess.check_output(["git", "submodule", "status"], text=True).splitlines()
-          if len(lines) != 11:
-              raise SystemExit(f"Expected eleven direct source submodules, found {len(lines)}")
+          if len(lines) != 12:
+              raise SystemExit(f"Expected twelve direct source submodules, found {len(lines)}")
           bad = [line for line in lines if not line or line[0] != " "]
           if bad:
               raise SystemExit(f"Submodule revisions are uninitialized, modified or conflicted: {bad}")
-          print("All eleven source submodules checked out at their pinned revisions.")
+          print("All twelve source submodules checked out at their pinned revisions.")
           PY
       - name: Install GAIAGENESIS and optional model runtimes
         shell: bash
