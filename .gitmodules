@@ -25,3 +25,9 @@
 [submodule "tools/replicad"]
 	path = tools/replicad
 	url = https://github.com/sgenoud/replicad.git
+[submodule "tools/aquacrop"]
+	path = tools/aquacrop
+	url = https://github.com/KUL-RSDA/AquaCrop.git
+[submodule "tools/energy-cascade-models"]
+	path = tools/energy-cascade-models
+	url = https://github.com/donaldscoon/Energy_Cascade_Models.git
