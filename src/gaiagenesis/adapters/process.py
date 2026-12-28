@@ -6,6 +6,7 @@ configured by the caller; this module never downloads or installs upstream code.
 from __future__ import annotations
 
 import json
+import math
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
@@ -39,6 +40,13 @@ class ProcessAdapter:
     def run(self, request: dict) -> dict:
         validate_request(request)
         payload = json.dumps(request, sort_keys=True, separators=(",", ":"))
+        effective_timeout = self.timeout_seconds
+        config = request.get("params", {}).get("config")
+        if isinstance(config, dict) and "timeout_seconds" in config:
+            requested_timeout = config["timeout_seconds"]
+            if isinstance(requested_timeout, bool) or not isinstance(requested_timeout, (int, float)) or not math.isfinite(requested_timeout) or requested_timeout <= 0:
+                raise AdapterExecutionError("request config.timeout_seconds must be a finite positive number")
+            effective_timeout = min(effective_timeout, float(requested_timeout))
         try:
             completed = subprocess.run(
                 list(self.command),
@@ -46,13 +54,13 @@ class ProcessAdapter:
                 text=True,
                 capture_output=True,
                 cwd=str(self.cwd) if self.cwd is not None else None,
-                timeout=self.timeout_seconds,
+                timeout=effective_timeout,
                 check=False,
                 shell=False,
             )
         except subprocess.TimeoutExpired as exc:
             raise AdapterExecutionError(
-                f"adapter {self.adapter_id} timed out after {self.timeout_seconds}s"
+                f"adapter {self.adapter_id} timed out after {effective_timeout}s"
             ) from exc
         except OSError as exc:
             raise AdapterExecutionError(f"adapter {self.adapter_id} could not start: {exc}") from exc
