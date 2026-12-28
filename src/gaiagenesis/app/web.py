@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
   self.send_response(status);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(body)
  def body(self):
   length=int(self.headers.get("Content-Length","0"))
-  if length>45*1024*1024: raise ValueError("Request body exceeds 45 MB")
+  if length>55*1024*1024: raise ValueError("Request body exceeds 55 MB")
   return json.loads(self.rfile.read(length)) if length else {}
  def do_GET(self):
   parsed=urlparse(self.path);parts=[unquote(x) for x in parsed.path.strip("/").split("/") if x]
@@ -104,7 +104,9 @@ class Handler(BaseHTTPRequestHandler):
      artifact_id,filename=parts[4],parts[5]
      if not fullmatch(r"cad-[a-f0-9]{24}",artifact_id) or filename not in ("manifest.json","model.step","display.stl","solver_mesh.msh","solver_mesh.vtu","solver_mesh.inp"):raise ValueError("Invalid CAD artifact reference")
      artifact_root=(self.data_root/pid/"cad"/"artifacts").resolve()
-     target=(artifact_root/artifact_id[4:]/filename).resolve()
+     matches=[item for item in artifact_root.iterdir() if item.is_dir() and item.name.startswith(artifact_id[4:])] if artifact_root.exists() else []
+     if not matches:return self.send_data(404,{"error":"CAD artifact not found"})
+     target=(matches[0]/filename).resolve()
      if not target.is_relative_to(artifact_root) or not target.is_file():return self.send_data(404,{"error":"CAD artifact file not found"})
      kind="application/step" if filename.endswith(".step") else "model/stl" if filename.endswith(".stl") else "application/json" if filename.endswith(".json") else "application/octet-stream"
      return self.send_data(200,target.read_bytes(),kind)
