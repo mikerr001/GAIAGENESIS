@@ -81,18 +81,18 @@ def test_biological_exchange_does_not_infer_rates_or_default_stoichiometry():
 def test_biological_exchange_rejects_duplicate_process_and_flux_ids():
     data = _input()
     data["processes"].append(deepcopy(data["processes"][0]))
-    with pytest.raises(ValueError, match="unique"):
+    with pytest.raises(ModelInputError, match="unique"):
         run_biological_exchange(data)
     data = _input()
     data["processes"][1]["fluxes"][0]["flux_id"] = "dic-to-algae"
-    with pytest.raises(ValueError, match="globally unique"):
+    with pytest.raises(ModelInputError, match="globally unique"):
         run_biological_exchange(data)
 
 
 def test_measured_process_requires_source_id():
     data = _input()
     data["processes"][0]["evidence_class"] = "MEASURED_PROJECT"
-    with pytest.raises(ValueError, match="requires source_id"):
+    with pytest.raises(ModelInputError, match="requires source_id"):
         run_biological_exchange(data)
 
 
@@ -114,7 +114,8 @@ def test_biological_exchange_integrates_time_varying_model_fluxes_without_extrap
     assert integration["integrated_mass_kg"] == pytest.approx(0.15)
     pools = {item["pool_id"]: item for item in result["result"]["final_state"]["pools"]}
     assert pools["DIC_C"]["quantity"] == pytest.approx(0.85)
-    assert pools["ALGAE_C"]["quantity"] == pytest.approx(0.65)
+    # The existing 0.01 kg/day algae-to-crop transfer also depletes ALGAE_C.
+    assert pools["ALGAE_C"]["quantity"] == pytest.approx(0.64)
 
 
 def test_biological_exchange_rejects_flux_series_that_do_not_cover_study_window():
