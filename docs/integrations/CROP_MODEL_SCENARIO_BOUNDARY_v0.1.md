@@ -29,6 +29,8 @@ AquaCrop is a field soil-crop-water model. Its inputs are the model's own projec
 
 The upstream Ottawa testcase is a software regression fixture only. It is not a Kenyan calibration dataset. A Kenya ASAL scenario requires traceable local weather and soil inputs, crop calendars, field management, and parameter provenance. AquaCrop's v7.3 source includes fertility and salinity routines; scenario configuration must explicitly represent them rather than silently using defaults.
 
+The GAIAGENESIS `adapters/aquacrop/runner.py` accepts a workspace-relative `project_package` identifier, a timeout and a scenario ID. It resolves the package only under `GAIAGENESIS_WORKSPACE` (default `data/workspace`), rejects path traversal and symlinks, verifies `LIST/ListProjects.txt`, validates project-file references, runs the pinned executable without a shell, and returns hashed native `.OUT` artefacts. Set `GAIAGENESIS_AQUACROP_EXECUTABLE` to the compiled v7.3 executable if it is not at the default submodule build path. The adapter does not parse the native output files or infer crop/resource fluxes. See `configs/aquacrop/project_package_request.json` for the request envelope.
+
 ## Energy Cascade boundary
 
 The upstream model currently reads daily CSV columns:
