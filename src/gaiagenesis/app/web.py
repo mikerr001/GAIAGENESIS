@@ -1,0 +1,99 @@
+"""Loopback-only browser application for the GAIAGENESIS engineering preview."""
+from __future__ import annotations
+import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlparse, unquote, parse_qs
+from gaiagenesis.projects.catalogue import component_categories
+from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report
+from gaiagenesis.projects.factory import new_project
+from gaiagenesis.projects.store import ProjectStore
+from gaiagenesis.projects.studies import preflight, execute_design_study
+
+HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIAGENESIS Engineering Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1118;--panel:#121c27;--line:#263747;--muted:#9aabba;--text:#e8f0f5;--accent:#77d4b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:280px 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px}input,select,button{font:inherit;color:var(--text);background:#0d1721;border:1px solid #33495b;border-radius:7px;padding:9px;margin:4px 0 9px;width:100%}button{cursor:pointer;background:#18372f;border-color:#2b6a58}button.secondary{background:#172330;border-color:#33495b}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.row>*{flex:1}.active{outline:1px solid var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.item,.metric{border:1px solid var(--line);border-radius:8px;padding:11px;background:#0d1721}.metric strong{font-size:22px;display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}pre{white-space:pre-wrap;word-break:break-word;background:#08111a;padding:12px;border-radius:8px;max-height:420px;overflow:auto}.status{color:var(--accent)}@media(max-width:780px){main{grid-template-columns:1fr;padding:10px}}
+</style></head><body><header><h1>GAIAGENESIS</h1><small>ENGINEERING & ANALYSIS PREVIEW · LOCAL WORKSPACE</small></header>
+<main><aside><section class="panel"><h2>Projects</h2><div id="projects"></div></section><section class="panel"><h2>New project</h2>
+<label>Name</label><input id="name" value="Underwater Agriculture Concept"><label>Project ID</label><input id="pid" value="underwater-concept"><label>Template</label><select id="template"><option value="underwater">Underwater agriculture</option><option value="kenya_asal">Kenya ASAL enclosure</option><option value="blank">Blank enclosed system</option></select><label>Objective</label><input id="objective" placeholder="Design objective"><button onclick="createProject()">Create project</button></section></aside>
+<section id="work"><section class="panel"><h2>Welcome</h2><p class="muted">Create or open a project to define its physical system, inspect geometry and execute the supported engineering study.</p></section></section></main>
+<script>
+var active=null,project=null,tab="overview";
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function api(path,method,body){return fetch(path,{method:method||"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):null}).then(function(r){return r.json().then(function(d){if(!r.ok)throw Error(d.error||r.statusText);return d})})}
+function refresh(){api("/api/projects").then(function(d){el("projects").innerHTML=d.projects.map(function(p){return '<button class="secondary" onclick="openProject(\\''+p.project_id+'\\')">'+esc(p.name)+'<br><small>'+esc(p.project_id)+'</small></button>'}).join("")||'<small>No projects yet</small>'})}
+function createProject(){api("/api/projects","POST",{name:el("name").value,project_id:el("pid").value,template:el("template").value,objective:el("objective").value}).then(function(d){openProject(d.project.project_id)}).catch(alert)}
+function openProject(id){api("/api/projects/"+id).then(function(d){active=id;project=d.project;tab="overview";refresh();render()}).catch(alert)}
+function revision(){return project.design_revisions.find(function(r){return r.revision_id===project.current_design_revision})}
+function nav(){return '<div class="tabs">'+["overview","design","study","runs"].map(function(t){return '<button class="'+(tab===t?"active":"secondary")+'" onclick="tab=\\''+t+'\\';render()">'+t.toUpperCase()+'</button>'}).join("")+'</div>'}
+function render(){if(!project)return;el("work").innerHTML=nav()+(tab==="overview"?overview():tab==="design"?design():tab==="study"?study():runs());if(tab==="design")bindPorts();if(tab==="runs")loadRuns()}
+function overview(){var r=revision();return '<section class="panel"><h2>'+esc(project.name)+'</h2><p>'+esc(project.system_context.design_objective||project.description)+'</p><div class="grid"><div class="metric"><strong>'+r.components.length+'</strong><small>Components</small></div><div class="metric"><strong>'+r.connections.length+'</strong><small>Connections</small></div><div class="metric"><strong>'+project.design_revisions.length+'</strong><small>Design revisions</small></div><div class="metric"><strong>'+project.scenarios.length+'</strong><small>Scenarios</small></div></div><p class="muted">Environment: '+esc(project.system_context.deployment_environment)+' · Revision: '+esc(r.revision_id)+'</p></section><section class="panel"><h2>Constraints</h2>'+(project.system_context.primary_constraints||[]).map(function(x){return '<p>• '+esc(x)+'</p>'}).join("")+'</section>'}
+function design(){var r=revision();var cats=["enclosure","crop_unit","algal_unit","reservoir","pump","gas_exchange","energy","sensor"];return '<section class="panel"><h2>Engineering design</h2><p class="muted">Add components, define dimensions in metres and connect compatible ports. Geometry is first-order envelope calculation, not a CAD/FEA solver.</p><div class="row"><select id="category">'+cats.map(function(c){return '<option>'+c+'</option>'}).join("")+'</select><input id="cname" placeholder="Component name (optional)"><button onclick="addComponent()">Add component</button></div><div class="grid">'+r.components.map(function(c){return '<div class="item"><b>'+esc(c.name)+'</b><br><small>'+esc(c.component_id)+'</small><label>Geometry JSON (m)</label><input id="geom-'+c.component_id+'" value="'+esc(JSON.stringify(c.geometry||{}))+'"><button class="secondary" onclick="saveGeometry(\\''+c.component_id+'\\')">Save geometry</button><details><summary>Ports</summary>'+c.ports.map(function(p){return '<small>'+esc(p.port_id)+' · '+esc(p.direction)+' · '+esc(p.domain)+' / '+esc(p.medium)+'</small><br>'}).join("")+'</details></div>'}).join("")+'</div></section><section class="panel"><h2>Connect components</h2><div class="row"><div><label>Source</label><select id="src" onchange="bindPorts()">'+r.components.map(function(c){return '<option value="'+c.component_id+'">'+esc(c.name)+'</option>'}).join("")+'</select><select id="srcport"></select></div><div><label>Destination</label><select id="dst" onchange="bindPorts()">'+r.components.map(function(c){return '<option value="'+c.component_id+'">'+esc(c.name)+'</option>'}).join("")+'</select><select id="dstport"></select></div><button onclick="connect()">Connect</button></div><table><tr><th>Source</th><th>Destination</th><th>Medium</th></tr>'+r.connections.map(function(c){return '<tr><td>'+esc(c.source_component_id)+':'+esc(c.source_port_id)+'</td><td>'+esc(c.target_component_id)+':'+esc(c.target_port_id)+'</td><td>'+esc(c.medium)+'</td></tr>'}).join("")+'</table></section><section class="panel"><h2>Geometry report</h2><button onclick="geometry()">Calculate geometry</button><pre id="geomreport">No report generated.</pre></section>'}
+function bindPorts(){if(!el("src"))return;var r=revision();function fill(componentId,target){var c=r.components.find(function(x){return x.component_id===componentId});el(target).innerHTML=(c?c.ports:[]).map(function(p){return '<option value="'+p.port_id+'">'+esc(p.name)+' ('+p.direction+'; '+p.medium+')</option>'}).join("")}fill(el("src").value,"srcport");fill(el("dst").value,"dstport")}
+function addComponent(){api("/api/projects/"+active+"/components","POST",{category:el("category").value,name:el("cname").value}).then(function(){openProject(active)}).catch(alert)}
+function saveGeometry(id){var g;try{g=JSON.parse(el("geom-"+id).value)}catch(e){return alert("Geometry must be valid JSON")}api("/api/projects/"+active+"/components/"+id+"/geometry","PUT",g).then(function(){openProject(active)}).catch(alert)}
+function connect(){api("/api/projects/"+active+"/connections","POST",{source_component_id:el("src").value,source_port_id:el("srcport").value,target_component_id:el("dst").value,target_port_id:el("dstport").value}).then(function(){openProject(active)}).catch(alert)}
+function geometry(){api("/api/projects/"+active+"/geometry").then(function(d){el("geomreport").textContent=JSON.stringify(d,null,2)}).catch(alert)}
+function study(){return '<section class="panel"><h2>Study preflight and execution</h2><label>Scenario</label><select id="scenario">'+project.scenarios.map(function(s){return '<option value="'+s.scenario_id+'">'+esc(s.name)+'</option>'}).join("")+'</select><button onclick="preflight()">Preflight</button><button onclick="executeStudy()">Execute design inspection</button><pre id="studyout">No study run.</pre></section><section class="panel"><h2>Model boundary</h2><p>This release computes component envelope volumes and checks typed graph integrity. It does not simulate crop growth, algal kinetics, gas exchange, thermal dynamics, pressure, structural response or life-support performance.</p></section>'}
+function preflight(){api("/api/projects/"+active+"/preflight?scenario_id="+el("scenario").value).then(function(d){el("studyout").textContent=JSON.stringify(d,null,2)}).catch(alert)}
+function executeStudy(){api("/api/projects/"+active+"/runs","POST",{scenario_id:el("scenario").value}).then(function(d){el("studyout").textContent=JSON.stringify(d,null,2);tab="runs";render()}).catch(alert)}
+function runs(){return '<section class="panel"><h2>Immutable run receipts</h2><div id="runlist">Loading…</div></section>'}
+function loadRuns(){api("/api/projects/"+active+"/runs").then(function(d){el("runlist").innerHTML=d.runs.map(function(r){return '<div class="item"><b>'+esc(r.run_id)+'</b> <span class="status">'+esc(r.maturity)+'</span><br><small>'+esc(r.created_at)+' · revision '+esc(r.design_revision_id)+'</small><details><summary>Results and receipt hash</summary><pre>'+esc(JSON.stringify({results:r.results,receipt_sha256:r.receipt_sha256,limitations:r.limitations},null,2))+'</pre></details></div>'}).join("")||'<small>No runs yet.</small>'}).catch(function(e){el("runlist").textContent=e.message})}
+refresh();
+</script></body></html>"""
+
+class Handler(BaseHTTPRequestHandler):
+ store: ProjectStore
+ data_root: Path
+ def log_message(self,fmt,*args): print("GAIAGENESIS",self.address_string(),fmt%args)
+ def send_data(self,status,data,kind="application/json; charset=utf-8"):
+  body=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False).encode()
+  self.send_response(status);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(body)
+ def body(self):
+  length=int(self.headers.get("Content-Length","0"))
+  if length>1000000: raise ValueError("Request body exceeds 1 MB")
+  return json.loads(self.rfile.read(length)) if length else {}
+ def do_GET(self):
+  parsed=urlparse(self.path);parts=[unquote(x) for x in parsed.path.strip("/").split("/") if x]
+  try:
+   if parsed.path=="/":return self.send_data(200,HTML.encode(),"text/html; charset=utf-8")
+   if parsed.path=="/api/projects":return self.send_data(200,{"projects":self.store.list(),"catalogue":component_categories()})
+   if len(parts)>=3 and parts[:2]==["api","projects"]:
+    pid=parts[2];project=self.store.load(pid)
+    if len(parts)==3:return self.send_data(200,{"project":project})
+    if parts[3]=="geometry":return self.send_data(200,geometry_report(project))
+    if parts[3]=="preflight":return self.send_data(200,preflight(project,parse_qs(parsed.query).get("scenario_id",[None])[0]))
+    if parts[3]=="runs":
+     d=self.data_root/pid/"runs";runs=[json.loads(p.read_text()) for p in sorted(d.glob("run-*.json"))] if d.exists() else []
+     return self.send_data(200,{"runs":runs})
+   return self.send_data(404,{"error":"Not found"})
+  except Exception as e:return self.send_data(400,{"error":str(e)})
+ def do_POST(self):
+  try:
+   body=self.body();parts=[unquote(x) for x in urlparse(self.path).path.strip("/").split("/") if x]
+   if parts==["api","projects"]:
+    p=new_project(body.get("name",""),body.get("project_id",""),body.get("template","blank"),body.get("objective",""));self.store.create(p);return self.send_data(201,{"project":p})
+   if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="components":
+    p=self.store.load(parts[2]);c=add_component(p,body["category"],body.get("name") or None);self.store.save(p);return self.send_data(201,{"component":c})
+   if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="connections":
+    p=self.store.load(parts[2]);c=connect_components(p,body["source_component_id"],body["source_port_id"],body["target_component_id"],body["target_port_id"]);self.store.save(p);return self.send_data(201,{"connection":c})
+   if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="runs":
+    p=self.store.load(parts[2]);return self.send_data(201,execute_design_study(p,self.data_root,body.get("scenario_id")))
+   return self.send_data(404,{"error":"Not found"})
+  except Exception as e:return self.send_data(400,{"error":str(e)})
+ def do_PUT(self):
+  try:
+   body=self.body();parts=[unquote(x) for x in urlparse(self.path).path.strip("/").split("/") if x]
+   if len(parts)==5 and parts[:2]==["api","projects"] and parts[3]=="components":
+    p=self.store.load(parts[2]);g=update_component_geometry(p,parts[4],body);self.store.save(p);return self.send_data(200,{"geometry":g})
+   return self.send_data(404,{"error":"Not found"})
+  except Exception as e:return self.send_data(400,{"error":str(e)})
+
+def serve(host="127.0.0.1",port=8765,data_dir="data/workspace"):
+ root=Path(data_dir).expanduser().resolve();handler=type("GAIAGENESISHandler",(Handler,),{"store":ProjectStore(root/"projects"),"data_root":root})
+ server=ThreadingHTTPServer((host,port),handler);print(f"GAIAGENESIS Engineering Preview: http://{host}:{port}");print("Loopback-only by default. Press Ctrl+C to stop.")
+ try:server.serve_forever()
+ except KeyboardInterrupt:print("\\nStopping GAIAGENESIS.")
+ finally:server.server_close()
