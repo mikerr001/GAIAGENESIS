@@ -1,82 +1,147 @@
 {
-  "schema_version": "gaiagenesis.research-dataset-candidates/1.0",
-  "status": "CANDIDATE_ONLY_NOT_INGESTED_NOT_CALIBRATION_EVIDENCE",
+  "schema_version": "gaiagenesis.research-dataset-candidates/1.1",
+  "status": "USER_APPROVED_FOR_RESEARCH_INGESTION",
   "candidates": [
     {
-      "id": "BCODMO-811093",
-      "title": "Continuous culture studies of Synechococcus elongatus CCMP1629",
-      "url": "https://www.bco-dmo.org/dataset/811093/description",
-      "taxon": "Synechococcus elongatus clone CCMP1629",
+      "id": "BCODMO-807402",
+      "title": "Series 4A: chlorophyll, particulate organic carbon and particulate organic nitrogen",
+      "doi": "10.26008/1912/bco-dmo.807402.1",
+      "url": "https://www.bco-dmo.org/dataset/807402",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
       "role": [
-        "algal_growth_response",
-        "photosynthesis",
-        "respiration",
-        "C_N_ratio"
+        "cellular_carbon",
+        "cellular_nitrogen",
+        "chlorophyll"
       ],
-      "status": "CANDIDATE",
-      "limitation": "Not PCC 7942; steady-state data; do not transfer parameters across strains."
+      "limitation": "CCMP1629 only; measured POC/PON and chlorophyll are not direct oxygen-transfer or crop-uptake fluxes."
     },
     {
       "id": "BCODMO-807026",
-      "title": "Series 4A nutrient measurements",
+      "title": "Series 4A: nitrate and phosphate nutrient measurements",
+      "doi": "10.26008/1912/bco-dmo.807026.1",
       "url": "https://www.bco-dmo.org/dataset/807026",
       "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
       "role": [
         "nitrate",
         "phosphate"
       ],
-      "status": "CANDIDATE",
-      "limitation": "Verify sample identifiers and alignment with related Series 4A datasets."
+      "limitation": "Check units, detection limits and sample alignment before deriving uptake rates."
+    },
+    {
+      "id": "BCODMO-807010",
+      "title": "Series 4A: dissolved inorganic carbon measurements",
+      "doi": "10.26008/1912/bco-dmo.807010.1",
+      "url": "https://www.bco-dmo.org/dataset/807010",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
+      "role": [
+        "dissolved_inorganic_carbon"
+      ],
+      "limitation": "DIC observations are not a direct gas-transfer coefficient."
     },
     {
       "id": "BCODMO-806998",
-      "title": "Series 4A pH measurements",
+      "title": "Series 4A: pH measurements",
+      "doi": "10.26008/1912/bco-dmo.806998.1",
       "url": "https://www.bco-dmo.org/dataset/806998",
       "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
       "role": [
         "pH"
       ],
-      "status": "CANDIDATE",
-      "limitation": "pH alone cannot establish carbonate speciation or CO2 transfer."
+      "limitation": "pH alone does not determine carbonate speciation; pair with DIC and full carbonate metadata."
     },
     {
       "id": "BCODMO-808174",
-      "title": "Series 4A raw fluorescence readings",
+      "title": "Series 4A: raw fluorescence readings for photophysiology",
+      "doi": "10.26008/1912/bco-dmo.808174.1",
       "url": "https://www.bco-dmo.org/dataset/808174",
       "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
       "role": [
         "photophysiology_raw"
       ],
-      "status": "CANDIDATE",
-      "limitation": "Raw fluorescence is not a direct growth or oxygen flux measurement."
+      "limitation": "Requires documented LC3 processing; raw fluorescence is not direct growth or oxygen flux."
+    },
+    {
+      "id": "BCODMO-807327",
+      "title": "Series 4A: cell abundance and size by flow cytometry",
+      "doi": "10.26008/1912/bco-dmo.807327.1",
+      "url": "https://www.bco-dmo.org/dataset/807327",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_FOR_INGESTION",
+      "role": [
+        "cell_abundance",
+        "cell_size"
+      ],
+      "limitation": "Cell counts and size need a justified conversion model before mapping to biomass."
     },
     {
       "id": "UCDA-LETTUCE-NFT-2025",
-      "title": "Lettuce dataset with canopy images, biomass, nutrient solution and environment",
+      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development",
+      "doi": "10.5281/zenodo.16912088",
       "url": "https://research.aalto.fi/en/datasets/lettuce-dataset-with-rgb-canopy-images-biomass-nutrient-solution-/",
       "taxon": "Lactuca sativa var. capitata",
+      "license": "CC-BY-4.0",
+      "status": "APPROVED_PENDING_ZENODO_ADAPTER",
       "role": [
-        "lettuce_biomass",
+        "fresh_biomass",
         "environment",
-        "nutrient_solution"
+        "nutrient_solution",
+        "canopy_images"
       ],
-      "status": "CANDIDATE",
-      "license_reported": "CC-BY-4.0",
-      "limitation": "Confirm canonical DOI/version and ion-specific nutrient flux availability before ingestion."
+      "limitation": "Single 2024 NFT cultivation cycle; EC is not ion-specific nutrient uptake; retain plant IDs and repeated measures."
     },
     {
       "id": "USDA-BIBB-LETTUCE-NPK",
-      "title": "Hydroponic Cultivation of Bibb Lettuce in NPK-Limited Conditions",
+      "title": "Hydroponic Cultivation of Bibb Lettuce in Nitrogen Phosphorus Potassium (NPK)-Limited Conditions",
+      "doi": "10.15482/USDA/ADC/28801286.v1",
       "url": "https://agdatacommons.nal.usda.gov/articles/dataset/Hydroponic_Cultivation_of_Bibb_Lettuce_in_Nitrogen_Phosphorus_Potassium_NPK_-Limited_Conditions/28801286",
       "taxon": "Bibb lettuce",
+      "license": "CC0-1.0",
+      "status": "APPROVED_PENDING_FIGSHARE_ADAPTER",
       "role": [
         "NPK_limited_growth",
         "full_lifecycle_timeseries"
       ],
-      "status": "CANDIDATE",
-      "license_reported": "CC0-1.0",
-      "doi": "10.15482/USDA/ADC/28801286.v1",
-      "limitation": "Preserve replicate hierarchy; do not treat pseudo-replicates as independent."
+      "limitation": "Preserve biological and pseudo-replicate hierarchy; treatment-level comparisons must respect experimental design."
+    },
+    {
+      "id": "USDA-BIBB-LETTUCE-VALIDATION",
+      "title": "Validation Dataset for Hydroponically Cultivated Bibb Lettuce",
+      "doi": "10.15482/USDA/ADC/29646779",
+      "url": "https://doi.org/10.15482/USDA/ADC/29646779",
+      "taxon": "Bibb lettuce",
+      "license": "VERIFY_FROM_RECORD",
+      "status": "APPROVED_PENDING_SOURCE_METADATA_CHECK",
+      "role": [
+        "independent_crop_validation"
+      ],
+      "limitation": "Verify version, files, licence and independence from the calibration dataset before use as holdout."
+    },
+    {
+      "id": "BCODMO-811093",
+      "title": "Continuous culture studies of Synechococcus elongatus CCMP1629",
+      "doi": "10.26008/1912/bco-dmo.811093.1",
+      "url": "https://www.bco-dmo.org/dataset/811093",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "HOLD_SOURCE_REVISION_AND_PRIMARY_FILE_REVIEW",
+      "role": [
+        "growth_response",
+        "photosynthesis",
+        "respiration",
+        "C_N_ratio"
+      ],
+      "limitation": "Landing page is marked under revision/not validated and the current page lists supplemental files rather than an accessible primary data table; do not ingest as final evidence."
     }
   ]
 }
