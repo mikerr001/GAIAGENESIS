@@ -1,5 +1,6 @@
 """Deterministic engineering design inspection and immutable run receipts."""
 import hashlib,json,math
+from copy import deepcopy
 from datetime import datetime,timezone
 from pathlib import Path
 from uuid import uuid4
@@ -29,10 +30,12 @@ def preflight(project,scenario_id=None):
 def execute_design_study(project,output_root,scenario_id=None,coupled_balance_input=None):
  check=preflight(project,scenario_id)
  if not check["ready"]: raise ValueError("Study preflight blocked: "+"; ".join(check["blockers"]))
- receipt={"run_id":"run-"+uuid4().hex[:12],"created_at":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),"project_id":project["project_id"],"design_revision_id":check["design_revision_id"],"scenario_id":check["scenario_id"],"design_hash":check["design_hash"],"scenario_hash":check["scenario_hash"],"software_version":"0.4.0.dev0","study_type":"engineering_geometry_and_graph_inspection","maturity":"IMPLEMENTED","preflight":check,"results":geometry_report(project),"limitations":["Component envelope volume is not internal usable volume.","Summed component volumes are not system free volume or packing.","Connections represent typed topology, not solved flow or pressure.","This is not a calibrated or validated engineering model."]}
+ design_snapshot=next(r for r in project["design_revisions"] if r["revision_id"]==check["design_revision_id"])
+ scenario_snapshot=next(s for s in project["scenarios"] if s["scenario_id"]==check["scenario_id"])
+ receipt={"run_id":"run-"+uuid4().hex[:12],"created_at":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),"project_id":project["project_id"],"design_revision_id":check["design_revision_id"],"scenario_id":check["scenario_id"],"design_hash":check["design_hash"],"scenario_hash":check["scenario_hash"],"design_snapshot":deepcopy(design_snapshot),"scenario_snapshot":deepcopy(scenario_snapshot),"software_version":"0.4.0.dev0","study_type":"engineering_geometry_and_graph_inspection","maturity":"IMPLEMENTED","preflight":check,"results":geometry_report(project),"limitations":["Component envelope volume is not internal usable volume.","Summed component volumes are not system free volume or packing.","Connections represent typed topology, not solved flow or pressure.","This is not a calibrated or validated engineering model."]}
  if coupled_balance_input is not None:
   balance_result=run_coupled_balance(coupled_balance_input).to_dict()
-  receipt["resource_accounting"]={"input_hash":canonical_hash(coupled_balance_input),"result":balance_result,"maturity":"IMPLEMENTED","interpretation":"ELEMENTAL_INVENTORY_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"}
+  receipt["resource_accounting"]={"input_hash":canonical_hash(coupled_balance_input),"input":deepcopy(coupled_balance_input),"result":balance_result,"maturity":"IMPLEMENTED","interpretation":"ELEMENTAL_INVENTORY_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"}
   receipt["study_type"]="engineering_geometry_graph_and_resource_accounting"
   receipt["limitations"].append("Resource ledger applies user-specified constant fluxes; it does not calculate biological rates, growth, photosynthesis, nutrient uptake or gas-transfer kinetics.")
  receipt["receipt_sha256"]=canonical_hash(receipt)
