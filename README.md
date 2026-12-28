@@ -85,7 +85,7 @@ These checks do not calibrate either model for Kenya, underwater agriculture or 
     gaiagenesis reaction configs/reactions/water_formation.example.json
     gaiagenesis couple configs/coupled/algae_crop_synthetic.json
     gaiagenesis run-model GAIAGENESIS_THERMAL_RC_V1 configs/thermal/thermal_rc_synthetic_request.json --output results/thermal-rc.json
-    gaiagenesis evaluate configs/evidence/example_prediction_evidence.json --source-registry data/source_registry.json --output results/evidence/evaluation.json
+    gaiagenesis evaluate configs/evidence/synthetic_demo_prediction_evidence.json --source-registry configs/evidence/synthetic_demo_source_registry.json --output results/evidence/evaluation.json
 
 ## Run isolated model adapters
 
