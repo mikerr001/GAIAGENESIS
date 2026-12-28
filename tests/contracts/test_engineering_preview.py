@@ -210,3 +210,15 @@ def test_design_study_executes_packaged_canonical_resource_accounting(tmp_path):
     assert accounting["input"] == model
     assert result["receipt"]["design_snapshot"]["revision_id"] == result["receipt"]["design_revision_id"]
     assert result["receipt"]["scenario_snapshot"]["scenario_id"] == result["receipt"]["scenario_id"]
+
+
+def test_design_revision_can_preserve_existing_connection_identity():
+    from gaiagenesis.projects.design import current_revision
+    project = new_project("Revision graph", "revision-graph", "blank")
+    pump = add_component(project, "pump")
+    reservoir = add_component(project, "reservoir")
+    connect_components(project, pump["component_id"], "outlet", reservoir["component_id"], "inlet")
+    prior = current_revision(project)
+    cloned = create_design_revision(project, "Graph variant", "Preserve topology.")
+    assert cloned["connections"] == prior["connections"]
+    assert cloned["connections"][0]["connection_id"] == prior["connections"][0]["connection_id"]
