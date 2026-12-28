@@ -11,7 +11,7 @@ The product has two planned connected environments:
 - **Engineering Design:** physical system definition, component graph, geometry and requirements.
 - **Biosphere Simulation:** resource/process models, biological dynamics, environmental coupling and time-dependent studies.
 
-This preview implements a limited first portion of Engineering Design plus deterministic geometry/graph inspection and an optional canonical resource-accounting execution. It does not yet implement dynamic biological or environmental models and is not the full Biosphere Simulation environment.
+This preview implements a limited first portion of Engineering Design plus deterministic geometry/graph inspection and an optional canonical resource-accounting execution. It now includes explicit organism/process exchange accounting, a single-zone thermal screening model and evidence-linked prediction diagnostics. It does not yet implement calibrated dynamic biological or environmental models and is not the full Biosphere Simulation environment.
 
 ## 2. Supported runtime
 
@@ -168,6 +168,30 @@ Selected adapters run sequentially through the allow-listed JSON subprocess runn
 
 This layer preserves native model outputs. It does not synchronize different model clocks, infer C/N/P/O/H2O fluxes, or automatically couple crop and algae outputs. Model run evidence remains NOT_ASSESSED unless a separate calibration/validation process is attached. See the [Project Simulation Execution Contract](architecture/PROJECT_SIMULATION_EXECUTION_CONTRACT_v0.1.md).
 
+### Explicit algae/crop organism-process exchange
+
+The Study tab has an optional organism/process exchange JSON field. Start with configs/coupled/biological_exchange_synthetic.json. Each process must identify its organism ID, taxon, process type and evidence class, and provide explicit fluxes with source/destination pools, resource identity, rate and unit. A measured or literature-supported process must include a source ID and a source registry (the source registry may be embedded in the input).
+
+The exchange ledger uses the same canonical C/N/P/O/H2O state vector and conservation audit. The input and result are stored in the project run receipt with SHA-256 hashes. It does not infer photosynthesis, growth, nutrient uptake, gas exchange, respiration, crop demand, elemental quotas or biological stoichiometry. The synthetic example is not a rate recommendation. A conservation pass means the declared bookkeeping closes; it is not evidence that the process is biologically feasible.
+
+### Thermal screening model
+
+GAIAGENESIS_THERMAL_RC_V1 is available in the registered model list. It solves a single-zone lumped thermal RC balance using user-supplied thermal capacitance, envelope UA, ambient temperature and internal/HVAC heat loads. Use configs/thermal/thermal_rc_synthetic_request.json as a software example. Select the model in the Study tab and provide the request config under its model ID in the model-parameters JSON.
+
+This is ARCH_EXPLORE only. It does not model solar radiation, moisture, evapotranspiration, crop canopy, multi-zone airflow, structural loads, pressure, CFD or FEA. The synthetic request is not a site-specific Kenya or underwater design case.
+
+### Calibration and validation diagnostics
+
+The CLI command evaluates measured/predicted pairs against a registered dataset source. A synthetic demonstration is available:
+
+```sh
+gaiagenesis evaluate configs/evidence/synthetic_demo_prediction_evidence.json --source-registry configs/evidence/synthetic_demo_source_registry.json --output results/evidence/demo.json
+```
+
+The demonstration dataset is synthetic and must not be used as real evidence. For real data, provide a dataset source record, exact model revision, dataset ID, dataset role, variable units, observation times and paired observed/predicted values. VALIDATION records must identify calibration dataset IDs that do not include the validation dataset ID. The evaluation computes bias, MAE, RMSE, normalized RMSE and R-squared where defined.
+
+An optional criteria file can be passed with `--criteria`; reviewer state is set with `--reviewer-decision PENDING|APPROVED|REJECTED`. A threshold pass does not change model maturity. Independent review and release authority remain required before any VALIDATED claim.
+
 It can also apply an optional resource-accounting model containing a canonical state vector and user-specified fluxes. The accounting engine supports C, N, P, O and H2O elemental pools and audits conservation; it applies the supplied constant rates and does not infer biological rates. The packaged default UI example covers synthetic C, N, P, O and H2O pools and transfers. It produces an immutable JSON receipt with:
 - run ID and timestamp;
 - project, revision and scenario IDs;
@@ -180,7 +204,7 @@ It can also apply an optional resource-accounting model containing a canonical s
 - explicit limitations;
 - receipt SHA-256.
 
-The receipt is not a biological simulation result. Its maturity is `IMPLEMENTED`.
+The receipt may include a native model execution, canonical resource-accounting ledger, explicit organism/process exchange accounting, or a thermal screening result. These capabilities retain separate maturity, execution profile and evidence status; none is automatically calibrated or validated.
 
 ## 9. Compare runs
 
