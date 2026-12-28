@@ -1,0 +1,76 @@
+name: Portable Linux workstation image
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/portable-linux-workstation"]
+    paths:
+      - ".github/workflows/portable-workstation.yml"
+      - "tools/portable-workstation/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portable-workstation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/portable-linux-workstation
+          submodules: false
+
+      - name: Install Debian live-build tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso             grub-pc-bin grub-efi-amd64-bin mtools dosfstools qemu-system-x86
+
+      - name: Build amd64 live system
+        working-directory: tools/portable-workstation
+        run: |
+          sudo lb config \
+            --distribution bookworm \
+            --architectures amd64 \
+            --binary-images hdd \
+            --debian-installer none \
+            --archive-areas "main contrib non-free-firmware" \
+            --bootappend-live "boot=live components persistence" \
+            --apt-recommends false
+          sudo lb build
+
+      - name: Locate and inspect disk image
+        id: image
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t images < <(find tools/portable-workstation -maxdepth 2 -type f \( -name '*.img' -o -name '*.raw' \))
+          if [ "${#images[@]}" -ne 1 ]; then
+            echo "Expected exactly one HDD image; found ${#images[@]}"
+            find tools/portable-workstation -maxdepth 2 -type f -printf '%p %s bytes\\n'
+            exit 1
+          fi
+          image="${images[0]}"
+          size=$(stat -c %s "$image")
+          if [ "$size" -gt 14500000000 ]; then
+            echo "Image exceeds conservative 16 GB USB budget: $size bytes"
+            exit 1
+          fi
+          file "$image"
+          sudo fdisk -l "$image"
+          sha256sum "$image" | tee "$image.sha256"
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+      - name: Upload candidate image and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaiagenesis-portable-linux-candidate
+          path: |
+            ${{ steps.image.outputs.image }}
+            ${{ steps.image.outputs.image }}.sha256
+          if-no-files-found: error
+          retention-days: 7
