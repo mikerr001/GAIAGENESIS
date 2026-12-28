@@ -1,0 +1,53 @@
+name: Crop model runtime and reference smoke
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".gitmodules"
+      - "tools/aquacrop"
+      - "tools/energy-cascade-models"
+      - "scripts/smoke-aquacrop.sh"
+      - "scripts/smoke-energy-cascade.py"
+      - ".github/workflows/crop-model-smoke.yml"
+  pull_request:
+    paths:
+      - ".gitmodules"
+      - "tools/aquacrop"
+      - "tools/energy-cascade-models"
+      - "scripts/smoke-aquacrop.sh"
+      - "scripts/smoke-energy-cascade.py"
+      - ".github/workflows/crop-model-smoke.yml"
+
+jobs:
+  aquacrop-v73:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialise pinned AquaCrop v7.3 source
+        run: git submodule update --init tools/aquacrop
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Fortran toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gfortran make
+      - name: Build and compare official testcase outputs
+        run: bash scripts/smoke-aquacrop.sh
+
+  energy-cascade-ami:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialise pinned Energy Cascade source
+        run: git submodule update --init tools/energy-cascade-models
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install model runtime dependencies
+        run: python -m pip install numpy pandas
+      - name: Run controlled-environment lettuce model smoke
+        run: python scripts/smoke-energy-cascade.py
