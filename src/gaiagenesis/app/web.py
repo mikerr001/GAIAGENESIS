@@ -1,6 +1,7 @@
 """Loopback-only browser application for the GAIAGENESIS engineering preview."""
 from __future__ import annotations
 import json
+import mimetypes
 from importlib.resources import files
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,8 +16,8 @@ from gaiagenesis.projects.requirements import add_requirement, update_scenario
 HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIAGENESIS Engineering Preview</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#121c27;--line:#263747;--muted:#9aabba;--text:#e8f0f5;--accent:#77d4b0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0}h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:280px 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px}input,select,button{font:inherit;color:var(--text);background:#0d1721;border:1px solid #33495b;border-radius:7px;padding:9px;margin:4px 0 9px;width:100%}button{cursor:pointer;background:#18372f;border-color:#2b6a58}button.secondary{background:#172330;border-color:#33495b}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.row>*{flex:1}.active{outline:1px solid var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.item,.metric{border:1px solid var(--line);border-radius:8px;padding:11px;background:#0d1721}.metric strong{font-size:22px;display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}pre{white-space:pre-wrap;word-break:break-word;background:#08111a;padding:12px;border-radius:8px;max-height:420px;overflow:auto}.status{color:var(--accent)}@media(max-width:780px){main{grid-template-columns:1fr;padding:10px}}
-</style></head><body><header><h1>GAIAGENESIS</h1><small>ENGINEERING & ANALYSIS PREVIEW · LOCAL WORKSPACE</small></header>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,Segoe UI,sans-serif}header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}.cad-link{margin-left:auto;color:var(--accent);text-decoration:none;border:1px solid var(--line);padding:7px 10px;border-radius:7px;font-size:12px;letter-spacing:.08em}h1{font-size:19px;margin:0}h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:280px 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px;margin-bottom:14px}label{display:block;color:var(--muted);font-size:13px}input,select,button{font:inherit;color:var(--text);background:#0d1721;border:1px solid #33495b;border-radius:7px;padding:9px;margin:4px 0 9px;width:100%}button{cursor:pointer;background:#18372f;border-color:#2b6a58}button.secondary{background:#172330;border-color:#33495b}.tabs,.row{display:flex;gap:8px;flex-wrap:wrap}.tabs button,.row>*{flex:1}.active{outline:1px solid var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.item,.metric{border:1px solid var(--line);border-radius:8px;padding:11px;background:#0d1721}.metric strong{font-size:22px;display:block}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}pre{white-space:pre-wrap;word-break:break-word;background:#08111a;padding:12px;border-radius:8px;max-height:420px;overflow:auto}.status{color:var(--accent)}@media(max-width:780px){main{grid-template-columns:1fr;padding:10px}}
+</style></head><body><header><h1>GAIAGENESIS</h1><small>ENGINEERING & ANALYSIS PREVIEW · LOCAL WORKSPACE</small><a class="cad-link" href="/cad/">CAD WORKBENCH</a></header>
 <main><aside><section class="panel"><h2>Projects</h2><div id="projects"></div><label>Import project JSON</label><input id="importfile" type="file" accept="application/json"><button class="secondary" onclick="importProject()">Import project</button></section><section class="panel"><h2>New project</h2>
 <label>Name</label><input id="name" value="Underwater Agriculture Concept"><label>Project ID</label><input id="pid" value="underwater-concept"><label>Template</label><select id="template"><option value="underwater">Underwater agriculture</option><option value="kenya_asal">Kenya ASAL enclosure</option><option value="blank">Blank enclosed system</option></select><label>Objective</label><input id="objective" placeholder="Design objective"><button onclick="createProject()">Create project</button></section></aside>
 <section id="work"><section class="panel"><h2>Welcome</h2><p class="muted">Create or open a project to define its physical system, inspect geometry and execute the supported engineering study.</p></section></section></main>
@@ -71,6 +72,16 @@ class Handler(BaseHTTPRequestHandler):
  def do_GET(self):
   parsed=urlparse(self.path);parts=[unquote(x) for x in parsed.path.strip("/").split("/") if x]
   try:
+   if parsed.path=="/cad" or parsed.path.startswith("/cad/"):
+    dist=(Path(__file__).resolve().parents[3]/"frontend"/"cad"/"dist").resolve()
+    relative="index.html" if parsed.path in ("/cad","/cad/") else parsed.path.removeprefix("/cad/").lstrip("/")
+    target=(dist/relative).resolve()
+    if not target.is_relative_to(dist) or not target.is_file():
+     if not dist.exists():
+      return self.send_data(503,b"<!doctype html><title>CAD workbench not built</title><h1>CAD workbench not built</h1><p>Run the build steps in frontend/cad/README.md, then reload this page.</p>","text/html; charset=utf-8")
+     return self.send_data(404,{"error":"CAD asset not found"})
+    kind=mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+    return self.send_data(200,target.read_bytes(),kind)
    if parsed.path=="/":return self.send_data(200,HTML.encode(),"text/html; charset=utf-8")
    if parsed.path=="/api/projects":return self.send_data(200,{"projects":self.store.list(),"catalogue":component_categories()})
    if parsed.path=="/api/templates/resource-accounting":
