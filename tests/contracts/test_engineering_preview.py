@@ -8,7 +8,7 @@ import pytest
 
 from gaiagenesis.projects.factory import new_project
 from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report, create_design_revision
-from gaiagenesis.projects.studies import preflight, execute_design_study
+from gaiagenesis.projects.studies import preflight, execute_design_study, canonical_hash
 from gaiagenesis.projects.store import ProjectStore
 from gaiagenesis.projects.requirements import add_requirement, update_scenario
 from gaiagenesis.app.web import Handler
@@ -190,4 +190,4 @@ def test_design_study_executes_canonical_resource_accounting(tmp_path):
     accounting = result["receipt"]["resource_accounting"]
     assert accounting["result"]["conservation_passed"] is True
     assert accounting["result"]["interpretation"] == "ELEMENTAL_RESOURCE_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"
-    assert accounting["input_hash"] == __import__("gaiagenesis.projects.studies", fromlist=["canonical_hash"]).canonical_hash(synthetic_balance_model())
+    assert accounting["input_hash"] == canonical_hash(synthetic_balance_model())
