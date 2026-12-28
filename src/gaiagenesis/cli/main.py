@@ -21,6 +21,7 @@ def build_parser():
     c=sub.add_parser("couple"); c.add_argument("model"); c.add_argument("--output",default="results/coupled/latest.json"); c.add_argument("--source-registry",default="data/source_registry.json")
     x=sub.add_parser("reaction"); x.add_argument("model"); x.add_argument("--output",default="results/reactions/latest.json"); x.add_argument("--source-registry",default="data/source_registry.json")
     b=sub.add_parser("bounds"); b.add_argument("scenario"); b.add_argument("intervals"); b.add_argument("--output",default="results/analysis/inventory-bounds.json"); b.add_argument("--source-registry",default="data/source_registry.json")
+    web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
     try: return json.loads(Path(path).read_text(encoding="utf-8"))
@@ -30,6 +31,9 @@ def _write(data,path):
 def main(argv=None):
     args=build_parser().parse_args(argv)
     try:
+        if args.command=="serve":
+            from gaiagenesis.app.web import serve
+            serve(args.host,args.port,args.data_dir); return 0
         if args.command=="validate-sources":
             reg=read_source_registry(args.registry); print(f"VALID SOURCE REGISTRY: {len(reg['records'])} records"); return 0
         registry=read_source_registry(args.source_registry)
