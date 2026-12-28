@@ -52,7 +52,7 @@ The assembly definition is retained in the project extension namespace gaiagenes
 
 Optional solver mesh formats accepted for byte-preserving storage are Gmsh .msh, VTK XML UnstructuredGrid .vtu, and Abaqus input .inp. Each import must declare units and coordinate system. Producer, producer version, node/element counts and element order may be recorded.
 
-Every imported solver mesh is labelled IMPORTED_UNVERIFIED. The current exchange service does not parse mesh topology, validate element quality, check boundary groups, verify scale against STEP, generate a mesh, or execute FEA/CFD. A downstream solver adapter must independently validate those properties before execution.
+The current exchange service parses supported ASCII Gmsh 2.x, VTK XML UnstructuredGrid and Abaqus input files. It checks unique node/element IDs where applicable, finite coordinates, supported element types, declared counts and connectivity references; VTK cell arity is also checked. Valid files are labelled FORMAT_AND_CONNECTIVITY_CHECKED and the parsed counts/types/bounds are included in the artifact manifest. Unsupported binary/appended encodings are rejected rather than silently accepted. These checks do not validate element Jacobians/quality, boundary groups, physical groups, STEP-to-mesh geometric consistency, solver-specific suitability, mesh convergence or physical correctness. No mesh generation or FEA/CFD execution is performed.
 
 ## 6. Verification and non-claims
 
