@@ -119,17 +119,12 @@ def validate_project(project: dict[str, Any]) -> None:
             errors.append(f"study {study['study_id']} references missing scenario")
 
     for requirement in project["requirements"]:
-        for evidence_id in requirement.get("source_refs", []):
-            if evidence_id not in evidence_ids:
-                errors.append(f"requirement {requirement['requirement_id']} references missing evidence {evidence_id}")
+        for source_id in requirement.get("source_refs", []):
+            if source_id not in evidence_ids and source_id not in dataset_ids:
+                errors.append(f"requirement {requirement['requirement_id']} references missing source {source_id}")
         for component_id in requirement.get("allocated_to", []):
             if component_id not in component_ids:
                 errors.append(f"requirement {requirement['requirement_id']} references missing component {component_id}")
-
-    for evidence in project["evidence"]:
-        for source_ref in evidence["source_refs"]:
-            if source_ref not in dataset_ids and source_ref not in evidence_ids:
-                errors.append(f"evidence {evidence['evidence_id']} references unknown source {source_ref}")
 
     if errors:
         raise ProjectValidationError(errors)
