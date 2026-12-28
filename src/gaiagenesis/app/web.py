@@ -156,9 +156,9 @@ class Handler(BaseHTTPRequestHandler):
     p=self.store.load(parts[2]);c=connect_components(p,body["source_component_id"],body["source_port_id"],body["target_component_id"],body["target_port_id"]);self.store.save(p);return self.send_data(201,{"connection":c})
    if len(parts)==6 and parts[:2]==["api","projects"] and parts[3]=="components" and parts[5]=="sketches":
     p=self.store.load(parts[2]);sketch=body.get("sketch",body);solution=solve_sketch(sketch)
+    if not any(item["component_id"]==parts[4] for item in current_revision(p)["components"]):raise ValueError("Unknown component for sketch")
     create_design_revision(p,"Add constrained sketch","Stored a 2-D sketch definition and solver receipt.")
-    component=next((item for item in current_revision(p)["components"] if item["component_id"]==parts[4]),None)
-    if component is None:raise ValueError("Unknown component for sketch")
+    component=next(item for item in current_revision(p)["components"] if item["component_id"]==parts[4])
     component.setdefault("parameters",{}).setdefault("cad_sketches",[]).append({"sketch":sketch,"solution":solution})
     self.store.save(p);return self.send_data(201,{"solution":solution,"design_revision_id":p["current_design_revision"]})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="assemblies":
