@@ -110,3 +110,19 @@ def test_validation_gate_rejects_failed_thresholds_and_calibration_only_results(
     calibration = evaluate_prediction_evidence(_evidence("CALIBRATION", "calibration-2025"), _registry())
     with pytest.raises(ModelInputError, match="independent VALIDATION"):
         evaluate_validation_gate(calibration, {"biomass_gDW_L": {"minimum_n": 3, "maximum_mae": 1, "maximum_rmse": 1}}, "APPROVED")
+
+
+def test_evaluate_cli_writes_evidence_metrics_without_assigning_validated_status(tmp_path, capsys):
+    import json
+    from gaiagenesis.cli.main import main
+
+    evidence_path = tmp_path / "evidence.json"
+    registry_path = tmp_path / "sources.json"
+    output_path = tmp_path / "evaluation.json"
+    evidence_path.write_text(json.dumps(_evidence()), encoding="utf-8")
+    registry_path.write_text(json.dumps(_registry()), encoding="utf-8")
+    assert main(["evaluate", str(evidence_path), "--source-registry", str(registry_path), "--output", str(output_path)]) == 0
+    result = json.loads(output_path.read_text(encoding="utf-8"))
+    assert result["evaluation"]["evidence_status"] == "NOT_ASSESSED"
+    assert "VALIDATED" not in result["evaluation"]
+    assert "EVIDENCE METRICS" in capsys.readouterr().out
