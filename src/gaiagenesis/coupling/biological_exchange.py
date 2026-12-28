@@ -33,7 +33,7 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
     class, then supplies explicit positive-direction elemental flux rates.
     """
     required = {"model_id", "duration", "time_unit", "state", "processes"}
-    if not isinstance(data, dict) or set(data) != required:
+    if not isinstance(data, dict) or set(data) - required - {"source_registry"} or not required.issubset(data):
         raise ModelInputError(
             "Biological exchange input must contain exactly: "
             + ", ".join(sorted(required))
@@ -111,7 +111,7 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
         "state": deepcopy(data["state"]),
         "fluxes": flattened,
     }
-    result = run_coupled_balance(balance_input, source_registry=source_registry).to_dict()
+    result = run_coupled_balance(balance_input, source_registry=source_registry or data.get("source_registry")).to_dict()
     return {
         "model_id": data["model_id"],
         "duration": data["duration"],
