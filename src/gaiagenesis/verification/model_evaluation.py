@@ -18,13 +18,13 @@ def _number(value: Any, label: str) -> float:
     return float(value)
 
 
-def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str, Any]) -> dict[str, Any]:
+def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str, Any] | None = None) -> dict[str, Any]:
     required = {
         "model_id", "model_revision", "dataset_id", "dataset_role",
         "source_id", "calibration_dataset_ids", "variables",
     }
-    if not isinstance(data, dict) or set(data) != required:
-        raise ModelInputError("Prediction evidence input must contain exactly: " + ", ".join(sorted(required)) + ".")
+    if not isinstance(data, dict) or set(data) - required - {"source_registry"} or not required.issubset(data):
+        raise ModelInputError("Prediction evidence input must contain: " + ", ".join(sorted(required)) + ".")
     for field in ("model_id", "model_revision", "dataset_id", "source_id"):
         if not isinstance(data[field], str) or not data[field].strip():
             raise ModelInputError(f"{field} must be a non-empty string.")
@@ -43,7 +43,7 @@ def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str
             raise ModelInputError("Independent validation requires at least one calibration dataset ID.")
         if data["dataset_id"] in calibration_ids:
             raise ModelInputError("Validation dataset must be independent of every calibration dataset.")
-    registry = validate_source_registry(source_registry)
+    registry = validate_source_registry(source_registry or data.get("source_registry"))
     sources = {record["source_id"]: record for record in registry["records"]}
     source = sources.get(data["source_id"])
     if source is None:
