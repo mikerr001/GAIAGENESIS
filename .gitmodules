@@ -22,3 +22,6 @@
 [submodule "tools/cnwgrass"]
 	path = tools/cnwgrass
 	url = https://github.com/openalea/cnwgrass.git
+[submodule "tools/replicad"]
+	path = tools/replicad
+	url = https://github.com/sgenoud/replicad.git
