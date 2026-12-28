@@ -31,6 +31,13 @@
         <button id="step" class="secondary" disabled>Export STEP</button>
         <button id="stl" class="secondary" disabled>Export STL</button>
       </div>
+      <div class="project-save">
+        <label for="project-select">Save generated geometry into a project revision</label>
+        <select id="project-select"><option value="">Choose project</option></select>
+        <label for="component-select">Target component</label>
+        <select id="component-select" disabled><option value="">Choose component</option></select>
+        <button id="save-project" class="secondary" disabled>Save geometry to component</button>
+      </div>
       <div id="status" role="status" aria-live="polite">Initialising geometry kernel…</div>
       <div id="metrics" class="metrics"></div>
       <p class="warning">This workbench is an isolated geometry preview. It does not yet save solids into project revisions or calculate structural, thermal, pressure, buoyancy or biological performance.</p>
