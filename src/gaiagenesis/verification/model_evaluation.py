@@ -43,7 +43,7 @@ def evaluate_prediction_evidence(data: dict[str, Any], source_registry: dict[str
             raise ModelInputError("Independent validation requires at least one calibration dataset ID.")
         if data["dataset_id"] in calibration_ids:
             raise ModelInputError("Validation dataset must be independent of every calibration dataset.")
-    registry = validate_source_registry(source_registry or data.get("source_registry"))
+    registry = validate_source_registry(source_registry if source_registry is not None else data.get("source_registry"))
     sources = {record["source_id"]: record for record in registry["records"]}
     source = sources.get(data["source_id"])
     if source is None:
