@@ -45,3 +45,21 @@ export function metresToMillimetres(value) {
   const metres = positiveFinite(value, "dimension");
   return metres * 1000;
 }
+
+
+export function toProjectGeometry(input) {
+  const recipe = normalizeRecipe(input);
+  if (recipe.type === "box") {
+    return {
+      shape: "rectangular",
+      length_m: recipe.dimensions.length,
+      width_m: recipe.dimensions.width,
+      height_m: recipe.dimensions.height
+    };
+  }
+  return {
+    shape: "cylindrical",
+    diameter_m: recipe.dimensions.radius * 2,
+    height_m: recipe.dimensions.height
+  };
+}
