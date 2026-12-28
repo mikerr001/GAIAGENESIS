@@ -7,6 +7,8 @@ const status = byId("status");
 const metrics = byId("metrics");
 const worker = new Worker(new URL("./geometry.worker.js", import.meta.url), { type: "module" });
 let latest = null;
+let latestRecipe = null;
+let pendingRecipe = null;
 let requestCounter = 0;
 const pending = new Map();
 
@@ -78,7 +80,9 @@ function build() {
   byId("build").disabled = true;
   byId("step").disabled = true;
   byId("stl").disabled = true;
-  worker.postMessage({ request_id, recipe: makeRecipe() });
+  pendingRecipe = makeRecipe();
+  byId("save-project").disabled = true;
+  worker.postMessage({ request_id, recipe: pendingRecipe });
 }
 
 worker.addEventListener("message", event => {
@@ -116,8 +120,10 @@ worker.addEventListener("message", event => {
   camera.updateProjectionMatrix();
   controls.update();
   latest = result;
+  latestRecipe = pendingRecipe;
   byId("step").disabled = false;
   byId("stl").disabled = false;
+  byId("save-project").disabled = !byId("project-select").value || !byId("component-select").value;
   status.textContent = "Exact solid generated. Kernel output is a derived preview, not yet saved to a project revision.";
   metrics.innerHTML = `<div><b>${result.mesh.triangle_count.toLocaleString()}</b><span>triangles</span></div><div><b>${result.kernel_version}</b><span>Replicad version</span></div><div><b>${result.input_sha256.slice(0, 12)}</b><span>input SHA-256</span></div>`;
 });
@@ -144,5 +150,77 @@ byId("shape-type").addEventListener("change", () => {
   byId("box-fields").hidden = !box;
   byId("cylinder-fields").hidden = box;
 });
+
+
+
+async function loadProjects() {
+  try {
+    const response = await fetch("/api/projects");
+    if (!response.ok) throw new Error("Could not load GAIAGENESIS projects");
+    const data = await response.json();
+    byId("project-select").innerHTML = '<option value="">Choose project</option>' +
+      data.projects.map(project => '<option value="' + encodeURIComponent(project.project_id) + '">' +
+        project.name + ' (' + project.project_id + ')</option>').join("");
+  } catch (error) {
+    status.textContent = "Project list unavailable: " + error.message;
+  }
+}
+
+async function loadProjectComponents() {
+  const projectId = byId("project-select").value;
+  const selector = byId("component-select");
+  selector.innerHTML = '<option value="">Choose component</option>';
+  selector.disabled = true;
+  byId("save-project").disabled = true;
+  if (!projectId) return;
+  try {
+    const response = await fetch("/api/projects/" + projectId);
+    if (!response.ok) throw new Error("Could not load selected project");
+    const data = await response.json();
+    const revision = data.project.design_revisions.find(item => item.revision_id === data.project.current_design_revision);
+    selector.innerHTML += revision.components.map(component =>
+      '<option value="' + encodeURIComponent(component.component_id) + '">' +
+      component.name + ' · ' + component.category + '</option>'
+    ).join("");
+    selector.disabled = revision.components.length === 0;
+    byId("save-project").disabled = !latestRecipe || revision.components.length === 0;
+    if (!revision.components.length) status.textContent = "The selected project has no components. Add one in the Engineering Design Environment first.";
+  } catch (error) {
+    status.textContent = "Could not load project components: " + error.message;
+  }
+}
+
+async function saveGeometryToProject() {
+  if (!latestRecipe || !byId("project-select").value || !byId("component-select").value) return;
+  const geometry = latestRecipe.type === "box"
+    ? { shape: "rectangular", length_m: latestRecipe.dimensions.length, width_m: latestRecipe.dimensions.width, height_m: latestRecipe.dimensions.height }
+    : { shape: "cylindrical", diameter_m: latestRecipe.dimensions.radius * 2, height_m: latestRecipe.dimensions.height };
+  const projectId = byId("project-select").value;
+  const componentId = byId("component-select").value;
+  byId("save-project").disabled = true;
+  status.textContent = "Saving geometry into a new immutable project design revision…";
+  try {
+    const response = await fetch("/api/projects/" + projectId + "/components/" + componentId + "/geometry", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(geometry)
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Project geometry save failed");
+    status.textContent = "Geometry saved. GAIAGENESIS created a new immutable design revision; the CAD solid remains a derived geometry artifact.";
+    await loadProjectComponents();
+    byId("save-project").disabled = false;
+  } catch (error) {
+    status.textContent = "Could not save project geometry: " + error.message;
+    byId("save-project").disabled = false;
+  }
+}
+
+byId("project-select").addEventListener("change", loadProjectComponents);
+byId("component-select").addEventListener("change", () => {
+  byId("save-project").disabled = !latestRecipe || !byId("project-select").value || !byId("component-select").value;
+});
+byId("save-project").addEventListener("click", saveGeometryToProject);
+loadProjects();
 
 status.textContent = "Geometry worker ready. Build a box or cylinder to initialise OpenCascade WebAssembly.";
