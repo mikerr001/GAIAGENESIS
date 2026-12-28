@@ -222,3 +222,17 @@ def test_design_revision_can_preserve_existing_connection_identity():
     cloned = create_design_revision(project, "Graph variant", "Preserve topology.")
     assert cloned["connections"] == prior["connections"]
     assert cloned["connections"][0]["connection_id"] == prior["connections"][0]["connection_id"]
+
+
+def test_energy_and_supervisory_signal_ports_connect():
+    project = new_project("Controls", "controls-lab", "blank")
+    power = add_component(project, "energy")
+    pump = add_component(project, "pump")
+    sensor = add_component(project, "sensor")
+    controller = add_component(project, "controller")
+    power_link = connect_components(project, power["component_id"], "power_out", pump["component_id"], "power_in")
+    measurement_link = connect_components(project, sensor["component_id"], "signal_out", controller["component_id"], "signal_in")
+    control_link = connect_components(project, controller["component_id"], "control_out", pump["component_id"], "control_in")
+    assert power_link["domain"] == "energy"
+    assert measurement_link["medium"] == "measurement"
+    assert control_link["medium"] == "control"
