@@ -1,6 +1,6 @@
 # Scenario-Specific Crop Model Integration Contract v0.1
 
-**Status:** Source projects pinned; isolated runtime smokes authored; domain adapters and scientific mappings pending.
+**Status:** Source projects pinned; Energy Cascade AMI subprocess adapter implemented as ARCH_EXPLORE; AquaCrop project-package adapter and scientific mappings pending.
 **Decision:** [ADR-0010](../architecture/ADR-0010-SCENARIO-CROP-MODELS.md).
 
 ## Model selection
