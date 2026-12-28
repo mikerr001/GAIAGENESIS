@@ -50,7 +50,7 @@ def test_thermal_rc_zero_envelope_ua_has_no_ambient_exchange():
     {"envelope_ua_w_per_k": -1},
     {"duration_s": 0},
     {"time_step_s": 0},
-    {"time_step_s": 20},
+    {"thermal_capacitance_j_per_k": 100.0, "time_step_s": 20},
     {"duration_s": 101},
 ])
 def test_thermal_rc_rejects_invalid_or_unstable_configuration(updates):
