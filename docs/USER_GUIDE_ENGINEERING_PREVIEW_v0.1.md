@@ -180,6 +180,10 @@ GAIAGENESIS_THERMAL_RC_V1 is available in the registered model list. It solves a
 
 This is ARCH_EXPLORE only. It does not model solar radiation, moisture, evapotranspiration, crop canopy, multi-zone airflow, structural loads, pressure, CFD or FEA. The synthetic request is not a site-specific Kenya or underwater design case.
 
+### Hydrostatic, buoyancy and pipe-loss screening
+
+The registered GAIAGENESIS_ENGINEERING_SCREENING_V1 adapter provides static hydrostatic pressure, Archimedean buoyancy and steady single-pipe Darcy-Weisbach pressure-loss calculations. Example requests are in configs/engineering_screening/. These are first-principles screening calculations only. They do not assess pressure-vessel collapse, buckling, tether/anchor strength, stability moments, pump curves, pipe networks, water hammer, cavitation, structural response or CFD. All parameters must be supplied in SI units and interpreted within the stated limitations.
+
 ### Calibration and validation diagnostics
 
 The CLI command evaluates measured/predicted pairs against a registered dataset source. A synthetic demonstration is available:
