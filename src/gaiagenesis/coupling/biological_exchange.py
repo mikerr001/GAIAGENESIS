@@ -78,6 +78,10 @@ def run_biological_exchange(data: dict[str, Any], source_registry: dict | None =
         source_id = process.get("source_id")
         if source_id is not None and (not isinstance(source_id, str) or not source_id.strip()):
             raise ModelInputError(f"processes[{index}].source_id must be non-empty when supplied.")
+        if process["evidence_class"] in {"MEASURED_PROJECT", "MEASURED_EXTERNAL", "LITERATURE_SUPPORTED"} and not source_id:
+            raise ModelInputError(
+                f"processes[{index}] requires source_id for evidence class {process['evidence_class']}."
+            )
         fluxes = process["fluxes"]
         if not isinstance(fluxes, list) or not fluxes:
             raise ModelInputError(f"processes[{index}].fluxes must be a non-empty list.")
