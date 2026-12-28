@@ -1,0 +1,26 @@
+"""Deterministic engineering design inspection and immutable run receipts."""
+import hashlib,json
+from datetime import datetime,timezone
+from pathlib import Path
+from uuid import uuid4
+from gaiagenesis.projects.design import geometry_report
+from gaiagenesis.projects.validation import validate_project
+
+def canonical_hash(value):
+ return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+
+def preflight(project,scenario_id=None):
+ validate_project(project); revision=next(r for r in project["design_revisions"] if r["revision_id"]==project["current_design_revision"])
+ scenario=next((s for s in project["scenarios"] if scenario_id is None or s["scenario_id"]==scenario_id),None)
+ blockers=[]; warnings=["This preview computes geometry and engineering graph integrity only.","No biological growth, gas exchange kinetics, crop yield, thermal dynamics, CFD, FEA or life-support performance is simulated."]
+ if scenario is None: blockers.append("No matching scenario exists.")
+ if not revision["components"]: warnings.append("The current design contains no components.")
+ return {"ready":not blockers,"blockers":blockers,"warnings":warnings,"design_revision_id":revision["revision_id"],"scenario_id":scenario["scenario_id"] if scenario else None,"design_hash":canonical_hash(revision),"scenario_hash":canonical_hash(scenario) if scenario else None}
+
+def execute_design_study(project,output_root,scenario_id=None):
+ check=preflight(project,scenario_id)
+ if not check["ready"]: raise ValueError("Study preflight blocked: "+"; ".join(check["blockers"]))
+ receipt={"run_id":"run-"+uuid4().hex[:12],"created_at":datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z"),"project_id":project["project_id"],"design_revision_id":check["design_revision_id"],"scenario_id":check["scenario_id"],"design_hash":check["design_hash"],"scenario_hash":check["scenario_hash"],"software_version":"0.4.0.dev0","study_type":"engineering_geometry_and_graph_inspection","maturity":"IMPLEMENTED","preflight":check,"results":geometry_report(project),"limitations":["Component envelope volume is not internal usable volume.","Summed component volumes are not system free volume or packing.","Connections represent typed topology, not solved flow or pressure.","This is not a calibrated or validated engineering model."]}
+ receipt["receipt_sha256"]=canonical_hash(receipt)
+ directory=Path(output_root)/project["project_id"]/"runs"; directory.mkdir(parents=True,exist_ok=True); path=directory/(receipt["run_id"]+".json"); path.write_text(json.dumps(receipt,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+ return {"receipt":receipt,"path":str(path)}
