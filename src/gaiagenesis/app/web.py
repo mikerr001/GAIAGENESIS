@@ -7,12 +7,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse, unquote, parse_qs
 from gaiagenesis.projects.catalogue import component_categories
-from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report, create_design_revision
+from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report, create_design_revision, current_revision
 from gaiagenesis.projects.factory import new_project
 from gaiagenesis.projects.store import ProjectStore
 from gaiagenesis.projects.studies import preflight, execute_design_study
 from gaiagenesis.projects.requirements import add_requirement, update_scenario
 from gaiagenesis.models.registry import list_models
+from gaiagenesis.projects.cad_artifacts import persist_cad_artifacts
 
 HTML = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GAIAGENESIS Engineering Preview</title>
 <style>
@@ -72,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
   self.send_response(status);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(body)));self.send_header("X-Content-Type-Options","nosniff");self.end_headers();self.wfile.write(body)
  def body(self):
   length=int(self.headers.get("Content-Length","0"))
-  if length>1000000: raise ValueError("Request body exceeds 1 MB")
+  if length>45*1024*1024: raise ValueError("Request body exceeds 45 MB")
   return json.loads(self.rfile.read(length)) if length else {}
  def do_GET(self):
   parsed=urlparse(self.path);parts=[unquote(x) for x in parsed.path.strip("/").split("/") if x]
@@ -98,6 +99,15 @@ class Handler(BaseHTTPRequestHandler):
     pid=parts[2];project=self.store.load(pid)
     if len(parts)==3:return self.send_data(200,{"project":project})
     if parts[3]=="export":return self.send_data(200,project,"application/json; charset=utf-8")
+    if len(parts)==6 and parts[3]=="cad-artifacts":
+     from re import fullmatch
+     artifact_id,filename=parts[4],parts[5]
+     if not fullmatch(r"cad-[a-f0-9]{24}",artifact_id) or filename not in ("manifest.json","model.step","display.stl","solver_mesh.msh","solver_mesh.vtu","solver_mesh.inp"):raise ValueError("Invalid CAD artifact reference")
+     artifact_root=(self.data_root/pid/"cad"/"artifacts").resolve()
+     target=(artifact_root/artifact_id[4:]/filename).resolve()
+     if not target.is_relative_to(artifact_root) or not target.is_file():return self.send_data(404,{"error":"CAD artifact file not found"})
+     kind="application/step" if filename.endswith(".step") else "model/stl" if filename.endswith(".stl") else "application/json" if filename.endswith(".json") else "application/octet-stream"
+     return self.send_data(200,target.read_bytes(),kind)
     if parts[3]=="geometry":return self.send_data(200,geometry_report(project))
     if parts[3]=="preflight":return self.send_data(200,preflight(project,parse_qs(parsed.query).get("scenario_id",[None])[0]))
     if parts[3]=="runs":
@@ -135,6 +145,15 @@ class Handler(BaseHTTPRequestHandler):
     p=self.store.load(parts[2]);c=add_component(p,body["category"],body.get("name") or None);self.store.save(p);return self.send_data(201,{"component":c})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="connections":
     p=self.store.load(parts[2]);c=connect_components(p,body["source_component_id"],body["source_port_id"],body["target_component_id"],body["target_port_id"]);self.store.save(p);return self.send_data(201,{"connection":c})
+   if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="cad-artifacts":
+    p=self.store.load(parts[2]);component_id=body.get("component_id");geometry=body.get("geometry")
+    if not isinstance(component_id,str) or not isinstance(geometry,dict):raise ValueError("component_id and geometry object are required")
+    artifact=persist_cad_artifacts(self.data_root,parts[2],component_id,body)
+    update_component_geometry(p,component_id,geometry)
+    component=next(c for c in current_revision(p)["components"] if c["component_id"]==component_id)
+    component["geometry"]["cad_artifact"]={"artifact_id":artifact["artifact_id"],"artifact_sha256":artifact["artifact_sha256"],"manifest_path":artifact["storage_relative_path"]+"/manifest.json","brep_sha256":artifact["brep"]["sha256"],"display_mesh_sha256":artifact["display_mesh"]["sha256"]}
+    self.store.save(p)
+    return self.send_data(201,{"artifact":artifact,"design_revision_id":p["current_design_revision"]})
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="preflight":
     p=self.store.load(parts[2]);return self.send_data(200,preflight(p,body.get("scenario_id"),body.get("selected_models",[])))
    if len(parts)==4 and parts[:2]==["api","projects"] and parts[3]=="runs":
