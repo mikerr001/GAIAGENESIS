@@ -77,6 +77,11 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
     try:
         status, created = request("/api/projects", "POST", {"name":"Web Demo","project_id":"web-demo","template":"underwater","objective":"Prototype"})
         assert status == 201
+        status, exported = request("/api/projects/web-demo/export")
+        assert status == 200 and exported["project_id"] == "web-demo"
+        imported = dict(exported, project_id="imported-demo", name="Imported Demo")
+        status, imported_result = request("/api/import", "POST", imported)
+        assert status == 201 and imported_result["project"]["project_id"] == "imported-demo"
         status, requirement = request("/api/projects/web-demo/requirements", "POST", {"statement":"The enclosure shall be inspectable.","category":"operability","priority":"must"})
         assert status == 201
         scenario_id = created["project"]["scenarios"][0]["scenario_id"]
