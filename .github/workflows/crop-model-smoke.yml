@@ -67,7 +67,7 @@ jobs:
           python -m pip install -e .
           python -m pip install -e tools/greenlight
       - name: Run upstream GreenLight unit tests
-        run: python -m unittest discover unittests -v
+        run: python tools/greenlight/unittests/run_tests.py
       - name: Run pinned GreenLight constant-weather reference smoke
         run: python scripts/smoke-greenlight.py
 
