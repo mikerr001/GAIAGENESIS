@@ -58,6 +58,10 @@ def persist_cad_artifacts(
         raise ValueError("Invalid project or component identifier")
     step = _decode(payload.get("step_base64"), "step_base64")
     stl = _decode(payload.get("stl_base64"), "stl_base64")
+    if not step.lstrip().startswith(b"ISO-10303-21;"):
+        raise ValueError("STEP artifact does not contain the ISO-10303-21 exchange-file signature")
+    if len(stl) < 84:
+        raise ValueError("Binary STL artifact is shorter than its 84-byte header and triangle-count prefix")
     kernel = payload.get("kernel")
     kernel_version = payload.get("kernel_version")
     input_hash = payload.get("input_sha256")
