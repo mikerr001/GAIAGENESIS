@@ -1,0 +1,11 @@
+{
+  "contract_version": "1.0.0",
+  "run_id": "aquacrop-ottawa-reference-package",
+  "params": {
+    "config": {
+      "scenario_id": "aquacrop_project_package",
+      "project_package": "aquacrop_projects/ottawa_reference",
+      "timeout_seconds": 900
+    }
+  }
+}
