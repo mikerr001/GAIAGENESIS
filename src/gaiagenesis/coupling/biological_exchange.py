@@ -7,6 +7,7 @@ or a selected upstream model and is audited by the canonical balance engine.
 from __future__ import annotations
 
 from copy import deepcopy
+import math
 from typing import Any
 
 from gaiagenesis.core.errors import ModelInputError
