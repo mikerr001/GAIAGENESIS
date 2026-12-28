@@ -111,3 +111,49 @@ def test_download_size_limit_is_enforced_and_partial_file_removed(tmp_path):
                 ["BCODMO-807402"], catalog_path=catalog, output_dir=tmp_path / "raw", max_bytes=5
             )
     assert not (tmp_path / "raw" / "BCODMO-807402" / "4A_CHN_Chl.csv").exists()
+
+
+
+def test_retrieval_manifest_verifies_raw_file_checksum(tmp_path):
+    from gaiagenesis.research.dataset_ingestion import verify_retrieval_manifest
+    import hashlib
+
+    root = tmp_path / "raw"
+    target = root / "BCODMO-807402" / "4A_CHN_Chl.csv"
+    target.parent.mkdir(parents=True)
+    payload = b"raw,csv\n1,2\n"
+    target.write_bytes(payload)
+    manifest = {
+        "schema_version": "gaiagenesis.research-data-retrieval/1.0",
+        "records": [{
+            "dataset_id": "BCODMO-807402",
+            "file_name": "4A_CHN_Chl.csv",
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+        }],
+    }
+    (root / "retrieval_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    result = verify_retrieval_manifest(root)
+    assert result["status"] == "ALL_RAW_FILES_VERIFIED"
+    assert result["checked_count"] == 1
+
+
+def test_retrieval_manifest_detects_modified_raw_file(tmp_path):
+    from gaiagenesis.research.dataset_ingestion import verify_retrieval_manifest
+
+    root = tmp_path / "raw"
+    target = root / "BCODMO-807402" / "4A_CHN_Chl.csv"
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"modified")
+    manifest = {
+        "schema_version": "gaiagenesis.research-data-retrieval/1.0",
+        "records": [{
+            "dataset_id": "BCODMO-807402",
+            "file_name": "4A_CHN_Chl.csv",
+            "bytes": 8,
+            "sha256": "0" * 64,
+        }],
+    }
+    (root / "retrieval_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ModelInputError, match="Checksum or byte-count mismatch"):
+        verify_retrieval_manifest(root)
