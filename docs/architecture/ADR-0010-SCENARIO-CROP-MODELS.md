@@ -1,6 +1,6 @@
 # ADR-0010: Use scenario-specific crop models instead of a universal crop model
 
-- **Status:** Accepted source-selection decision; Energy Cascade AMI has an exploratory subprocess adapter; AquaCrop project-package adapter and all scientific mappings remain in progress.
+- **Status:** Accepted source-selection decision; Energy Cascade AMI and AquaCrop project-package subprocess adapters are implemented; native output parsing, unit audits, calibration and validation remain in progress.
 - **Date:** 2026-12-29
 - **Scope:** Crop-growth model selection for controlled-environment and Kenyan arid/semi-arid field scenarios.
 
