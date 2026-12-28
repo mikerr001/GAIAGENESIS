@@ -22,6 +22,7 @@ def build_parser():
     x=sub.add_parser("reaction"); x.add_argument("model"); x.add_argument("--output",default="results/reactions/latest.json"); x.add_argument("--source-registry",default="data/source_registry.json")
     b=sub.add_parser("bounds"); b.add_argument("scenario"); b.add_argument("intervals"); b.add_argument("--output",default="results/analysis/inventory-bounds.json"); b.add_argument("--source-registry",default="data/source_registry.json")
     models=sub.add_parser("models",help="List registered model capabilities and evidence boundaries"); models.add_argument("--scenario-domain"); models.add_argument("--capability")
+    mr=sub.add_parser("run-model",help="Execute a registered upstream model adapter"); mr.add_argument("model_id"); mr.add_argument("request"); mr.add_argument("--output"); mr.add_argument("--timeout",type=float,default=120.0)
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
@@ -40,6 +41,13 @@ def main(argv=None):
         if args.command=="models":
             from gaiagenesis.models.registry import list_models
             print(json.dumps({"models":list_models(scenario_domain=args.scenario_domain,capability=args.capability)},indent=2,sort_keys=True)); return 0
+        if args.command=="run-model":
+            from gaiagenesis.orchestrator.model_runner import run_registered_model
+            result=run_registered_model(args.model_id,_json(args.request),timeout_seconds=args.timeout)
+            if args.output:
+                out=_write(result,args.output); print(f"MODEL RUN: {result['run_id']} ({result['status']})"); print(f"OUTPUT: {out.resolve()}")
+            else: print(json.dumps(result,indent=2,sort_keys=True))
+            return 0 if result["status"]=="success" else 3
         registry=read_source_registry(args.source_registry)
         if args.command=="network":
             model=_json(args.model); result=run_inventory_network(model,source_registry=registry).to_dict()
