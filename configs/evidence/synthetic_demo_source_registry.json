@@ -1,0 +1,23 @@
+{
+  "registry_version": "1.0",
+  "records": [
+    {
+      "source_id": "SYNTHETIC-DEMO-DATASET",
+      "title": "Synthetic model-evaluation demonstration dataset",
+      "creator": "GAIAGENESIS project",
+      "publisher": "GAIAGENESIS project",
+      "source_type": "DATASET",
+      "publication_date": null,
+      "retrieved_date": null,
+      "url": null,
+      "license_status": "NOT_APPLICABLE",
+      "applicability_domain": "software-test-demonstration-only",
+      "limitations": [
+        "Entirely synthetic values created to demonstrate metric computation.",
+        "Not measured biological, crop, greenhouse or environmental data.",
+        "Must not be used for calibration, validation or design decisions."
+      ],
+      "notes": ["This source record is a software example only."]
+    }
+  ]
+}
