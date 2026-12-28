@@ -1,6 +1,6 @@
 # ADR-0009: Adopt Replicad as the parametric solid-geometry kernel
 
-- **Status:** Accepted for the first CAD-kernel integration; detailed UI and geometry contracts remain subject to verification.
+- **Status:** Accepted; first browser-worker vertical slice implemented. Full CAD integration acceptance gates remain open.
 - **Date:** 2026-12-29
 - **Decision owners:** GAIAGENESIS project
 - **Scope:** Engineering Design Environment geometry only. This decision does not select a biological, thermal, structural, fluid, or life-support solver.
