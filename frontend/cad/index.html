@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <title>GAIAGENESIS · CAD Workbench</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><a class="brand" href="/">GAIAGENESIS</a><span class="eyebrow">ENGINEERING DESIGN ENVIRONMENT</span></div>
+    <span class="kernel-tag">REPLICAD · OPEN CASCADE WASM</span>
+  </header>
+  <main>
+    <section class="controls">
+      <h1>Parametric geometry workbench</h1>
+      <p class="muted">Experimental exact-solid preview. Dimensions are entered in metres and converted explicitly to the kernel's millimetre modelling units.</p>
+      <label for="shape-type">Primitive</label>
+      <select id="shape-type"><option value="box">Rectangular enclosure / panel</option><option value="cylinder">Cylindrical vessel / reservoir</option></select>
+      <div id="box-fields">
+        <label for="length">Length (m)</label><input id="length" type="number" min="0.001" max="100" step="0.01" value="2.4">
+        <label for="width">Width (m)</label><input id="width" type="number" min="0.001" max="100" step="0.01" value="1.2">
+        <label for="height">Height (m)</label><input id="height" type="number" min="0.001" max="100" step="0.01" value="1.8">
+      </div>
+      <div id="cylinder-fields" hidden>
+        <label for="radius">Outer radius (m)</label><input id="radius" type="number" min="0.001" max="50" step="0.01" value="0.75">
+        <label for="cylinder-height">Height (m)</label><input id="cylinder-height" type="number" min="0.001" max="100" step="0.01" value="2">
+      </div>
+      <button id="build">Build exact solid</button>
+      <div class="exports">
+        <button id="step" class="secondary" disabled>Export STEP</button>
+        <button id="stl" class="secondary" disabled>Export STL</button>
+      </div>
+      <div id="status" role="status" aria-live="polite">Initialising geometry kernel…</div>
+      <div id="metrics" class="metrics"></div>
+      <p class="warning">This workbench is an isolated geometry preview. It does not yet save solids into project revisions or calculate structural, thermal, pressure, buoyancy or biological performance.</p>
+    </section>
+    <section class="viewport">
+      <div id="scene" aria-label="Interactive 3D geometry viewport"></div>
+      <div class="view-help">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+    </section>
+  </main>
+  <script type="module" src="/cad/src/main.js"></script>
+</body>
+</html>
