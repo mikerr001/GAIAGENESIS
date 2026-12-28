@@ -32,12 +32,17 @@ def test_kenya_asal_template_records_local_boundary_constraints():
 def test_component_geometry_and_design_revision_are_reproducible():
     project = new_project("Geometry", "geometry-lab", "blank")
     enclosure = add_component(project, "enclosure", "Main enclosure")
+    original_revision_id = project["current_design_revision"]
+    original_length = project["design_revisions"][0]["components"][0]["geometry"]["length_m"]
     update_component_geometry(project, enclosure["component_id"], {"shape": "rectangular", "length_m": 3, "width_m": 2, "height_m": 1.5})
+    assert project["current_design_revision"] != original_revision_id
+    assert project["design_revisions"][0]["components"][0]["geometry"]["length_m"] == original_length
+    geometry_revision_id = project["current_design_revision"]
     report = geometry_report(project)
     assert report["components"][0]["envelope_volume_m3"] == pytest.approx(9.0)
     assert report["components"][0]["envelope_surface_area_m2"] == pytest.approx(27.0)
     revision = create_design_revision(project, "Larger enclosure", "Changed dimensions.")
-    assert revision["parent_revision_id"] == "design-r0001"
+    assert revision["parent_revision_id"] == geometry_revision_id
     assert revision["components"][0]["geometry"]["length_m"] == 3
 
 
@@ -202,3 +207,6 @@ def test_design_study_executes_packaged_canonical_resource_accounting(tmp_path):
     assert accounting["result"]["interpretation"] == "ELEMENTAL_RESOURCE_TRANSFER_ACCOUNTING_ONLY_NOT_BIOLOGICAL_KINETICS"
     assert {pool["resource_id"] for pool in model["state"]["pools"]} == {"C", "N", "P", "O", "H2O"}
     assert accounting["input_hash"] == canonical_hash(model)
+    assert accounting["input"] == model
+    assert result["receipt"]["design_snapshot"]["revision_id"] == result["receipt"]["design_revision_id"]
+    assert result["receipt"]["scenario_snapshot"]["scenario_id"] == result["receipt"]["scenario_id"]
