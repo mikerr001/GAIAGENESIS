@@ -1,0 +1,82 @@
+{
+  "schema_version": "gaiagenesis.research-dataset-candidates/1.0",
+  "status": "CANDIDATE_ONLY_NOT_INGESTED_NOT_CALIBRATION_EVIDENCE",
+  "candidates": [
+    {
+      "id": "BCODMO-811093",
+      "title": "Continuous culture studies of Synechococcus elongatus CCMP1629",
+      "url": "https://www.bco-dmo.org/dataset/811093/description",
+      "taxon": "Synechococcus elongatus clone CCMP1629",
+      "role": [
+        "algal_growth_response",
+        "photosynthesis",
+        "respiration",
+        "C_N_ratio"
+      ],
+      "status": "CANDIDATE",
+      "limitation": "Not PCC 7942; steady-state data; do not transfer parameters across strains."
+    },
+    {
+      "id": "BCODMO-807026",
+      "title": "Series 4A nutrient measurements",
+      "url": "https://www.bco-dmo.org/dataset/807026",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "role": [
+        "nitrate",
+        "phosphate"
+      ],
+      "status": "CANDIDATE",
+      "limitation": "Verify sample identifiers and alignment with related Series 4A datasets."
+    },
+    {
+      "id": "BCODMO-806998",
+      "title": "Series 4A pH measurements",
+      "url": "https://www.bco-dmo.org/dataset/806998",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "role": [
+        "pH"
+      ],
+      "status": "CANDIDATE",
+      "limitation": "pH alone cannot establish carbonate speciation or CO2 transfer."
+    },
+    {
+      "id": "BCODMO-808174",
+      "title": "Series 4A raw fluorescence readings",
+      "url": "https://www.bco-dmo.org/dataset/808174",
+      "taxon": "Synechococcus elongatus CCMP1629",
+      "role": [
+        "photophysiology_raw"
+      ],
+      "status": "CANDIDATE",
+      "limitation": "Raw fluorescence is not a direct growth or oxygen flux measurement."
+    },
+    {
+      "id": "UCDA-LETTUCE-NFT-2025",
+      "title": "Lettuce dataset with canopy images, biomass, nutrient solution and environment",
+      "url": "https://research.aalto.fi/en/datasets/lettuce-dataset-with-rgb-canopy-images-biomass-nutrient-solution-/",
+      "taxon": "Lactuca sativa var. capitata",
+      "role": [
+        "lettuce_biomass",
+        "environment",
+        "nutrient_solution"
+      ],
+      "status": "CANDIDATE",
+      "license_reported": "CC-BY-4.0",
+      "limitation": "Confirm canonical DOI/version and ion-specific nutrient flux availability before ingestion."
+    },
+    {
+      "id": "USDA-BIBB-LETTUCE-NPK",
+      "title": "Hydroponic Cultivation of Bibb Lettuce in NPK-Limited Conditions",
+      "url": "https://agdatacommons.nal.usda.gov/articles/dataset/Hydroponic_Cultivation_of_Bibb_Lettuce_in_Nitrogen_Phosphorus_Potassium_NPK_-Limited_Conditions/28801286",
+      "taxon": "Bibb lettuce",
+      "role": [
+        "NPK_limited_growth",
+        "full_lifecycle_timeseries"
+      ],
+      "status": "CANDIDATE",
+      "license_reported": "CC0-1.0",
+      "doi": "10.15482/USDA/ADC/28801286.v1",
+      "limitation": "Preserve replicate hierarchy; do not treat pseudo-replicates as independent."
+    }
+  ]
+}
