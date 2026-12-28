@@ -56,3 +56,11 @@ def test_model_registry_is_exposed_by_local_application_api(tmp_path):
         server.shutdown()
         server.server_close()
         thread.join(timeout=5)
+
+
+def test_models_cli_lists_scenario_filtered_registry(capsys):
+    from gaiagenesis.cli.main import main
+
+    assert main(["models", "--scenario-domain", "kenya_asal_field"]) == 0
+    payload = __import__("json").loads(capsys.readouterr().out)
+    assert [item["model_id"] for item in payload["models"]] == ["FAO_AQUACROP_V7_3"]
