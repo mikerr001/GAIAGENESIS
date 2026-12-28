@@ -1,0 +1,91 @@
+import json
+import threading
+from http.server import ThreadingHTTPServer
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+import pytest
+
+from gaiagenesis.projects.factory import new_project
+from gaiagenesis.projects.design import add_component, connect_components, update_component_geometry, geometry_report, create_design_revision
+from gaiagenesis.projects.studies import preflight, execute_design_study
+from gaiagenesis.projects.store import ProjectStore
+from gaiagenesis.app.web import Handler
+
+
+def test_underwater_template_is_schema_valid_and_instantiated():
+    project = new_project("Underwater Lab", "underwater-lab", "underwater", "Study enclosed crop production.")
+    ProjectStore._encode(project)
+    revision = project["design_revisions"][0]
+    assert {c["category"] for c in revision["components"]} == {"enclosure", "crop_unit", "algal_unit", "reservoir", "pump"}
+    assert project["system_context"]["deployment_environment"] == "underwater"
+
+
+def test_kenya_asal_template_records_local_boundary_constraints():
+    project = new_project("ASAL Lab", "asal-lab", "kenya_asal")
+    assert project["system_context"]["deployment_environment"] == "semi_arid"
+    assert any("Dust" in x for x in project["system_context"]["primary_constraints"])
+    assert any("Solar" in x for x in project["system_context"]["primary_constraints"])
+
+
+def test_component_geometry_and_design_revision_are_reproducible():
+    project = new_project("Geometry", "geometry-lab", "blank")
+    enclosure = add_component(project, "enclosure", "Main enclosure")
+    update_component_geometry(project, enclosure["component_id"], {"shape": "rectangular", "length_m": 3, "width_m": 2, "height_m": 1.5})
+    report = geometry_report(project)
+    assert report["components"][0]["envelope_volume_m3"] == pytest.approx(9.0)
+    revision = create_design_revision(project, "Larger enclosure", "Changed dimensions.")
+    assert revision["parent_revision_id"] == "design-r0001"
+    assert revision["components"][0]["geometry"]["length_m"] == 3
+
+
+def test_typed_connections_are_accepted_and_wrong_direction_rejected():
+    project = new_project("Graph", "graph-lab", "blank")
+    pump = add_component(project, "pump")
+    tank = add_component(project, "reservoir")
+    connection = connect_components(project, pump["component_id"], "outlet", tank["component_id"], "inlet")
+    assert connection["medium"] == "water"
+    with pytest.raises(ValueError, match="Source port must be output"):
+        connect_components(project, pump["component_id"], "inlet", tank["component_id"], "inlet")
+
+
+def test_design_study_creates_hash_pinned_receipt(tmp_path):
+    project = new_project("Study", "study-lab", "underwater")
+    result = execute_design_study(project, tmp_path)
+    receipt = result["receipt"]
+    assert receipt["maturity"] == "IMPLEMENTED"
+    assert receipt["design_hash"] == preflight(project)["design_hash"]
+    assert len(receipt["receipt_sha256"]) == 64
+    saved = json.loads(open(result["path"], encoding="utf-8").read())
+    assert saved["run_id"] == receipt["run_id"]
+
+
+def test_web_api_create_edit_geometry_and_execute(tmp_path):
+    store = ProjectStore(tmp_path / "projects")
+    data_root = tmp_path
+    handler = type("TestHandler", (Handler,), {"store": store, "data_root": data_root})
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    base = f"http://127.0.0.1:{server.server_port}"
+    def request(path, method="GET", body=None):
+        data = json.dumps(body).encode() if body is not None else None
+        req = Request(base + path, data=data, method=method, headers={"Content-Type": "application/json"})
+        with urlopen(req, timeout=3) as response:
+            return response.status, json.loads(response.read())
+    try:
+        status, created = request("/api/projects", "POST", {"name":"Web Demo","project_id":"web-demo","template":"underwater","objective":"Prototype"})
+        assert status == 201
+        component = created["project"]["design_revisions"][0]["components"][0]
+        status, updated = request(f"/api/projects/web-demo/components/{component['component_id']}/geometry", "PUT", {"shape":"rectangular","length_m":4,"width_m":2,"height_m":1})
+        assert status == 200
+        status, report = request("/api/projects/web-demo/geometry")
+        assert report["components"][0]["envelope_volume_m3"] == 8
+        status, run = request("/api/projects/web-demo/runs", "POST", {"scenario_id":created["project"]["scenarios"][0]["scenario_id"]})
+        assert status == 201
+        status, history = request("/api/projects/web-demo/runs")
+        assert len(history["runs"]) == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
