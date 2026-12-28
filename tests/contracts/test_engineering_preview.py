@@ -76,6 +76,9 @@ def test_web_api_create_edit_geometry_and_execute(tmp_path):
         with urlopen(req, timeout=3) as response:
             return response.status, json.loads(response.read())
     try:
+        status, example = request("/api/templates/resource-accounting")
+        assert status == 200
+        assert {pool["resource_id"] for pool in example["state"]["pools"]} == {"C", "N", "P", "O", "H2O"}
         status, created = request("/api/projects", "POST", {"name":"Web Demo","project_id":"web-demo","template":"underwater","objective":"Prototype"})
         assert status == 201
         status, exported = request("/api/projects/web-demo/export")
