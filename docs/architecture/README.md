@@ -15,7 +15,7 @@ This directory contains the product architecture and implementation planning doc
 | [ADR-0009: Replicad CAD kernel](ADR-0009-REPLICAD-CAD-KERNEL.md) | Selection and safeguards for the browser parametric solid-geometry kernel | Accepted; initial box/cylinder workbench implemented |
 | [ADR-0010: Scenario-specific crop models](ADR-0010-SCENARIO-CROP-MODELS.md) | AquaCrop v7.3 for ASAL field scenarios and Energy Cascade for controlled-environment lettuce exploration | Source selection accepted; Energy Cascade adapter ARCH_EXPLORE; AquaCrop adapter pending |
 | [Replicad Geometry Kernel Integration Contract v0.1](../integrations/REPLICAD_KERNEL_INTEGRATION_v0.1.md) | Versioned SI geometry request/result boundary, allow-listed feature recipes and acceptance tests | Initial box/cylinder worker implemented; project integration in progress |
-| [Scenario-Specific Crop Model Integration Contract v0.1](../integrations/CROP_MODEL_SCENARIO_BOUNDARY_v0.1.md) | Model-specific input/output boundaries, daily timing and scientific mapping rules for field and enclosed crop models | Sources pinned; adapters and scientific mappings pending |
+| [Scenario-Specific Crop Model Integration Contract v0.1](../integrations/CROP_MODEL_SCENARIO_BOUNDARY_v0.1.md) | Model-specific input/output boundaries, daily timing and scientific mapping rules for field and enclosed crop models | Energy Cascade adapter implemented; AquaCrop adapter and scientific mappings pending |
 
 ## Authority and precedence
 
