@@ -195,6 +195,12 @@ async function loadProjectComponents() {
     ).join("");
     selector.disabled = revision.components.length === 0;
     byId("save-project").disabled = !latestRecipe || revision.components.length === 0;
+    const identity = [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+    byId("assembly-json").value = JSON.stringify({
+      contract_version: "1.0", units: "m",
+      placements: revision.components.map(component => ({ component_id: component.component_id, transform: identity })),
+      mates: []
+    }, null, 2);
     if (!revision.components.length) status.textContent = "The selected project has no components. Add one in the Engineering Design Environment first.";
   } catch (error) {
     status.textContent = "Could not load project components: " + error.message;
@@ -209,18 +215,33 @@ async function saveGeometryToProject() {
   byId("save-project").disabled = true;
   status.textContent = "Saving geometry into a new immutable project design revision…";
   try {
+    const payload = {
+      component_id: componentId,
+      geometry,
+      kernel: "replicad",
+      kernel_version: latest.kernel_version,
+      input_sha256: latest.input_sha256,
+      step_base64: bufferToBase64(latest.exports.step),
+      stl_base64: bufferToBase64(latest.exports.stl)
+    };
+    const meshFile = byId("solver-mesh-file").files[0];
+    if (meshFile) {
+      const extension = meshFile.name.split(".").pop().toLowerCase();
+      const format = { msh: "msh", vtu: "vtu", inp: "abaqus_inp" }[extension];
+      if (!format) throw new Error("Unsupported solver mesh extension");
+      payload.solver_mesh = {
+        format,
+        units: byId("solver-mesh-units").value,
+        coordinate_system: byId("solver-mesh-coordinates").value,
+        content_base64: bufferToBase64(await meshFile.arrayBuffer()),
+        producer: "user-import",
+        producer_version: "unspecified"
+      };
+    }
     const response = await fetch("/api/projects/" + projectId + "/cad-artifacts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        component_id: componentId,
-        geometry,
-        kernel: "replicad",
-        kernel_version: latest.kernel_version,
-        input_sha256: latest.input_sha256,
-        step_base64: bufferToBase64(latest.exports.step),
-        stl_base64: bufferToBase64(latest.exports.stl)
-      })
+      body: JSON.stringify(payload)
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "CAD artifact persistence failed");
@@ -238,6 +259,47 @@ byId("component-select").addEventListener("change", () => {
   byId("save-project").disabled = !latestRecipe || !byId("project-select").value || !byId("component-select").value;
 });
 byId("save-project").addEventListener("click", saveGeometryToProject);
+
+async function readSketch() {
+  const sketch = JSON.parse(byId("sketch-json").value);
+  const response = await fetch("/api/sketch/solve", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sketch)
+  });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || "Sketch solve failed");
+  byId("sketch-result").textContent = JSON.stringify(result, null, 2);
+  return sketch;
+}
+byId("solve-sketch").addEventListener("click", async () => {
+  try { await readSketch(); } catch (error) { byId("sketch-result").textContent = error.message; }
+});
+byId("save-sketch").addEventListener("click", async () => {
+  try {
+    const projectId = byId("project-select").value;
+    const componentId = byId("component-select").value;
+    if (!projectId || !componentId) throw new Error("Choose a project and component first");
+    const sketch = await readSketch();
+    const response = await fetch("/api/projects/" + projectId + "/components/" + componentId + "/sketches", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sketch })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Sketch persistence failed");
+    byId("sketch-result").textContent = JSON.stringify(result, null, 2);
+  } catch (error) { byId("sketch-result").textContent = error.message; }
+});
+byId("save-assembly").addEventListener("click", async () => {
+  try {
+    const projectId = byId("project-select").value;
+    if (!projectId) throw new Error("Choose a project first");
+    const assembly = JSON.parse(byId("assembly-json").value);
+    const response = await fetch("/api/projects/" + projectId + "/assemblies", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(assembly)
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Assembly save failed");
+    byId("assembly-result").textContent = JSON.stringify(result, null, 2);
+  } catch (error) { byId("assembly-result").textContent = error.message; }
+});
 loadProjects();
 
 status.textContent = "Geometry worker ready. Build a box or cylinder to initialise OpenCascade WebAssembly.";
