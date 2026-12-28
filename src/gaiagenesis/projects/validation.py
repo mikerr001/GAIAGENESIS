@@ -1,0 +1,119 @@
+"""Structural and cross-reference validation for project packages."""
+
+from __future__ import annotations
+
+import json
+from importlib.resources import files
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+
+class ProjectValidationError(ValueError):
+    """Raised when a project package fails schema or integrity validation."""
+
+    def __init__(self, errors: list[str]) -> None:
+        self.errors = tuple(errors)
+        super().__init__("Project validation failed: " + "; ".join(errors))
+
+
+def _schema() -> dict[str, Any]:
+    schema_path = files("gaiagenesis.schemas").joinpath("project.schema.json")
+    return json.loads(schema_path.read_text(encoding="utf-8"))
+
+
+def validate_project(project: dict[str, Any]) -> None:
+    """Validate schema constraints and references; raise with all detected errors.
+
+    This validates document integrity only. It does not assess physical feasibility,
+    model applicability, calibration or scientific validity.
+    """
+    validator = Draft202012Validator(_schema(), format_checker=FormatChecker())
+    errors = [
+        f"schema at {list(error.absolute_path)}: {error.message}"
+        for error in validator.iter_errors(project)
+    ]
+    if errors:
+        raise ProjectValidationError(errors)
+
+    def unique_ids(items: list[dict[str, Any]], key: str, label: str) -> set[str]:
+        values = [item[key] for item in items]
+        duplicates = sorted({value for value in values if values.count(value) > 1})
+        if duplicates:
+            errors.append(f"duplicate {label} IDs: {', '.join(duplicates)}")
+        return set(values)
+
+    requirement_ids = unique_ids(project["requirements"], "requirement_id", "requirement")
+    revision_ids = unique_ids(project["design_revisions"], "revision_id", "revision")
+    scenario_ids = unique_ids(project["scenarios"], "scenario_id", "scenario")
+    study_ids = unique_ids(project["studies"], "study_id", "study")
+    dataset_ids = unique_ids(project["datasets"], "dataset_id", "dataset")
+    evidence_ids = unique_ids(project["evidence"], "evidence_id", "evidence")
+
+    if project["current_design_revision"] not in revision_ids:
+        errors.append("current_design_revision does not reference an existing revision")
+
+    component_ids: set[str] = set()
+    port_index: dict[tuple[str, str], dict[str, Any]] = {}
+    connection_ids: set[str] = set()
+    for revision in project["design_revisions"]:
+        components = revision["components"]
+        current_components = unique_ids(components, "component_id", "component")
+        if component_ids.intersection(current_components):
+            # Component IDs may be reused across immutable revisions only when they
+            # refer to the same logical component; uniqueness is revision-scoped.
+            pass
+        component_ids.update(current_components)
+        local_ports: dict[tuple[str, str], dict[str, Any]] = {}
+        for component in components:
+            for port in component["ports"]:
+                key = (component["component_id"], port["port_id"])
+                if key in local_ports:
+                    errors.append(f"duplicate port ID {port['port_id']} on {component['component_id']}")
+                local_ports[key] = port
+        port_index.update(local_ports)
+
+        local_connection_ids = unique_ids(revision["connections"], "connection_id", "connection")
+        if connection_ids.intersection(local_connection_ids):
+            errors.append("connection IDs must be unique across the project")
+        connection_ids.update(local_connection_ids)
+        for connection in revision["connections"]:
+            source = (connection["source_component_id"], connection["source_port_id"])
+            target = (connection["target_component_id"], connection["target_port_id"])
+            if source not in local_ports:
+                errors.append(f"connection {connection['connection_id']} has unresolved source port")
+            if target not in local_ports:
+                errors.append(f"connection {connection['connection_id']} has unresolved target port")
+
+        parent = revision.get("parent_revision_id")
+        if parent and parent not in revision_ids:
+            errors.append(f"revision {revision['revision_id']} has unresolved parent {parent}")
+        if parent == revision["revision_id"]:
+            errors.append(f"revision {revision['revision_id']} cannot parent itself")
+
+    for scenario in project["scenarios"]:
+        for dataset_id in scenario.get("dataset_refs", []):
+            if dataset_id not in dataset_ids:
+                errors.append(f"scenario {scenario['scenario_id']} references missing dataset {dataset_id}")
+
+    for study in project["studies"]:
+        if study["design_revision_id"] not in revision_ids:
+            errors.append(f"study {study['study_id']} references missing design revision")
+        if study["scenario_id"] not in scenario_ids:
+            errors.append(f"study {study['study_id']} references missing scenario")
+
+    for requirement in project["requirements"]:
+        for evidence_id in requirement.get("source_refs", []):
+            if evidence_id not in evidence_ids:
+                errors.append(f"requirement {requirement['requirement_id']} references missing evidence {evidence_id}")
+        for component_id in requirement.get("allocated_to", []):
+            if component_id not in component_ids:
+                errors.append(f"requirement {requirement['requirement_id']} references missing component {component_id}")
+
+    for evidence in project["evidence"]:
+        for source_ref in evidence["source_refs"]:
+            if source_ref not in dataset_ids and source_ref not in evidence_ids:
+                errors.append(f"evidence {evidence['evidence_id']} references unknown source {source_ref}")
+
+    if errors:
+        raise ProjectValidationError(errors)
