@@ -46,8 +46,9 @@ function loadScenarioBoundary(){var s=project.scenarios.find(function(x){return 
 function saveScenario(){var conditions;try{conditions=JSON.parse(el("boundary").value)}catch(e){return alert("Boundary conditions must be valid JSON")}api("/api/projects/"+active+"/scenarios/"+el("scenario").value,"PUT",{boundary_conditions:conditions,time_basis:el("timebasis").value}).then(function(){openProject(active)}).catch(alert)}
 function preflight(){api("/api/projects/"+active+"/preflight?scenario_id="+el("scenario").value).then(function(d){el("studyout").textContent=JSON.stringify(d,null,2)}).catch(alert)}
 function executeStudy(){api("/api/projects/"+active+"/runs","POST",{scenario_id:el("scenario").value}).then(function(d){el("studyout").textContent=JSON.stringify(d,null,2);tab="runs";render()}).catch(alert)}
-function runs(){return '<section class="panel"><h2>Immutable run receipts</h2><div id="runlist">Loading…</div></section>'}
-function loadRuns(){api("/api/projects/"+active+"/runs").then(function(d){el("runlist").innerHTML=d.runs.map(function(r){return '<div class="item"><b>'+esc(r.run_id)+'</b> <span class="status">'+esc(r.maturity)+'</span><br><small>'+esc(r.created_at)+' · revision '+esc(r.design_revision_id)+'</small><details><summary>Results and receipt hash</summary><pre>'+esc(JSON.stringify({results:r.results,receipt_sha256:r.receipt_sha256,limitations:r.limitations},null,2))+'</pre></details></div>'}).join("")||'<small>No runs yet.</small>'}).catch(function(e){el("runlist").textContent=e.message})}
+function runs(){return '<section class="panel"><h2>Immutable run receipts</h2><div id="compare-controls"></div><pre id="compare-result"></pre><div id="runlist">Loading…</div></section>'}
+function compareRuns(){api("/api/projects/"+active+"/compare?left="+el("left-run").value+"&right="+el("right-run").value).then(function(d){el("compare-result").textContent=JSON.stringify(d,null,2)}).catch(alert)}
+function loadRuns(){api("/api/projects/"+active+"/runs").then(function(d){el("compare-controls").innerHTML=d.runs.length>1?'<div class="row"><select id="left-run">'+d.runs.map(function(r){return '<option value="'+r.run_id+'">'+r.run_id+'</option>'}).join("")+'</select><select id="right-run">'+d.runs.map(function(r){return '<option value="'+r.run_id+'">'+r.run_id+'</option>'}).join("")+'</select><button onclick="compareRuns()">Compare runs</button></div>':'<small>Create at least two runs to compare design results.</small>';el("runlist").innerHTML=d.runs.map(function(r){return '<div class="item"><b>'+esc(r.run_id)+'</b> <span class="status">'+esc(r.maturity)+'</span><br><small>'+esc(r.created_at)+' · revision '+esc(r.design_revision_id)+'</small><details><summary>Results and receipt hash</summary><pre>'+esc(JSON.stringify({results:r.results,receipt_sha256:r.receipt_sha256,limitations:r.limitations},null,2))+'</pre></details></div>'}).join("")||'<small>No runs yet.</small>'}).catch(function(e){el("runlist").textContent=e.message})}
 refresh();
 </script></body></html>"""
 
@@ -75,6 +76,12 @@ class Handler(BaseHTTPRequestHandler):
     if parts[3]=="runs":
      d=self.data_root/pid/"runs";runs=[json.loads(p.read_text()) for p in sorted(d.glob("run-*.json"))] if d.exists() else []
      return self.send_data(200,{"runs":runs})
+    if parts[3]=="compare":
+     from re import fullmatch
+     query=parse_qs(parsed.query);left=query.get("left",[""])[0];right=query.get("right",[""])[0]
+     if not fullmatch(r"run-[a-f0-9]{12}",left) or not fullmatch(r"run-[a-f0-9]{12}",right):raise ValueError("Two valid run IDs are required")
+     root=self.data_root/pid/"runs";a=json.loads((root/(left+".json")).read_text());b=json.loads((root/(right+".json")).read_text())
+     return self.send_data(200,{"left":left,"right":right,"left_volume_m3":a["results"]["total_component_envelope_volume_m3"],"right_volume_m3":b["results"]["total_component_envelope_volume_m3"],"difference_m3":b["results"]["total_component_envelope_volume_m3"]-a["results"]["total_component_envelope_volume_m3"],"same_design":a["design_hash"]==b["design_hash"],"interpretation":"COMPARISON_OF_GEOMETRY_REPORTS_ONLY"})
    return self.send_data(404,{"error":"Not found"})
   except Exception as e:return self.send_data(400,{"error":str(e)})
  def do_POST(self):
