@@ -7,6 +7,10 @@ on:
       - ".gitmodules"
       - "tools/aquacrop"
       - "tools/energy-cascade-models"
+      - "tools/greenlight"
+      - "adapters/greenlight/**"
+      - "tests/contracts/test_greenlight_adapter.py"
+      - "scripts/smoke-greenlight.py"
       - "scripts/smoke-aquacrop.sh"
       - "scripts/smoke-energy-cascade.py"
       - ".github/workflows/crop-model-smoke.yml"
@@ -42,6 +46,24 @@ jobs:
         run: python -m pip install -e .
       - name: Build and compare official testcase outputs through the adapter
         run: bash scripts/smoke-aquacrop.sh
+
+
+  greenlight-tomato:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialise pinned GreenLight source
+        run: git submodule update --init tools/greenlight
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install GAIAGENESIS and isolated GreenLight runtime
+        run: |
+          python -m pip install -e .
+          python -m pip install -e tools/greenlight
+      - name: Run pinned GreenLight constant-weather reference smoke
+        run: python scripts/smoke-greenlight.py
 
   energy-cascade-ami:
     runs-on: ubuntu-latest
