@@ -53,6 +53,8 @@ Open http://127.0.0.1:8765 in a browser. The current Termux Python 3.14 environm
 
 The included study is a bounded engineering-graph and geometry inspection. It is not a general CAD kernel, dynamic biosphere simulator, CFD/FEA solver or validated digital twin. The result's maturity is IMPLEMENTED; it does not imply CALIBRATED or VALIDATED.
 
+Full instructions, API routes, evidence labels and limitations are in the [Engineering Preview User Guide](docs/USER_GUIDE_ENGINEERING_PREVIEW_v0.1.md).
+
 ## Run the accounting tools
 
     gaiagenesis validate configs/underwater/reference_scenario.json
