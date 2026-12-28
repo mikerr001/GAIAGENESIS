@@ -44,10 +44,12 @@ Install optional PBR and SIMOC runtimes:
 
 Install the package, then start the local browser workspace:
 
-    python -m pip install -e ".[dev]"
+On Windows with Python 3.12 installed, run `scripts\\run-preview-windows.bat`. On Linux/macOS with Python 3.12 or 3.13, run `sh scripts/run-preview.sh`. Or install manually:
+
+    python -m pip install -e .
     gaiagenesis serve
 
-Open http://127.0.0.1:8765 in a browser. The preview supports underwater, Kenya ASAL and blank project templates; requirement authoring; a versioned component catalogue; typed port connections; a schematic topology view; metre-based rectangular, box and cylindrical envelope geometry; scenario boundary-condition authoring; immutable design revisions; preflight; immutable design-inspection run receipts; and geometry-result comparison between runs. Data is stored under data/workspace by default. The server binds to 127.0.0.1 and is not intended to be exposed to a public network.
+Open http://127.0.0.1:8765 in a browser. The current Termux Python 3.14 environment is outside the declared support range; use the Windows launcher or a Python 3.12/3.13 Linux environment. The preview supports underwater, Kenya ASAL and blank project templates; requirement authoring; a versioned component catalogue; typed port connections; a schematic topology view; metre-based rectangular, box and cylindrical envelope geometry; scenario boundary-condition authoring; immutable design revisions; preflight; immutable design-inspection run receipts; and geometry-result comparison between runs. Data is stored under data/workspace by default. The server binds to 127.0.0.1 and is not intended to be exposed to a public network.
 
 The included study is a bounded engineering-graph and geometry inspection. It is not a general CAD kernel, dynamic biosphere simulator, CFD/FEA solver or validated digital twin. The result's maturity is IMPLEMENTED; it does not imply CALIBRATED or VALIDATED.
 
