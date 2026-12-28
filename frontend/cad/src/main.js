@@ -134,6 +134,16 @@ worker.addEventListener("error", event => {
   status.textContent = "Geometry worker failed: " + event.message;
 });
 
+function bufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary);
+}
+
 function download(buffer, filename, mime) {
   const url = URL.createObjectURL(new Blob([buffer], { type: mime }));
   const anchor = document.createElement("a");
@@ -199,14 +209,22 @@ async function saveGeometryToProject() {
   byId("save-project").disabled = true;
   status.textContent = "Saving geometry into a new immutable project design revision…";
   try {
-    const response = await fetch("/api/projects/" + projectId + "/components/" + componentId + "/geometry", {
-      method: "PUT",
+    const response = await fetch("/api/projects/" + projectId + "/cad-artifacts", {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(geometry)
+      body: JSON.stringify({
+        component_id: componentId,
+        geometry,
+        kernel: "replicad",
+        kernel_version: latest.kernel_version,
+        input_sha256: latest.input_sha256,
+        step_base64: bufferToBase64(latest.exports.step),
+        stl_base64: bufferToBase64(latest.exports.stl)
+      })
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Project geometry save failed");
-    status.textContent = "Geometry saved. GAIAGENESIS created a new immutable design revision; the CAD solid remains a derived geometry artifact.";
+    if (!response.ok) throw new Error(data.error || "CAD artifact persistence failed");
+    status.textContent = "STEP B-rep and derived STL persisted. New immutable design revision: " + data.design_revision_id + ". Artifact: " + data.artifact.artifact_id;
     await loadProjectComponents();
     byId("save-project").disabled = false;
   } catch (error) {
