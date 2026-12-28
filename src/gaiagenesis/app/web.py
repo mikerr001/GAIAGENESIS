@@ -89,7 +89,16 @@ class Handler(BaseHTTPRequestHandler):
      query=parse_qs(parsed.query);left=query.get("left",[""])[0];right=query.get("right",[""])[0]
      if not fullmatch(r"run-[a-f0-9]{12}",left) or not fullmatch(r"run-[a-f0-9]{12}",right):raise ValueError("Two valid run IDs are required")
      root=self.data_root/pid/"runs";a=json.loads((root/(left+".json")).read_text());b=json.loads((root/(right+".json")).read_text())
-     return self.send_data(200,{"left":left,"right":right,"left_volume_m3":a["results"]["total_component_envelope_volume_m3"],"right_volume_m3":b["results"]["total_component_envelope_volume_m3"],"difference_m3":b["results"]["total_component_envelope_volume_m3"]-a["results"]["total_component_envelope_volume_m3"],"same_design":a["design_hash"]==b["design_hash"],"interpretation":"COMPARISON_OF_GEOMETRY_REPORTS_ONLY"})
+     comparison={"left":left,"right":right,"left_volume_m3":a["results"]["total_component_envelope_volume_m3"],"right_volume_m3":b["results"]["total_component_envelope_volume_m3"],"difference_m3":b["results"]["total_component_envelope_volume_m3"]-a["results"]["total_component_envelope_volume_m3"],"same_design":a["design_hash"]==b["design_hash"],"interpretation":"COMPARISON_OF_GEOMETRY_AND_OPTIONAL_RESOURCE_LEDGER_RESULTS_ONLY"}
+     left_account=a.get("resource_accounting",{}).get("result");right_account=b.get("resource_accounting",{}).get("result")
+     if left_account and right_account:
+      lp={pool["pool_id"]:pool["quantity_kg"] for pool in left_account["final_state"]["pools"]};rp={pool["pool_id"]:pool["quantity_kg"] for pool in right_account["final_state"]["pools"]}
+      comparison["resource_pool_differences_kg"]={key:rp[key]-lp[key] for key in sorted(set(lp)&set(rp))}
+      lb=left_account["resource_balances"];rb=right_account["resource_balances"]
+      comparison["resource_total_differences_kg"]={key:rb[key]["final_total_kg"]-lb[key]["final_total_kg"] for key in sorted(set(lb)&set(rb))}
+      comparison["resource_comparison_status"]="AVAILABLE"
+     else:comparison["resource_comparison_status"]="NOT_AVAILABLE_BOTH_RUNS_REQUIRE_RESOURCE_ACCOUNTING"
+     return self.send_data(200,comparison)
    return self.send_data(404,{"error":"Not found"})
   except Exception as e:return self.send_data(400,{"error":str(e)})
  def do_POST(self):
