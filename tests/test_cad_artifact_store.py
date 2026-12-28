@@ -26,8 +26,8 @@ def _payload():
             "content_base64": base64.b64encode(mesh).decode("ascii"),
             "producer": "test-fixture",
             "producer_version": "1.0",
-            "node_count": 0,
-            "element_count": 0,
+            "node_count": 3,
+            "element_count": 1,
         },
     }
 
@@ -42,7 +42,7 @@ def test_persists_step_brep_stl_and_unverified_solver_mesh(tmp_path):
     assert (root / "solver_mesh.msh").read_bytes() == base64.b64decode(payload["solver_mesh"]["content_base64"])
     manifest = json.loads((root / "manifest.json").read_text())
     assert manifest["brep"]["role"] == "AUTHORITATIVE_NEUTRAL_BREP"
-    assert manifest["solver_mesh_status"] == "IMPORTED_UNVERIFIED"
+    assert manifest["solver_mesh_status"] == "FORMAT_AND_CONNECTIVITY_CHECKED"
     assert manifest["solver_mesh"]["sha256"] == hashlib.sha256(base64.b64decode(payload["solver_mesh"]["content_base64"])).hexdigest()
 
 
