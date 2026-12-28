@@ -16,7 +16,7 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **IMPLEMENTED / TESTED:** SIMOC-ABM adapter executed against the actual pinned upstream runtime.
 - **IMPLEMENTED / TESTED:** PBR-02 and PBR-02/PBR-04 reactor adapters executed against pinned source.
 - **IMPLEMENTED / TESTED:** PBR-03 Synechococcus circadian phase adapter, PBR-05 read-only supervisory recommendation adapter and PBR-06 habitat inventory adapter.
-- **IMPLEMENTED / TESTED (contract):** CNW-Grass ADEL-Wheat/Soissons reference adapter; isolated conda runtime smoke pending. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
+- **IMPLEMENTED / TESTED:** CNW-Grass ADEL-Wheat/Soissons reference adapter and isolated conda runtime smoke. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL. It is field/soil-based, C/N/water only, not hydroponic, and not calibrated for Kenyan ASAL.
 - **PENDING:** crop physiology model selection and integration; coupling mapped PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
