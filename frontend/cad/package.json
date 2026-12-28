@@ -12,8 +12,8 @@
     "replicad-opencascadejs": "1.2.1",
     "three": "0.180.0"
   },
-  "devDependencies": {
-    "vite": "6.4.1",
-    "vitest": "3.2.4"
+  "allowScripts": {\n    "esbuild@0.28.2": true\n  },\n  "devDependencies": {
+    "vite": "8.4.6",
+    "vitest": "4.1.10"
   }
 }
