@@ -9,7 +9,8 @@ CATALOGUE = {
  "pump": ("generic-pump","pump",[("inlet","Pump inlet","in","material","water"),("outlet","Pump outlet","out","material","water")],{"shape":"box","length_m":0.3,"width_m":0.2,"height_m":0.2}),
  "gas_exchange": ("generic-gas-exchange","gas_exchange",[("gas_in","Gas inlet","in","material","gas_mixture"),("gas_out","Gas outlet","out","material","gas_mixture")],{"shape":"box","length_m":0.5,"width_m":0.3,"height_m":0.3}),
  "energy": ("generic-energy-source","energy",[("power_out","Electrical output","out","energy","electricity")],{"shape":"box","length_m":0.4,"width_m":0.3,"height_m":0.2}),
- "sensor": ("generic-sensor","sensor",[("signal_out","Signal output","out","signal","measurement")],{"shape":"box","length_m":0.1,"width_m":0.1,"height_m":0.05}),
+ "sensor": ("generic-sensor","sensor",[("signal_out","Measurement output","out","signal","measurement")],{"shape":"box","length_m":0.1,"width_m":0.1,"height_m":0.05}),
+ "controller": ("generic-controller","controller",[("signal_in","Measurement input","in","signal","measurement"),("control_out","Control output","out","signal","control")],{"shape":"box","length_m":0.2,"width_m":0.15,"height_m":0.08}),
 }
 
 def component_definition(category: str) -> dict:
