@@ -1,0 +1,3 @@
+nutrient_solution,shoot_DM_mean_g,shoot_DM_SD_g,seed_DM_mean_g,seed_DM_SD_g,root_DM_mean_g,root_DM_SD_g,harvest_index_mean_percent,harvest_index_SD_percentage_points,replicates,source_table,notes
+modified_Hoaglands,7.77,1.93,8.25,2.02,1.90,1.02,38,4,3,Table 3,"Preserve source-reported HI; extracted definition line is internally inconsistent"
+wheat_leachate,8.76,2.20,8.84,2.75,1.83,0.63,38,4,3,Table 3,"Preserve source-reported HI; extracted definition line is internally inconsistent"
