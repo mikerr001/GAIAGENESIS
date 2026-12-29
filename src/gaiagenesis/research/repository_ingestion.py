@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import fnmatch
 import json
 import os
 import tempfile
@@ -383,8 +384,11 @@ def fetch_zenodo_archive_members(
     """
     if not isinstance(archive_name, str) or Path(archive_name).name != archive_name:
         raise ModelInputError("archive_name must be a plain filename.")
-    if not member_names or any(not isinstance(name, str) or Path(name).name != name for name in member_names):
-        raise ModelInputError("Specify one or more exact plain archive member filenames.")
+    if not member_names or any(
+        not isinstance(name, str) or Path(name).name != name or "/" in name or "\\" in name
+        for name in member_names
+    ):
+        raise ModelInputError("Specify one or more plain archive member filenames or basename-only wildcard patterns.")
     if len(set(member_names)) != len(member_names):
         raise ModelInputError("Archive member filenames must be unique.")
     if max_archive_bytes < 1 or max_member_bytes < 1:
@@ -415,7 +419,9 @@ def fetch_zenodo_archive_members(
             (item["dataset_id"], item["file_name"]): item
             for item in existing.get("records", [])
         }
-    if all((dataset_id, name) in existing_records for name in member_names):
+    if all("*" not in name and "?" not in name for name in member_names) and all(
+        (dataset_id, name) in existing_records for name in member_names
+    ):
         return {
             "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
             "records": [existing_records[(dataset_id, name)] for name in member_names],
@@ -437,21 +443,31 @@ def fetch_zenodo_archive_members(
                 member_lookup = {}
                 for info in archive.infolist():
                     candidate = Path(info.filename)
-                    if candidate.is_absolute() or ".." in candidate.parts:
+                    if candidate.is_absolute() or ".." in candidate.parts or "\\" in info.filename:
                         raise ModelInputError(f"Unsafe ZIP member path: {info.filename!r}")
                     if info.is_dir():
                         continue
                     base = candidate.name
-                    if base in member_names:
+                    if any(fnmatch.fnmatchcase(base, pattern) for pattern in member_names):
                         if base in member_lookup:
                             raise ModelInputError(f"ZIP archive contains duplicate basename {base!r}.")
                         member_lookup[base] = info
-                missing = sorted(set(member_names) - set(member_lookup))
-                if missing:
-                    raise ModelInputError("Requested workbook members are absent from ZIP archive: " + ", ".join(missing))
+                selected_names = sorted(member_lookup)
+                missing_patterns = [
+                    pattern for pattern in member_names
+                    if not any(fnmatch.fnmatchcase(name, pattern) for name in selected_names)
+                ]
+                if missing_patterns:
+                    available = ", ".join(sorted(info.filename for info in archive.infolist() if not info.is_dir())[:80])
+                    raise ModelInputError(
+                        "Requested workbook member patterns matched no ZIP entries: "
+                        + ", ".join(missing_patterns) + f". Available entries (first 80): {available}"
+                    )
+                if len(selected_names) > 20:
+                    raise ModelInputError("Archive selection matched more than 20 files; narrow the member patterns.")
                 total_uncompressed = 0
                 new_records = []
-                for name in member_names:
+                for name in selected_names:
                     info = member_lookup[name]
                     if info.file_size > max_member_bytes:
                         raise ModelInputError(f"ZIP member {name} exceeds the {max_member_bytes}-byte limit.")
