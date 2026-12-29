@@ -84,6 +84,10 @@ def test_ccmp1629_series4a_adapter_executes_from_versioned_repository_data():
     assert fit["fit_status"] == "CONVERGED"
     assert fit["split"]["calibration_n"] == 40
     assert fit["split"]["holdout_n"] == 24
+    photo = result["result"]["photophysiology_summary"]
+    assert photo["curve_count"] == 256
+    assert photo["phase_record_count"] == 1792
+    assert photo["negative_values_preserved"] is True
     assert result["provenance"]["model_maturity"] == "TESTED"
     assert result["provenance"]["evidence_status"] == "NOT_ASSESSED"
     assert len(result["provenance"]["raw_dataset_sha256"]) == 6
