@@ -1,0 +1,13 @@
+day,time_local,pond_id,temperature_C,pH,DO_percent_saturation,source_table,measurement_context
+2,09:00,RWP1,24.4,8.0,12,Table 2,"Discrete measurement after paddlewheel"
+2,13:00,RWP1,27.6,8.7,198,Table 2,"Discrete measurement after paddlewheel"
+2,17:00,RWP1,31.9,9.0,288,Table 2,"Discrete measurement after paddlewheel"
+3,09:00,RWP1,25.2,7.9,16,Table 2,"Discrete measurement after paddlewheel"
+3,13:00,RWP1,28.9,8.8,221,Table 2,"Discrete measurement after paddlewheel"
+3,17:00,RWP1,33.3,9.1,325,Table 2,"Discrete measurement after paddlewheel"
+2,09:00,RWP2,23.8,8.7,14,Table 2,"Discrete measurement after paddlewheel"
+2,13:00,RWP2,27.7,9.2,204,Table 2,"Discrete measurement after paddlewheel"
+2,17:00,RWP2,32.2,9.6,319,Table 2,"Discrete measurement after paddlewheel"
+3,09:00,RWP2,24.3,8.3,19,Table 2,"Discrete measurement after paddlewheel"
+3,13:00,RWP2,28.9,9.0,197,Table 2,"Discrete measurement after paddlewheel"
+3,17:00,RWP2,33.8,9.6,278,Table 2,"Discrete measurement after paddlewheel"
