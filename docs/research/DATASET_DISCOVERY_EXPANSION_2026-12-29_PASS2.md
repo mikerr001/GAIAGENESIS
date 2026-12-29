@@ -340,3 +340,28 @@ Two additional QC artifacts have been added:
 - `table2_ratio_reconciliation.csv` recomputes effluent/leachate and effluent/Hoagland ratios from displayed concentrations. Most reproduce within rounding; PO4-P effluent/leachate is the exception (40/42 implies 95.2%, while the report prints 94%). Both values are preserved and flagged.
 
 The result is a more defensible process-level evidence packet: experimental factors, measured/derived outputs, mineral concentrations, reactor operating envelope, and explicit QC. It is not a full nutrient recovery balance because total liquid volumes, residue elemental inventory, and complete run-by-run mass flows are not available in the published tables.
+
+
+## Eighth discovery pass — NASA-TM-113078 nutrient recovery and crop response
+
+A detailed, public NTRS PDF was inspected: Garland, Mackowiak & Sager (1993), [NASA-TM-113078 / SAE-TP-932173, NTRS 19980007456](https://ntrs.nasa.gov/citations/19980007456). The study compares water leaching and acid-reconstituted ash from inedible wheat, potato and soybean residues, then evaluates nutrient solutions and crop growth.
+
+Four tables have now been transcribed under `data/research/article_derived/NASA_TM_113078/`:
+
+- **Table 1:** percentage of each nutrient concentration in replenishment solution supplied by leachate or ash in benchtop and controlled-environment studies.
+- **Table 2:** crop-specific P/K/Ca/Mg/Mn/Fe/Cu/Zn recovery by leaching, ash reconstituted in water, and ash reconstituted in 5% HNO3. The source reports means and standard deviations for **three replicates**.
+- **Table 3:** wheat shoot, seed and root dry mass and source-reported harvest index for modified Hoagland versus wheat-leachate solution (three replicates, SD retained).
+- **Table 4:** nutrient solution setpoints and straw elemental composition for MH, AB and LB treatments.
+
+### Critical findings for resource-cycle architecture
+
+- Nitrogen recovery is **not measured** because the residue biomass was not analyzed for nitrogen. Do not infer it from nitrate concentration.
+- Recovery is strongly element- and crop-specific. Leaching recovers most K and Mg well, but Ca and Fe are often much lower; acid-reconstituted ash improves recovery of several elements.
+- The leachate-based solution has substantial organic loading. In the long-term controlled-environment study, leachate wheat biomass was approximately 80% of the modified Hoagland treatment; organic carbon accumulated when leachate addition exceeded microbial degradation capacity.
+- Biological pretreatment improved seedling root length in the reported assays, supporting a separate organic-conditioning stage before recovered nutrients enter crop hydroponics.
+- Nutrient solutions were supplemented with reagent salts where recycled sources did not reach the target composition. This is partial recycling, not a fully closed loop.
+- The source's extracted Table 3 harvest-index definition appears inconsistent with the reported 38% value; the transcribed CSV preserves the source-reported value and flags the definition for visual verification.
+
+This is a direct, replicated nutrient-recovery dataset at the element/treatment level, but not a complete mass balance and not an algae-specific recovery model. The PDF contains SAE copyright text despite NTRS public-use metadata; verify reuse rights before redistributing the paper.
+
+Queue total: **38 unique candidate records**. This report now includes both abstract-only and detailed table-level residue-recovery sources; they remain separate records.
