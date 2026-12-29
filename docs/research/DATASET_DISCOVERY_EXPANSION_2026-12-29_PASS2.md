@@ -258,3 +258,30 @@ No raw sensor files were obtained, no continuous time series was synthesized, an
 ### NASA crop-report access audit
 
 The NTRS access pages were checked directly. The wheat metadata record (19970020087) and its alternate catalogue record (20040090219) both state that no downloads are available. The soybean record (19980137405) lists `19980137405.pdf` as a downloadable file and says public use is permitted. Therefore wheat remains a metadata-only literature lead until an accessible copy is sourced; soybean is the first digitization candidate, pending actual PDF retrieval and checksum. Do not treat the wheat record as an accessible raw dataset.
+
+
+## Sixth discovery pass — NASA KSC closed-chamber crop resource outputs
+
+A substantially stronger crop-side systems source was found: **Wheeler et al., NASA/TM-2003-211184, *Crop Production for Advanced Life Support Systems — Observations From the Kennedy Space Center Breadboard Project*.** [NASA NTRS record 20030032422](https://ntrs.nasa.gov/citations/20030032422); [NASA PDF](https://ntrs.nasa.gov/api/citations/20030032422/downloads/20030032422.pdf). NASA identifies the report as public and states “Work of the US Gov. Public Use Permitted.”
+
+This report summarizes KSC Biomass Production Chamber trials from the 1985–2002 period. The BPC was an atmospherically closed 113 m³ chamber with approximately 20 m² crop area, NFT hydroponics and enriched CO₂ (typically 1,000 or 1,200 µmol/mol). It includes wheat, soybean, lettuce, potato and tomato crop trials.
+
+### Why this is a high-value GAIAGENESIS source
+
+The report brings crop biomass, edible biomass, PAR, nutrient/acid replenishment, water collection, and atmosphere-related outputs into one experimental programme. Table 6 reports crop-trial totals for total/edible biomass, estimated CO₂ fixed, estimated O₂ produced and condensate water collected. Table 7 gives PAR and biomass productivity/radiation-use efficiency. Table 9 gives water, cation replenishment and acid-addition rates. Figures 10–16 separately present whole-stand CO₂ exchange/respiration and light-response behaviour.
+
+### Critical measurement distinction
+
+Table 6 explicitly says CO₂ fixed and O₂ produced are **estimated from total biomass and tissue carbon content**. They are not direct gas-exchange measurements. The report separately describes whole-chamber CO₂ concentration-change measurements under closed-system conditions. Those figures are direct chamber-level gas-exchange evidence, but their plotted points must be digitized with uncertainty and must not be conflated with the biomass-derived estimates.
+
+The report also warns that:
+- BPC studies varied in chamber coverage, crop duration, lighting, recycled-nutrient treatments and mixed-crop arrangements;
+- some water totals were estimated/interpolated due to missing data;
+- one wheat trial ended early and has a non-numeric edible biomass entry;
+- the 418-day potato run involved successive generations and should not be treated as one ordinary single-cycle crop.
+
+### Table transcriptions
+
+Tables 6, 7 and 9 have been transcribed from the public report text into article-derived CSVs under `data/research/article_derived/NASA_TM_2003_211184/`. The transcriptions preserve experiment IDs and footnotes, blank values where the source is non-numeric, and source-reported aggregate totals. They are not raw sensor records.
+
+Queue addition: `NASA-TM-2003-211184-KSC-BPC-CROP-OUTPUTS` (DATA-053). This is now the highest-priority crop-side systems analogue for checking whether GAIAGENESIS keeps biomass, water, nutrient replenishment and gas-derived quantities distinct.
