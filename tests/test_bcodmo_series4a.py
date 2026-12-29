@@ -132,9 +132,11 @@ def test_lc3_processing_reconstructs_quantum_yields_and_preserves_negative_value
     from gaiagenesis.research.bcodmo_series4a import derive_lc3_quantum_yields
 
     _write_lc3_fixture(tmp_path, negative_one_yield=True)
-    rows, summary = derive_lc3_quantum_yields(tmp_path)
+    rows, summary, group_response = derive_lc3_quantum_yields(tmp_path)
     assert len(rows) == 1792
     assert summary["curve_count"] == 256
+    assert summary["treatment_light_group_count"] == 672
+    assert len(group_response) == 672
     assert summary["negative_qy_light_records"] == 1
     assert rows[0]["qymax_fv_fm"] == pytest.approx(0.5)
     assert rows[0]["qy_light"] == pytest.approx(0.4)
