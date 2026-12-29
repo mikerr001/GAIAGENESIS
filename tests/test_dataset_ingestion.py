@@ -190,7 +190,12 @@ def test_signed_official_s3_download_redirect_is_accepted_but_unsigned_is_not():
         "?X-Amz-Credential=example&X-Amz-Signature=abc123"
     )
     unsigned = "https://s3.us-east-1.amazonaws.com/bco-dmo-data/file.csv"
+    figshare_region = (
+        "https://s3-eu-west-1.amazonaws.com/figshare-prod/file.csv"
+        "?X-Amz-Credential=example&X-Amz-Signature=abc123"
+    )
     assert _is_signed_s3_url(signed)
+    assert _is_signed_s3_url(figshare_region)
     assert not _is_signed_s3_url(unsigned)
 
 
