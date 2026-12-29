@@ -12,6 +12,7 @@ These CSVs transcribe the values printed in Table 1 and Table 2 of the source ar
 - `pond_inlet_outlet_nutrients.csv`: Table 1, average wastewater inlet/outlet concentrations and reported removal percentages for RWP1 and RWP2.
 - `pond_diurnal_DO_temperature_pH.csv`: Table 2, discrete DO saturation, temperature and pH measurements for two days and three times of day.
 - `nutrient_removal_reconciliation.csv`: arithmetic QC comparing the published removal percentages with values recomputed from displayed, rounded inlet/outlet concentrations.
+- `oxygen_evolution_summary.csv`: the published aggregate ranges for ex-situ photosynthetic oxygen evolution and dark respiration (not individual observations).
 
 ## Context and caveats
 
