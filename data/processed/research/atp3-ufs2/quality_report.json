@@ -10,6 +10,11 @@
     "experiment_id_discrepancy": true,
     "field_mismatch_counts": {
       "Analytical.Sample.ID": 156,
+      "BatchID": 0,
+      "SiteID": 0,
+      "SourceID": 0,
+      "StrainID": 0,
+      "normalized_PondID": 0,
       "raw_PondID_format": 212
     },
     "join_key": "Tracking.ID",
