@@ -71,7 +71,7 @@ jobs:
           PY
 
   research-data-retrieval:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/chapter-15-monorepo-foundation' && !contains(github.event.head_commit.message, '[dataset-ingest]') && (contains(join(github.event.head_commit.modified, ','), 'data/research_dataset_catalog.json') || contains(join(github.event.head_commit.modified, ','), 'src/gaiagenesis/research/') || contains(join(github.event.head_commit.modified, ','), 'src/gaiagenesis/cli/main.py'))
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/chapter-15-monorepo-foundation' && !contains(github.event.head_commit.message, '[dataset-ingest]')
     permissions:
       contents: write
     runs-on: ubuntu-latest
