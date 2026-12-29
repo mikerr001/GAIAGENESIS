@@ -1,7 +1,7 @@
 # Dataset Admission & Ingestion Execution Plan v0.2
 **Prepared:** 2026-12-29  
 **Branch:** `feature/chapter-15-monorepo-foundation`  
-**Status:** supervisory execution plan; no newly discovered dataset is marked ingested, calibrated or validated by this document.
+**Status:** supervisory execution plan; ATP3 UFS-2 raw acquisition and first QA profile are complete. UFS-2 remains PROFILED_NOT_CALIBRATED; no newly acquired dataset is calibrated or validated.
 
 ## 1. Executive correction and decision
 
@@ -16,11 +16,11 @@ The current six BCO-DMO Series 4A datasets already have an allow-listed download
 
 Existing implementation:
 - `data/research_dataset_catalog.json`: strict six-record BCO-DMO allow-list.
-- `data/research_source_registry.json`: provenance records for the six Series 4A datasets.
-- `data/raw/research/retrieval_manifest.json`: six source-file records with hashes and byte counts.
+- `data/research_source_registry.json`: provenance records for the six BCO-DMO Series 4A datasets and ATP3 UFS-2.
+- `data/raw/research/retrieval_manifest.json`: BCO-DMO source-file records plus 14 ATP3 UFS-2 files with local SHA-256 values and byte counts.
 - `src/gaiagenesis/research/dataset_ingestion.py`: byte-preserving downloader, allow-listed HTTPS hosts, redirect checks, 10 MiB per-file default limit, no-overwrite behavior and SHA-256 manifest verification.
 - `src/gaiagenesis/research/bcodmo_series4a.py`: Series 4A inspection, growth-rate derivation, LC3 quantum-yield processing and exploratory response fit.
-- CLI commands: `gaiagenesis datasets list|fetch|verify|analyze-series4a`.
+- CLI commands include `datasets list|fetch|verify|analyze-series4a|fetch-openei-ufs2|analyze-openei-ufs2`.
 - Tests include `tests/test_bcodmo_series4a.py` and adapter/provenance tests.
 
 ### Reproduce the existing baseline (from repository root; Python 3.12 or 3.13)
@@ -36,7 +36,7 @@ If the installed package is required, first use the repository's documented edit
 
 ### Existing downloader boundary
 
-The downloader currently allow-lists BCO-DMO source and download hosts only. Do not widen the host allow-list casually. Add each new provider through a provider-specific adapter with:
+Provider hosts are now allow-listed per provider-specific adapter (BCO-DMO, OpenEI UFS-2, Zenodo and Figshare). Do not widen host access casually. Add each new provider through a provider-specific adapter with:
 - exact API/download endpoint allow-list;
 - version-pinned metadata capture;
 - response-size limits and timeouts;
@@ -150,6 +150,25 @@ These are environmental forcing and site-context sources, not crop/algae biologi
 
 For the first generic ASAL profile, choose a named site only after supervision confirms the intended case-study location. Do not silently substitute the user's location for a project site. Keep weather source products separate and compare them rather than merging them into one supposedly observed truth series.
 
+### J. ATP3 Unified Field Study 2 (UFS-2) — OpenEI submission 689
+
+- **Status:** raw retrieved; profile complete; PROFILED_NOT_CALIBRATED.
+- **Organism:** *Nannochloropsis oceanica* KA32.
+- **Licence:** CC BY 4.0.
+- **Retrieval:** 14 files (7 CSVs and 7 definition PDFs), 17,983,321 bytes. Every local SHA-256 and byte count is verified in data/raw/research/retrieval_manifest.json. OpenEI did not publish per-file provider checksums.
+- **Profile:** data/processed/research/atp3-ufs2/quality_report.md and quality_report.json.
+
+**Measured integrity results:**
+- 326/326 harvest events join to summary records using site/source/batch/pond/date/treatment/harvest.
+- AFDW harvest mass identity passes: mass = harvest volume × AFDW concentration; maximum residual 7.39e-13 g.
+- 212/212 composition records join by Tracking.ID; 27 summary tracking IDs have no composition record. Site, strain, source and batch agree. Pond IDs require formatting normalization; the composition ExperimentID APR032104 differs from summary APR032014.
+- Summary CSV contains 19,030 fully blank records and 12 exact duplicate rows; instrumentation contains 352 exact duplicate rows.
+- Provider nitrate/phosphorus efficiency formulas reproduce within 0.05 percentage points, but primary nutrient supplied/utilized masses are not independently reconstructed.
+- PAR is missing in 85.09% of instrumentation rows. Conductivity values range to 61,375.81 under the header mS/cm; preserve raw values pending unit resolution. DO and pH contain out-of-range values.
+- NH4 concentration and OD680 are 100% missing. No direct CO2 gas flux or oxygen evolution flux is present.
+
+**Permitted use:** exploratory KA32 open-pond harvest, operations, composition joins and sensor-QC module. Do not use as target-strain PBR calibration, closed nutrient-balance evidence or underwater validation.
+
 ## 4. Admission pipeline design
 
 ### Stage 0 — Discover and freeze
@@ -243,16 +262,24 @@ The two slices can only be coupled when the exchange is actually measured or der
 | DATA-028 | Evidence coverage matrix | canonical state/flux × source × evidence class × scope |
 | DATA-029 | Provider-neutral ingestion contracts | redirect, size, checksum, version, licence, duplicate and no-overwrite tests |
 | DATA-030 | Kenya ASAL forcing provider profiles | CHIRPS/NASA POWER/KAOP provenance, units, timestamps, spatial resolution, uncertainty |
+| DATA-040 | ATP3 UFS-2 acquisition and first QA profile | COMPLETE: 14 files, SHA-256 manifest, 326/326 harvest joins, AFDW identity pass; nutrient closure pending |
+| DATA-041 | UFS-2 nutrient accounting audit | Inspect whether dosing, volume, dilution, sampling and harvest terms independently reproduce source-reported N/P masses |
+| DATA-060 | ATP3 UFS-3 acquisition | Separate KA32 and LRB-AZ-1201 arms; harvest/dilution schedule and site-grouped holdouts |
+| DATA-061 | ATP3 UFS-5 acquisition | Separate strain arms; winter forcing and harvest/dilution schedule |
+| DATA-062 | ATP3 UFS-4 acquisition | Autumn campaign; compare with UFS-3/5 without pooling strains |
+| DATA-063 | ATP3 UFS-6 acquisition | Split Chlorella dilution and Nannochloropsis nitrogen-source experiments |
+| DATA-064 | ATP3 UFS-1 protocol baseline | Six-site protocol/instrumentation comparability only; no harvest/productivity fit |
 
 ## 8. Supervisor's order of execution
 
-1. **DATA-020 first:** verify existing six files and reproduce the baseline. This validates the current pipeline before adding providers.
-2. **DATA-021 and DATA-023 next:** these are the strongest new PCC 7942 strain-matched time-series sources (metabolomics and transcriptomics), but their endpoints are different and must remain separate.
-3. **DATA-026 and DATA-027:** crop evidence with plant-level repeated measures and nutrient limitation.
-4. **DATA-024:** process analogue for sensor-data architecture only.
-5. **DATA-030:** construct the ASAL forcing bundle.
-6. **DATA-028:** publish the measured-data gap matrix before the first coupled model calibration.
-7. Keep DATA-022 pending if MassIVE file access is not actually public; do not block PB-DP5 processed data on it.
+1. **DATA-020:** retain the BCO-DMO baseline; rerun verification whenever its raw bytes or analysis code change.
+2. **DATA-040 is complete:** UFS-2 is acquired and profiled. Proceed with **DATA-060 UFS-3 and DATA-061 UFS-5**, then UFS-4/UFS-6; keep strain, season, site and intervention partitions separate.
+3. **DATA-041:** attempt the UFS-2 N/P accounting audit only if primary dosing, volume, dilution, sampling and harvest terms are present. Do not infer missing terms.
+4. **DATA-021 and DATA-023:** PNNL PB-DP5 metabolomics and GEO transcriptomics remain high-priority PCC 7942 sources; keep endpoints separate.
+5. **DATA-026 and DATA-027:** crop evidence with plant-level repeated measures and nutrient limitation.
+6. **DATA-030:** construct the Kenya ASAL forcing bundle.
+7. **DATA-028:** maintain the measured-data gap matrix before any coupled model calibration.
+8. Keep DATA-022 pending if MassIVE file access is not actually public; do not block PB-DP5 processed data on it.
 
 ## 9. Release and evidence rules
 
@@ -283,5 +310,7 @@ The two slices can only be coupled when the exchange is actually measured or der
 - iSDAsoil API documentation: https://www.isda-africa.com/isdasoil/developer/
 - Kenya Agricultural Observatory Platform: https://kenya.agdatahub.ilri.org/
 - CHIRPS: https://www.chc.ucsb.edu/data/chirps
+- ATP3 UFS-2 Data.gov record: https://catalog.data.gov/dataset/unified-field-study-2-ufs-2
+- ATP3 UFS-2 OpenEI submission: https://data.openei.org/submissions/689
 
-**Final decision:** implement provider adapters only after the source-specific file inventory, licence and schema are established. The first genuinely valuable new ingestion is the PNNL PCC 7942 processed metabolomics package, followed by GEO transcriptomics and the lettuce records. The Mendeley chemical-modulator dataset is not presently a data source because its files are unavailable.
+**Updated decision:** ATP3 UFS-2 is the first new raw dataset acquired and profiled. The next algae-process acquisitions are UFS-3 and UFS-5, followed by UFS-4/UFS-6; PNNL PB-DP5 and GEO GSE288532 remain the highest-priority PCC 7942-specific sources. The Mendeley chemical-modulator dataset remains metadata-only because its files are unavailable. No acquired dataset is promoted to CALIBRATED or VALIDATED by retrieval or profile results.
