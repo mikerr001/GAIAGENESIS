@@ -51,13 +51,13 @@ def _tar_bytes(name="measurements.csv", data=b"time_h,sucrose\n0,1.2\n"):
 
 def test_inventory_lists_members_without_extracting(tmp_path):
     path = tmp_path / "source.tar"
-    path.write_bytes(_tar_bytes())
+    payload = b"fixed-bytes"
+    path.write_bytes(_tar_bytes(data=payload))
     assert _inventory_tar(path) == [{
         "path": "measurements.csv",
-        "size_bytes": len(b"time_h,sucrose\n0,1.2\n"),
+        "size_bytes": len(payload),
         "type": "file",
     }]
-
 
 def test_inventory_rejects_path_traversal(tmp_path):
     path = tmp_path / "unsafe.tar"
