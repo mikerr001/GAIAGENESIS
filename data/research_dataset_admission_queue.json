@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record. Published paper tables may be admitted as a separate evidence class from machine-readable raw datasets. Preserve figure/table provenance and digitization uncertainty; never represent digitized aggregate values as raw high-frequency observations.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record. Published paper tables may be admitted as a separate evidence class from machine-readable raw datasets. Preserve figure/table provenance and digitization uncertainty; never represent digitized aggregate values as raw high-frequency observations. NASA/TM-2003-211184 is a high-value aggregate system-output source. Its Table 6 CO2/O2 columns are explicitly biomass-carbon-derived estimates, while separate figures describe closed-chamber CO2 exchange; never merge these evidence types.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -762,6 +762,32 @@
         "data/research/article_derived/MDPI_Biology_2022_1380/nutrient_removal_reconciliation.csv",
         "data/research/article_derived/MDPI_Biology_2022_1380/oxygen_evolution_summary.csv"
       ]
+    },
+    {
+      "id": "NASA-TM-2003-211184-KSC-BPC-CROP-OUTPUTS",
+      "provider": "NASA Technical Reports Server / KSC Biomass Production Chamber",
+      "accession": "NASA/TM-2003-211184; NTRS 20030032422",
+      "license": "US_GOVERNMENT_WORK_PUBLIC_USE_PERMITTED",
+      "status": "PUBLIC_PDF_LISTED__TABLES_6_7_9_TRANSCRIBED__RAW_TIME_SERIES_NOT_AVAILABLE",
+      "source_url": "https://ntrs.nasa.gov/citations/20030032422",
+      "role": [
+        "20 m2 crop stands in atmospherically closed 113 m3 chamber",
+        "multi-crop biomass and edible yield",
+        "estimated CO2 fixed and O2 produced from biomass carbon",
+        "condensate water collection",
+        "PAR-dependent productivity",
+        "water use and nutrient/acid addition summaries",
+        "whole-stand CO2 exchange and respiration response curves"
+      ],
+      "next_ticket": "DATA-053",
+      "constraints": [
+        "NASA report tables are aggregate crop-trial summaries, not raw time series",
+        "Table 6 CO2 fixed and O2 produced are estimated from total biomass and tissue carbon content, not direct gas measurements",
+        "Whole-stand CO2 exchange plots are chamber-level closed-system measurements; plotted values require digitization with uncertainty",
+        "20 m2 BPC, NFT hydroponics, elevated CO2 and high PAR; not target lettuce cultivar or Kenya ASAL conditions",
+        "Experiments differ in chamber coverage, lighting, recycled nutrient treatment and crop combinations; preserve footnotes and experiment IDs"
+      ],
+      "scientific_capability_gate": "Transcribe Tables 6, 7 and 9 with source table/row provenance; reproduce aggregate totals only after reconciling omitted/early-harvest rows and footnotes; keep biomass-derived CO2/O2 estimates distinct from measured whole-chamber gas exchange. Use crop-level grouped comparisons and uncertainty; no universal crop response law."
     }
   ]
 }
