@@ -734,7 +734,7 @@
       "doi": "10.3390/biology11101380",
       "organism": "Micractinium-dominated wastewater phytoplankton consortium",
       "license": "CC-BY-4.0",
-      "status": "PAPER_TABLES_PUBLIC__DIGITIZATION_AND_SOURCE_DATA_AUDIT_PENDING",
+      "status": "ARTICLE_TABLES_TRANSCRIBED__ARITHMETIC_QC_COMPLETE_WITH_ONE_REVIEW_FLAG__RAW_TIME_SERIES_NOT_AVAILABLE",
       "source_url": "https://www.mdpi.com/2079-7737/11/10/1380",
       "role": [
         "large-scale outdoor raceway pond process analogue",
@@ -749,9 +749,16 @@
         "In-situ DO and ex-situ Clark-electrode O2 evolution are distinct measurements; DO supersaturation is not a production flux",
         "Wastewater inlet/outlet samples are averaged and limited; no continuous N/P mass balance",
         "rETR is explicitly relative and should only compare within the same trial/unit",
-        "Published article tables/figures require digitization; raw high-frequency data availability not confirmed"
+        "Published article tables/figures require digitization; raw high-frequency data availability not confirmed",
+        "Displayed rounded RWP2 COD concentrations imply 86.7% removal while article reports 85%; preserve both and flag for review, possibly due to rounding from unreported underlying values."
       ],
-      "scientific_capability_gate": "Digitize only source-published tables/figure values with page/table/figure provenance and transcription uncertainty; reproduce reported N/P removal percentages and oxygen evolution light-response ranges; preserve pond, location, time-of-day and measurement-method distinctions. Use as an external process-analogue check for oxygen and nutrient-removal submodels, not validation of a closed photobioreactor."
+      "scientific_capability_gate": "Digitize only source-published tables/figure values with page/table/figure provenance and transcription uncertainty; reproduce reported N/P removal percentages and oxygen evolution light-response ranges; preserve pond, location, time-of-day and measurement-method distinctions. Use as an external process-analogue check for oxygen and nutrient-removal submodels, not validation of a closed photobioreactor.",
+      "completed_artifacts": [
+        "data/research/article_derived/MDPI_Biology_2022_1380/README.md",
+        "data/research/article_derived/MDPI_Biology_2022_1380/pond_inlet_outlet_nutrients.csv",
+        "data/research/article_derived/MDPI_Biology_2022_1380/pond_diurnal_DO_temperature_pH.csv",
+        "data/research/article_derived/MDPI_Biology_2022_1380/nutrient_removal_reconciliation.csv"
+      ]
     }
   ]
 }
