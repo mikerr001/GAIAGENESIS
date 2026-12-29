@@ -104,9 +104,15 @@ def _write_lc3_fixture(root: Path, *, omit_one_sample=False, negative_one_yield=
                     for day in days:
                         for tube, irradiance in tube_light.items():
                             values = [100.0, 200.0]
+                            time_points = [1.0, 800001.0]
                             for light_phase in range(7):
                                 values.extend([120.0] * 6)
                                 values.append(200.0)
+                                time_points.extend([
+                                    (light_phase * 60 + step * 10) * 1_000_000.0 + 1.0
+                                    for step in range(1, 7)
+                                ])
+                                time_points.append((light_phase * 60 + 60.8) * 1_000_000.0 + 1.0)
                             if negative_one_yield and not skipped and co2 == 1000 and temp == 44 and phase == "Experiment" and day == 3 and tube == "T8":
                                 values[7] = 220.0
                                 skipped = True
@@ -115,7 +121,7 @@ def _write_lc3_fixture(root: Path, *, omit_one_sample=False, negative_one_yield=
                                     skipped = True
                                     continue
                                 writer.writerow({
-                                    "CO2": co2, "Time": index + 1, "Temp": temp,
+                                    "CO2": co2, "Time": time_points[index], "Temp": temp,
                                     "Phase": phase, "Day": day, "Tube": tube,
                                     "Irradiance": irradiance, "fluor": fluorescence,
                                 })
