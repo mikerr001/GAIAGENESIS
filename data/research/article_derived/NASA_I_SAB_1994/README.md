@@ -11,6 +11,8 @@
 - `table1_bioreactor_operating_response.csv`: eight short runs varying culture replacement, daily wheat-residue solids loading and solids recycle; reports dry-weight loss and carbon mineralized to CO2-C.
 - `table2_mineral_content_replenishment.csv`: mineral concentrations in aerobic bioreactor effluent, aqueous leachate and Hoagland solution.
 - `operating_envelope.csv`: selected reactor geometry, process and monitoring settings described in the report.
+- `table1_marginal_effects_descriptive.csv`: descriptive marginal means across the eight Table 1 runs; no inferential statistics.
+- `table2_ratio_reconciliation.csv`: arithmetic check of reported effluent/leachate and effluent/Hoagland concentration ratios.
 
 ## Process context
 
