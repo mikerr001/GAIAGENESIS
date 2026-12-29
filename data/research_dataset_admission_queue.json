@@ -564,7 +564,7 @@
       "doi": "10.1080/01904169309364659",
       "organism": "Triticum aestivum cv. Yecora Rojo",
       "license": "PUBLIC_USE_PERMITTED__VERIFY_DOCUMENT_TERMS",
-      "status": "DISCOVERY_CONFIRMED__DAILY_FLUX_DATABASE_IN_REPORT__DIGITIZATION_REQUIRED",
+      "status": "METADATA_ONLY_NTRS_RECORDS_NO_DOWNLOADABLE_FILE__ALTERNATE_RECORD_ALSO_EMPTY",
       "role": [
         "daily nutrient uptake macro/micronutrients",
         "daily canopy CO2 exchange",
@@ -579,7 +579,8 @@
         "Historical 20 m2 closed controlled-environment wheat crop; not algae and not lettuce",
         "Tables may require extraction/digitization from PDF; record manual transcription uncertainty",
         "Gas exchange is chamber-average and must not be assigned to individual trays",
-        "Respect documented sensor failures and event calendar"
+        "Respect documented sensor failures and event calendar",
+        "Both NTRS records 19970020087 and alternate 20040090219 currently show no available downloads; require an accessible journal copy, institutional library copy or author-provided report before table digitization."
       ],
       "scientific_capability_gate": "Digitize daily nutrient uptake, CO2 exchange and transpiration plus harvest partitioning with source page/table provenance; reproduce published totals and uncertainty; validate crop water/nutrient/carbon accounting structure, not crop-specific coefficients for lettuce."
     },
@@ -588,8 +589,8 @@
       "provider": "NASA Technical Reports Server / Kennedy Space Center",
       "accession": "NASA/TM-1998-207903 / NTRS 19980137405",
       "organism": "Glycine max cv. McCall",
-      "license": "PUBLIC_USE_PERMITTED__VERIFY_DOCUMENT_TERMS",
-      "status": "DISCOVERY_CONFIRMED__97DAY_DAILY_C_N_WATER_DATA_IN_REPORT__DIGITIZATION_REQUIRED",
+      "license": "US_GOVERNMENT_WORK_PUBLIC_USE_PERMITTED",
+      "status": "PUBLIC_PDF_LISTED_ON_NTRS__PENDING_RAW_DOWNLOAD_AND_TABLE_EXTRACTION",
       "role": [
         "daily nutrient uptake",
         "daily water uptake and condensate",
@@ -604,7 +605,8 @@
         "Soybean crop and historical chamber design; not direct lettuce parameter source",
         "Daily stock additions and acid additions need careful interpretation as nutrient uptake estimates",
         "Document sensor limitations, event calendar and PPF heterogeneity",
-        "Gas exchange is whole-chamber average"
+        "Gas exchange is whole-chamber average",
+        "NTRS lists a downloadable NASA/TM-1998-207903 PDF; the current execution environment has not downloaded or checksum-verified it."
       ],
       "scientific_capability_gate": "Digitize the 97-day daily C/water/nutrient exchange tables and tissue partitioning with page/table provenance; reproduce integrated totals and mass-balance residuals; use as independent closed-environment accounting analogue, not species-specific calibration."
     },
