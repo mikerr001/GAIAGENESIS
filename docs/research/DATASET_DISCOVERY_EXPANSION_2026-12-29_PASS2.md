@@ -147,3 +147,35 @@ Sources:
 - LAB-Lettuce DOI 10.17632/b82wmb5yj6.1: https://data.mendeley.com/datasets/b82wmb5yj6/1
 - NASA OSDR OSD-267/268/269 and OSD-412: links in candidate register.
 - MassIVE MSV000096184 / ProteomeXchange PXD057121: https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096184
+
+
+## Third discovery pass — cross-site algae baseline and crop hydraulic/quality datasets
+
+**This pass adds four candidates to the admission queue (queue total: 30).** These remain discovery-only; no files were retrieved or analyzed in this pass.
+
+| Candidate | Source and design | What it can support | What it cannot support |
+|---|---|---|---|
+| ATP3 UFS-1 | [Data.gov UFS-1](https://catalog.data.gov/dataset/unified-field-study-1-ufs-1); Oct–Dec 2013; *Nannochloropsis oceanica* KA32; six ATP3 testbed sites; 16 catalogue resources including pond operation, instrumentation, weather, composition and definitions | Cross-site operational reproducibility, sensor/data completeness, site effects and process comparability | It was the first operational run-through; do not treat it as a high-powered production-response experiment or transfer open-pond coefficients to underwater PBRs |
+| NASA OSD-766 / GLDS-672 | [NASA OSDR](https://osdr.nasa.gov/bio/repo/data/studies/OSD-766); 101-day ISS Red Robin tomato experiment; red-rich vs blue-rich lighting; ground control; microbiome; 571 files; CC0-1.0 | Lighting-treatment metadata, microbiome differences and contextual CO2/RH/temperature analysis | Microbiome taxonomy is not nutrient-cycling function; environmental CO2 records are not equivalent to calibrated canopy CO2 exchange flux |
+| NASA OSD-655 / LSDS-63 | [NASA OSDR](https://osdr.nasa.gov/bio/repo/data/studies/OSD-655); VEG-04A/B mizuna flight and ground studies; lighting treatments; single terminal vs repeated cut-and-come-again harvest; 37 samples | Crop quality, elemental composition, phenolics/ORAC and harvest-strategy evidence | VEG-04B chemistry pools harvests; this is not a continuous nutrient uptake or gas-exchange time series |
+| Head lettuce NFT flow | [SciELO Figshare DOI 10.6084/m9.figshare.12056202.v1](https://scielo.figshare.com/articles/dataset/Head_lettuce_production_and_nutrition_in_relation_to_nutrient_solution_flow/12056202); 0.5, 1, 2 and 4 L/min/channel; five replicates/treatment, 15 plants/replicate | Hydraulic operating-point comparison against yield and tissue nutrient accumulation | Flow and tissue accumulation alone do not close the reservoir nutrient balance; confirm independent experimental unit before fitting |
+
+### Important interpretation
+
+UFS-1 is not simply another algae growth dataset. Its stated purpose was to establish whether six ATP3 sites could execute a common protocol using identical equipment, media, strain and analytical methods. This makes it valuable for estimating site/operator comparability and for deciding whether later ATP3 datasets can be pooled at all. Treat UFS-1 as a reproducibility/operations baseline first.
+
+The two NASA Veggie records add crop-side environmental and quality evidence, but should not be mislabelled as mass-balance datasets. OSD-766's ISS/ground environmental alignment has a 48-hour delay; that offset must be preserved. OSD-655's repeated harvest design must preserve VEG-04A versus VEG-04B, and pooled chemistry must not be expanded into fictitious date-specific values.
+
+The head-lettuce flow experiment provides a practical hydraulic design point for NFT channels. Its published description reports the highest production at 1 L/min/channel, associated with greater nutrient accumulation and use efficiency; that is a result to reproduce from the source data, not a universal optimum. The experiment should inform a lettuce-channel sensitivity study, not a generic PBR or closed-loop nutrient law.
+
+## Updated candidate count and next work
+
+- Admission queue now contains **30 records**.
+- Newly added IDs: `NREL-ATP3-UFS1`, `NASA-OSDR-OSD766-TOMATO-MICROBIOME`, `NASA-OSDR-OSD655-MIZUNA-VEGGIE`, and `FIGSHARE-12056202-HEAD-LETTUCE-FLOW`.
+- Next highest-value action is no longer to keep expanding the queue indefinitely: begin provider file inventory and selective acquisition for ATP3 UFS-2/1 and EDEN ISS telemetry, then produce dataset receipts with byte counts, hashes, schemas, units, sample hierarchy, missingness and capability tests.
+
+Sources checked in this pass:
+- [UFS-1 Data.gov record](https://catalog.data.gov/dataset/unified-field-study-1-ufs-1)
+- [NASA OSD-766](https://osdr.nasa.gov/bio/repo/data/studies/OSD-766)
+- [NASA OSD-655](https://osdr.nasa.gov/bio/repo/data/studies/OSD-655)
+- [Head lettuce nutrient-solution flow dataset](https://scielo.figshare.com/articles/dataset/Head_lettuce_production_and_nutrition_in_relation_to_nutrient_solution_flow/12056202)
