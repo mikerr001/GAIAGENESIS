@@ -345,3 +345,99 @@ def test_zenodo_wildcard_selection_requires_explicitly_raised_file_limit(tmp_pat
             output_dir=tmp_path / "raw2", max_selected_files=2,
         )
     assert len(result["records"]) == 2
+
+
+def test_zenodo_archive_exact_members_skip_redownload_when_archive_md5_unchanged(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import fetch_zenodo_archive_members
+
+    archive_path = tmp_path / "stable.zip"
+    member_bytes = b"stable-source-member"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("folder/Biomass.xlsx", member_bytes)
+    archive_bytes = archive_path.read_bytes()
+    archive_md5 = hashlib.md5(archive_bytes).hexdigest()
+    metadata = {
+        "provider": "ZENODO", "record_id": "17041810", "title": "Lettuce dataset",
+        "doi": "10.5281/zenodo.17041810", "license": "cc-by-4.0",
+        "source_url": "https://zenodo.org/records/17041810",
+        "files": [{
+            "file_name": "Lettuce_growth.zip", "size": len(archive_bytes),
+            "checksum": f"md5:{archive_md5}",
+            "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+        }],
+    }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        destination.write_bytes(archive_bytes)
+        return {
+            "bytes": len(archive_bytes), "sha256": hashlib.sha256(archive_bytes).hexdigest(),
+            "provider_md5": archive_md5,
+        }
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", return_value=metadata), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ) as download:
+        first = fetch_zenodo_archive_members(
+            "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
+        )
+        assert first["status"] == "RAW_DATA_RETRIEVED_OR_EXTENDED"
+        second = fetch_zenodo_archive_members(
+            "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
+        )
+    assert second["status"] == "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES"
+    assert second["archive_md5"] == archive_md5
+    assert download.call_count == 1
+
+
+def test_zenodo_archive_changed_md5_reextracts_existing_member(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import fetch_zenodo_archive_members
+
+    def make_archive(path, member_bytes):
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("folder/Biomass.xlsx", member_bytes)
+        payload = path.read_bytes()
+        return payload, hashlib.md5(payload).hexdigest()
+
+    archive1, md5_1 = make_archive(tmp_path / "first.zip", b"old-member")
+    archive2, md5_2 = make_archive(tmp_path / "second.zip", b"new-member")
+    assert md5_1 != md5_2
+
+    active_archive = {"payload": archive1, "md5": md5_1}
+
+    def metadata_for():
+        return {
+            "provider": "ZENODO", "record_id": "17041810", "title": "Lettuce dataset",
+            "doi": "10.5281/zenodo.17041810", "license": "cc-by-4.0",
+            "source_url": "https://zenodo.org/records/17041810",
+            "files": [{
+                "file_name": "Lettuce_growth.zip", "size": len(active_archive["payload"]),
+                "checksum": f"md5:{active_archive['md5']}",
+                "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+            }],
+        }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        payload = active_archive["payload"]
+        destination.write_bytes(payload)
+        return {
+            "bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest(),
+            "provider_md5": active_archive["md5"],
+        }
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", side_effect=lambda *a, **k: metadata_for()), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ):
+        fetch_zenodo_archive_members(
+            "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
+        )
+        active_archive.update({"payload": archive2, "md5": md5_2})
+        second = fetch_zenodo_archive_members(
+            "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
+        )
+
+    saved = tmp_path / "raw" / "ZENODO-17041810" / "Biomass.xlsx"
+    assert saved.read_bytes() == b"new-member"
+    assert second["records"][0]["archive_md5"] == md5_2
+    assert second["records"][0]["sha256"] == hashlib.sha256(b"new-member").hexdigest()

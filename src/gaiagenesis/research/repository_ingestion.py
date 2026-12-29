@@ -420,13 +420,18 @@ def fetch_zenodo_archive_members(
             (item["dataset_id"], item["file_name"]): item
             for item in existing.get("records", [])
         }
-    if all("*" not in name and "?" not in name for name in member_names) and all(
-        (dataset_id, name) in existing_records for name in member_names
+    if expected_md5 is not None and all(
+        "*" not in name and "?" not in name for name in member_names
+    ) and all(
+        (dataset_id, name) in existing_records
+        and existing_records[(dataset_id, name)].get("archive_md5") == expected_md5
+        for name in member_names
     ):
         return {
             "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
             "records": [existing_records[(dataset_id, name)] for name in member_names],
             "manifest_path": str(manifest_path),
+            "archive_md5": expected_md5,
         }
 
     with tempfile.TemporaryDirectory(prefix=f"gaiagenesis-zenodo-{record_id}-") as temporary_dir:
@@ -478,8 +483,14 @@ def fetch_zenodo_archive_members(
                     target = dataset_dir / name
                     if target.is_symlink():
                         raise ModelInputError(f"Refusing symlink target: {target}")
-                    if (dataset_id, name) in existing_records:
-                        new_records.append(existing_records[(dataset_id, name)])
+                    existing_record = existing_records.get((dataset_id, name))
+                    if (
+                        existing_record is not None
+                        and archive_receipt.get("provider_md5") is not None
+                        and existing_record.get("archive_md5") == archive_receipt["provider_md5"]
+                        and target.is_file()
+                    ):
+                        new_records.append(existing_record)
                         continue
                     digest = hashlib.sha256()
                     member_md5 = hashlib.md5()
