@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record. Published paper tables may be admitted as a separate evidence class from machine-readable raw datasets. Preserve figure/table provenance and digitization uncertainty; never represent digitized aggregate values as raw high-frequency observations. NASA/TM-2003-211184 is a high-value aggregate system-output source. Its Table 6 CO2/O2 columns are explicitly biomass-carbon-derived estimates, while separate figures describe closed-chamber CO2 exchange; never merge these evidence types.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record. Published paper tables may be admitted as a separate evidence class from machine-readable raw datasets. Preserve figure/table provenance and digitization uncertainty; never represent digitized aggregate values as raw high-frequency observations. NASA/TM-2003-211184 is a high-value aggregate system-output source. Its Table 6 CO2/O2 columns are explicitly biomass-carbon-derived estimates, while separate figures describe closed-chamber CO2 exchange; never merge these evidence types. Added NASA KSC crop-residue processing evidence: leaching, aerobic mineralization and anaerobic/yeast/nitrification trains. These sources are directly relevant to waste-to-nutrient resource cycling, but only I-SAB's public PDF currently exposes detailed tables and describes 5-minute monitoring; raw logger data are not attached.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -795,6 +795,97 @@
         "data/research/article_derived/NASA_TM_2003_211184/table9_water_nutrient_acid_requirements.csv",
         "data/research/article_derived/NASA_TM_2003_211184/table6_total_reconciliation.csv"
       ]
+    },
+    {
+      "id": "NASA-19970001749-ISAB-AEROBIC-RECOVERY",
+      "provider": "NASA NTRS / KSC CELSS Breadboard",
+      "accession": "NASA-CR-202467 / SAE-TP-941501 / NTRS 19970001749",
+      "license": "VERIFY_PDF_REUSE_TERMS__NTRS_PUBLIC_RECORD_BUT_SAE_COPYRIGHT_NOTICE",
+      "status": "PDF_LISTED__TABLES_1_2_TRANSCRIPTION_PENDING__5MIN_LOGGING_DESCRIBED",
+      "source_url": "https://ntrs.nasa.gov/citations/19970001749",
+      "role": [
+        "8 L aerobic CSTR for inedible crop residue mineralization",
+        "wheat residue biodegradation and CO2-C production",
+        "dissolved oxygen and headspace CO2 monitoring",
+        "kLa and mixing characterization",
+        "nutrient recovery into hydroponic replenishment solution",
+        "5-minute control/monitoring records"
+      ],
+      "next_ticket": "DATA-054",
+      "constraints": [
+        "Mixed microbial community; not algae monoculture and not target crop residue for GAIAGENESIS",
+        "Eight short process runs are not documented as replicated factorial design",
+        "Dry-weight loss confounds residual plant solids, microbial biomass and mineral release; volatile solids method was still being developed",
+        "Table II compares effluent, leachate and Hoagland concentrations; it is not a complete mass-recovery fraction balance",
+        "PDF contains SAE copyright notice despite NASA NTRS public distribution record; verify reuse rights before redistribution",
+        "Raw 5-minute logger records are described but not attached to the public PDF"
+      ],
+      "scientific_capability_gate": "Transcribe published Table 1 and Table II with source provenance; quantify process response across replacement rate, solids loading and solids recycle; preserve kLa, DO, CO2, pH, temperature and 5-minute logging as separate state/flux channels. Do not infer full nutrient recovery without input/output mass and volume records."
+    },
+    {
+      "id": "NASA-19930008922-RESIDUE-LEACHING",
+      "provider": "NASA NTRS / KSC CELSS",
+      "accession": "NASA-TM-107557 / NTRS 19930008922",
+      "license": "PUBLIC_USE_PERMITTED",
+      "status": "PDF_LISTED__METADATA_AND_ABSTRACT_SCREENED__TABLE_EXTRACTION_PENDING",
+      "source_url": "https://ntrs.nasa.gov/citations/19930008922",
+      "role": [
+        "water leaching of inedible wheat/potato/soybean residues",
+        "soluble dry-mass fraction",
+        "macro/micronutrient recovery into leachate",
+        "comparison of leachate nutrient supply with crop demand"
+      ],
+      "next_ticket": "DATA-055",
+      "constraints": [
+        "Leachate includes significant soluble organic carbon; direct reuse can cause phytotoxicity and increased microbial respiration/biofilms",
+        "Recovery percentages vary by crop and element; no single generic recovery factor",
+        "Abstract values are aggregate summaries; exact table-level data and experimental units need PDF audit"
+      ],
+      "scientific_capability_gate": "Extract crop-specific dry-mass solubilization and nutrient recovery tables; preserve plant species, tissue/residue fraction, element, extraction method and denominator. Quantify recovered nutrient fraction only with source-defined input biomass and leachate volumes."
+    },
+    {
+      "id": "NASA-20040089205-RECYCLED-RESIDUES-HYDROPONICS",
+      "provider": "NASA NTRS / Acta Horticulturae 440",
+      "accession": "NTRS 20040089205 / DOI 10.17660/ActaHortic.1996.440.4",
+      "license": "VERIFY_PUBLISHER_REUSE_TERMS__NTRS_NO_DOWNLOAD",
+      "status": "METADATA_ONLY__FULL_TEXT_REQUIRES_PUBLISHER_OR_LIBRARY_ACCESS",
+      "source_url": "https://ntrs.nasa.gov/citations/20040089205",
+      "role": [
+        "aerobic bioreactor effluent vs leachate crop growth",
+        "wheat and potato hydroponic nutrient replenishment",
+        "1-8 day hydraulic retention time comparison",
+        "nutrient budgets and microbial activity"
+      ],
+      "next_ticket": "DATA-056",
+      "constraints": [
+        "NTRS lists no downloadable file; source is Acta Horticulturae reprint",
+        "Abstract reports at least half of crop elemental mass needs supplied by aerobic effluents, but underlying tables need full-text access",
+        "Do not conflate 8-day and 1-day retention time experiments"
+      ],
+      "scientific_capability_gate": "Acquire full text legitimately; extract mineral composition, retention time, crop response and nutrient budget tables with experiment-level hierarchy. Reproduce the reported nutrient replacement fraction only when the source denominator and crop elemental demand are explicit."
+    },
+    {
+      "id": "NASA-19990014243-ANAEROBIC-RESIDUE-DIGESTION",
+      "provider": "NASA NTRS / KSC resource recovery",
+      "accession": "NTRS 19990014243 / DOI 10.1016/S0273-1177(97)00934-4",
+      "license": "VERIFY_PUBLISHER_REUSE_TERMS__NTRS_NO_DOWNLOAD",
+      "status": "METADATA_ONLY__THREE_STAGE_PROCESS_DESCRIPTION__NO_NTRS_DOWNLOAD",
+      "source_url": "https://ntrs.nasa.gov/citations/19990014243",
+      "role": [
+        "anaerobic digestion of potato residues",
+        "VFA and CO2 production",
+        "yeast biomass production",
+        "ammonium-to-nitrate nitrification",
+        "hydroponic mineral replenishment"
+      ],
+      "next_ticket": "DATA-057",
+      "constraints": [
+        "Three-stage process: anaerobic 8 L, yeast 2 L, nitrifier 0.5 L",
+        "Reported 33% dry-weight loss in anaerobic stage; up to 8% residue feed to yeast biomass",
+        "Nitrogen losses to denitrification/ammonia volatilization are explicitly unaccounted",
+        "No NTRS download; paper DOI may require access"
+      ],
+      "scientific_capability_gate": "Obtain full text; extract stage-wise carbon and nitrogen flows, VFA ratios, HRT, feed loading, and nutrient recovery with clear mass-balance residuals. Do not use abstract-level percentages as a closed-loop validation dataset."
     }
   ]
 }
