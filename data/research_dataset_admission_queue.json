@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -17,7 +17,7 @@
       ],
       "organism": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "RETRIEVED_RAW_UNMODIFIED_REPORTED_VERIFY_NOW",
+      "status": "RAW_HASHES_VERIFIED_CI_2026-12-29__MODEL_EXPLORATORY_ONLY",
       "role": [
         "cellular C/N",
         "nutrients",
@@ -30,7 +30,17 @@
       "constraints": [
         "Never transfer parameters to PCC 7942",
         "No inferred O2 or gas-transfer flux from proxy measurements"
-      ]
+      ],
+      "scientific_capability_gate": "Verified raw bytes and row-level QC; report replicate-level coverage, parameter identifiability, independent tube holdout metrics and residuals. Current exploratory fit holdout R2=0.1253355, RMSE=0.2321798 d^-1; NOT CALIBRATED/VALIDATED and cannot be promoted as predictive growth law.",
+      "baseline_receipt": {
+        "workflow_run_id": 52415944509,
+        "commit": "a3392667c3d8bfe3cd547ed6c40b7c4cdc6420b4",
+        "test_suite": "324 passed in 5.78s on Ubuntu Python 3.12; Windows Python 3.12 regression job also successful",
+        "holdout_r_squared": 0.12533552677615312,
+        "holdout_rmse_day_inverse": 0.23217982481223304,
+        "holdout_n": 24,
+        "calibration_status": "EXPLORATORY_NOT_CALIBRATED"
+      }
     },
     {
       "id": "PNNL-PB-DP5",
@@ -48,7 +58,8 @@
       "constraints": [
         "Processed metabolomics is not direct O2/CO2 flux or complete carbon fixation",
         "Keep processed package separate from MassIVE raw data"
-      ]
+      ],
+      "scientific_capability_gate": "Reproduce processed extracellular sucrose time-course from immutable source files; quantify replicate count, time coverage, missingness, concentration units, temporal amplitude/phase and uncertainty; demonstrate out-of-replicate prediction or explicitly remain descriptive. No O2/CO2 flux claim."
     },
     {
       "id": "MASSIVE-MSV000096722",
@@ -64,7 +75,8 @@
       "constraints": [
         "Do not claim raw file retrieval until file listing/download succeeds",
         "Dataset page currently shows Partial Public and blank file count"
-      ]
+      ],
+      "scientific_capability_gate": "Demonstrate actual file listing and raw-file checksums plus raw-to-processed reconciliation against PNNL; if access remains partial, publish an auditable blocked-access receipt and do not count as an integration."
     },
     {
       "id": "GEO-GSE288532",
@@ -79,7 +91,8 @@
       "next_ticket": "DATA-023",
       "constraints": [
         "Transcript abundance is not metabolic flux or enzyme activity"
-      ]
+      ],
+      "scientific_capability_gate": "Resolve sample/timepoint/replicate design and gene identifier mapping; quantify temporal expression coverage and reproducibility; show one predeclared circadian/carb-partition hypothesis test with multiple-testing control. No flux inference from RNA abundance."
     },
     {
       "id": "MENDELEY-C7F34T83PD-V3",
@@ -98,7 +111,8 @@
         "Not target-species calibration",
         "Audit interpolation and raw-vs-processed lineage",
         "Lux is not PAR"
-      ]
+      ],
+      "scientific_capability_gate": "Show measured process-variable coverage, time-series completeness, sensor units and data lineage; run a sensor QA/soft-sensor benchmark with grouped holdout. Process analogue only; no transfer of organism parameters."
     },
     {
       "id": "MENDELEY-H5CP7S67H2-V2",
@@ -114,7 +128,8 @@
       "constraints": [
         "Mendeley version comparison states files unavailable",
         "No importer, fitting or quantitative use until files supplied"
-      ]
+      ],
+      "scientific_capability_gate": "No integration. Keep metadata-only record; only reopen if source files become accessible. Success is correct exclusion, not a fabricated adapter."
     },
     {
       "id": "ZENODO-16912088",
@@ -134,7 +149,8 @@
         "Single cultivation cycle",
         "Preserve plant IDs and repeated measures",
         "EC is not ion-specific uptake"
-      ]
+      ],
+      "scientific_capability_gate": "Reconstruct plant-level biomass trajectories and canopy features with image/plant/time joins; report plant-level missingness and grouped plant holdout performance; distinguish fresh from dry mass and avoid generalization beyond one cycle."
     },
     {
       "id": "USDA-ADC-28801286",
@@ -151,7 +167,8 @@
       "constraints": [
         "18 workbook files reported by NLM catalogue",
         "Preserve biological vs pseudo-replicates and formulas"
-      ]
+      ],
+      "scientific_capability_gate": "Recover original workbooks and formula lineage; quantify biological-unit replication and N/P/K response coverage; fit crop response only with plant/experiment-grouped holdout and uncertainty."
     },
     {
       "id": "USDA-ADC-29646779",
@@ -166,7 +183,8 @@
       "next_ticket": "DATA-027",
       "constraints": [
         "Must be independent at experiment/campaign level"
-      ]
+      ],
+      "scientific_capability_gate": "Prove campaign/batch independence from 28801286 before validation; then report frozen-model external validation metrics and uncertainty. If non-independent, reclassify as secondary analysis, not validation."
     },
     {
       "id": "KENYA-ASAL-FORCING",
@@ -182,7 +200,8 @@
         "Environmental forcing is not biological calibration",
         "Preserve grid/station resolution, time standards and uncertainty",
         "iSDAsoil coverage excludes deserts and water bodies"
-      ]
+      ],
+      "scientific_capability_gate": "Create versioned, spatially explicit weather/solar/rainfall/soil boundary bundles; quantify temporal completeness, spatial resolution and inter-source disagreement; demonstrate impact on thermal/water/energy design envelopes. Environmental forcing only, never biological calibration."
     }
   ]
 }
