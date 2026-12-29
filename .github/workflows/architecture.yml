@@ -92,6 +92,12 @@ jobs:
         run: python -m gaiagenesis.cli.main datasets verify
       - name: Fit first empirical CCMP1629 growth response
         run: python -m gaiagenesis.cli.main datasets analyze-series4a
+      - name: Inspect approved lettuce dataset repository records
+        run: |
+          mkdir -p data/research_repository_metadata
+          python -m gaiagenesis.cli.main datasets inspect-zenodo 17041810 > data/research_repository_metadata/zenodo_17041810.json
+          python -m gaiagenesis.cli.main datasets inspect-zenodo 16912088 > data/research_repository_metadata/zenodo_16912088.json
+          python -m gaiagenesis.cli.main datasets inspect-figshare 28801286 > data/research_repository_metadata/figshare_28801286.json
       - name: Preserve raw source files and provenance
         uses: actions/upload-artifact@v4
         with:
@@ -106,11 +112,18 @@ jobs:
           path: data/processed/research/bcodmo-series4a/
           if-no-files-found: error
           retention-days: 90
-      - name: Commit approved raw datasets and reproducible analysis
+      - name: Preserve lettuce repository metadata
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaiagenesis-lettuce-dataset-metadata
+          path: data/research_repository_metadata/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit approved raw datasets, analysis and repository metadata
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/research/ data/processed/research/bcodmo-series4a/
+          git add data/raw/research/ data/processed/research/bcodmo-series4a/ data/research_repository_metadata/
           if ! git diff --cached --quiet; then
             git commit -m "Ingest approved BCO-DMO Series 4A data [dataset-ingest]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
