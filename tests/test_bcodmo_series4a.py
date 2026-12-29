@@ -81,3 +81,62 @@ def test_quality_inspection_rejects_missing_required_manifest_dataset(tmp_path):
     _write_growth_fixture(tmp_path)
     with pytest.raises(ModelInputError, match="Required Series 4A source is absent"):
         inspect_series4a(tmp_path)
+
+
+
+def _write_lc3_fixture(root: Path, *, omit_one_sample=False, negative_one_yield=False):
+    dataset = root / "BCODMO-808174"
+    dataset.mkdir(parents=True)
+    path = dataset / "4a_photophys_raw.csv"
+    fields = ["CO2", "Time", "Temp", "Phase", "Day", "Tube", "Irradiance", "fluor"]
+    tube_light = {
+        **{f"T{number}": "SOI" for number in (1, 2, 3)},
+        **{f"T{number}": "OI" for number in (4, 5)},
+        **{f"T{number}": "EI" for number in (6, 7, 8)},
+    }
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        skipped = False
+        for co2 in (410, 1000):
+            for temp in (20, 28, 36, 44):
+                for phase, days in (("Acclimation", (3,)), ("Experiment", (1, 2, 3))):
+                    for tube, irradiance in tube_light.items():
+                        values = [100.0, 200.0]
+                        for light_phase in range(7):
+                            values.extend([120.0] * 6)
+                            values.append(200.0)
+                        if negative_one_yield and not skipped:
+                            values[7] = 220.0
+                            skipped = True
+                        for index, fluorescence in enumerate(values):
+                            if omit_one_sample and not skipped and index == 20:
+                                skipped = True
+                                continue
+                            writer.writerow({
+                                "CO2": co2, "Time": index + 1, "Temp": temp,
+                                "Phase": phase, "Day": days[0] if phase == "Acclimation" else days[0],
+                                "Tube": tube, "Irradiance": irradiance, "fluor": fluorescence,
+                            })
+    return path
+
+
+def test_lc3_processing_reconstructs_quantum_yields_and_preserves_negative_values(tmp_path):
+    from gaiagenesis.research.bcodmo_series4a import derive_lc3_quantum_yields
+
+    _write_lc3_fixture(tmp_path, negative_one_yield=True)
+    rows, summary = derive_lc3_quantum_yields(tmp_path)
+    assert len(rows) == 1792
+    assert summary["curve_count"] == 256
+    assert summary["negative_qy_light_records"] == 1
+    assert rows[0]["qymax_fv_fm"] == pytest.approx(0.5)
+    assert rows[0]["qy_light"] == pytest.approx(0.4)
+    assert any(row["negative_qy_flag"] for row in rows)
+
+
+def test_lc3_processing_rejects_incomplete_curve(tmp_path):
+    from gaiagenesis.research.bcodmo_series4a import derive_lc3_quantum_yields
+
+    _write_lc3_fixture(tmp_path, omit_one_sample=True)
+    with pytest.raises(ModelInputError, match="Expected 51 LC3 samples"):
+        derive_lc3_quantum_yields(tmp_path)
