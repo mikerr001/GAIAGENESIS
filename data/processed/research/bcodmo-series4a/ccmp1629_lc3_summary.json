@@ -1,0 +1,29 @@
+{
+  "actinic_light_levels_umol_m2_s": [
+    10,
+    20,
+    50,
+    100,
+    300,
+    500,
+    1000
+  ],
+  "curve_count": 256,
+  "interpretation": "PSII quantum-yield measurements derived from the instrument's documented LC3 pulse sequence; not direct oxygen evolution or carbon fixation rates.",
+  "limitations": [
+    "LC3 sequence is reconstructed from the 51 ordered records per sample curve: F0, Fm, then seven groups of six Ft observations plus one Fm_Ln pulse.",
+    "No ETR or absolute photosynthesis rate is calculated because sample absorptance and required instrument calibration are not supplied here.",
+    "Negative quantum-yield values are retained and flagged rather than clamped or silently removed."
+  ],
+  "negative_qy_light_records": 7,
+  "negative_values_preserved": true,
+  "phase_record_count": 1792,
+  "qy_light_range": [
+    -0.08501118568232663,
+    0.3682023789579494
+  ],
+  "qymax_range": [
+    0.038531203688457104,
+    0.3659454374412041
+  ]
+}
