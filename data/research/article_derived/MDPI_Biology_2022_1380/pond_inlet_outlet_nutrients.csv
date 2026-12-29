@@ -1,0 +1,7 @@
+pond_id,pond_area_m2,pond_volume_m3,approx_inlet_flow_m3_h,parameter,unit,inlet_value,outlet_value,reported_removal_percent,source_table,source_note
+RWP1,10000,3000,25,COD,mg_L,550,82,85,Table 1,"Average inlet and outlet wastewater concentrations"
+RWP1,10000,3000,25,total_nitrogen,mg_L,58,16,72,Table 1,"Average inlet and outlet wastewater concentrations"
+RWP1,10000,3000,25,total_phosphorus,mg_L,10.7,6.8,36,Table 1,"Average inlet and outlet wastewater concentrations"
+RWP2,5000,1250,10,COD,mg_L,550,73,85,Table 1,"Average inlet and outlet wastewater concentrations"
+RWP2,5000,1250,10,total_nitrogen,mg_L,58,12,79,Table 1,"Average inlet and outlet wastewater concentrations"
+RWP2,5000,1250,10,total_phosphorus,mg_L,10.7,3.8,65,Table 1,"Average inlet and outlet wastewater concentrations"
