@@ -302,3 +302,29 @@ The source also gives a critical methodological separation: Table 6 CO2 fixed/O2
 
 
 The admission queue now contains **33 unique candidate records**. The NASA BPC transcription is complete at the published-table level; no original sensor exports were recovered, and the plotted gas-exchange figures remain a separate future digitization task.
+
+
+## Seventh discovery pass — NASA crop-residue mineralization and nutrient recovery
+
+This pass identified four connected KSC resource-recovery sources and one detailed process paper:
+
+1. **Finger & Strayer (1994), NASA-CR-202467 / SAE-TP-941501**, [NTRS 19970001749](https://ntrs.nasa.gov/citations/19970001749). Three intermediate-scale 8 L aerobic CSTRs treated inedible crop residues. The source describes pH, temperature, aeration flow, DO and headspace CO2 monitoring at 5-minute intervals. Eight short runs varied culture replacement (1/8 vs 1/4 per day), wheat residue loading (20 vs 40 g dry weight/day), and solids recycling. Table 1 reports dry-weight loss and carbon mineralized to CO2-C; Table II compares mineral concentrations in bioreactor effluent, aqueous leachate and Hoagland solution. The paper reports kLa values 0.007–0.014 s⁻¹, 35-second mixing time, and successful 76-day wheat nutrient-replenishment support. **Table 1, Table II and the operating envelope have been transcribed** under `data/research/article_derived/NASA_I_SAB_1994/`.
+2. **Garland (1992), NASA-TM-107557**, [NTRS 19930008922](https://ntrs.nasa.gov/citations/19930008922). Water leaching of inedible wheat, potato and soybean residues. The abstract reports dry-mass solubilization of 43%, 52% and 29%, respectively, and estimates that direct leachate could supply 40–90% of wheat nutrient demand and 20–50% for soybean/potato. It also warns that soluble organics can be phytotoxic. PDF listed; detailed table extraction pending.
+3. **Mackowiak et al. (1996), Acta Horticulturae 440**, [NTRS 20040089205](https://ntrs.nasa.gov/citations/20040089205), DOI 10.17660/ActaHortic.1996.440.4. Metadata describes wheat/potato nutrient budgets and successful use of aerobic bioreactor effluents with 1–8 day retention times; effluent supplied at least half of crop elemental mass needs. NTRS lists no download; full text access needed.
+4. **Strayer et al. (1997), three-stage anaerobic/aerobic/nitrification train**, [NTRS 19990014243](https://ntrs.nasa.gov/citations/19990014243), DOI 10.1016/S0273-1177(97)00934-4. Potato residue was treated through an 8 L anaerobic digester (8-day HRT), 2 L yeast biomass vessel (2-day HRT), and 0.5 L nitrifier reactor (2-day HRT). The abstract reports 33% dry-mass loss in stage one and yeast biomass up to 8% of residue feed. Ammonium was converted back to nitrate in stage three; nitrogen loss to denitrification/volatilization remained partly unaccounted. NTRS lists no download.
+
+### Why these sources matter to GAIAGENESIS
+
+They establish a credible *crop-residue → microbial processing → mineral-bearing effluent + CO2 + microbial biomass → crop nutrient replenishment* process chain. This is directly relevant to the resource-processing layer, and it demonstrates why the project should not model the algal loop as an isolated photobioreactor.
+
+### I-SAB transcription checks and limits
+
+- Table 1 is an eight-run process-variable comparison, not a demonstrated replicated factorial design.
+- The paper explicitly warns that dry-weight loss confounds un-decomposed plant solids, microbial biomass and mineral release; it is not a pure biodegradation rate.
+- Table II reports concentrations (ppm), not recovered total nutrient masses. Recovery fractions require effluent/leachate volumes and initial residue inventories.
+- Effluent NO3-N is 145% of the leachate concentration, likely influenced by nitric acid pH control; do not interpret this as greater crop-residue nitrogen recovery.
+- The paper's printed dynamic gassing-out equation appears to omit the conventional negative sign in `ln(1-C/C*) = -kLa·t`. This needs a source-method check before using it to fit a transfer coefficient.
+- The 5-minute logger streams are described, but no raw logger export is attached to the public report. Only summary tables and method descriptions are currently available.
+- The PDF includes an SAE copyright notice; verify reuse terms before redistributing source material.
+
+Queue now contains **37 unique candidate records**. The I-SAB source has four committed transcription artifacts; no raw 5-minute logs have been retrieved.
