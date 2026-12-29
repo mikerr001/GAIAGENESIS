@@ -768,7 +768,7 @@
       "provider": "NASA Technical Reports Server / KSC Biomass Production Chamber",
       "accession": "NASA/TM-2003-211184; NTRS 20030032422",
       "license": "US_GOVERNMENT_WORK_PUBLIC_USE_PERMITTED",
-      "status": "PUBLIC_PDF_LISTED__TABLES_6_7_9_TRANSCRIBED__RAW_TIME_SERIES_NOT_AVAILABLE",
+      "status": "TABLES_6_7_9_TRANSCRIBED__TABLE6_RECONCILIATION_COMPLETE_WITH_9KG_WATER_REVIEW_FLAG__NO_RAW_TIMESERIES",
       "source_url": "https://ntrs.nasa.gov/citations/20030032422",
       "role": [
         "20 m2 crop stands in atmospherically closed 113 m3 chamber",
@@ -787,7 +787,14 @@
         "20 m2 BPC, NFT hydroponics, elevated CO2 and high PAR; not target lettuce cultivar or Kenya ASAL conditions",
         "Experiments differ in chamber coverage, lighting, recycled nutrient treatment and crop combinations; preserve footnotes and experiment IDs"
       ],
-      "scientific_capability_gate": "Transcribe Tables 6, 7 and 9 with source table/row provenance; reproduce aggregate totals only after reconciling omitted/early-harvest rows and footnotes; keep biomass-derived CO2/O2 estimates distinct from measured whole-chamber gas exchange. Use crop-level grouped comparisons and uncertainty; no universal crop response law."
+      "scientific_capability_gate": "Transcribe Tables 6, 7 and 9 with source table/row provenance; reproduce aggregate totals only after reconciling omitted/early-harvest rows and footnotes; keep biomass-derived CO2/O2 estimates distinct from measured whole-chamber gas exchange. Use crop-level grouped comparisons and uncertainty; no universal crop response law.",
+      "completed_artifacts": [
+        "data/research/article_derived/NASA_TM_2003_211184/README.md",
+        "data/research/article_derived/NASA_TM_2003_211184/table6_life_support_outputs.csv",
+        "data/research/article_derived/NASA_TM_2003_211184/table7_yields_and_PAR.csv",
+        "data/research/article_derived/NASA_TM_2003_211184/table9_water_nutrient_acid_requirements.csv",
+        "data/research/article_derived/NASA_TM_2003_211184/table6_total_reconciliation.csv"
+      ]
     }
   ]
 }
