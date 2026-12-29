@@ -6,3 +6,11 @@
 - First CCMP1629 empirical response fit: CCMP1629_SERIES4A_FIRST_FIT_v0.1.md
 
 Approved BCO-DMO Series 4A raw CSV files and SHA-256 provenance are committed under `data/raw/research/`. The first 64-tube CCMP1629 growth-response fit is committed under `data/processed/research/bcodmo-series4a/`. The fitted response remains exploratory and is not a validated species model.
+
+- Dataset discovery expansion (31+ candidates; pass 2 with later appendices): DATASET_DISCOVERY_EXPANSION_2026-12-29_PASS2.md
+- Provider acquisition readiness and raw retrieval blockers: PROVIDER_ACQUISITION_READINESS_ATP3_EDENISS_2026-12-29.md
+- ATP3 UFS-2 scientific analysis contract: ATP3_UFS2_ANALYSIS_CONTRACT_v0.1.md
+
+## Article-derived process-analogue data
+
+The MDPI Biology 2022 raceway-pond tables and summary ranges are transcribed under `data/research/article_derived/MDPI_Biology_2022_1380/`. These are article-table transcriptions, not raw observations. The README records provenance and limitations; the nutrient-removal reconciliation CSV preserves a discrepancy between the rounded RWP2 COD concentrations and the paper's reported percentage. No calibration or validation claim is made.
