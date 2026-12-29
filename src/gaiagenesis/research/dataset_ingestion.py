@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,15 +20,20 @@ from gaiagenesis.core.errors import ModelInputError
 
 ALLOWED_HOSTS = {"datadocs.bco-dmo.org"}
 ALLOWED_SOURCE_HOSTS = {"www.bco-dmo.org", "bco-dmo.org"}
-SIGNED_DOWNLOAD_HOSTS = {"s3.us-east-1.amazonaws.com"}
+SIGNED_DOWNLOAD_HOSTS = {"s3.amazonaws.com"}
 
 
 def _is_signed_s3_url(url: str) -> bool:
     parsed = urlparse(url)
     query = parse_qs(parsed.query)
+    host = parsed.hostname or ""
+    signed_s3_host = (
+        host in SIGNED_DOWNLOAD_HOSTS
+        or re.fullmatch(r"s3[.-][a-z0-9-]+\\.amazonaws\\.com", host) is not None
+    )
     return (
         parsed.scheme == "https"
-        and parsed.hostname in SIGNED_DOWNLOAD_HOSTS
+        and signed_s3_host
         and (
             ("X-Amz-Signature" in query and "X-Amz-Credential" in query)
             or ("Signature" in query and "AWSAccessKeyId" in query)
