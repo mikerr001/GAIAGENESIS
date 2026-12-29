@@ -71,7 +71,9 @@ jobs:
           PY
 
   research-data-retrieval:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/chapter-15-monorepo-foundation'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feature/chapter-15-monorepo-foundation' && !contains(github.event.head_commit.message, '[dataset-ingest]')
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -88,6 +90,8 @@ jobs:
             BCODMO-806998 BCODMO-808174 BCODMO-807327
       - name: Verify source bytes and retrieval manifest
         run: python -m gaiagenesis.cli.main datasets verify
+      - name: Fit first empirical CCMP1629 growth response
+        run: python -m gaiagenesis.cli.main datasets analyze-series4a
       - name: Preserve raw source files and provenance
         uses: actions/upload-artifact@v4
         with:
@@ -95,3 +99,19 @@ jobs:
           path: data/raw/research/
           if-no-files-found: error
           retention-days: 30
+      - name: Preserve quality report and fitted response
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaiagenesis-ccmp1629-series4a-analysis
+          path: data/processed/research/bcodmo-series4a/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Commit approved raw datasets and reproducible analysis
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/research/ data/processed/research/bcodmo-series4a/
+          if ! git diff --cached --quiet; then
+            git commit -m "Ingest approved BCO-DMO Series 4A data [dataset-ingest]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
