@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -507,6 +507,106 @@
         "Audit source units and derived metrics"
       ],
       "scientific_capability_gate": "Estimate strain-specific response to dilution rates for Chlorella and nitrogen source for Nannochloropsis; preserve experimental-part structure and evaluate grouped holdouts. Do not transfer coefficients to target cyanobacteria."
+    },
+    {
+      "id": "ZENODO-EDENISS-2020-TELEMETRY",
+      "provider": "Zenodo / German Aerospace Center (DLR)",
+      "doi": "10.5281/zenodo.11485183",
+      "organism": "EDEN ISS controlled-environment greenhouse; mixed crops",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__36_3MB__97_SENSORS__5MIN_YEAR__PENDING_RETRIEVAL",
+      "role": [
+        "97-sensor telemetry",
+        "CO2/PAR/RH/temperature/VPD",
+        "nutrient solution EC/pH/level/volume/pressure/temperature",
+        "thermal control and valve states",
+        "anomaly detection and subsystem coupling"
+      ],
+      "source_url": "https://zenodo.org/records/11485183",
+      "next_ticket": "DATA-043",
+      "constraints": [
+        "Telemetry alone does not give crop biomass or nutrient uptake",
+        "Resolve sensor calibration, missingness, time base, sensor locations and subsystem mapping",
+        "Use event logs and maintenance context if available",
+        "Not proof of closed mass balance"
+      ],
+      "scientific_capability_gate": "Retrieve and checksum the 36.3 MB archive; quantify coverage and missingness per sensor, clock alignment, drift and cross-subsystem dependencies; demonstrate anomaly detection or short-horizon forecasting with chronological holdout. Link nutrient reservoir level/volume to dosing events only after calibration and tank geometry are known."
+    },
+    {
+      "id": "NASA-OSDR-EDENISS-2018-BIOMASS",
+      "provider": "NASA Open Science Data Repository / EDEN ISS",
+      "accession": "OSD-895 / LSDS-160",
+      "doi": "10.26030/8556-mr78",
+      "organism": "26 crop species/cultivars grown in EDEN ISS Antarctica greenhouse",
+      "license": "CC0-1.0",
+      "status": "DISCOVERY_CONFIRMED__BIOMASS_PRODUCTION__19_SAMPLES__METADATA_AUDIT_PENDING",
+      "role": [
+        "edible and inedible crop biomass",
+        "fresh and dry biomass ratios",
+        "crop cycle duration",
+        "multi-species productivity",
+        "Antarctic controlled-environment greenhouse analogue"
+      ],
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-895",
+      "next_ticket": "DATA-044",
+      "constraints": [
+        "Not a continuous sensor time series",
+        "Crop cohorts and cycle counts differ; do not treat as balanced factorial trial",
+        "The metadata package and supplementary paper are the two listed files; verify actual biomass table location",
+        "Antarctic greenhouse is a terrestrial analogue, not an underwater validation"
+      ],
+      "scientific_capability_gate": "Extract crop/cultivar-level edible and inedible biomass, cultivation area, cycle length and dry-matter ratios; reproduce reported productivity metrics and uncertainty from underlying cohorts. Evaluate multi-crop harvest planning only within observed crop and operating conditions."
+    },
+    {
+      "id": "NASA-WHEAT-CELSS-1993",
+      "provider": "NASA Technical Reports Server / Kennedy Space Center",
+      "accession": "NASA-CR-204466 / NTRS 19970020087",
+      "doi": "10.1080/01904169309364659",
+      "organism": "Triticum aestivum cv. Yecora Rojo",
+      "license": "PUBLIC_USE_PERMITTED__VERIFY_DOCUMENT_TERMS",
+      "status": "DISCOVERY_CONFIRMED__DAILY_FLUX_DATABASE_IN_REPORT__DIGITIZATION_REQUIRED",
+      "role": [
+        "daily nutrient uptake macro/micronutrients",
+        "daily canopy CO2 exchange",
+        "transpiration",
+        "environmental setpoints",
+        "harvest carbon/nutrient partitioning",
+        "64 tray biomass yields"
+      ],
+      "source_url": "https://ntrs.nasa.gov/citations/19970020087",
+      "next_ticket": "DATA-045",
+      "constraints": [
+        "Historical 20 m2 closed controlled-environment wheat crop; not algae and not lettuce",
+        "Tables may require extraction/digitization from PDF; record manual transcription uncertainty",
+        "Gas exchange is chamber-average and must not be assigned to individual trays",
+        "Respect documented sensor failures and event calendar"
+      ],
+      "scientific_capability_gate": "Digitize daily nutrient uptake, CO2 exchange and transpiration plus harvest partitioning with source page/table provenance; reproduce published totals and uncertainty; validate crop water/nutrient/carbon accounting structure, not crop-specific coefficients for lettuce."
+    },
+    {
+      "id": "NASA-SOYBEAN-CELSS-1998",
+      "provider": "NASA Technical Reports Server / Kennedy Space Center",
+      "accession": "NASA/TM-1998-207903 / NTRS 19980137405",
+      "organism": "Glycine max cv. McCall",
+      "license": "PUBLIC_USE_PERMITTED__VERIFY_DOCUMENT_TERMS",
+      "status": "DISCOVERY_CONFIRMED__97DAY_DAILY_C_N_WATER_DATA_IN_REPORT__DIGITIZATION_REQUIRED",
+      "role": [
+        "daily nutrient uptake",
+        "daily water uptake and condensate",
+        "daily CO2 exchange",
+        "ethylene production",
+        "harvest C/N partitioning",
+        "closed recirculating hydroponic crop data"
+      ],
+      "source_url": "https://ntrs.nasa.gov/citations/19980137405",
+      "next_ticket": "DATA-046",
+      "constraints": [
+        "Soybean crop and historical chamber design; not direct lettuce parameter source",
+        "Daily stock additions and acid additions need careful interpretation as nutrient uptake estimates",
+        "Document sensor limitations, event calendar and PPF heterogeneity",
+        "Gas exchange is whole-chamber average"
+      ],
+      "scientific_capability_gate": "Digitize the 97-day daily C/water/nutrient exchange tables and tissue partitioning with page/table provenance; reproduce integrated totals and mass-balance residuals; use as independent closed-environment accounting analogue, not species-specific calibration."
     }
   ]
 }
