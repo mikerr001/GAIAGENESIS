@@ -242,7 +242,7 @@ Sources:
 
 ### Article-table transcription completed — with one QC flag
 
-Three source-derived CSV/README artifacts and a reconciliation table have now been committed under `data/research/article_derived/MDPI_Biology_2022_1380/`. The transcribed tables retain the paper's published values and measurement context. They are explicitly classified as article-table transcriptions, not raw data.
+Four CSV artifacts and a README have now been committed under `data/research/article_derived/MDPI_Biology_2022_1380/`. The transcribed tables retain the paper's published values and measurement context. They are explicitly classified as article-table transcriptions, not raw data.
 
 An arithmetic check recomputed removal from the displayed inlet/outlet concentrations using `(inlet - outlet) / inlet × 100`. Five of six comparisons reproduce the paper's stated removal percentage within rounding. **RWP2 COD is the exception:** the displayed concentrations (550 to 73 mg/L) imply approximately 86.7% removal, while Table 1 reports 85%. Both source values are preserved; the discrepancy is flagged for review rather than silently corrected. Unrounded underlying values may explain it, but that is not established.
 
