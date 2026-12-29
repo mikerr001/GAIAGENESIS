@@ -419,12 +419,18 @@ def fetch_zenodo_archive_members(
             (item["dataset_id"], item["file_name"]): item
             for item in existing.get("records", [])
         }
-    if all("*" not in name and "?" not in name for name in member_names) and all(
-        (dataset_id, name) in existing_records for name in member_names
+    existing_selected_names = sorted(
+        name for (existing_dataset_id, name) in existing_records
+        if existing_dataset_id == dataset_id
+        and any(fnmatch.fnmatchcase(name, pattern) for pattern in member_names)
+    )
+    if existing_selected_names and all(
+        any(fnmatch.fnmatchcase(name, pattern) for name in existing_selected_names)
+        for pattern in member_names
     ):
         return {
             "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
-            "records": [existing_records[(dataset_id, name)] for name in member_names],
+            "records": [existing_records[(dataset_id, name)] for name in existing_selected_names],
             "manifest_path": str(manifest_path),
         }
 
