@@ -299,3 +299,6 @@ The NASA report tables have now been transcribed into five committed artifacts u
 The row sums reproduce the report's totals to rounding for operating days, biomass, edible biomass, biomass-derived CO2 and O2. The transcribed water-condensate rows sum to **149,399 kg**, while the source total row states **149,390 kg** (9 kg difference). This is flagged for review; the source total and row values are both preserved. Some water values are explicitly estimated/interpolated in the report, so the discrepancy is not silently "fixed."
 
 The source also gives a critical methodological separation: Table 6 CO2 fixed/O2 produced are calculated from biomass carbon content, while Figures 10–16 separately report whole-chamber CO2 exchange and respiration measurements. These must remain distinct evidence channels.
+
+
+The admission queue now contains **33 unique candidate records**. The NASA BPC transcription is complete at the published-table level; no original sensor exports were recovered, and the plotted gas-exchange figures remain a separate future digitization task.
