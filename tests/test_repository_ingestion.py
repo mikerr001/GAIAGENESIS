@@ -441,3 +441,42 @@ def test_zenodo_archive_changed_md5_reextracts_existing_member(tmp_path):
     assert saved.read_bytes() == b"new-member"
     assert second["records"][0]["archive_md5"] == md5_2
     assert second["records"][0]["sha256"] == hashlib.sha256(b"new-member").hexdigest()
+
+
+def test_fetch_openei_ufs2_uses_fixed_14_file_allowlist_and_records_provenance(tmp_path):
+    from urllib.parse import urlparse
+    from gaiagenesis.research.repository_ingestion import fetch_openei_ufs2, OPENEI_UFS2_FILES
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        payload = ("source:" + source["file_name"]).encode("utf-8")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(payload)
+        return {
+            "file_name": destination.name,
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "provider_md5": hashlib.md5(payload).hexdigest(),
+            "status": "DOWNLOADED_RAW_UNMODIFIED",
+            "path": str(destination),
+        }
+
+    with patch("gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download) as download:
+        result = fetch_openei_ufs2(output_dir=tmp_path / "raw")
+
+    assert len(OPENEI_UFS2_FILES) == 14
+    assert result["status"] == "RAW_DATA_RETRIEVED_OR_EXTENDED"
+    assert len(result["records"]) == 14
+    assert download.call_count == 14
+    assert all(record["dataset_id"] == "OPENEI-689" for record in result["records"])
+    assert all(record["license"] == "CC-BY-4.0" for record in result["records"])
+    assert all(urlparse(record["download_url"]).hostname == "data.openei.org" for record in result["records"])
+    manifest = json.loads((tmp_path / "raw" / "retrieval_manifest.json").read_text(encoding="utf-8"))
+    assert len([r for r in manifest["records"] if r["dataset_id"] == "OPENEI-689"]) == 14
+
+
+def test_fetch_openei_ufs2_enforces_total_download_budget(tmp_path):
+    from gaiagenesis.core.errors import ModelInputError
+    from gaiagenesis.research.repository_ingestion import fetch_openei_ufs2
+
+    with pytest.raises(ModelInputError, match="batch budget"):
+        fetch_openei_ufs2(output_dir=tmp_path / "raw", max_total_bytes=1_000_000)

@@ -16,7 +16,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from gaiagenesis.core.errors import ModelInputError
 from gaiagenesis.research.dataset_ingestion import _is_signed_s3_url, verify_retrieval_manifest
 
-REPOSITORY_HOSTS = {"zenodo.org", "api.figshare.com", "ndownloader.figshare.com"}
+REPOSITORY_HOSTS = {"zenodo.org", "api.figshare.com", "ndownloader.figshare.com", "data.openei.org"}
 USER_AGENT = "GAIAGENESIS-ResearchDataIngest/0.1 (+https://github.com/mikerr001/GAIAGENESIS)"
 
 
@@ -202,6 +202,7 @@ def _fetch_record_files(
     organism: str,
     data_role: str,
     limitations: list[str],
+    max_total_bytes: int | None = None,
 ) -> dict:
     if not selected_files or any(not isinstance(name, str) or Path(name).name != name for name in selected_files):
         raise ModelInputError("Specify one or more exact plain filenames; directory paths are not accepted.")
@@ -211,6 +212,11 @@ def _fetch_record_files(
     missing = sorted(set(selected_files) - set(available))
     if missing:
         raise ModelInputError("Requested files are absent from repository record: " + ", ".join(missing))
+    estimated_total = sum(int(available[name].get("size_bytes_estimate") or 0) for name in selected_files)
+    if max_total_bytes is not None and estimated_total > max_total_bytes:
+        raise ModelInputError(
+            f"Selected repository files estimate {estimated_total} bytes, exceeding the {max_total_bytes}-byte batch budget."
+        )
     root = Path(output_dir)
     if root.exists() and root.is_symlink():
         raise ModelInputError("Research data output directory must not be a symlink.")
@@ -231,6 +237,8 @@ def _fetch_record_files(
             for item in existing.get("records", [])
         }
     new_records = []
+    newly_downloaded_paths = []
+    actual_total = 0
     for name in selected_files:
         item = available[name]
         expected_md5 = None
@@ -246,10 +254,15 @@ def _fetch_record_files(
         }
         key = (dataset_id, name)
         if key in existing_files:
-            new_records.append(existing_files[key])
+            record = existing_files[key]
+            new_records.append(record)
+            actual_total += int(record.get("bytes") or 0)
             continue
         target = dataset_dir / name
         result = _download_repository_file(source, target, timeout=timeout, max_bytes=max_bytes)
+        actual_total += int(result.get("bytes") or 0)
+        if result.get("status") == "DOWNLOADED_RAW_UNMODIFIED":
+            newly_downloaded_paths.append(target)
         new_records.append({
             "dataset_id": dataset_id,
             **result,
@@ -262,7 +275,15 @@ def _fetch_record_files(
             "data_role": data_role,
             "limitations": limitations,
             "provider_checksum": checksum,
+            "provider_size_bytes_estimate": item.get("size_bytes_estimate"),
+            "provider_size_display": item.get("size_display"),
         })
+        if max_total_bytes is not None and actual_total > max_total_bytes:
+            for path in newly_downloaded_paths:
+                path.unlink(missing_ok=True)
+            raise ModelInputError(
+                f"Downloaded repository files total {actual_total} bytes, exceeding the {max_total_bytes}-byte batch budget; new files removed."
+            )
     if existing is not None and all((dataset_id, name) in existing_files for name in selected_files):
         return {"status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES", "records": new_records, "manifest_path": str(manifest_path)}
     provenance = existing or {
@@ -285,6 +306,70 @@ def _fetch_record_files(
     os.replace(temporary, manifest_path)
     return {"status": "RAW_DATA_RETRIEVED_OR_EXTENDED", "records": new_records, "manifest_path": str(manifest_path)}
 
+
+
+OPENEI_UFS2_FILES = [
+    ("pondoperationandharvestsummarydatadefinitions.pdf", 141390, "141.39 kB"),
+    ("summary.combined.apr032014.ka32.csv", 1460000, "1.46 MB"),
+    ("harvestdatadefinitions.pdf", 82670, "82.67 kB"),
+    ("harvestdata.apr032014.ka32.csv", 50940, "50.94 kB"),
+    ("instrumentationdatadefinitions.pdf", 80050, "80.05 kB"),
+    ("instrumentation.apr032014.ka32.csv", 13280000, "13.28 MB"),
+    ("instrumentationaveragedatadefinitions.pdf", 81010, "81.01 kB"),
+    ("instrumentation.daily.apr032014.ka32.csv", 128850, "128.85 kB"),
+    ("weatherdatadefinitions.pdf", 78590, "78.59 kB"),
+    ("weather.apr032014.ka32.csv", 1590000, "1.59 MB"),
+    ("weatherdailyaveragedatadefinitions.pdf", 79260, "79.26 kB"),
+    ("weather.daily.apr032014.ka32.csv", 16550, "16.55 kB"),
+    ("compositionaldatadefinitions.pdf", 80890, "80.89 kB"),
+    ("atp3ufs2composition.csv", 24540, "24.54 kB"),
+]
+
+
+def fetch_openei_ufs2(
+    *,
+    output_dir: str | Path = "data/raw/research",
+    timeout: float = 60.0,
+    max_file_bytes: int = 15_000_000,
+    max_total_bytes: int = 18_000_000,
+) -> dict:
+    """Fetch the exact 14-file, CC BY 4.0 ATP3 UFS-2 OpenEI submission."""
+    files = [
+        {
+            "file_name": name,
+            "download_url": f"https://data.openei.org/files/689/{name}",
+            "checksum": None,
+            "size_bytes_estimate": size,
+            "size_display": display,
+        }
+        for name, size, display in OPENEI_UFS2_FILES
+    ]
+    metadata = {
+        "provider": "OPENEI",
+        "record_id": "689",
+        "title": "Unified Field Study 2 (UFS-2)",
+        "doi": "UNSPECIFIED",
+        "license": "CC-BY-4.0",
+        "source_url": "https://data.openei.org/submissions/689",
+        "files": files,
+    }
+    return _fetch_record_files(
+        metadata,
+        [item["file_name"] for item in files],
+        output_dir=output_dir,
+        timeout=timeout,
+        max_bytes=max_file_bytes,
+        organism="Nannochloropsis oceanica KA32",
+        data_role="ATP3 UFS-2 outdoor-pond harvest, biomass composition, operation, instrumentation and weather",
+        limitations=[
+            "Open outdoor ponds are process analogues, not underwater photobioreactor calibration.",
+            "The PAR sensor was connected to only one pond.",
+            "Compositional values are averaged over technical replicates; some values are missing after QC.",
+            "Provider-derived N/P supplied/utilized/efficiency fields require independent reconstruction from dosing, volume, dilution, sampling and harvest records.",
+            "OEDI lists file sizes but no per-file provider checksum; local SHA-256 and byte counts are recorded.",
+        ],
+        max_total_bytes=max_total_bytes,
+    )
 
 
 def inspect_zenodo_archive_members(

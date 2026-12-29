@@ -35,6 +35,7 @@ def build_parser():
     fza=dss.add_parser("fetch-zenodo-archive"); fza.add_argument("record_id"); fza.add_argument("--archive-file",required=True); fza.add_argument("--members",nargs="+",required=True); fza.add_argument("--output-dir",default="data/raw/research"); fza.add_argument("--timeout",type=float,default=180.0); fza.add_argument("--max-archive-bytes",type=int,default=1_000_000_000); fza.add_argument("--max-member-bytes",type=int,default=50*1024*1024); fza.add_argument("--max-selected-files",type=int,default=20)
     iff=dss.add_parser("inspect-figshare"); iff.add_argument("article_id"); iff.add_argument("--timeout",type=float,default=30.0)
     ff=dss.add_parser("fetch-figshare"); ff.add_argument("article_id"); ff.add_argument("--files",nargs="+",required=True); ff.add_argument("--output-dir",default="data/raw/research"); ff.add_argument("--timeout",type=float,default=60.0); ff.add_argument("--max-bytes",type=int,default=20*1024*1024)
+    fo=dss.add_parser("fetch-openei-ufs2",help="Retrieve the fixed allow-list of 14 ATP3 UFS-2 OpenEI files"); fo.add_argument("--output-dir",default="data/raw/research"); fo.add_argument("--timeout",type=float,default=60.0); fo.add_argument("--max-file-bytes",type=int,default=15_000_000); fo.add_argument("--max-total-bytes",type=int,default=18_000_000)
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
@@ -75,6 +76,14 @@ def main(argv=None):
                 from gaiagenesis.research.bcodmo_series4a import analyze_bcodmo_series4a
                 result=analyze_bcodmo_series4a(args.raw_dir,args.output_dir)
                 print(json.dumps(result,indent=2,sort_keys=True))
+                return 0
+            if args.datasets_command == "fetch-openei-ufs2":
+                from gaiagenesis.research.repository_ingestion import fetch_openei_ufs2
+                result = fetch_openei_ufs2(
+                    output_dir=args.output_dir, timeout=args.timeout,
+                    max_file_bytes=args.max_file_bytes, max_total_bytes=args.max_total_bytes,
+                )
+                print(json.dumps(result, indent=2, sort_keys=True))
                 return 0
             if args.datasets_command in {"inspect-zenodo","inspect-zenodo-archive","inspect-figshare","fetch-zenodo","fetch-zenodo-archive","fetch-figshare"}:
                 from gaiagenesis.research.repository_ingestion import (
