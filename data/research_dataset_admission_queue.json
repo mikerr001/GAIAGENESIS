@@ -234,15 +234,15 @@
       "provider": "NREL / OSTI / ATP3",
       "doi": "10.7799/1400389",
       "organism": "Multiple algae strains across outdoor testbed sites",
-      "license": "VERIFY_SOURCE_TERMS",
-      "status": "DISCOVERY_CONFIRMED__PUBLIC_DOWNLOAD_LINK__PENDING_FILE_AUDIT",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__CC_BY_4_0__PUBLIC_RESOURCES__PENDING_RAW_FILE_RETRIEVAL",
       "role": [
         "multi-site seasonal algae cultivation",
         "harvest biomass/composition",
         "climate covariates",
         "instrumentation"
       ],
-      "source_url": "https://www.osti.gov/servlets/purl/1400389/",
+      "source_url": "https://catalog.data.gov/dataset/unified-field-study-2-ufs-2",
       "catalog_url": "https://data.amerigeoss.org/dataset/atp3-unified-field-study-data",
       "next_ticket": "DATA-032",
       "constraints": [
@@ -514,7 +514,7 @@
       "doi": "10.5281/zenodo.11485183",
       "organism": "EDEN ISS controlled-environment greenhouse; mixed crops",
       "license": "CC-BY-4.0",
-      "status": "DISCOVERY_CONFIRMED__36_3MB__97_SENSORS__5MIN_YEAR__PENDING_RETRIEVAL",
+      "status": "DISCOVERY_CONFIRMED__97_SENSOR_FILES__36_3MB_ZIP__PENDING_RAW_FILE_RETRIEVAL",
       "role": [
         "97-sensor telemetry",
         "CO2/PAR/RH/temperature/VPD",
@@ -627,9 +627,11 @@
       "constraints": [
         "October-December 2013; first operational run, not a production-response experiment",
         "Preserve six-site and pond hierarchy",
-        "Outdoor open-pond analogue only; no flat-panel or underwater transfer"
+        "Outdoor open-pond analogue only; no flat-panel or underwater transfer",
+        "Data.gov catalogue currently lists 17 resources; no harvests were conducted in UFS-1, so it is an operational comparability baseline, not a harvest-yield response dataset."
       ],
-      "scientific_capability_gate": "Reconstruct six-site operational comparability and data completeness; quantify site-level sensor/chemistry coverage and between-site variance. Do not fit growth-response laws unless independent biomass and environmental covariates support identifiability."
+      "scientific_capability_gate": "Reconstruct six-site operational comparability and data completeness; quantify site-level sensor/chemistry coverage and between-site variance. Do not fit growth-response laws unless independent biomass and environmental covariates support identifiability.",
+      "verified_catalogue_resource_count": 17
     },
     {
       "id": "NASA-OSDR-OSD766-TOMATO-MICROBIOME",
