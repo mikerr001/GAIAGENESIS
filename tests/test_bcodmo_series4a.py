@@ -40,6 +40,11 @@ def _write_growth_fixture(root: Path):
                 "Tube": "T1", "Phase": "Acclimation", "Day": day,
                 "Concentration": 90000 * math.exp(0.4 * day),
             })
+        writer.writerow({
+            "CO2": 410, "Temperature": "nd", "Irradiance": "nd",
+            "Tube": "Media", "Phase": "Experiment", "Day": 0,
+            "Concentration": 5000,
+        })
     payload = path.read_bytes()
     import hashlib
     (root / "retrieval_manifest.json").write_text(json.dumps({
