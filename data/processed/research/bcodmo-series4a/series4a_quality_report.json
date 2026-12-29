@@ -1,0 +1,216 @@
+{
+  "limitations": [
+    "Missing-value tokens are reported, not imputed.",
+    "Exact duplicate rows are counted, not automatically removed.",
+    "Different Series 4A tables have different sampling granularity; no blind row-wise join is performed.",
+    "The dataset organism is Synechococcus elongatus CCMP1629, not PCC 7942."
+  ],
+  "raw_files_verified": 6,
+  "records": [
+    {
+      "column_count": 9,
+      "columns": [
+        "CO2",
+        "Temperature",
+        "Irradiance",
+        "Tube",
+        "Phase",
+        "Day",
+        "Salinity",
+        "Measured_Temp",
+        "Measured_pH"
+      ],
+      "dataset_id": "BCODMO-806998",
+      "doi": "10.26008/1912/bco-dmo.806998.1",
+      "exact_duplicate_rows": 0,
+      "file_name": "4A_pH.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "Day": 0,
+        "Irradiance": 0,
+        "Measured_Temp": 0,
+        "Measured_pH": 0,
+        "Phase": 0,
+        "Salinity": 0,
+        "Temperature": 0,
+        "Tube": 0
+      },
+      "row_count": 320,
+      "sha256": "466d15240aacb5c3e615e702245d5b190e0726b98fab044f0c45315a73efd8e3"
+    },
+    {
+      "column_count": 7,
+      "columns": [
+        "CO2",
+        "Temperature",
+        "Irradiance",
+        "Tube",
+        "Phase",
+        "Day",
+        "DIC"
+      ],
+      "dataset_id": "BCODMO-807010",
+      "doi": "10.26008/1912/bco-dmo.807010.1",
+      "exact_duplicate_rows": 0,
+      "file_name": "4A_DIC.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "DIC": 0,
+        "Day": 0,
+        "Irradiance": 11,
+        "Phase": 0,
+        "Temperature": 11,
+        "Tube": 0
+      },
+      "row_count": 75,
+      "sha256": "5d62dcd382835fe19a2166d8ba382578fa3be7319b15c197f87bde973252d605"
+    },
+    {
+      "column_count": 10,
+      "columns": [
+        "CO2",
+        "Temperature",
+        "Irradiance",
+        "Tube",
+        "Phase",
+        "Day",
+        "Phosphate",
+        "Nitrite",
+        "Nitrite_plus_Nitrate",
+        "Detection_limit_notes"
+      ],
+      "dataset_id": "BCODMO-807026",
+      "doi": "10.26008/1912/bco-dmo.807026.1",
+      "exact_duplicate_rows": 0,
+      "file_name": "4A_nuts.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "Day": 0,
+        "Detection_limit_notes": 82,
+        "Irradiance": 5,
+        "Nitrite": 0,
+        "Nitrite_plus_Nitrate": 0,
+        "Phase": 0,
+        "Phosphate": 0,
+        "Temperature": 5,
+        "Tube": 0
+      },
+      "row_count": 141,
+      "sha256": "c38dfab11b3ec1ff438a6262678531ffe0ad4a76e2e21d920d840e571d741587"
+    },
+    {
+      "column_count": 12,
+      "columns": [
+        "CO2",
+        "Temperature",
+        "Irradiance",
+        "Tube",
+        "Phase",
+        "Day",
+        "Gated_Count",
+        "Concentration",
+        "Mean_FSC",
+        "Median_FSC",
+        "Coeff_Var_FSC",
+        "Mean_cell_size"
+      ],
+      "dataset_id": "BCODMO-807327",
+      "doi": "10.26008/1912/bco-dmo.807327.1",
+      "exact_duplicate_rows": 0,
+      "file_name": "4A_size_abund.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "Coeff_Var_FSC": 0,
+        "Concentration": 0,
+        "Day": 0,
+        "Gated_Count": 0,
+        "Irradiance": 5,
+        "Mean_FSC": 0,
+        "Mean_cell_size": 0,
+        "Median_FSC": 0,
+        "Phase": 0,
+        "Temperature": 5,
+        "Tube": 0
+      },
+      "row_count": 517,
+      "sha256": "511b7521a2a6b057b5b4159b446e71b8e80f29349be3efee6085270d94a9e154"
+    },
+    {
+      "column_count": 14,
+      "columns": [
+        "Phase",
+        "CO2",
+        "Temp",
+        "Day",
+        "Irradiance",
+        "Tube",
+        "Vol_filtered_CHN",
+        "C_ug",
+        "N_ug",
+        "C_N",
+        "C_detect_lim",
+        "N_detect_lim",
+        "Vol_filtered_Chl",
+        "Chl_ug_L"
+      ],
+      "dataset_id": "BCODMO-807402",
+      "doi": "10.26008/1912/bco-dmo.807402.1",
+      "exact_duplicate_rows": 0,
+      "file_name": "4A_CHN_Chl.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "C_N": 2,
+        "C_detect_lim": 0,
+        "C_ug": 1,
+        "Chl_ug_L": 14,
+        "Day": 4,
+        "Irradiance": 10,
+        "N_detect_lim": 0,
+        "N_ug": 1,
+        "Phase": 0,
+        "Temp": 10,
+        "Tube": 4,
+        "Vol_filtered_CHN": 0,
+        "Vol_filtered_Chl": 5
+      },
+      "row_count": 266,
+      "sha256": "8cceebe9fb6eeebe2c21c3431d099bf0bb44548080f52d832a691b21276d7727"
+    },
+    {
+      "column_count": 8,
+      "columns": [
+        "CO2",
+        "Time",
+        "Temp",
+        "Phase",
+        "Day",
+        "Tube",
+        "Irradiance",
+        "fluor"
+      ],
+      "dataset_id": "BCODMO-808174",
+      "doi": "10.26008/1912/bco-dmo.808174.1",
+      "exact_duplicate_rows": 3,
+      "file_name": "4a_photophys_raw.csv",
+      "license": "CC-BY-4.0",
+      "missing_by_column": {
+        "CO2": 0,
+        "Day": 0,
+        "Irradiance": 295,
+        "Phase": 0,
+        "Temp": 295,
+        "Time": 0,
+        "Tube": 142,
+        "fluor": 0
+      },
+      "row_count": 13351,
+      "sha256": "c0ecf1a00724efca21820f30e21d138282d158c1647546af89d36dc87e18f069"
+    }
+  ],
+  "schema_version": "gaiagenesis.series4a-quality-report/1.0"
+}

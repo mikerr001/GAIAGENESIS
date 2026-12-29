@@ -1,0 +1,76 @@
+CO2,Temperature,Irradiance,Tube,Phase,Day,DIC
+410,nd,nd,Media,Acclimation,0,2138.1
+410,20,SOI,T1,Experiment,3,2183.5
+410,20,SOI,T2,Experiment,3,2180.9
+410,20,SOI,T3,Experiment,3,2182.9
+410,20,OI,T4,Experiment,3,2192.6
+410,20,OI,T5,Experiment,3,2201.1
+410,20,EI,T6,Experiment,3,2209.0
+410,20,EI,T7,Experiment,3,2205.6
+410,20,EI,T8,Experiment,3,2213.9
+410,28,SOI,T1,Experiment,3,2126.3
+410,28,SOI,T2,Experiment,3,2119.8
+410,28,SOI,T3,Experiment,3,2133.3
+410,28,OI,T4,Experiment,3,1959.4
+410,28,OI,T5,Experiment,3,1927.1
+410,28,EI,T6,Experiment,3,1702.5
+410,28,EI,T7,Experiment,3,2152.7
+410,28,EI,T8,Experiment,3,1676.1
+410,36,SOI,T1,Experiment,3,2066.8
+410,36,SOI,T2,Experiment,3,2060.0
+410,36,SOI,T3,Experiment,3,2062.6
+410,36,OI,T4,Experiment,3,455.7
+410,36,OI,T5,Experiment,3,1404.9
+410,36,EI,T6,Experiment,3,553.8
+410,36,EI,T7,Experiment,3,892.9
+410,36,EI,T8,Experiment,3,171.6
+410,44,SOI,T1,Experiment,3,2007.0
+410,44,SOI,T2,Experiment,3,1973.1
+410,44,SOI,T3,Experiment,3,1961.6
+410,44,OI,T4,Experiment,3,1902.1
+410,44,OI,T5,Experiment,3,1971.8
+410,44,EI,T6,Experiment,3,1316.3
+410,44,EI,T7,Experiment,3,1874.1
+410,44,EI,T8,Experiment,3,1953.2
+410,nd,nd,Control 1,Experiment,3,2129.5
+410,nd,nd,Control 2,Experiment,3,2118.2
+410,nd,nd,Control 3,Experiment,3,2083.0
+410,nd,nd,Control 4,Experiment,3,2112.4
+410,nd,nd,Media,Experiment,0,2181.0
+1000,nd,nd,Media,Acclimation,0,2223.7
+1000,nd,nd,Media,Acclimation,0,2237.3
+1000,20,SOI,T1,Experiment,3,2260.2
+1000,20,SOI,T2,Experiment,3,2268.9
+1000,20,SOI,T3,Experiment,3,2262.6
+1000,20,OI,T4,Experiment,3,2340.3
+1000,20,OI,T5,Experiment,3,2338.8
+1000,20,EI,T6,Experiment,3,2391.3
+1000,20,EI,T7,Experiment,3,2313.6
+1000,20,EI,T8,Experiment,3,2335.4
+1000,28,SOI,T1,Experiment,3,2242.3
+1000,28,SOI,T2,Experiment,3,2223.6
+1000,28,SOI,T3,Experiment,3,2229.2
+1000,28,OI,T4,Experiment,3,2446.3
+1000,28,OI,T5,Experiment,3,2534.5
+1000,28,EI,T6,Experiment,3,2068.7
+1000,28,EI,T7,Experiment,3,2713.5
+1000,28,EI,T8,Experiment,3,2452.9
+1000,36,SOI,T1,Experiment,3,2208.5
+1000,36,SOI,T2,Experiment,3,2189.5
+1000,36,SOI,T3,Experiment,3,2177.2
+1000,36,OI,T4,Experiment,3,1056.1
+1000,36,OI,T5,Experiment,3,1175.6
+1000,36,EI,T6,Experiment,3,2565.6
+1000,36,EI,T7,Experiment,3,1387.6
+1000,36,EI,T8,Experiment,3,1729.5
+1000,44,SOI,T1,Experiment,3,2123.2
+1000,44,SOI,T2,Experiment,3,2120.1
+1000,44,SOI,T3,Experiment,3,2128.2
+1000,44,OI,T4,Experiment,3,2118.2
+1000,44,OI,T5,Experiment,3,2158.3
+1000,44,EI,T6,Experiment,3,1566.7
+1000,44,EI,T7,Experiment,3,2380.7
+1000,44,EI,T8,Experiment,3,2095.2
+1000,nd,nd,Control 1,Experiment,3,2275.3
+1000,nd,nd,Control 2,Experiment,3,2279.1
+1000,nd,nd,Media,Experiment,0,2250.3

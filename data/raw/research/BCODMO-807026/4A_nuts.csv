@@ -1,0 +1,142 @@
+CO2,Temperature,Irradiance,Tube,Phase,Day,Phosphate,Nitrite,Nitrite_plus_Nitrate,Detection_limit_notes
+410,20,SOI,T1; T2; T3,Acclimation,3,30.0,0.11,1169,nd
+410,20,OI,T4; T5,Acclimation,3,29.1,0.15,1101,nd
+410,20,EI,T6; T7; T8,Acclimation,3,29.1,0.15,1097,nd
+410,20,SOI,T1; T2; T3,Experiment,1,32.2,0.10,1147,nd
+410,20,OI,T4; T5,Experiment,1,32.4,0.13,1130,nd
+410,20,EI,T6; T7; T8,Experiment,1,33.1,0.12,1169,nd
+410,20,SOI,T1; T2; T3,Experiment,2,31.3,0.07,1122,Nitrite BDL
+410,20,OI,T4; T5,Experiment,2,31.5,0.12,1130,nd
+410,20,EI,T6; T7; T8,Experiment,2,31.8,0.20,1135,nd
+410,20,SOI,T1,Experiment,3,30.2,0.05,1151,Nitrite BDL
+410,20,SOI,T2,Experiment,3,31.1,0.06,1190,Nitrite BDL
+410,20,SOI,T3,Experiment,3,31.8,0.05,1186,Nitrite BDL
+410,20,OI,T4,Experiment,3,28.9,0.19,1122,nd
+410,20,OI,T5,Experiment,3,30.2,0.08,1126,Nitrite BDL
+410,20,EI,T6,Experiment,3,26.7,0.17,1042,nd
+410,20,EI,T7,Experiment,3,29.8,0.11,1186,nd
+410,20,EI,T8,Experiment,3,30.2,0.10,1139,nd
+410,28,SOI,T1; T2; T3,Acclimation,3,27.2,0.20,1114,nd
+410,28,OI,T4; T5,Acclimation,3,24.0,0.25,964,nd
+410,28,EI,T6; T7; T8,Acclimation,3,24.7,0.13,1015,nd
+410,28,SOI,T1; T2; T3,Experiment,1,32.0,0.14,1160,nd
+410,28,OI,T4; T5,Experiment,1,31.5,0.21,1118,nd
+410,28,EI,T6; T7; T8,Experiment,1,31.3,0.10,1139,nd
+410,28,SOI,T1; T2; T3,Experiment,2,31.8,0.10,1160,nd
+410,28,OI,T4; T5,Experiment,2,26.9,0.18,1034,nd
+410,28,EI,T6; T7; T8,Experiment,2,23.8,0.23,997,nd
+410,28,SOI,T1,Experiment,3,31.5,0.12,1156,nd
+410,28,SOI,T2,Experiment,3,32.0,0.06,1182,Nitrite BDL
+410,28,SOI,T3,Experiment,3,32.4,0.09,1177,Nitrite BDL
+410,28,OI,T4,Experiment,3,6.73,0.13,514,nd
+410,28,OI,T5,Experiment,3,0.31,0.10,12.4,nd
+410,28,EI,T6,Experiment,3,0.25,0.01,0.30,Nitrite BDL
+410,28,EI,T7,Experiment,3,25.3,0.24,1034,nd
+410,28,EI,T8,Experiment,3,0.89,0.09,27.81,Nitrite BDL
+410,36,SOI,T1; T2; T3,Acclimation,3,28.0,0.11,1164,nd
+410,36,OI,T4; T5,Acclimation,3,19.6,0.18,843,nd
+410,36,EI,T6; T7; T8,Acclimation,3,13.9,0.79,612,nd
+410,36,SOI,T1; T2; T3,Experiment,1,31.3,0.14,1160,nd
+410,36,OI,T4; T5,Experiment,1,30.6,0.19,1118,nd
+410,36,EI,T6; T7; T8,Experiment,1,26.7,0.17,1050,nd
+410,36,SOI,T1; T2; T3,Experiment,2,30.2,0.04,1151,Nitrite BDL
+410,36,OI,T4; T5,Experiment,2,23.4,0.21,939,nd
+410,36,EI,T6; T7; T8,Experiment,2,9.64,1.05,495,nd
+410,36,SOI,T1,Experiment,3,30.6,0.06,1169,Nitrite BDL
+410,36,SOI,T2,Experiment,3,29.5,0.09,1208,Nitrite BDL
+410,36,SOI,T3,Experiment,3,31.5,0.10,1204,nd
+410,36,OI,T4,Experiment,3,0.15,0.13,0.58,nd
+410,36,OI,T5,Experiment,3,0.12,0.09,54.0,Nitrite BDL
+410,36,EI,T6,Experiment,3,0.20,0.04,0.48,Nitrite BDL
+410,36,EI,T7,Experiment,3,0.19,0.02,0.43,Nitrite BDL
+410,36,EI,T8,Experiment,3,0.00,0.06,0.61,Nitrite BDL; Phosphate BDL
+410,44,SOI,T1; T2; T3,Acclimation,3,29.1,0.20,1160,nd
+410,44,OI,T4; T5,Acclimation,3,16.0,0.10,749,nd
+410,44,EI,T6; T7; T8,Acclimation,3,11.4,0.63,645,nd
+410,44,SOI,T1; T2; T3,Experiment,1,31.8,0.15,1151,nd
+410,44,OI,T4; T5,Experiment,1,30.6,0.18,1110,nd
+410,44,EI,T6; T7; T8,Experiment,1,29.5,0.07,1151,Nitrite BDL
+410,44,SOI,T1; T2; T3,Experiment,2,31.1,0.15,1173,nd
+410,44,OI,T4; T5,Experiment,2,28.23,0.19,1077,nd
+410,44,EI,T6; T7; T8,Experiment,2,25.48,0.23,1054,nd
+410,44,SOI,T1,Experiment,3,30.41,0.19,1231,nd
+410,44,SOI,T2,Experiment,3,32.20,0.16,1190,nd
+410,44,SOI,T3,Experiment,3,32.43,0.17,1199,nd
+410,44,OI,T4,Experiment,3,18.11,0.14,757,nd
+410,44,OI,T5,Experiment,3,25.69,0.14,1054,nd
+410,44,EI,T6,Experiment,3,0.22,0.12,61.5,nd
+410,44,EI,T7,Experiment,3,6.07,0.12,541,nd
+410,44,EI,T8,Experiment,3,29.32,0.25,1186,nd
+410,nd,nd,Media,Acclimation,0,34.7,0.08,1173,Nitrite BDL
+410,nd,nd,Media,Acclimation,0,34.49,0.07,1130,Nitrite BDL
+410,nd,nd,Media,Experiment,0,35.4,0.07,1173,Nitrite BDL
+1000,20,SOI,T1; T2; T3,Acclimation,3,31.4,0.02,1148,Nitrite BDL
+1000,20,OI,T4; T5,Acclimation,3,24.1,0.52,1015,nd
+1000,20,EI,T6; T7; T8,Acclimation,3,19.9,0.17,806,nd
+1000,20,SOI,T1; T2; T3,Experiment,1,32.0,0.12,1117,nd
+1000,20,OI,T4; T5,Experiment,1,31.4,0.05,1105,Nitrite BDL
+1000,20,EI,T6; T7; T8,Experiment,1,31.8,0.08,1096,Nitrite BDL
+1000,20,SOI,T1; T2; T3,Experiment,2,31.6,0.07,1105,Nitrite BDL
+1000,20,OI,T4; T5,Experiment,2,29.5,0.18,1145,nd
+1000,20,EI,T6; T7; T8,Experiment,2,31.0,0.22,1096,nd
+1000,20,SOI,T1,Experiment,3,31.6,0.05,1130,Nitrite BDL
+1000,20,SOI,T2,Experiment,3,30.8,0.08,1058,Nitrite BDL
+1000,20,SOI,T3,Experiment,3,30.8,0.06,1154,Nitrite BDL
+1000,20,OI,T4,Experiment,3,22.1,0.26,875,nd
+1000,20,OI,T5,Experiment,3,22.7,0.11,1024,nd
+1000,20,EI,T6,Experiment,3,19.3,0.24,931,nd
+1000,20,EI,T7,Experiment,3,23.9,0.04,918,Nitrite BDL
+1000,20,EI,T8,Experiment,3,25.0,0.00,974,Nitrite BDL
+1000,28,SOI,T1; T2; T3,Acclimation,3,33.1,0.07,1111,Nitrite BDL
+1000,28,OI,T4; T5,Acclimation,3,32.0,0.13,1105,nd
+1000,28,EI,T6; T7; T8,Acclimation,3,29.9,0.26,1076,nd
+1000,28,SOI,T1; T2; T3,Experiment,1,25.4,0.07,825,Nitrite BDL
+1000,28,OI,T4; T5,Experiment,1,20.5,0.31,890,nd
+1000,28,EI,T6; T7; T8,Experiment,1,1.44,0.11,345,nd
+1000,28,SOI,T1; T2; T3,Experiment,2,31.6,0.11,1126,nd
+1000,28,OI,T4; T5,Experiment,2,27.8,0.34,1041,nd
+1000,28,EI,T6; T7; T8,Experiment,2,14.1,0.21,760,nd
+1000,28,SOI,T1,Experiment,3,31.2,0.05,1139,Nitrite BDL
+1000,28,SOI,T2,Experiment,3,35.0,0.06,1241,Nitrite BDL
+1000,28,SOI,T3,Experiment,3,29.7,0.08,982,Nitrite BDL
+1000,28,OI,T4,Experiment,3,1.29,0.19,401,nd
+1000,28,OI,T5,Experiment,3,0.13,0.14,160,nd
+1000,28,EI,T6,Experiment,3,0.23,0.05,0.43,Nitrite BDL
+1000,28,EI,T7,Experiment,3,0.09,0.06,0.51,Nitrite BDL
+1000,28,EI,T8,Experiment,3,0.18,0.05,0.49,Nitrite BDL
+1000,36,SOI,T1; T2; T3,Acclimation,3,26.8,0.08,958,Nitrite BDL
+1000,36,OI,T4; T5,Acclimation,3,0.30,0.04,115,Nitrite BDL
+1000,36,EI,T6; T7; T8,Acclimation,3,0.35,0.06,0.90,Nitrite BDL
+1000,36,SOI,T1; T2; T3,Experiment,1,33.3,0.13,1117,nd
+1000,36,OI,T4; T5,Experiment,1,27.4,0.12,1032,nd
+1000,36,EI,T6; T7; T8,Experiment,1,24.1,0.12,971,nd
+1000,36,SOI,T1; T2; T3,Experiment,2,32.5,0.09,1139,Nitrite BDL
+1000,36,OI,T4; T5,Experiment,2,4.70,0.20,292,nd
+1000,36,EI,T6; T7; T8,Experiment,2,0.37,1.78,135,nd
+1000,36,SOI,T1,Experiment,3,31.6,0.05,1047,Nitrite BDL
+1000,36,SOI,T2,Experiment,3,31.2,0.05,1090,Nitrite BDL
+1000,36,SOI,T3,Experiment,3,28.7,0.05,1041,Nitrite BDL
+1000,36,OI,T4,Experiment,3,0.18,0.12,1.20,nd
+1000,36,OI,T5,Experiment,3,0.28,0.16,1.85,nd
+1000,36,EI,T6,Experiment,3,0.42,0.02,0.65,Nitrite BDL
+1000,36,EI,T7,Experiment,3,0.15,0.05,0.78,Nitrite BDL
+1000,36,EI,T8,Experiment,3,0.23,0.05,0.57,Nitrite BDL
+1000,44,SOI,T1; T2; T3,Acclimation,3,28.0,0.04,939,Nitrite BDL
+1000,44,OI,T4; T5,Acclimation,3,24.1,0.32,993,nd
+1000,44,EI,T6; T7; T8,Acclimation,3,14.8,0.13,564,nd
+1000,44,SOI,T1; T2; T3,Experiment,1,33.3,0.06,1126,Nitrite BDL
+1000,44,OI,T4; T5,Experiment,1,31.4,0.05,1114,Nitrite BDL
+1000,44,EI,T6; T7; T8,Experiment,1,30.3,0.18,1105,nd
+1000,44,SOI,T1; T2; T3,Experiment,2,32.2,0.10,1120,nd
+1000,44,OI,T4; T5,Experiment,2,27.8,0.10,1093,nd
+1000,44,EI,T6; T7; T8,Experiment,2,28.5,0.31,570,nd
+1000,44,SOI,T1,Experiment,3,12.1,0.44,1148,nd
+1000,44,SOI,T2,Experiment,3,32.2,0.05,1154,Nitrite BDL
+1000,44,SOI,T3,Experiment,3,32.0,0.05,1079,Nitrite BDL
+1000,44,OI,T4,Experiment,3,23.1,0.02,637,Nitrite BDL
+1000,44,OI,T5,Experiment,3,9.30,0.02,490,Nitrite BDL
+1000,44,EI,T6,Experiment,3,0.43,0.05,0.75,Nitrite BDL
+1000,44,EI,T7,Experiment,3,0.28,0.07,0.75,Nitrite BDL
+1000,44,EI,T8,Experiment,3,0.23,0.05,1111,Nitrite BDL
+1000,nd,nd,Media,Acclimation,0,34.2,0.02,1148,Nitrite BDL
+1000,nd,nd,Media,Experiment,0,33.7,0.02,1142,Nitrite BDL

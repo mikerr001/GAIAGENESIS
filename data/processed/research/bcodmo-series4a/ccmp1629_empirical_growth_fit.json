@@ -1,0 +1,744 @@
+{
+  "calibration_metrics": {
+    "bias": 1.9376861226660935e-13,
+    "mae": 0.2055426333980969,
+    "n": 40,
+    "r_squared": 0.3805584630398353,
+    "rmse": 0.2654985861272374
+  },
+  "fit_parameters": {
+    "co2_1000_offset": -0.04000814906008706,
+    "intercept": 0.3727621533595272,
+    "irradiance_EI_offset": 0.3874859274620189,
+    "irradiance_OI_offset": 0.4495517464407639,
+    "temperature_28_offset": 0.12210574542781658,
+    "temperature_36_offset": 0.08749606726154624,
+    "temperature_44_offset": 0.022193826680453194
+  },
+  "fit_status": "CONVERGED",
+  "holdout_metrics": {
+    "bias": 0.020812635371148663,
+    "mae": 0.19522503211037337,
+    "n": 24,
+    "r_squared": 0.12533552677615312,
+    "rmse": 0.23217982481223304
+  },
+  "identifiability": {
+    "interpretation": "LOCAL_SENSITIVITY_RANK_ONLY",
+    "local_jacobian_rank": 7,
+    "locally_full_column_rank": true,
+    "parameter_count": 7
+  },
+  "interpretation": "Empirical additive treatment response over the observed Series 4A factor levels only.",
+  "limitations": [
+    "This is a categorical empirical response surface, not a mechanistic growth-kinetics model.",
+    "Specific growth rates are derived from four daily cell-concentration observations per tube.",
+    "Replicate holdout is an internal development diagnostic, not independent experiment validation.",
+    "No extrapolation beyond 20, 28, 36 and 44 C; 50, 230 and 600 umol photons m-2 s-1; and 410/1000 ppm CO2.",
+    "Parameters apply only to Synechococcus elongatus CCMP1629 under the Series 4A artificial-seawater culture protocol.",
+    "No transfer to PCC 7942 and no mapping to canonical O2 or crop nutrient fluxes is permitted."
+  ],
+  "maturity_assignment": "NONE",
+  "model_id": "CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1",
+  "organism": "Synechococcus elongatus CCMP1629",
+  "parameter_bounds": [
+    {
+      "initial": 0.5,
+      "lower": 0.0,
+      "parameter_id": "intercept",
+      "upper": 3.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "temperature_28_offset",
+      "upper": 2.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "temperature_36_offset",
+      "upper": 2.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "temperature_44_offset",
+      "upper": 2.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "irradiance_OI_offset",
+      "upper": 2.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "irradiance_EI_offset",
+      "upper": 2.0
+    },
+    {
+      "initial": 0.0,
+      "lower": -2.0,
+      "parameter_id": "co2_1000_offset",
+      "upper": 2.0
+    }
+  ],
+  "predictions": [
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 1.1173236760513288,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.7602480808215462,
+      "residual_day_inverse": -0.3570755952297826,
+      "temperature_c": 20.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.9407542808351422,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7602480808215462,
+      "residual_day_inverse": -0.18050620001359607,
+      "temperature_c": 20.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.9337779353429407,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7602480808215462,
+      "residual_day_inverse": -0.17352985452139458,
+      "temperature_c": 20.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.9569798230375441,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8223138998002911,
+      "residual_day_inverse": -0.13466592323725302,
+      "temperature_c": 20.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.9639644633753607,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8223138998002911,
+      "residual_day_inverse": -0.14165056357506955,
+      "temperature_c": 20.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.3861727399603458,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.3727621533595272,
+      "residual_day_inverse": -0.013410586600818564,
+      "temperature_c": 20.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": -0.09229013523424179,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.3727621533595272,
+      "residual_day_inverse": 0.465052288593769,
+      "temperature_c": 20.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.11301485684996848,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.3727621533595272,
+      "residual_day_inverse": 0.25974729650955874,
+      "temperature_c": 20.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.7816678045184616,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8823538262493626,
+      "residual_day_inverse": 0.10068602173090102,
+      "temperature_c": 28.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 1.3417734997102342,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8823538262493626,
+      "residual_day_inverse": -0.45941967346087154,
+      "temperature_c": 28.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 1.0594087598333384,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8823538262493626,
+      "residual_day_inverse": -0.17705493358397573,
+      "temperature_c": 28.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 1.1083159134215106,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.9444196452281077,
+      "residual_day_inverse": -0.16389626819340286,
+      "temperature_c": 28.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.9779724285312833,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.9444196452281077,
+      "residual_day_inverse": -0.03355278330317557,
+      "temperature_c": 28.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.3664847458343212,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.49486789878734383,
+      "residual_day_inverse": 0.1283831529530226,
+      "temperature_c": 28.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": -0.04648415371923527,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.49486789878734383,
+      "residual_day_inverse": 0.5413520525065791,
+      "temperature_c": 28.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.5190258545526978,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.49486789878734383,
+      "residual_day_inverse": -0.024157955765353956,
+      "temperature_c": 28.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.5784630149713221,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8477441480830923,
+      "residual_day_inverse": 0.26928113311177015,
+      "temperature_c": 36.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 1.3123559773354654,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8477441480830923,
+      "residual_day_inverse": -0.4646118292523731,
+      "temperature_c": 36.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.33160982666446126,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8477441480830923,
+      "residual_day_inverse": 0.516134321418631,
+      "temperature_c": 36.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.5704465996438863,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.9098099670618374,
+      "residual_day_inverse": 0.33936336741795103,
+      "temperature_c": 36.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 1.335274946252454,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.9098099670618374,
+      "residual_day_inverse": -0.42546497919061665,
+      "temperature_c": 36.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.6855163230510983,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.46025822062107347,
+      "residual_day_inverse": -0.22525810243002486,
+      "temperature_c": 36.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.4436009781718969,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.46025822062107347,
+      "residual_day_inverse": 0.016657242449176546,
+      "temperature_c": 36.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.7849059891840007,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.46025822062107347,
+      "residual_day_inverse": -0.3246477685629272,
+      "temperature_c": 36.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.5466320482219322,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.7824419075019993,
+      "residual_day_inverse": 0.23580985928006704,
+      "temperature_c": 44.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.7328944289197837,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7824419075019993,
+      "residual_day_inverse": 0.04954747858221553,
+      "temperature_c": 44.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.6677205012092037,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7824419075019993,
+      "residual_day_inverse": 0.11472140629279559,
+      "temperature_c": 44.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.6087384812388306,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8445077264807443,
+      "residual_day_inverse": 0.23576924524191378,
+      "temperature_c": 44.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.676225228891788,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8445077264807443,
+      "residual_day_inverse": 0.1682824975889563,
+      "temperature_c": 44.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.3257766127466978,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.39495598003998045,
+      "residual_day_inverse": 0.06917936729328267,
+      "temperature_c": 44.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.13576887422753395,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.39495598003998045,
+      "residual_day_inverse": 0.2591871058124465,
+      "temperature_c": 44.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 410,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.3810411285567724,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.39495598003998045,
+      "residual_day_inverse": 0.013914851483208035,
+      "temperature_c": 44.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.8748182236844494,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.7202399317614591,
+      "residual_day_inverse": -0.15457829192299033,
+      "temperature_c": 20.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.7622939609942039,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7202399317614591,
+      "residual_day_inverse": -0.042054029232744816,
+      "temperature_c": 20.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.8277152545012815,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7202399317614591,
+      "residual_day_inverse": -0.10747532273982241,
+      "temperature_c": 20.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.7974210914425368,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.782305750740204,
+      "residual_day_inverse": -0.01511534070233278,
+      "temperature_c": 20.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.7785194467202198,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.782305750740204,
+      "residual_day_inverse": 0.0037863040199842546,
+      "temperature_c": 20.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.44302382461261625,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.3327540042994402,
+      "residual_day_inverse": -0.11026982031317606,
+      "temperature_c": 20.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.4185201182142812,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.3327540042994402,
+      "residual_day_inverse": -0.08576611391484101,
+      "temperature_c": 20.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.3303578094155604,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.3327540042994402,
+      "residual_day_inverse": 0.0023961948838797653,
+      "temperature_c": 20.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.5143286249890693,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8423456771892757,
+      "residual_day_inverse": 0.3280170522002064,
+      "temperature_c": 28.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.5472805403353471,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8423456771892757,
+      "residual_day_inverse": 0.29506513685392854,
+      "temperature_c": 28.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.7767830118646535,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8423456771892757,
+      "residual_day_inverse": 0.06556266532462218,
+      "temperature_c": 28.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.9751116523258581,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.9044114961680206,
+      "residual_day_inverse": -0.07070015615783742,
+      "temperature_c": 28.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.8869694697054105,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.9044114961680206,
+      "residual_day_inverse": 0.017442026462610172,
+      "temperature_c": 28.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.5800884355683085,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.45485974972725673,
+      "residual_day_inverse": -0.12522868584105173,
+      "temperature_c": 28.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.5152740183015648,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.45485974972725673,
+      "residual_day_inverse": -0.060414268574308094,
+      "temperature_c": 28.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.6196820161873534,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.45485974972725673,
+      "residual_day_inverse": -0.16482226646009668,
+      "temperature_c": 28.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.8915039076475673,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8077359990230053,
+      "residual_day_inverse": -0.08376790862456196,
+      "temperature_c": 36.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.45585978799880617,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8077359990230053,
+      "residual_day_inverse": 0.35187621102419914,
+      "temperature_c": 36.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.2487659088615713,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8077359990230053,
+      "residual_day_inverse": 0.5589700901614341,
+      "temperature_c": 36.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.30105513042130044,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8698018180017504,
+      "residual_day_inverse": 0.5687466875804499,
+      "temperature_c": 36.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.4863964301037157,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8698018180017504,
+      "residual_day_inverse": 0.3834053878980347,
+      "temperature_c": 36.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.664755384144776,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.4202500715609864,
+      "residual_day_inverse": -0.24450531258378955,
+      "temperature_c": 36.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.699463916277635,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.4202500715609864,
+      "residual_day_inverse": -0.2792138447166486,
+      "temperature_c": 36.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.7533549027913204,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.4202500715609864,
+      "residual_day_inverse": -0.333104831230334,
+      "temperature_c": 36.0,
+      "tube": "T3"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.4252176354732125,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.7424337584419123,
+      "residual_day_inverse": 0.3172161229686998,
+      "temperature_c": 44.0,
+      "tube": "T6"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.8368650736534857,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7424337584419123,
+      "residual_day_inverse": -0.09443131521157344,
+      "temperature_c": 44.0,
+      "tube": "T7"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "EI",
+      "observed_mu_day_inverse": 0.9952279100830129,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.7424337584419123,
+      "residual_day_inverse": -0.25279415164110064,
+      "temperature_c": 44.0,
+      "tube": "T8"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 1.0601178135673113,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.8044995774206573,
+      "residual_day_inverse": -0.255618236146654,
+      "temperature_c": 44.0,
+      "tube": "T4"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "OI",
+      "observed_mu_day_inverse": 0.7767474673208732,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.8044995774206573,
+      "residual_day_inverse": 0.027752110099784066,
+      "temperature_c": 44.0,
+      "tube": "T5"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.493806363866914,
+      "partition": "HOLDOUT_REPLICATE",
+      "predicted_mu_day_inverse": 0.35494783097989335,
+      "residual_day_inverse": -0.13885853288702066,
+      "temperature_c": 44.0,
+      "tube": "T1"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.5515590393215243,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.35494783097989335,
+      "residual_day_inverse": -0.19661120834163093,
+      "temperature_c": 44.0,
+      "tube": "T2"
+    },
+    {
+      "co2_ppm": 1000,
+      "irradiance_category": "SOI",
+      "observed_mu_day_inverse": 0.44451660564550133,
+      "partition": "CALIBRATION",
+      "predicted_mu_day_inverse": 0.35494783097989335,
+      "residual_day_inverse": -0.08956877466560798,
+      "temperature_c": 44.0,
+      "tube": "T3"
+    }
+  ],
+  "response_unit": "day^-1",
+  "response_variable": "apparent specific growth rate from log-linear cell concentration slope",
+  "schema_version": "gaiagenesis.ccmp1629-empirical-growth-fit/1.0",
+  "split": {
+    "calibration_n": 40,
+    "holdout_n": 24,
+    "holdout_tubes_by_irradiance": {
+      "EI": "T6",
+      "OI": "T4",
+      "SOI": "T1"
+    },
+    "independent_experiment_validation": false,
+    "method": "DETERMINISTIC_WITHIN_EXPERIMENT_TUBE_REPLICATE_HOLDOUT"
+  }
+}

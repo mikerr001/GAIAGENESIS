@@ -1,0 +1,122 @@
+{
+  "interpretation": "Retrieval provenance only; no quality-control, calibration or validation claim.",
+  "raw_data_policy": "PRESERVE_SOURCE_BYTES_NO_PREPROCESSING",
+  "records": [
+    {
+      "bytes": 16545,
+      "data_role": "cellular_carbon_nitrogen_chlorophyll",
+      "dataset_id": "BCODMO-807402",
+      "doi": "10.26008/1912/bco-dmo.807402.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/807402/file/jAABjOgiGqJ9g8/4A_CHN_Chl.csv",
+      "file_name": "4A_CHN_Chl.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "Measured particulate organic carbon/nitrogen and chlorophyll are not direct oxygen-transfer or crop-uptake fluxes."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-807402/4A_CHN_Chl.csv",
+      "sha256": "8cceebe9fb6eeebe2c21c3431d099bf0bb44548080f52d832a691b21276d7727",
+      "source_url": "https://www.bco-dmo.org/dataset/807402",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: chlorophyll, particulate organic carbon and particulate organic nitrogen"
+    },
+    {
+      "bytes": 7469,
+      "data_role": "nitrate_phosphate_concentrations",
+      "dataset_id": "BCODMO-807026",
+      "doi": "10.26008/1912/bco-dmo.807026.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/807026/file/2GGXP1Dio1YLV/4A_nuts.csv",
+      "file_name": "4A_nuts.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "Check units, detection limits and sample alignment before deriving uptake rates."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-807026/4A_nuts.csv",
+      "sha256": "c38dfab11b3ec1ff438a6262678531ffe0ad4a76e2e21d920d840e571d741587",
+      "source_url": "https://www.bco-dmo.org/dataset/807026",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: nitrate and phosphate nutrient measurements"
+    },
+    {
+      "bytes": 2638,
+      "data_role": "dissolved_inorganic_carbon",
+      "dataset_id": "BCODMO-807010",
+      "doi": "10.26008/1912/bco-dmo.807010.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/807010/file/QAAXl5gfB6Jp90/4A_DIC.csv",
+      "file_name": "4A_DIC.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "DIC observations are not a direct gas-transfer coefficient."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-807010/4A_DIC.csv",
+      "sha256": "5d62dcd382835fe19a2166d8ba382578fa3be7319b15c197f87bde973252d605",
+      "source_url": "https://www.bco-dmo.org/dataset/807010",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: dissolved inorganic carbon measurements"
+    },
+    {
+      "bytes": 13605,
+      "data_role": "pH",
+      "dataset_id": "BCODMO-806998",
+      "doi": "10.26008/1912/bco-dmo.806998.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/806998/file/xooyA7Lf953A5P/4A_pH.csv",
+      "file_name": "4A_pH.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "pH alone does not determine carbonate speciation; use the paired DIC and full carbonate-system metadata."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-806998/4A_pH.csv",
+      "sha256": "466d15240aacb5c3e615e702245d5b190e0726b98fab044f0c45315a73efd8e3",
+      "source_url": "https://www.bco-dmo.org/dataset/806998",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: pH measurements"
+    },
+    {
+      "bytes": 553905,
+      "data_role": "raw_fluorescence_photophysiology",
+      "dataset_id": "BCODMO-808174",
+      "doi": "10.26008/1912/bco-dmo.808174.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/808174/file/l880lMLFPBrB8j/4a_photophys_raw.csv",
+      "file_name": "4a_photophys_raw.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "Requires the documented LC3 processing protocol; raw fluorescence is not a direct growth or oxygen flux."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-808174/4a_photophys_raw.csv",
+      "sha256": "c0ecf1a00724efca21820f30e21d138282d158c1647546af89d36dc87e18f069",
+      "source_url": "https://www.bco-dmo.org/dataset/808174",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: raw fluorescence readings for photophysiology"
+    },
+    {
+      "bytes": 32202,
+      "data_role": "cell_abundance_and_size",
+      "dataset_id": "BCODMO-807327",
+      "doi": "10.26008/1912/bco-dmo.807327.1",
+      "download_url": "https://datadocs.bco-dmo.org/dataset/807327/file/rggprMqc2GAlGM/4A_size_abund.csv",
+      "file_name": "4A_size_abund.csv",
+      "license": "CC-BY-4.0",
+      "limitations": [
+        "CCMP1629 only; not PCC 7942.",
+        "Cell abundance and size need a justified conversion model before being mapped to biomass."
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "path": "data/raw/research/BCODMO-807327/4A_size_abund.csv",
+      "sha256": "511b7521a2a6b057b5b4159b446e71b8e80f29349be3efee6085270d94a9e154",
+      "source_url": "https://www.bco-dmo.org/dataset/807327",
+      "status": "DOWNLOADED_RAW_UNMODIFIED",
+      "title": "Series 4A: cell abundance and size by flow cytometry"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-29T00:06:20.326292+00:00",
+  "schema_version": "gaiagenesis.research-data-retrieval/1.0"
+}
