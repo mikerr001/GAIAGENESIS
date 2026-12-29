@@ -833,7 +833,7 @@
       "provider": "NASA NTRS / KSC CELSS",
       "accession": "NASA-TM-107557 / NTRS 19930008922",
       "license": "PUBLIC_USE_PERMITTED",
-      "status": "PDF_LISTED__METADATA_AND_ABSTRACT_SCREENED__TABLE_EXTRACTION_PENDING",
+      "status": "ABSTRACT_SUMMARY_TRANSCRIBED__PDF_LISTED__DETAILED_TABLE_EXTRACTION_PENDING",
       "source_url": "https://ntrs.nasa.gov/citations/19930008922",
       "role": [
         "water leaching of inedible wheat/potato/soybean residues",
@@ -847,7 +847,11 @@
         "Recovery percentages vary by crop and element; no single generic recovery factor",
         "Abstract values are aggregate summaries; exact table-level data and experimental units need PDF audit"
       ],
-      "scientific_capability_gate": "Extract crop-specific dry-mass solubilization and nutrient recovery tables; preserve plant species, tissue/residue fraction, element, extraction method and denominator. Quantify recovered nutrient fraction only with source-defined input biomass and leachate volumes."
+      "scientific_capability_gate": "Extract crop-specific dry-mass solubilization and nutrient recovery tables; preserve plant species, tissue/residue fraction, element, extraction method and denominator. Quantify recovered nutrient fraction only with source-defined input biomass and leachate volumes.",
+      "completed_artifacts": [
+        "data/research/article_derived/NASA_TM_107557/README.md",
+        "data/research/article_derived/NASA_TM_107557/crop_residue_leaching_abstract_summary.csv"
+      ]
     },
     {
       "id": "NASA-20040089205-RECYCLED-RESIDUES-HYDROPONICS",
