@@ -178,3 +178,16 @@ def test_repository_evidence_registry_validates():
         "BCODMO-807402", "BCODMO-807026", "BCODMO-807010",
         "BCODMO-806998", "BCODMO-808174", "BCODMO-807327",
     }
+
+
+
+def test_signed_official_s3_download_redirect_is_accepted_but_unsigned_is_not():
+    from gaiagenesis.research.dataset_ingestion import _is_signed_s3_url
+
+    signed = (
+        "https://s3.us-east-1.amazonaws.com/bco-dmo-data/file.csv"
+        "?X-Amz-Credential=example&X-Amz-Signature=abc123"
+    )
+    unsigned = "https://s3.us-east-1.amazonaws.com/bco-dmo-data/file.csv"
+    assert _is_signed_s3_url(signed)
+    assert not _is_signed_s3_url(unsigned)
