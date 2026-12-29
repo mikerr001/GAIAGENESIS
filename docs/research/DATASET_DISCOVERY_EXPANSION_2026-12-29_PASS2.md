@@ -365,3 +365,36 @@ Four tables have now been transcribed under `data/research/article_derived/NASA_
 This is a direct, replicated nutrient-recovery dataset at the element/treatment level, but not a complete mass balance and not an algae-specific recovery model. The PDF contains SAE copyright text despite NTRS public-use metadata; verify reuse rights before redistributing the paper.
 
 Queue total: **38 unique candidate records**. This report now includes both abstract-only and detailed table-level residue-recovery sources; they remain separate records.
+
+
+## Ninth discovery pass — complete ATP3 UFS campaign coverage and a yearlong wastewater benchmark
+
+### UFS-3 and UFS-5 complete the ATP3 campaign sequence
+
+Two additional public NREL campaigns were confirmed and added to the admission queue:
+
+- **UFS-3** — [Data.gov record](https://catalog.data.gov/dataset/unified-field-study-3-ufs-3), OpenEI submission 694, June–September 2014. Two separate strain arms: *Nannochloropsis oceanica* KA32 and *Chlorella vulgaris* LRB-AZ-1201. The catalogue lists 25 resources: 13 CSV files, 7 definition PDFs, four reference links and a landing page. It compares three harvests/week with multiple dilution rates against one harvest/week with one dilution rate. CC BY 4.0.
+- **UFS-5** — [Data.gov record](https://catalog.data.gov/dataset/unified-field-study-5-ufs-5), OpenEI submission 704, December 2014–March 2015. The same two separate strain arms and harvest/dilution comparison, with winter operating conditions. It also lists 25 resources (13 CSVs + 7 definition PDFs + 5 reference/landing resources). CC BY 4.0.
+
+The UFS family is now represented from UFS-1 through UFS-6. This is a coherent multi-campaign evidence family, but **not one pooled experiment**:
+- UFS-1 is the six-site operational protocol run-through and has no harvests.
+- UFS-2 is the KA32 April–May 2014 campaign with 14 downloadable files (17.15 MB).
+- UFS-3/4/5 compare KA32 and LRB-AZ-1201 across separate strain-specific datasets and harvest/dilution strategies.
+- UFS-6 contains two distinct experimental parts: Chlorella dilution-rate comparison (0.11 vs 0.214 day⁻¹), followed by Nannochloropsis nitrogen-source experiments.
+
+All UFS campaigns are outdoor pond analogues. Preserve site, pond, strain, season, harvest event, treatment and campaign identity. PAR is reported as connected to only one pond; compositional technical replicates are averaged and some values are missing after QC. Provider-derived N/P supplied/utilized/efficiency metrics must be independently audited before model use.
+
+### Vaz et al. (2026) — yearlong pilot-scale nutrient mass-balance benchmark
+
+A recent paper provides a strong *published benchmark*, but **not a retrievable dataset**: Vaz et al., DOI [10.1016/j.jwpe.2026.110130](https://doi.org/10.1016/j.jwpe.2026.110130), [repository full text](https://scholar.tecnico.ulisboa.pt/api/records/mXKPWo5FgDrrDvDwNYYxSQVxAYygPRShaRPL/file/a13045e0-3fb2-11f1-833a-e113ec58428e). The article is CC BY-NC-ND; the authors state that the underlying data are confidential, so no derivative data tables are created here.
+
+The 2024 study operated two outdoor raceway systems (5 m², 700 L each) across 13 seasonal experiments and HRTs of 7, 5.5, 4 and 3 days. It measured dissolved nitrogen species (NO₃, NH₄, TN), phosphorus (PO₄, TP), carbon pools (TIC, TOC, TC), biomass dry weight and elemental composition (C/N/P), and 15-minute pH/DO/temperature plus weather/PAR. The article reports mass-balance methods and seasonal nutrient-removal/productivity outcomes, including maximum N and P removal rates around 0.90 and 0.65 g m⁻² d⁻¹ and biomass productivity up to about 19 g m⁻² d⁻¹.
+
+Important design limits:
+- HRT 7-day control was always operated in RW1; alternative HRTs were operated in RW2. Reactor identity and HRT are therefore not fully separable.
+- Biomass dry-weight replication was absent before 1 March 2024; analytical replicates are not independent reactor replicates.
+- The indigenous mixed consortium and outdoor raceways are not target-strain or underwater PBR calibration.
+- Carbon pools were measured, but CO₂/O₂ gas flux was not directly measured; mass-balance residuals must not be relabelled as gas exchange.
+- Because raw data are confidential and the licence is ND, use published aggregate values only as an external plausibility benchmark.
+
+The admission queue now contains **41 unique records**. The ATP3 UFS family is a priority for selective raw acquisition; Vaz et al. remains literature-only until the authors release data.
