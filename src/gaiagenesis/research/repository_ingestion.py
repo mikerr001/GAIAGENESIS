@@ -7,7 +7,7 @@ import os
 import tempfile
 import zipfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -284,6 +284,87 @@ def _fetch_record_files(
     os.replace(temporary, manifest_path)
     return {"status": "RAW_DATA_RETRIEVED_OR_EXTENDED", "records": new_records, "manifest_path": str(manifest_path)}
 
+
+
+def inspect_zenodo_archive_members(
+    record_id: str,
+    archive_name: str,
+    *,
+    timeout: float = 180.0,
+    max_archive_bytes: int = 1_000_000_000,
+) -> dict:
+    """Download, checksum and inventory a ZIP without extracting its contents."""
+    if not isinstance(archive_name, str) or Path(archive_name).name != archive_name:
+        raise ModelInputError("archive_name must be a plain filename.")
+    if max_archive_bytes < 1:
+        raise ModelInputError("max_archive_bytes must be positive.")
+    metadata = inspect_zenodo_record(record_id, timeout=timeout)
+    archives = [item for item in metadata["files"] if item["file_name"] == archive_name]
+    if len(archives) != 1:
+        raise ModelInputError(f"Zenodo record does not contain exactly one {archive_name!r} file.")
+    archive_record = archives[0]
+    checksum = archive_record.get("checksum")
+    expected_md5 = (
+        checksum.split(":", 1)[1]
+        if isinstance(checksum, str) and checksum.lower().startswith("md5:")
+        else None
+    )
+    with tempfile.TemporaryDirectory(prefix=f"gaiagenesis-zenodo-inventory-{record_id}-") as temporary_dir:
+        archive_path = Path(temporary_dir) / archive_name
+        receipt = _download_repository_file(
+            {
+                "file_name": archive_name,
+                "download_url": archive_record["download_url"],
+                "expected_md5": expected_md5,
+            },
+            archive_path,
+            timeout=timeout,
+            max_bytes=max_archive_bytes,
+        )
+        try:
+            members = []
+            with zipfile.ZipFile(archive_path, "r") as archive:
+                for info in archive.infolist():
+                    posix_path = PurePosixPath(info.filename)
+                    windows_path = PureWindowsPath(info.filename)
+                    if (
+                        posix_path.is_absolute()
+                        or windows_path.is_absolute()
+                        or ".." in posix_path.parts
+                        or ".." in windows_path.parts
+                    ):
+                        raise ModelInputError(f"Unsafe ZIP member path: {info.filename!r}")
+                    mode = (info.external_attr >> 16) & 0o170000
+                    if mode == 0o120000:
+                        raise ModelInputError(f"ZIP symbolic-link member is not admitted: {info.filename!r}")
+                    members.append({
+                        "path": info.filename,
+                        "size_bytes": info.file_size,
+                        "compressed_bytes": info.compress_size,
+                        "crc32": f"{info.CRC:08x}",
+                        "is_directory": info.is_dir(),
+                    })
+        except zipfile.BadZipFile as exc:
+            raise ModelInputError(f"Zenodo file {archive_name} is not a valid ZIP archive.") from exc
+    return {
+        "status": "ARCHIVE_INVENTORIED_NOT_EXTRACTED",
+        "provider": "ZENODO",
+        "record_id": record_id,
+        "title": metadata["title"],
+        "doi": metadata.get("doi"),
+        "license": metadata.get("license"),
+        "source_url": metadata["source_url"],
+        "archive": {
+            "file_name": archive_name,
+            "bytes": receipt["bytes"],
+            "sha256": receipt["sha256"],
+            "provider_md5": receipt.get("provider_md5"),
+            "provider_checksum": checksum,
+        },
+        "member_count": len(members),
+        "members": members,
+        "interpretation": "Archive inventory only; no member extraction, data QC, calibration or validation claim.",
+    }
 
 def fetch_zenodo_archive_members(
     record_id: str,
