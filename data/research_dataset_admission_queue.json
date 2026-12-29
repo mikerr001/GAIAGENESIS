@@ -757,7 +757,8 @@
         "data/research/article_derived/MDPI_Biology_2022_1380/README.md",
         "data/research/article_derived/MDPI_Biology_2022_1380/pond_inlet_outlet_nutrients.csv",
         "data/research/article_derived/MDPI_Biology_2022_1380/pond_diurnal_DO_temperature_pH.csv",
-        "data/research/article_derived/MDPI_Biology_2022_1380/nutrient_removal_reconciliation.csv"
+        "data/research/article_derived/MDPI_Biology_2022_1380/nutrient_removal_reconciliation.csv",
+        "data/research/article_derived/MDPI_Biology_2022_1380/oxygen_evolution_summary.csv"
       ]
     }
   ]
