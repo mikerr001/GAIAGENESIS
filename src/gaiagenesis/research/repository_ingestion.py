@@ -376,6 +376,7 @@ def fetch_zenodo_archive_members(
     timeout: float = 180.0,
     max_archive_bytes: int = 1_000_000_000,
     max_member_bytes: int = 50 * 1024 * 1024,
+    max_selected_files: int = 20,
 ) -> dict:
     """Download a Zenodo ZIP archive, verify it, and preserve selected member bytes.
 
@@ -419,18 +420,12 @@ def fetch_zenodo_archive_members(
             (item["dataset_id"], item["file_name"]): item
             for item in existing.get("records", [])
         }
-    existing_selected_names = sorted(
-        name for (existing_dataset_id, name) in existing_records
-        if existing_dataset_id == dataset_id
-        and any(fnmatch.fnmatchcase(name, pattern) for pattern in member_names)
-    )
-    if existing_selected_names and all(
-        any(fnmatch.fnmatchcase(name, pattern) for name in existing_selected_names)
-        for pattern in member_names
+    if all("*" not in name and "?" not in name for name in member_names) and all(
+        (dataset_id, name) in existing_records for name in member_names
     ):
         return {
             "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
-            "records": [existing_records[(dataset_id, name)] for name in existing_selected_names],
+            "records": [existing_records[(dataset_id, name)] for name in member_names],
             "manifest_path": str(manifest_path),
         }
 
@@ -469,8 +464,8 @@ def fetch_zenodo_archive_members(
                         "Requested workbook member patterns matched no ZIP entries: "
                         + ", ".join(missing_patterns) + f". Available entries (first 80): {available}"
                     )
-                if len(selected_names) > 20:
-                    raise ModelInputError("Archive selection matched more than 20 files; narrow the member patterns.")
+                if len(selected_names) > max_selected_files:
+                    raise ModelInputError(f"Archive selection matched {len(selected_names)} files, above the {max_selected_files}-file limit; narrow the member patterns or explicitly raise the limit.")
                 total_uncompressed = 0
                 new_records = []
                 for name in selected_names:
