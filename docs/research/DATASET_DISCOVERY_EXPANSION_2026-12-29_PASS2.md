@@ -7,8 +7,9 @@
 
 Nine additional source records have been added to `data/research_dataset_admission_queue.json`. The highest-value new additions are:
 
-1. **NREL/DOE DISCOVR (2018–2021):** multi-year outdoor algae cultivation composition, pond-water chemistry, YSI instrumentation and weather. The catalogue lists 13 resources, including four annual cultivation-composition CSVs, four YSI CSVs and four weather CSVs plus landing page. It reports AFDW, optical density, productivity, lipid/carbohydrate/protein/ash composition, nutrients and operational events. This is the strongest newly found algae process dataset for field-scale productivity and climate-response analysis.
-2. **ATP3 Unified Field Study Data:** curated multi-site, multi-season outdoor algae harvest, biomass-composition, climate and instrumentation data. Public access is linked through OSTI (DOI 10.7799/1400389); an alternate catalogue lists harvest and daily instrumentation CSVs plus data definitions. Strong for site/season holdout and climate robustness, not flat-panel calibration.
+1. **NREL/DOE ATP3 UFS-2:** *Nannochloropsis oceanica* KA32 across testbeds. Its 19 resources include operation/harvest summaries with biomass, N/P supplied and utilized, efficiencies, dilution/harvest events, weather and instrumentation. It is the strongest newly found resource-cycle analogue, subject to recomputing provider-derived N/P metrics.
+2. **NREL/DOE ATP3 UFS-4 and UFS-6:** 25 resources each; UFS-4 compares harvest frequency and dilution regimes, while UFS-6 includes separate Chlorella dilution-rate and Nannochloropsis nitrogen-source experiments. Strong for harvest/dilution/nutrient-management submodels, not flat-panel calibration.
+3. **NREL/DOE DISCOVR (2018–2021):** multi-year outdoor algae cultivation composition, pond-water chemistry, YSI instrumentation and weather. The catalogue lists annual cultivation-composition, YSI and weather CSVs; it reports AFDW, optical density, productivity, biochemical composition, nutrients and operational events. Strong for field-scale productivity and climate-response analysis.
 3. **Zenodo nutrient dosing experiment (10.5281/zenodo.17794636):** one 52.9 kB workbook, 28-day Red Batavia lettuce experiment, three nutrient-management regimes, macro/micronutrient chemistry, EC, destructive fresh/dry harvest and morphology. This is a compact high-value candidate for nutrient-ratio drift and crop response; a true nutrient mass balance requires volume and dosing/removal metadata.
 4. **NASA Veggie/OSDR lettuce studies (OSD-267/268/269):** flight and ground crop material, sample metadata, microbial and nutritional/elemental analyses. Useful for crop quality and food-safety evidence; not a continuous crop-growth or nutrient-uptake series.
 5. **MassIVE MSV000096184 / PXD057121:** complete-public PCC 7942 cscB/SPS light/dark TMT proteomics and redox regulation. Valuable mechanistic companion to PB-DP5/PB-DP3, but engineered strain context and protein abundance are not flux.
@@ -26,6 +27,23 @@ Nine additional source records have been added to `data/research_dataset_admissi
 | NASA Veggie lettuce | [OSD-267](https://osdr.nasa.gov/bio/repo/data/studies/OSD-267), [OSD-268](https://osdr.nasa.gov/bio/repo/data/studies/OSD-268), [OSD-269](https://osdr.nasa.gov/bio/repo/data/studies/OSD-269) · DOI 10.26030/0cpc-g985, 10.26030/hjw6-kp78, 10.26030/v5qm-x626 | Outredgeous lettuce flight/ground samples, planting metadata, microbiome 16S/ITS, elemental and nutritional quality; OSD-267 page reports 12 samples | Crop quality, elemental composition and food-safety evidence | Not continuous growth/uptake data; file-level licensing and sample maps must be audited |
 | NASA multi-species Veggie microbiome | [OSD-412](https://osdr.nasa.gov/bio/repo/data/studies/OSD-412) · DOI 10.26030/0jpd-te04 | Lettuce, mizuna and Waldmann's Green; root/leaf/pillow microbial communities in ISS Veggie | Microbial ecology and food-safety screening | Taxonomy alone does not demonstrate functional nutrient cycling |
 | PCC 7942 redox proteome | [MassIVE MSV000096184](https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096184) · PXD057121 · DOI 10.25345/C5HX1630P | Complete-public TMT16/global proteomics under light/dark perturbation; PCC 7942 cscB/SPS | Mechanistic pathway response for redox/carbon metabolism | Engineered cscB/SPS strain; no flux inference from protein abundance |
+
+## Critical algae finding: ATP3 UFS-2 / UFS-4 / UFS-6
+
+A second targeted search found three separately catalogued ATP3 experiments. They are more informative than treating ATP3 as one generic archive:
+
+- **UFS-2 (April–May 2014):** *Nannochloropsis oceanica* KA32 across testbeds. The Data.gov record lists 19 resources including harvest, operation/harvest summary, instrumentation, weather and composition tables plus definitions. The operation/harvest summary description explicitly includes harvest volume and biomass/AFDW, pond depth, pH, salinity, temperature, N/P concentrations and N:P ratio, total N supplied/utilized, total P supplied/utilized, nutrient efficiencies/demands and photosynthetic biomass production per PAR/global light energy. This is unusually close to the resource-cycle accounting needed by GAIAGENESIS. **DATA-040 is now the highest-priority algae dataset.** Independently recompute the derived N/P use values from raw event/volume/dosing data before trusting them; do not treat the provider's calculated columns as ground truth.
+- **UFS-4 (September–December 2014):** *N. oceanica* KA32 and *Chlorella vulgaris* LRB-AZ-1201 across testbeds; 25 resources. It explicitly compares three harvests per week with multiple dilution rates against one harvest per week with one dilution rate. This can quantify harvest cadence/dilution trade-offs, with strain- and site-grouped holdouts.
+- **UFS-6 (March–June 2015):** same two strains but two distinct experimental parts: Chlorella dilution-rate comparison (0.11 vs 0.214 d⁻¹), then Nannochloropsis nitrogen-source testing. It has 25 resources and separate strain-specific harvest, operational, instrumentation and weather tables. Do not merge the two parts into one factorial dataset.
+
+These remain outdoor pond process analogues. They can strengthen algal productivity, nutrient-use, dilution and harvest submodels, but they cannot validate an underwater flat-panel reactor or transfer organism-specific parameters to PCC 7942.
+
+Sources:
+- [UFS-2 Data.gov record](https://catalog.data.gov/dataset/unified-field-study-2-ufs-2)
+- [UFS-4 Data.gov record](https://catalog.data.gov/dataset/unified-field-study-4-ufs-4)
+- [UFS-6 Data.gov record](https://catalog.data.gov/dataset/unified-field-study-6-ufs-6)
+- [ATP3 Unified Field Study paper](https://doi.org/10.1038/sdata.2018.267)
+- [ATP3 Unified Field Study data package](https://www.osti.gov/servlets/purl/1400389/)
 
 ## Priority order
 
