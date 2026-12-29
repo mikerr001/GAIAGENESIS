@@ -1,0 +1,2 @@
+# Preserve original scientific source bytes exactly on every platform.
+data/raw/research/** -text
