@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -703,6 +703,30 @@
         "Flow rate and tissue nutrient accumulation do not alone close reservoir mass balance"
       ],
       "scientific_capability_gate": "Retrieve source tables and methods; reconstruct channel/replicate/plant hierarchy; quantify yield and tissue nutrient accumulation versus flow with uncertainty. Use as NFT hydraulic/nutrient-response evidence, not a closed-loop uptake law."
+    },
+    {
+      "id": "NASA-OSDR-OSD767-TOMATO-TRANSCRIPTOME",
+      "provider": "NASA Open Science Data Repository",
+      "accession": "OSD-767 / GLDS-709",
+      "doi": "10.26030/rrtk-h481",
+      "organism": "Solanum lycopersicum cv Red Robin",
+      "license": "US_GOVERNMENT_WORKS_VERIFY_FILE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__638_FILES__RNA_SEQ__METADATA_AUDIT_PENDING",
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-767",
+      "role": [
+        "100-day ISS and ground tomato comparison",
+        "red-rich vs blue-rich lighting",
+        "leaf and adventitious-root transcriptomics",
+        "environmental stress response"
+      ],
+      "next_ticket": "DATA-051",
+      "constraints": [
+        "RNA-seq expression is not metabolic flux, enzyme activity or nutrient uptake",
+        "Preserve flight/ground, lighting, tissue, locker and biological sample hierarchy",
+        "Multiple harvests on days 83, 90 and 100; preserve harvest calendar and do not assume transcript sampling is longitudinal",
+        "638 files: retrieve metadata, processed count matrices and QC reports before raw FASTQ"
+      ],
+      "scientific_capability_gate": "Resolve biological sample hierarchy, tissue and treatment contrasts; reproduce a predeclared differential-expression analysis with multiple-testing correction and sample-level QC; compare leaf/root response and flight/ground effects. Use for mechanistic hypothesis generation only, never direct kinetic parameter calibration."
     }
   ]
 }
