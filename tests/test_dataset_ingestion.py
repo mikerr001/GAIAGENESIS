@@ -173,10 +173,11 @@ def test_repository_evidence_registry_validates():
     from gaiagenesis.provenance.registry import read_source_registry
 
     registry = read_source_registry("data/research_source_registry.json")
-    assert len(registry["records"]) == 6
+    assert len(registry["records"]) == 7
     assert {record["source_id"] for record in registry["records"]} >= {
         "BCODMO-807402", "BCODMO-807026", "BCODMO-807010",
         "BCODMO-806998", "BCODMO-808174", "BCODMO-807327",
+        "PSI-AQUAPEN-MANUAL-2023-07",
     }
 
 
