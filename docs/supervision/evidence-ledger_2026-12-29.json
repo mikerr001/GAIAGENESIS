@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "project": "GAIAGENESIS",
+  "recorded_at": "2026-12-29",
+  "branch": "feature/chapter-15-monorepo-foundation",
+  "supervision_commit": "e816a6d94980e56bd130eff74eb8358ca74c5c3f",
+  "policy": {
+    "evidence_is_commit_scoped": true,
+    "synthetic_fixtures_are_validation_evidence": false,
+    "cancelled_or_skipped_jobs_count_as_passed": false,
+    "historical_readme_claims_are_not_automatically_current": true
+  },
+  "observations": [
+    {
+      "id": "OBS-001",
+      "commit": "e816a6d94980e56bd130eff74eb8358ca74c5c3f",
+      "event": "push",
+      "workflow_run_id": 52412823478,
+      "workflow": "Architecture and package verification",
+      "run_number": 800,
+      "run_status": "completed",
+      "run_conclusion": "cancelled",
+      "jobs": [
+        {
+          "name": "python-contracts (ubuntu-latest, 3.12)",
+          "conclusion": "cancelled",
+          "steps": {
+            "install_package_and_tests": "success",
+            "complete_regression_suite": "cancelled",
+            "json_schema_validation": "skipped",
+            "planned_upstream_records": "skipped",
+            "wheel_and_sdist_build": "skipped",
+            "clean_wheel_install_and_smoke": "skipped"
+          }
+        },
+        {
+          "name": "python-contracts (windows-latest, 3.12)",
+          "conclusion": "cancelled",
+          "steps": {
+            "install_package_and_tests": "cancelled",
+            "complete_regression_suite": "skipped",
+            "json_schema_validation": "skipped",
+            "planned_upstream_records": "skipped",
+            "wheel_and_sdist_build": "skipped",
+            "clean_wheel_install_and_smoke": "skipped"
+          }
+        }
+      ],
+      "interpretation": "This documentation-only commit does not have a completed green verification result in the observed push workflow. It is not evidence of a code regression, but it cannot be counted as a passing CI run.",
+      "source": "GitHub Actions run 52412823478 and its latest-attempt job summaries",
+      "status": "VERIFIED_OBSERVATION"
+    },
+    {
+      "id": "OBS-002",
+      "commit": "b55908b (abbreviated SHA only in README)",
+      "claim": "306 tests passed on Ubuntu/Python 3.12 and Windows/Python 3.12; wheel/source builds and clean wheel installs passed",
+      "status": "REPOSITORY_DOCUMENTED_HISTORICAL_CLAIM",
+      "verification_gap": "The README provides only an abbreviated commit SHA; exact commit and workflow run IDs were not established in this pass."
+    },
+    {
+      "id": "OBS-003",
+      "commit": "6f6afa7 (abbreviated SHA only in README)",
+      "claim": "Upstream submodule/model integration workflow passed on a preceding commit",
+      "status": "REPOSITORY_DOCUMENTED_HISTORICAL_CLAIM",
+      "verification_gap": "Exact commit and workflow run IDs were not established in this pass."
+    },
+    {
+      "id": "OBS-004",
+      "commit": "a5a5208d99ff (abbreviated SHA supplied in agent report)",
+      "claim": "GreenLight adapter changes and tests were reported; expanded CI was described as pending",
+      "status": "CONVERSATION_REPORTED_NOT_VERIFIED",
+      "verification_gap": "The supplied SHA is abbreviated and the exact commit/workflow run could not be resolved from the available repository search."
+    }
+  ],
+  "not_yet_verified": [
+    "Current feature branch head SHA after the supervision commit",
+    "Exact full SHAs and workflow run IDs for the 306-test and upstream-integration claims",
+    "GreenLight adapter test results and CI conclusion on the latest code commit",
+    "Current CAD-specific CI and crop-model runtime smoke results on the latest code commit",
+    "Whether any subsequent workflow run superseded run 52412823478"
+  ],
+  "release_rule": "A release evidence statement must cite a full commit SHA, workflow run ID, platform/runtime, job conclusion, executed test/build steps, and relevant dataset or fixture identity."
+}
