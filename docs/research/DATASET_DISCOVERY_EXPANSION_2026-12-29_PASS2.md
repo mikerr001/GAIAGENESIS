@@ -201,3 +201,40 @@ Sources:
 - [NASA OSDR OSD-767](https://osdr.nasa.gov/bio/repo/data/studies/OSD-767)
 - [NASA Open Data OSD-767 record](https://data.nasa.gov/dataset/stress-and-light-spectral-quality-influence-the-transcriptome-of-a-tomato-crop-on-the-inte)
 - [OSD-767 study and sample context](https://www.spacebio.space/osdr/OSD-767/)
+
+
+## Fifth discovery pass — direct oxygen-evolution and nutrient-removal evidence
+
+A particularly relevant open-access paper was identified:
+
+**Masojídek et al. (2022), “Photosynthesis Monitoring in Microalgae Cultures Grown on Municipal Wastewater as a Nutrient Source in Large-Scale Outdoor Bioreactors,” *Biology* 11(10), 1380.** DOI [10.3390/biology11101380](https://doi.org/10.3390/biology11101380); [full article](https://www.mdpi.com/2079-7737/11/10/1380); CC BY 4.0.
+
+The study used two outdoor raceway ponds near a municipal wastewater plant in Mérida, Spain: 10,000 m² / approximately 3,000 m³ and 5,000 m² / approximately 1,250 m³. The dominant organism was *Micractinium pusillum* in a sewage-derived phytoplankton/bacterial consortium. The reported mid-August 2021 trial included:
+- wastewater inlet/outlet COD, nitrogen and phosphorus concentrations and removal percentages;
+- flow rates of approximately 25 m³/h and 10 m³/h to the two ponds;
+- in-situ PAR, fluorescence-derived relative electron transport rate, pH, temperature and dissolved oxygen;
+- ex-situ Clark-electrode photosynthetic oxygen evolution and dark respiration as functions of irradiance;
+- published productivity estimates around 15–25 g dry weight m⁻² day⁻¹.
+
+### Why this is important
+
+Unlike most of the discovered algal sources, this paper reports direct oxygen evolution rates from a Clark-type oxygen electrode, alongside inlet/outlet nutrient measurements and large-scale pond DO behaviour. It can support an external process-analogue check for the oxygen-production submodel and help compare nutrient removal with biomass productivity.
+
+### Hard limitations
+
+- This is a two-pond, short trial with a mixed wastewater-derived community, not a controlled single-strain experiment.
+- DO supersaturation (reported up to approximately 380% in the pond) is a state observation affected by production, respiration and atmospheric gas transfer; it is not an oxygen-production rate.
+- Ex-situ Clark-electrode rates are a separate measurement, normalized to chlorophyll and reported from light-response curves. Do not mix them with in-situ DO.
+- The paper states rETR is relative and suitable for comparison within the same trial/unit, not an absolute photosynthetic electron flux.
+- Nutrient inlet/outlet samples and flow can support a limited removal estimate, but the article's averages are not a complete time-resolved N/P balance.
+- Values digitized from published tables/figures need transcription uncertainty and explicit table/figure/page provenance. Do not fabricate point-level raw observations from plotted curves.
+
+### First permitted analysis
+
+Create a small article-derived table with the two pond geometries/flow rates, inlet/outlet COD/N/P values, reported removal percentages, and the six time-of-day DO/temperature/pH observations from Table 2. Separately capture the published oxygen-evolution and respiration ranges with their units and measurement method. Keep article-transcribed data under a different evidence class from raw provider CSVs.
+
+Queue addition: `MDPI-BIOLOGY-2022-1380-MICROALGAE-WW-OXYGEN-NP` (DATA-052). No raw dataset retrieval or digitization has been performed yet.
+
+Sources:
+- [Full open-access article, CC BY 4.0](https://www.mdpi.com/2079-7737/11/10/1380)
+- [PubMed record](https://pubmed.ncbi.nlm.nih.gov/36290287/)
