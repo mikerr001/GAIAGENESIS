@@ -163,3 +163,7 @@ gaiagenesis run-model CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1 configs/rese
 ```
 
 See [the first-fit report](docs/research/CCMP1629_SERIES4A_FIRST_FIT_v0.1.md) and [the dataset ingestion protocol](docs/research/DATASET_INGESTION_AND_ADMISSION_v0.1.md).
+
+## Cloud development
+
+GAIAGENESIS includes a private GitHub Codespaces development container (Python 3.12 and Node.js 24) and a Codespaces launcher. See [Cloud workspace setup](docs/CLOUD_WORKSPACES.md). The core application runs through a private forwarded port; do not expose the unauthenticated preview server publicly. Upstream scientific engines remain isolated and may require additional runtimes or larger compute profiles.
