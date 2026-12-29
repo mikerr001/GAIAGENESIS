@@ -1,0 +1,4 @@
+crop,residue_dry_mass_solubilized_percent,estimated_fraction_of_crop_nutrient_demand_supplied_by_direct_leachate_min_percent,estimated_fraction_of_crop_nutrient_demand_supplied_by_direct_leachate_max_percent,source_location,evidence_class,notes
+Soybean,29,20,50,NTRS abstract,ABSTRACT_SUMMARY,"Inedible residue; water leaching"
+Wheat,43,40,90,NTRS abstract,ABSTRACT_SUMMARY,"Inedible residue; water leaching"
+Potato,52,20,50,NTRS abstract,ABSTRACT_SUMMARY,"Inedible residue; water leaching"
