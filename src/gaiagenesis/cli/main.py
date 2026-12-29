@@ -94,6 +94,7 @@ def main(argv=None):
                         args.record_id,args.archive_file,args.members,output_dir=args.output_dir,
                         timeout=args.timeout,max_archive_bytes=args.max_archive_bytes,
                         max_member_bytes=args.max_member_bytes,
+                        max_selected_files=args.max_selected_files,
                     )
                 else:
                     result=fetch_figshare_files(args.article_id,args.files,output_dir=args.output_dir,timeout=args.timeout,max_bytes=args.max_bytes)
