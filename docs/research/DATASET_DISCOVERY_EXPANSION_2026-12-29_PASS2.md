@@ -179,3 +179,25 @@ Sources checked in this pass:
 - [NASA OSD-766](https://osdr.nasa.gov/bio/repo/data/studies/OSD-766)
 - [NASA OSD-655](https://osdr.nasa.gov/bio/repo/data/studies/OSD-655)
 - [Head lettuce nutrient-solution flow dataset](https://scielo.figshare.com/articles/dataset/Head_lettuce_production_and_nutrition_in_relation_to_nutrient_solution_flow/12056202)
+
+
+## Fourth discovery pass — VEG-05 transcriptome companion
+
+A targeted follow-up to the OSD-766 microbiome record identified a separate but related NASA study:
+
+- **NASA OSD-767 / GLDS-709**, DOI **10.26030/rrtk-h481**, [NASA OSDR record](https://osdr.nasa.gov/bio/repo/data/studies/OSD-767).
+- Tomato cultivar: *Solanum lycopersicum* cv Red Robin.
+- Experiment context: VEG-05, ISS and Kennedy Space Center ground controls, red-rich and blue-rich light regimes.
+- Tissues include leaves and adventitious roots; RNA-seq used to study spaceflight and light-spectrum responses.
+- The public study description reports a 100-day crop period with multiple harvests on days 83, 90 and 100; 638 files are reported by the SpaceBio record.
+- NASA Open Data metadata reports a US-government-works licence statement. Verify file-level terms from the canonical NASA record before acquisition.
+- **Scientific role:** molecular response and mechanistic hypothesis generation for crop stress/light response. It is not a source of direct photosynthetic flux, nutrient uptake, biomass kinetics or enzyme activity.
+
+Do not merge OSD-767 with OSD-766. OSD-766 is a microbiome study (16S/ITS) and lists CC0-1.0; OSD-767 is RNA-seq and has a different licence statement in the NASA Open Data metadata. They share VEG-05 experimental context, but their sample/file inventories and measurement types remain separate.
+
+The queue now contains **31 candidate records**. OSD-767 has been assigned `DATA-051`; no raw files have been retrieved.
+
+Sources:
+- [NASA OSDR OSD-767](https://osdr.nasa.gov/bio/repo/data/studies/OSD-767)
+- [NASA Open Data OSD-767 record](https://data.nasa.gov/dataset/stress-and-light-spectral-quality-influence-the-transcriptome-of-a-tomato-crop-on-the-inte)
+- [OSD-767 study and sample context](https://www.spacebio.space/osdr/OSD-767/)
