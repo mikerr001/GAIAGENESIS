@@ -1,7 +1,0 @@
-factor,level,number_of_runs,mean_weight_loss_percent,mean_carbon_to_CO2_C_percent,interpretation
-culture_replacement_per_day,0.125,4,43.75,38.00,"Lower replacement rate; descriptive marginal mean only"
-culture_replacement_per_day,0.25,4,32.25,34.25,"Higher replacement rate; descriptive marginal mean only"
-residue_feed_gDW_day,20,4,39.75,45.75,"Lower solids loading; descriptive marginal mean only"
-residue_feed_gDW_day,40,4,36.25,26.50,"Higher solids loading; descriptive marginal mean only"
-solids_recycled,false,4,36.25,36.75,"No solids recycle; descriptive marginal mean only"
-solids_recycled,true,4,39.75,35.50,"Solids recycle; descriptive marginal mean only"
