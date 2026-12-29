@@ -285,3 +285,17 @@ The report also warns that:
 Tables 6, 7 and 9 have been transcribed from the public report text into article-derived CSVs under `data/research/article_derived/NASA_TM_2003_211184/`. The transcriptions preserve experiment IDs and footnotes, blank values where the source is non-numeric, and source-reported aggregate totals. They are not raw sensor records.
 
 Queue addition: `NASA-TM-2003-211184-KSC-BPC-CROP-OUTPUTS` (DATA-053). This is now the highest-priority crop-side systems analogue for checking whether GAIAGENESIS keeps biomass, water, nutrient replenishment and gas-derived quantities distinct.
+
+
+### NASA BPC table transcription and arithmetic check
+
+The NASA report tables have now been transcribed into five committed artifacts under `data/research/article_derived/NASA_TM_2003_211184/`:
+- Table 6: crop trial totals and life-support outputs;
+- Table 7: daily PAR, biomass/edible biomass productivity and radiation-use efficiency;
+- Table 9: crop-average water use, cation replenishment and acid addition;
+- a README preserving system context and all table footnotes;
+- a Table 6 total reconciliation.
+
+The row sums reproduce the report's totals to rounding for operating days, biomass, edible biomass, biomass-derived CO2 and O2. The transcribed water-condensate rows sum to **149,399 kg**, while the source total row states **149,390 kg** (9 kg difference). This is flagged for review; the source total and row values are both preserved. Some water values are explicitly estimated/interpolated in the report, so the discrepancy is not silently "fixed."
+
+The source also gives a critical methodological separation: Table 6 CO2 fixed/O2 produced are calculated from biomass carbon content, while Figures 10–16 separately report whole-chamber CO2 exchange and respiration measurements. These must remain distinct evidence channels.
