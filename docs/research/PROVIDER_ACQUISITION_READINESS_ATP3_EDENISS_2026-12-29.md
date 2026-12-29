@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-29  
 **Branch:** `feature/chapter-15-monorepo-foundation`  
-**Scope:** provider metadata, file inventory and retrieval engineering readiness. This document does not claim that raw files have been downloaded.
+**Scope:** provider metadata, file inventory and retrieval engineering readiness. New ATP3 UFS and EDEN ISS source archives remain pending; previously retrieved BCO-DMO and selected lettuce source members are reverified by CI.
 
 ## Executive result
 
@@ -124,3 +124,32 @@ After retrieval:
 - [EDEN ISS Zenodo record](https://zenodo.org/records/11485183)
 - UFS-2 source file definitions and descriptions are provided in the Data.gov distribution metadata; the PAR sensor limitation and technical-replicate averaging are explicit provider notes.
 \n\n### Additional source-level corrections\n\n- Data.gov's UFS-2 record lists 19 resources, while the OpenEI landing page identifies 14 actual downloadable files totalling 17.15 MB. The difference is catalogue reference links versus downloadable assets; acquisition planning should use the OpenEI file inventory.\n- UFS-2 composition values are averaged over technical replicates; provider notes identify missing values from QC failures or collection errors. The technical-replicate variance is therefore unavailable in the released aggregate table.\n- The complete UFS-2 instrumentation file includes dissolved oxygen, but the PAR sensor was connected to only one pond. Never treat this as per-pond PAR coverage.\n- UFS-1's operation CSV states there were no harvests. This confirms its proper role as a site/protocol/instrumentation comparability baseline rather than a harvest productivity dataset.\n
+
+## CI execution receipt — 2026-12-29
+
+The research retrieval workflow has been separated from the fast architecture/regression workflow. It now runs only when research ingestion code, approved source catalogues/registries, raw research data or its own workflow definition change; documentation and discovery-queue edits do not trigger another long retrieval run. It also supports manual dispatch.
+
+### Retrieval run 52538150995
+
+- BCO-DMO source bytes and the existing SHA-256 retrieval manifest verified.
+- CCMP1629 Series 4A exploratory fit reran.
+- Zenodo 17041810 metadata request timed out on the first attempt, then succeeded on retry 2; Zenodo 16912088 and Figshare 28801286 metadata succeeded on the first attempt.
+- The selected 33 lettuce archive members (README, two workbooks and 30 labelled images) returned **EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES**. The 743 MB source ZIP was not downloaded again.
+- Artifacts uploaded: approved research data 69,145,790 bytes; CCMP1629 analysis 77,273 bytes; lettuce metadata 23,238 bytes.
+- No new UFS or EDEN ISS raw files were downloaded in this run.
+
+### Architecture run 52538461664
+
+- Ubuntu Python 3.12: **341 tests passed**.
+- Windows Python 3.12: **341 tests passed**.
+- JSON schema syntax and planned upstream-record checks passed.
+- Wheel and source distribution built; clean virtual-environment wheel installation and smoke test passed.
+
+### Archive idempotency correction
+
+The Zenodo archive fast path now requires:
+1. exact requested member names (wildcards cannot falsely claim a complete cached selection);
+2. all requested members present and hash-verified in the manifest;
+3. current provider archive MD5 equal to the MD5 recorded for every selected member.
+
+If the provider MD5 changes, existing members are re-extracted and their SHA-256/manifest records updated. Two regression tests cover unchanged-MD5 skip and changed-MD5 re-extraction. This prevents repeated 743 MB downloads without allowing stale members to survive a changed source archive.
