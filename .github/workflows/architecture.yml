@@ -103,6 +103,12 @@ jobs:
           python -m gaiagenesis.cli.main datasets inspect-zenodo-archive 17041810 \
             --archive-file Lettuce_growth.zip --max-archive-bytes 1000000000 \
             > data/research_repository_metadata/zenodo_17041810_archive_inventory.json
+      - name: Retrieve labelled lettuce biomass tables and image subset
+        run: |
+          python -m gaiagenesis.cli.main datasets fetch-zenodo-archive 17041810 \
+            --archive-file Lettuce_growth.zip \
+            --members 4_Biomass.xlsx 5_Environment_Solution.xlsx 1_README_Lettuce_Dataset.txt "*_biomass_measured.png" \
+            --max-archive-bytes 1000000000 --max-member-bytes 52428800 --max-selected-files 40
       - name: Retrieve approved USDA Bibb lettuce workbooks
         run: |
           python -m gaiagenesis.cli.main datasets fetch-figshare 28801286 --files \
