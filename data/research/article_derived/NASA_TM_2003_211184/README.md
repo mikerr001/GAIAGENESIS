@@ -12,6 +12,7 @@
 - `table6_life_support_outputs.csv`: crop-trial aggregate days, biomass, edible biomass, biomass-carbon-derived CO2/O2 estimates and condensate water.
 - `table7_yields_and_PAR.csv`: photoperiod/PPF, daily PAR, biomass and edible biomass productivity and radiation-use efficiency.
 - `table9_water_nutrient_acid_requirements.csv`: crop-average water use, cation replenishment, acid addition and derived resource-use efficiencies.
+- `table6_total_reconciliation.csv`: arithmetic reconciliation of transcribed Table 6 rows against the report's source total.
 - `README.md`: source, units, footnotes and interpretation constraints.
 
 ## Measurement and system context
