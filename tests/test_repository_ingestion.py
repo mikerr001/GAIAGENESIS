@@ -120,3 +120,113 @@ def test_figshare_rejects_unknown_filename_before_download(tmp_path):
         )
         with pytest.raises(ModelInputError, match="absent from repository record"):
             fetch_figshare_files("28801286", ["not-a-real-file.xlsx"], output_dir=tmp_path / "raw")
+
+
+
+def test_figshare_download_verifies_provider_md5_and_preserves_source_bytes(tmp_path):
+    payload = b"workbook-placeholder"
+    md5 = hashlib.md5(payload).hexdigest()
+    api = {
+        "id": 28801286, "title": "Bibb lettuce NPK",
+        "doi": "10.15482/USDA/ADC/28801286.v2",
+        "license": {"name": "CC0"}, "files": [{
+            "id": 44, "name": "NPK.CrossT.All.xlsx", "size": len(payload),
+            "supplied_md5": md5, "download_url": "https://ndownloader.figshare.com/files/44",
+        }],
+    }
+
+    def fake_open(request, timeout):
+        url = request.full_url
+        if "/v2/articles/" in url:
+            return _Response(json.dumps(api).encode(), url)
+        return _Response(payload, url)
+
+    with patch("gaiagenesis.research.repository_ingestion.build_opener") as factory:
+        factory.return_value.open.side_effect = fake_open
+        result = fetch_figshare_files(
+            "28801286", ["NPK.CrossT.All.xlsx"], output_dir=tmp_path / "raw"
+        )
+    saved = tmp_path / "raw" / "FIGSHARE-28801286" / "NPK.CrossT.All.xlsx"
+    assert saved.read_bytes() == payload
+    assert result["records"][0]["provider_md5"] == md5
+    assert result["records"][0]["status"] == "DOWNLOADED_RAW_UNMODIFIED"
+
+
+def test_zenodo_archive_member_extraction_preserves_selected_workbooks(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import fetch_zenodo_archive_members
+
+    archive_path = tmp_path / "fixture.zip"
+    workbook_a = b"original-workbook-a"
+    workbook_b = b"original-workbook-b"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("Lettuce_growth/Biomass.xlsx", workbook_a)
+        archive.writestr("Lettuce_growth/Environment_Solution.xlsx", workbook_b)
+        archive.writestr("Lettuce_growth/Canopy Cover/image.jpg", b"image-data")
+    archive_bytes = archive_path.read_bytes()
+    archive_md5 = hashlib.md5(archive_bytes).hexdigest()
+    metadata = {
+        "provider": "ZENODO", "record_id": "17041810",
+        "title": "Lettuce dataset", "doi": "10.5281/zenodo.17041810",
+        "license": "cc-by-4.0", "source_url": "https://zenodo.org/records/17041810",
+        "files": [{
+            "file_name": "Lettuce_growth.zip",
+            "size": len(archive_bytes),
+            "checksum": f"md5:{archive_md5}",
+            "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+        }],
+    }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        destination.write_bytes(archive_bytes)
+        return {
+            "file_name": destination.name, "bytes": len(archive_bytes),
+            "sha256": hashlib.sha256(archive_bytes).hexdigest(),
+            "provider_md5": archive_md5, "status": "DOWNLOADED_RAW_UNMODIFIED",
+            "path": str(destination),
+        }
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", return_value=metadata), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ):
+        result = fetch_zenodo_archive_members(
+            "17041810", "Lettuce_growth.zip",
+            ["Biomass.xlsx", "Environment_Solution.xlsx"],
+            output_dir=tmp_path / "raw",
+        )
+    root = tmp_path / "raw" / "ZENODO-17041810"
+    assert (root / "Biomass.xlsx").read_bytes() == workbook_a
+    assert (root / "Environment_Solution.xlsx").read_bytes() == workbook_b
+    assert len(result["records"]) == 2
+    assert all(record["archive_sha256"] == hashlib.sha256(archive_bytes).hexdigest() for record in result["records"])
+
+
+def test_zenodo_archive_member_extraction_rejects_path_traversal(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import fetch_zenodo_archive_members
+
+    archive_path = tmp_path / "unsafe.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("../Biomass.xlsx", b"unsafe")
+    archive_bytes = archive_path.read_bytes()
+    metadata = {
+        "provider": "ZENODO", "record_id": "17041810",
+        "title": "Lettuce dataset", "doi": "10.5281/zenodo.17041810",
+        "license": "cc-by-4.0", "source_url": "https://zenodo.org/records/17041810",
+        "files": [{
+            "file_name": "Lettuce_growth.zip", "size": len(archive_bytes),
+            "checksum": None, "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+        }],
+    }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        destination.write_bytes(archive_bytes)
+        return {"bytes": len(archive_bytes), "sha256": hashlib.sha256(archive_bytes).hexdigest(), "provider_md5": None}
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", return_value=metadata), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ):
+        with pytest.raises(ModelInputError, match="Unsafe ZIP member path"):
+            fetch_zenodo_archive_members(
+                "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
+            )
