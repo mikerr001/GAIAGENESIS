@@ -191,7 +191,7 @@ def test_zenodo_archive_member_extraction_preserves_selected_workbooks(tmp_path)
     ):
         result = fetch_zenodo_archive_members(
             "17041810", "Lettuce_growth.zip",
-            ["Biomass.xlsx", "Environment_Solution.xlsx"],
+            ["*.xlsx"],
             output_dir=tmp_path / "raw",
         )
     root = tmp_path / "raw" / "ZENODO-17041810"
