@@ -8,13 +8,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/807402",
       "doi": "10.26008/1912/bco-dmo.807402.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "8cceebe9fb6eeebe2c21c3431d099bf0bb44548080f52d832a691b21276d7727",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -22,7 +22,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     },
     {
@@ -32,13 +33,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/807026",
       "doi": "10.26008/1912/bco-dmo.807026.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "c38dfab11b3ec1ff438a6262678531ffe0ad4a76e2e21d920d840e571d741587",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -46,7 +47,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     },
     {
@@ -56,13 +58,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/807010",
       "doi": "10.26008/1912/bco-dmo.807010.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "5d62dcd382835fe19a2166d8ba382578fa3be7319b15c197f87bde973252d605",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -70,7 +72,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     },
     {
@@ -80,13 +83,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/806998",
       "doi": "10.26008/1912/bco-dmo.806998.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "466d15240aacb5c3e615e702245d5b190e0726b98fab044f0c45315a73efd8e3",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -94,7 +97,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     },
     {
@@ -104,13 +108,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/808174",
       "doi": "10.26008/1912/bco-dmo.808174.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "c0ecf1a00724efca21820f30e21d138282d158c1647546af89d36dc87e18f069",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -118,7 +122,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     },
     {
@@ -128,13 +133,13 @@
       "publisher": "Biological and Chemical Oceanography Data Management Office (BCO-DMO)",
       "source_type": "DATASET",
       "publication_date": "2020-08-31",
-      "retrieved_date": null,
+      "retrieved_date": "2026-12-29",
       "url": "https://www.bco-dmo.org/dataset/807327",
       "doi": "10.26008/1912/bco-dmo.807327.1",
       "version": "Version 1",
       "license_status": "OPEN",
       "license_name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
-      "checksum_sha256": null,
+      "checksum_sha256": "511b7521a2a6b057b5b4159b446e71b8e80f29349be3efee6085270d94a9e154",
       "applicability_domain": "Synechococcus elongatus CCMP1629 laboratory culture; Series 4A",
       "limitations": [
         "Applies to Synechococcus elongatus CCMP1629 and the specific Series 4A laboratory conditions; not a PCC 7942 dataset.",
@@ -142,7 +147,8 @@
       ],
       "notes": [
         "Dataset-specific attribution and DOI must accompany derivatives.",
-        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json."
+        "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
+        "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
     }
   ]
