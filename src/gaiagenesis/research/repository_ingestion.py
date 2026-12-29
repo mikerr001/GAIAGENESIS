@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
@@ -281,6 +282,177 @@ def _fetch_record_files(
     temporary = manifest_path.with_suffix(".json.part")
     temporary.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(temporary, manifest_path)
+    return {"status": "RAW_DATA_RETRIEVED_OR_EXTENDED", "records": new_records, "manifest_path": str(manifest_path)}
+
+
+def fetch_zenodo_archive_members(
+    record_id: str,
+    archive_name: str,
+    member_names: list[str],
+    *,
+    output_dir: str | Path = "data/raw/research",
+    timeout: float = 180.0,
+    max_archive_bytes: int = 1_000_000_000,
+    max_member_bytes: int = 50 * 1024 * 1024,
+) -> dict:
+    """Download a Zenodo ZIP archive, verify it, and preserve selected member bytes.
+
+    The archive itself stays in a temporary directory; only selected original
+    workbook members and a receipt containing archive/member hashes are retained.
+    """
+    if not isinstance(archive_name, str) or Path(archive_name).name != archive_name:
+        raise ModelInputError("archive_name must be a plain filename.")
+    if not member_names or any(not isinstance(name, str) or Path(name).name != name for name in member_names):
+        raise ModelInputError("Specify one or more exact plain archive member filenames.")
+    if len(set(member_names)) != len(member_names):
+        raise ModelInputError("Archive member filenames must be unique.")
+    if max_archive_bytes < 1 or max_member_bytes < 1:
+        raise ModelInputError("Archive and member byte limits must be positive.")
+    metadata = inspect_zenodo_record(record_id, timeout=timeout)
+    archives = [item for item in metadata["files"] if item["file_name"] == archive_name]
+    if len(archives) != 1:
+        raise ModelInputError(f"Zenodo record does not contain exactly one {archive_name!r} file.")
+    archive_record = archives[0]
+    checksum = archive_record.get("checksum")
+    expected_md5 = checksum.split(":", 1)[1] if isinstance(checksum, str) and checksum.lower().startswith("md5:") else None
+    dataset_id = f"ZENODO-{record_id}"
+    root = Path(output_dir)
+    if root.exists() and root.is_symlink():
+        raise ModelInputError("Research data output directory must not be a symlink.")
+    root.mkdir(parents=True, exist_ok=True)
+    dataset_dir = root / dataset_id
+    if dataset_dir.exists() and dataset_dir.is_symlink():
+        raise ModelInputError("Zenodo dataset output directory must not be a symlink.")
+    dataset_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = root / "retrieval_manifest.json"
+    existing = None
+    existing_records = {}
+    if manifest_path.exists():
+        existing = json.loads(manifest_path.read_text(encoding="utf-8"))
+        verify_retrieval_manifest(root)
+        existing_records = {
+            (item["dataset_id"], item["file_name"]): item
+            for item in existing.get("records", [])
+        }
+    if all((dataset_id, name) in existing_records for name in member_names):
+        return {
+            "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
+            "records": [existing_records[(dataset_id, name)] for name in member_names],
+            "manifest_path": str(manifest_path),
+        }
+
+    with tempfile.TemporaryDirectory(prefix=f"gaiagenesis-zenodo-{record_id}-") as temporary_dir:
+        archive_path = Path(temporary_dir) / archive_name
+        archive_source = {
+            "file_name": archive_name,
+            "download_url": archive_record["download_url"],
+            "expected_md5": expected_md5,
+        }
+        archive_receipt = _download_repository_file(
+            archive_source, archive_path, timeout=timeout, max_bytes=max_archive_bytes
+        )
+        try:
+            with zipfile.ZipFile(archive_path, "r") as archive:
+                member_lookup = {}
+                for info in archive.infolist():
+                    candidate = Path(info.filename)
+                    if candidate.is_absolute() or ".." in candidate.parts:
+                        raise ModelInputError(f"Unsafe ZIP member path: {info.filename!r}")
+                    if info.is_dir():
+                        continue
+                    base = candidate.name
+                    if base in member_names:
+                        if base in member_lookup:
+                            raise ModelInputError(f"ZIP archive contains duplicate basename {base!r}.")
+                        member_lookup[base] = info
+                missing = sorted(set(member_names) - set(member_lookup))
+                if missing:
+                    raise ModelInputError("Requested workbook members are absent from ZIP archive: " + ", ".join(missing))
+                total_uncompressed = 0
+                new_records = []
+                for name in member_names:
+                    info = member_lookup[name]
+                    if info.file_size > max_member_bytes:
+                        raise ModelInputError(f"ZIP member {name} exceeds the {max_member_bytes}-byte limit.")
+                    total_uncompressed += info.file_size
+                    if total_uncompressed > max_member_bytes * len(member_names):
+                        raise ModelInputError("Selected ZIP members exceed the combined uncompressed size limit.")
+                    target = dataset_dir / name
+                    if target.is_symlink():
+                        raise ModelInputError(f"Refusing symlink target: {target}")
+                    if (dataset_id, name) in existing_records:
+                        new_records.append(existing_records[(dataset_id, name)])
+                        continue
+                    digest = hashlib.sha256()
+                    member_md5 = hashlib.md5()
+                    written = 0
+                    temporary_member = None
+                    try:
+                        with archive.open(info, "r") as source_stream:
+                            with tempfile.NamedTemporaryFile("wb", prefix=name + ".", suffix=".part", dir=dataset_dir, delete=False) as output_stream:
+                                temporary_member = Path(output_stream.name)
+                                while True:
+                                    chunk = source_stream.read(64 * 1024)
+                                    if not chunk:
+                                        break
+                                    written += len(chunk)
+                                    if written > max_member_bytes:
+                                        raise ModelInputError(f"ZIP member {name} exceeds the extraction limit.")
+                                    digest.update(chunk)
+                                    member_md5.update(chunk)
+                                    output_stream.write(chunk)
+                        if written != info.file_size:
+                            raise ModelInputError(f"Extracted size mismatch for ZIP member {name}.")
+                        os.replace(temporary_member, target)
+                        temporary_member = None
+                    finally:
+                        if temporary_member is not None:
+                            temporary_member.unlink(missing_ok=True)
+                    new_records.append({
+                        "dataset_id": dataset_id,
+                        "file_name": name,
+                        "bytes": written,
+                        "sha256": digest.hexdigest(),
+                        "provider_md5": member_md5.hexdigest(),
+                        "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
+                        "path": str(target),
+                        "title": metadata["title"],
+                        "doi": metadata.get("doi") or "UNSPECIFIED",
+                        "license": metadata.get("license") or "UNSPECIFIED",
+                        "organism": "Lactuca sativa var. capitata",
+                        "source_url": metadata["source_url"],
+                        "download_url": archive_record["download_url"],
+                        "data_role": "hydroponic_lettuce_biomass_environment",
+                        "archive_file_name": archive_name,
+                        "archive_bytes": archive_receipt["bytes"],
+                        "archive_sha256": archive_receipt["sha256"],
+                        "archive_md5": archive_receipt["provider_md5"],
+                        "archive_member_path": info.filename,
+                        "archive_member_crc32": f"{info.CRC:08x}",
+                        "limitations": [
+                            "Only the selected original workbook members are retained; the full image archive is not extracted.",
+                            "EC is not ion-specific nutrient uptake.",
+                            "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure.",
+                        ],
+                    })
+        except zipfile.BadZipFile as exc:
+            raise ModelInputError(f"Zenodo file {archive_name} is not a valid ZIP archive.") from exc
+
+    provenance = existing or {
+        "schema_version": "gaiagenesis.research-data-retrieval/1.0",
+        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "raw_data_policy": "PRESERVE_SOURCE_BYTES_NO_PREPROCESSING",
+        "records": [],
+        "interpretation": "Retrieval provenance only; no quality-control, calibration or validation claim.",
+    }
+    current = {(item["dataset_id"], item["file_name"]): item for item in provenance.get("records", [])}
+    for record in new_records:
+        current[(record["dataset_id"], record["file_name"])] = record
+    provenance["records"] = list(current.values())
+    provenance["retrieved_at_utc"] = datetime.now(timezone.utc).isoformat()
+    temporary_manifest = manifest_path.with_suffix(".json.part")
+    temporary_manifest.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    os.replace(temporary_manifest, manifest_path)
     return {"status": "RAW_DATA_RETRIEVED_OR_EXTENDED", "records": new_records, "manifest_path": str(manifest_path)}
 
 
