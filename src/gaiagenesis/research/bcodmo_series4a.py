@@ -167,7 +167,7 @@ def derive_tube_growth_rates(raw_dir: str | Path) -> list[dict]:
     return results
 
 
-def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
+def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict, list[dict]]:
     """Reconstruct LC3 quantum-yield metrics from the 51-point raw traces.
 
     Each curve contains dark-adapted F0/Fm followed by seven 60-second
@@ -258,9 +258,34 @@ def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
             })
     if len(grouped) != 256 or len(result_rows) != 1792:
         raise ModelInputError(f"Expected 256 complete LC3 curves / 1792 phase records; got {len(grouped)}/{len(result_rows)}.")
+    aggregate_groups: dict[tuple, list[float]] = defaultdict(list)
+    for item in result_rows:
+        aggregate_key = (
+            item["co2_ppm"], item["temperature_c"], item["sample_phase"], item["day"],
+            item["incubation_irradiance_category"], item["actinic_irradiance_umol_m2_s"],
+        )
+        aggregate_groups[aggregate_key].append(item["qy_light"])
+    group_response_rows = []
+    for key, values in sorted(aggregate_groups.items()):
+        mean = sum(values) / len(values)
+        variance = sum((value - mean) ** 2 for value in values) / (len(values) - 1) if len(values) > 1 else 0.0
+        group_response_rows.append({
+            "co2_ppm": key[0],
+            "temperature_c": key[1],
+            "sample_phase": key[2],
+            "day": key[3],
+            "incubation_irradiance_category": key[4],
+            "actinic_irradiance_umol_m2_s": key[5],
+            "sample_count": len(values),
+            "mean_qy_light": mean,
+            "sample_sd_qy_light": math.sqrt(variance),
+            "min_qy_light": min(values),
+            "max_qy_light": max(values),
+        })
     summary = {
         "curve_count": len(grouped),
         "phase_record_count": len(result_rows),
+        "treatment_light_group_count": len(group_response_rows),
         "actinic_light_levels_umol_m2_s": [10, 20, 50, 100, 300, 500, 1000],
         "qymax_range": [min(qymax_values), max(qymax_values)],
         "qy_light_range": [min(qy_values), max(qy_values)],
@@ -273,7 +298,7 @@ def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
             "Negative quantum-yield values are retained and flagged rather than clamped or silently removed.",
         ],
     }
-    return result_rows, summary
+    return result_rows, summary, group_response_rows
 
 
 def _response_features(record: dict) -> dict[str, float]:
@@ -399,7 +424,7 @@ def analyze_bcodmo_series4a(
     quality = inspect_series4a(raw_dir)
     growth_rates = derive_tube_growth_rates(raw_dir)
     fit = fit_ccmp1629_empirical_growth_response(growth_rates)
-    lc3_rows, lc3_summary = derive_lc3_quantum_yields(raw_dir)
+    lc3_rows, lc3_summary, lc3_group_rows = derive_lc3_quantum_yields(raw_dir)
     output = Path(output_dir)
     if output.exists() and output.is_symlink():
         raise ModelInputError("Analysis output directory must not be a symlink.")
@@ -413,6 +438,12 @@ def analyze_bcodmo_series4a(
     lc3_writer.writeheader()
     lc3_writer.writerows(lc3_rows)
     _atomic_write(output / "ccmp1629_lc3_quantum_yields.csv", lc3_buffer.getvalue())
+    group_fields = list(lc3_group_rows[0])
+    group_buffer = StringIO()
+    group_writer = csv.DictWriter(group_buffer, fieldnames=group_fields, lineterminator="\n")
+    group_writer.writeheader()
+    group_writer.writerows(lc3_group_rows)
+    _atomic_write(output / "ccmp1629_lc3_group_response.csv", group_buffer.getvalue())
     fields = list(growth_rates[0])
     from io import StringIO
     buffer = StringIO()
@@ -425,6 +456,7 @@ def analyze_bcodmo_series4a(
         "growth_fit": str(output / "ccmp1629_empirical_growth_fit.json"),
         "growth_rates": str(output / "ccmp1629_tube_growth_rates.csv"),
         "lc3_quantum_yields": str(output / "ccmp1629_lc3_quantum_yields.csv"),
+        "lc3_group_response": str(output / "ccmp1629_lc3_group_response.csv"),
         "lc3_summary": lc3_summary,
         "dataset_rows": {record["dataset_id"]: record["row_count"] for record in quality["records"]},
         "growth_rate_trajectories": len(growth_rates),
