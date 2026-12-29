@@ -49,6 +49,10 @@ jobs:
         run: |
           python -m gaiagenesis.cli.main datasets fetch-openei-ufs2 \
             --output-dir data/raw/research --max-file-bytes 15000000 --max-total-bytes 18000000
+      - name: Profile UFS-2 harvest, composition joins and sensor quality
+        run: |
+          python -m gaiagenesis.cli.main datasets analyze-openei-ufs2 \
+            --raw-dir data/raw/research --output-dir data/processed/research/atp3-ufs2
       - name: Inspect approved lettuce dataset repository records with bounded retries
         shell: bash
         run: |
@@ -125,6 +129,13 @@ jobs:
           path: data/processed/research/bcodmo-series4a/
           if-no-files-found: error
           retention-days: 90
+      - name: Preserve ATP3 UFS-2 profile and QC receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: gaiagenesis-atp3-ufs2-profile
+          path: data/processed/research/atp3-ufs2/
+          if-no-files-found: error
+          retention-days: 90
       - name: Preserve lettuce repository metadata
         uses: actions/upload-artifact@v4
         with:
@@ -136,7 +147,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/research/ data/processed/research/bcodmo-series4a/ data/research_repository_metadata/
+          git add data/raw/research/ data/processed/research/ data/research_repository_metadata/
           if ! git diff --cached --quiet; then
             git commit -m "Ingest approved research data [dataset-ingest]"
             git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -480,3 +480,73 @@ def test_fetch_openei_ufs2_enforces_total_download_budget(tmp_path):
 
     with pytest.raises(ModelInputError, match="batch budget"):
         fetch_openei_ufs2(output_dir=tmp_path / "raw", max_total_bytes=1_000_000)
+
+
+def test_atp3_ufs2_profile_reconciles_harvest_and_composition_tracking_ids(tmp_path):
+    import csv
+    from gaiagenesis.research.atp3_ufs2 import profile_ufs2_dataset
+
+    raw = tmp_path / "raw"
+    dataset = raw / "OPENEI-689"
+    dataset.mkdir(parents=True)
+    names = [
+        "harvestdata.apr032014.ka32.csv", "summary.combined.apr032014.ka32.csv",
+        "instrumentation.apr032014.ka32.csv", "instrumentation.daily.apr032014.ka32.csv",
+        "weather.apr032014.ka32.csv", "weather.daily.apr032014.ka32.csv",
+        "atp3ufs2composition.csv",
+    ]
+    headers = {
+        names[0]: ["SiteID","ExperimentID","StrainID","SourceID","BatchID","Date","PondID","TreatmentID","Harvest.","Harvest.Vol..L.","AFDW..g.L.","AFDW..g."],
+        names[1]: ["SiteID","ExperimentID","PondID","DateTime","StrainID","SourceID","BatchID","TreatmentID","Harvest.","Harvest.Vol..L.","AFDW..g.L.","AFDW..g.","Analytical.Sample.ID","Tracking.ID"],
+        names[2]: ["SiteID","ExperimentID","PondID","DateTime","PAR (umol.m2.s)","Cond (mS.cm)","pH","DO (mg.L)","DO (%sat)"],
+        names[3]: ["SiteID","ExperimentID","PondID","Date"],
+        names[4]: ["SiteID","ExperimentID","DateTime"],
+        names[5]: ["SiteID","ExperimentID","Date"],
+        names[6]: ["ExperimentID","SiteID","StrainID","SourceID","BatchID","PondID","Analytical.Sample.ID.x","Tracking.ID"],
+    }
+    rows = {
+        names[0]: [["ASU","APR032014","KA32","SRC","BATCH","04-16-2014 06:59","P1","1x, 0.11","1","10","0.5","5"]],
+        names[1]: [
+            ["ASU","APR032014","P1","4/16/2014 6:59","KA32","SRC","BATCH","1x, 0.11","1","10","0.5","5","ASU_P1_04162014","260"],
+            ["ASU","APR032014","P1","4/16/2014 6:59","KA32","SRC","BATCH","1x, 0.11","1","10","0.5","5","ASU_P1_04162014","260"],
+        ],
+        names[2]: [["ASU","APR032014","P1","4/16/2014 6:59","","50000","8","15","180"]],
+        names[3]: [["ASU","APR032014","P1","4/16/2014"]],
+        names[4]: [["ASU","APR032014","4/16/2014 6:59"]],
+        names[5]: [["ASU","APR032014","4/16/2014"]],
+        names[6]: [["APR032104","ASU","KA32","SRC","BATCH","1","ASU_P1_04162014_rep1","260"]],
+    }
+    manifest_records = []
+    for name in names:
+        path = dataset / name
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(headers[name])
+            writer.writerows(rows[name])
+        payload = path.read_bytes()
+        manifest_records.append({"dataset_id":"OPENEI-689","file_name":name,"path":str(path),"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),"license":"CC-BY-4.0"})
+    for index in range(7):
+        name = f"definition-{index}.pdf"
+        path = dataset / name
+        path.write_bytes(b"definition")
+        payload = path.read_bytes()
+        manifest_records.append({"dataset_id":"OPENEI-689","file_name":name,"path":str(path),"bytes":len(payload),"sha256":hashlib.sha256(payload).hexdigest(),"license":"CC-BY-4.0"})
+    (raw / "retrieval_manifest.json").write_text(json.dumps({"records":manifest_records}),encoding="utf-8")
+
+    profile = profile_ufs2_dataset(raw_dir=raw)
+    assert profile["harvest_mass_reconciliation"]["status"] == "PASS"
+    assert profile["harvest_to_summary_join"]["harvest_file_rows_matched"] == 1
+    assert profile["composition_to_summary_join"]["composition_rows_matched"] == 1
+    assert profile["composition_to_summary_join"]["experiment_id_discrepancy"] is True
+    assert profile["composition_to_summary_join"]["field_mismatch_counts"]["normalized_PondID"] == 0
+    assert profile["files"][names[1]]["fully_blank_rows"] == 0
+    assert profile["files"][names[1]]["exact_duplicate_row_count"] == 1
+
+
+def test_atp3_ufs2_profile_rejects_corrupt_manifest_hash(tmp_path):
+    from gaiagenesis.research.atp3_ufs2 import profile_ufs2_dataset
+    raw = tmp_path / "raw"
+    raw.mkdir()
+    (raw / "retrieval_manifest.json").write_text(json.dumps({"records":[]}),encoding="utf-8")
+    with pytest.raises(Exception, match="Expected 14 OPENEI-689"):
+        profile_ufs2_dataset(raw_dir=raw)

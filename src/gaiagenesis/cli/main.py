@@ -36,6 +36,7 @@ def build_parser():
     iff=dss.add_parser("inspect-figshare"); iff.add_argument("article_id"); iff.add_argument("--timeout",type=float,default=30.0)
     ff=dss.add_parser("fetch-figshare"); ff.add_argument("article_id"); ff.add_argument("--files",nargs="+",required=True); ff.add_argument("--output-dir",default="data/raw/research"); ff.add_argument("--timeout",type=float,default=60.0); ff.add_argument("--max-bytes",type=int,default=20*1024*1024)
     fo=dss.add_parser("fetch-openei-ufs2",help="Retrieve the fixed allow-list of 14 ATP3 UFS-2 OpenEI files"); fo.add_argument("--output-dir",default="data/raw/research"); fo.add_argument("--timeout",type=float,default=60.0); fo.add_argument("--max-file-bytes",type=int,default=15_000_000); fo.add_argument("--max-total-bytes",type=int,default=18_000_000)
+    an=dss.add_parser("analyze-openei-ufs2",help="Profile and reconcile the acquired ATP3 UFS-2 files"); an.add_argument("--raw-dir",default="data/raw/research"); an.add_argument("--output-dir",default="data/processed/research/atp3-ufs2")
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
@@ -76,6 +77,12 @@ def main(argv=None):
                 from gaiagenesis.research.bcodmo_series4a import analyze_bcodmo_series4a
                 result=analyze_bcodmo_series4a(args.raw_dir,args.output_dir)
                 print(json.dumps(result,indent=2,sort_keys=True))
+                return 0
+            if args.datasets_command == "analyze-openei-ufs2":
+                from gaiagenesis.research.atp3_ufs2 import profile_ufs2_dataset, write_ufs2_profile
+                profile = profile_ufs2_dataset(raw_dir=args.raw_dir)
+                outputs = write_ufs2_profile(profile, args.output_dir)
+                print(json.dumps({"status": profile["status"], "outputs": outputs, "retrieval": profile["retrieval"]}, indent=2, sort_keys=True))
                 return 0
             if args.datasets_command == "fetch-openei-ufs2":
                 from gaiagenesis.research.repository_ingestion import fetch_openei_ufs2
