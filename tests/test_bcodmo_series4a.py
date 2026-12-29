@@ -107,7 +107,7 @@ def _write_lc3_fixture(root: Path, *, omit_one_sample=False, negative_one_yield=
                             for light_phase in range(7):
                                 values.extend([120.0] * 6)
                                 values.append(200.0)
-                            if negative_one_yield and not skipped:
+                            if negative_one_yield and not skipped and co2 == 1000 and temp == 44 and phase == "Experiment" and day == 3 and tube == "T8":
                                 values[7] = 220.0
                                 skipped = True
                             for index, fluorescence in enumerate(values):
