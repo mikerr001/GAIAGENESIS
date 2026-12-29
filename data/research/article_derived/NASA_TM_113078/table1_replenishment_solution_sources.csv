@@ -1,0 +1,12 @@
+element,benchtop_leachate_percent,controlled_environment_leachate_percent,ash_percent,source_table,notes
+NO3-N,77,100,100,Table 1,"N residue analysis unavailable; percentages refer to nutrient concentration in replenishment solution"
+PO4-P,33,100,100,Table 1,""
+K,85,100,100,Table 1,""
+Ca,20,100,100,Table 1,""
+Mg,33,100,100,Table 1,""
+Fe,0,0,0,Table 1,""
+Mn,15,40,30,Table 1,""
+Zn,100,80,100,Table 1,""
+Cu,100,100,100,Table 1,""
+B,100,30,0,Table 1,""
+Mo,100,0,0,Table 1,""
