@@ -41,7 +41,7 @@ def _json(path):
     try: return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError,json.JSONDecodeError) as exc: raise ValueError(f"Unable to read JSON file {path}: {exc}") from exc
 def _write(data,path):
-    out=Path(path); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2,sort_keys=True)+ "\n",encoding="utf-8"); return out
+    out=Path(path); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n",encoding="utf-8"); return out
 def main(argv=None):
     args=build_parser().parse_args(argv)
     try:
