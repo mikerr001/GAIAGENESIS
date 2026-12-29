@@ -75,7 +75,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -98,6 +98,19 @@ jobs:
           python -m gaiagenesis.cli.main datasets inspect-zenodo 17041810 > data/research_repository_metadata/zenodo_17041810.json
           python -m gaiagenesis.cli.main datasets inspect-zenodo 16912088 > data/research_repository_metadata/zenodo_16912088.json
           python -m gaiagenesis.cli.main datasets inspect-figshare 28801286 > data/research_repository_metadata/figshare_28801286.json
+      - name: Retrieve approved lettuce research datasets
+        run: |
+          python -m gaiagenesis.cli.main datasets fetch-zenodo-archive 17041810 \
+            --archive-file Lettuce_growth.zip \
+            --members Biomass.xlsx Environment_Solution.xlsx \
+            --max-archive-bytes 1000000000 --max-member-bytes 52428800
+          python -m gaiagenesis.cli.main datasets fetch-figshare 28801286 --files \
+            NPK.MSS.R22.xlsx NPK.YoungPlants.Screen.xlsx NPK.N.R09N.xlsx \
+            NPK.N.R09S.xlsx NPK.N.R11n12.xlsx NPK.N.R13.xlsx NPK.N.R14.xlsx \
+            NPK.N.R39.xlsx NPK.P.R15t17N.xlsx NPK.P.R15t17S.xlsx NPK.P.R19.xlsx \
+            NPK.P.R21.xlsx NPK.K.R23N.xlsx NPK.K.R23S.xlsx NPK.K.R24.xlsx \
+            NPK.K.R25.xlsx NPK.K.R34.xlsx NPK.CrossT.All.xlsx
+          python -m gaiagenesis.cli.main datasets verify
       - name: Preserve raw source files and provenance
         uses: actions/upload-artifact@v4
         with:
