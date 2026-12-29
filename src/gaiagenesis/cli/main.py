@@ -31,6 +31,7 @@ def build_parser():
     da=dss.add_parser("analyze-series4a"); da.add_argument("--raw-dir",default="data/raw/research"); da.add_argument("--output-dir",default="data/processed/research/bcodmo-series4a")
     iz=dss.add_parser("inspect-zenodo"); iz.add_argument("record_id"); iz.add_argument("--timeout",type=float,default=30.0)
     fz=dss.add_parser("fetch-zenodo"); fz.add_argument("record_id"); fz.add_argument("--files",nargs="+",required=True); fz.add_argument("--output-dir",default="data/raw/research"); fz.add_argument("--timeout",type=float,default=60.0); fz.add_argument("--max-bytes",type=int,default=20*1024*1024)
+    fza=dss.add_parser("fetch-zenodo-archive"); fza.add_argument("record_id"); fza.add_argument("--archive-file",required=True); fza.add_argument("--members",nargs="+",required=True); fza.add_argument("--output-dir",default="data/raw/research"); fza.add_argument("--timeout",type=float,default=180.0); fza.add_argument("--max-archive-bytes",type=int,default=1_000_000_000); fza.add_argument("--max-member-bytes",type=int,default=50*1024*1024)
     iff=dss.add_parser("inspect-figshare"); iff.add_argument("article_id"); iff.add_argument("--timeout",type=float,default=30.0)
     ff=dss.add_parser("fetch-figshare"); ff.add_argument("article_id"); ff.add_argument("--files",nargs="+",required=True); ff.add_argument("--output-dir",default="data/raw/research"); ff.add_argument("--timeout",type=float,default=60.0); ff.add_argument("--max-bytes",type=int,default=20*1024*1024)
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
@@ -74,10 +75,10 @@ def main(argv=None):
                 result=analyze_bcodmo_series4a(args.raw_dir,args.output_dir)
                 print(json.dumps(result,indent=2,sort_keys=True))
                 return 0
-            if args.datasets_command in {"inspect-zenodo","inspect-figshare","fetch-zenodo","fetch-figshare"}:
+            if args.datasets_command in {"inspect-zenodo","inspect-figshare","fetch-zenodo","fetch-zenodo-archive","fetch-figshare"}:
                 from gaiagenesis.research.repository_ingestion import (
                     inspect_zenodo_record, inspect_figshare_article,
-                    fetch_zenodo_files, fetch_figshare_files,
+                    fetch_zenodo_files, fetch_zenodo_archive_members, fetch_figshare_files,
                 )
                 if args.datasets_command=="inspect-zenodo":
                     result=inspect_zenodo_record(args.record_id,timeout=args.timeout)
@@ -85,6 +86,12 @@ def main(argv=None):
                     result=inspect_figshare_article(args.article_id,timeout=args.timeout)
                 elif args.datasets_command=="fetch-zenodo":
                     result=fetch_zenodo_files(args.record_id,args.files,output_dir=args.output_dir,timeout=args.timeout,max_bytes=args.max_bytes)
+                elif args.datasets_command=="fetch-zenodo-archive":
+                    result=fetch_zenodo_archive_members(
+                        args.record_id,args.archive_file,args.members,output_dir=args.output_dir,
+                        timeout=args.timeout,max_archive_bytes=args.max_archive_bytes,
+                        max_member_bytes=args.max_member_bytes,
+                    )
                 else:
                     result=fetch_figshare_files(args.article_id,args.files,output_dir=args.output_dir,timeout=args.timeout,max_bytes=args.max_bytes)
                 print(json.dumps(result,indent=2,sort_keys=True))
