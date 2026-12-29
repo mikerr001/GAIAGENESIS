@@ -85,7 +85,7 @@ QY_{Ln}=\frac{F_{m,Ln}-F_{t,Ln}}{F_{m,Ln}}
 
 The parser reconstructs each 51-point curve as F0, Fm, then seven groups of six within-phase Ft observations followed by the light-adapted Fm_Ln pulse. It uses the final Ft observation in each 60-second phase and its immediately following Fm_Ln pulse.
 
-<text>Derived LC3 record summary</text>
+### Derived LC3 record summary
 
 | Quantity | Result |
 |---|---:|
