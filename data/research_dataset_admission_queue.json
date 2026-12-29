@@ -801,7 +801,7 @@
       "provider": "NASA NTRS / KSC CELSS Breadboard",
       "accession": "NASA-CR-202467 / SAE-TP-941501 / NTRS 19970001749",
       "license": "VERIFY_PDF_REUSE_TERMS__NTRS_PUBLIC_RECORD_BUT_SAE_COPYRIGHT_NOTICE",
-      "status": "TABLES_1_2_AND_OPERATING_ENVELOPE_TRANSCRIBED__RAW_5MIN_LOGS_NOT_AVAILABLE__REUSE_TERMS_REVIEW",
+      "status": "TABLES_1_2_AND_OPERATING_ENVELOPE_TRANSCRIBED__DESCRIPTIVE_FACTOR_AND_RATIO_QC_COMPLETE__RAW_5MIN_LOGS_NOT_AVAILABLE",
       "source_url": "https://ntrs.nasa.gov/citations/19970001749",
       "role": [
         "8 L aerobic CSTR for inedible crop residue mineralization",
@@ -825,7 +825,9 @@
         "data/research/article_derived/NASA_I_SAB_1994/README.md",
         "data/research/article_derived/NASA_I_SAB_1994/table1_bioreactor_operating_response.csv",
         "data/research/article_derived/NASA_I_SAB_1994/table2_mineral_content_replenishment.csv",
-        "data/research/article_derived/NASA_I_SAB_1994/operating_envelope.csv"
+        "data/research/article_derived/NASA_I_SAB_1994/operating_envelope.csv",
+        "data/research/article_derived/NASA_I_SAB_1994/table1_marginal_effects_descriptive.csv",
+        "data/research/article_derived/NASA_I_SAB_1994/table2_ratio_reconciliation.csv"
       ]
     },
     {
