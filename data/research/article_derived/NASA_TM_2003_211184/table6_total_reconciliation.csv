@@ -1,7 +1,0 @@
-metric,sum_of_transcribed_experiment_rows,source_reported_total,residual_sum_minus_source,qc_status,interpretation
-days_operation,1991,1991,0,CONSISTENT,"Includes the 28-day sequential lettuce study row with no numeric outputs"
-total_biomass_kg,880.25,880,0.25,CONSISTENT_WITH_ROUNDING,"Numeric experiment rows sum to source total within rounding"
-edible_biomass_kg,409.38,409,0.38,CONSISTENT_WITH_ROUNDING,"Numeric experiment rows sum to source total within rounding; nonnumeric early-harvest row excluded"
-co2_fixed_biomass_estimate_kg,1344.3,1344,0.3,CONSISTENT_WITH_ROUNDING,"These are biomass-carbon-derived estimates, not direct gas measurements"
-o2_produced_biomass_estimate_kg,979.5,980,-0.5,CONSISTENT_WITH_ROUNDING,"These are biomass-carbon-derived estimates, not direct gas measurements"
-water_condensate_collected_kg,149399,149390,9,REVIEW_SOURCE_ROUNDING_OR_TRANSCRIPTION,"Transcribed experiment rows exceed source total by 9 kg; preserve source total and flag, do not silently adjust a row"
