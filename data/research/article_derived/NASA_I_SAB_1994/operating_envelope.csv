@@ -1,0 +1,19 @@
+parameter,value,unit,context,source_location,evidence_type
+working_volume,8,L,Nominal I-SAB experiment volume,Abstract/Results,reported_operating_condition
+design_working_volume_range,6-12,L,Design objective,Design objectives,design_specification
+vessel_height,395,mm,Containment vessel,Design,design_specification
+vessel_diameter,254,mm,Containment vessel,Design,design_specification
+nominal_stirrer_speed,525,rpm,Typical operating speed; maximum 750 rpm,Stirrer assembly,reported_operating_condition
+maximum_stirrer_speed,750,rpm,Motor/impeller design limit,Stirrer assembly,design_specification
+aeration_flow_nominal,5,L_min,Used in mixing-time test and typical conditions,Test results,reported_operating_condition
+aeration_flow_control_range,0-15,L_min,Mass-flow controller user setpoint range,Aeration,design_specification
+ring_sparger_diameter,76,mm,Sparger located 25 mm above vessel bottom,Aeration,design_specification
+mixing_time,35,s,8 L DI water; 5 L/min aeration; 525 rpm,Test results,measured
+kLa_range,0.007-0.014,s-1,Static gassing-out; nine speed/aeration combinations,Results,measured
+temperature_setpoint,35,degC,Short-run experimental conditions,Experimental results,reported_operating_condition
+pH_setpoint,6.5,pH,Longer wheat grow-out conditions,Experimental results,reported_operating_condition
+short_run_replacement_rates,0.125;0.25,day-1,1/8 or 1/4 culture volume replacement,Experimental results,experimental_factor
+short_run_solids_loading,20;40,gDW_day,Ground wheat residue addition,Experimental results,experimental_factor
+monitoring_interval,5,min,Monitored parameters recorded permanently at 5-minute intervals,Monitoring and control,reported_sampling_interval
+wheat_growth_support_duration,76,day,I-SAB effluent used to support wheat hydroponic nutrient solution,Experimental results,integrated_process_duration
+I-SAB2_duration,47,day,I-SAB #2 started at day 23 using 50% inoculum from I-SAB #1,Experimental results,integrated_process_duration
