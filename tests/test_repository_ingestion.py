@@ -230,3 +230,74 @@ def test_zenodo_archive_member_extraction_rejects_path_traversal(tmp_path):
             fetch_zenodo_archive_members(
                 "17041810", "Lettuce_growth.zip", ["Biomass.xlsx"], output_dir=tmp_path / "raw"
             )
+
+
+def test_inspect_zenodo_archive_members_records_inventory_and_hash(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import inspect_zenodo_archive_members
+
+    archive_path = tmp_path / "fixture.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr("Lettuce_growth/Biomass_data.xlsx", b"biomass")
+        archive.writestr("Lettuce_growth/Environment_Solution.xlsx", b"environment")
+    payload = archive_path.read_bytes()
+    md5 = hashlib.md5(payload).hexdigest()
+    metadata = {
+        "provider": "ZENODO", "record_id": "17041810",
+        "title": "Lettuce dataset", "doi": "10.5281/zenodo.17041810",
+        "license": "cc-by-4.0", "source_url": "https://zenodo.org/records/17041810",
+        "files": [{
+            "file_name": "Lettuce_growth.zip", "size": len(payload),
+            "checksum": f"md5:{md5}",
+            "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+        }],
+    }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        destination.write_bytes(payload)
+        return {
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "provider_md5": md5,
+        }
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", return_value=metadata), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ):
+        result = inspect_zenodo_archive_members("17041810", "Lettuce_growth.zip")
+    assert result["status"] == "ARCHIVE_INVENTORIED_NOT_EXTRACTED"
+    assert result["archive"]["sha256"] == hashlib.sha256(payload).hexdigest()
+    assert [item["path"] for item in result["members"]] == [
+        "Lettuce_growth/Biomass_data.xlsx",
+        "Lettuce_growth/Environment_Solution.xlsx",
+    ]
+
+
+def test_inspect_zenodo_archive_members_rejects_windows_path_traversal(tmp_path):
+    import zipfile
+    from gaiagenesis.research.repository_ingestion import inspect_zenodo_archive_members
+
+    archive_path = tmp_path / "unsafe.zip"
+    with zipfile.ZipFile(archive_path, "w") as archive:
+        archive.writestr(r"..\\escape.xlsx", b"unsafe")
+    payload = archive_path.read_bytes()
+    metadata = {
+        "provider": "ZENODO", "record_id": "17041810",
+        "title": "Lettuce dataset", "doi": "10.5281/zenodo.17041810",
+        "license": "cc-by-4.0", "source_url": "https://zenodo.org/records/17041810",
+        "files": [{
+            "file_name": "Lettuce_growth.zip", "size": len(payload),
+            "checksum": None,
+            "download_url": "https://zenodo.org/records/17041810/files/Lettuce_growth.zip",
+        }],
+    }
+
+    def fake_download(source, destination, *, timeout, max_bytes):
+        destination.write_bytes(payload)
+        return {"bytes": len(payload), "sha256": hashlib.sha256(payload).hexdigest()}
+
+    with patch("gaiagenesis.research.repository_ingestion.inspect_zenodo_record", return_value=metadata), patch(
+        "gaiagenesis.research.repository_ingestion._download_repository_file", side_effect=fake_download
+    ):
+        with pytest.raises(ModelInputError, match="Unsafe ZIP member path"):
+            inspect_zenodo_archive_members("17041810", "Lettuce_growth.zip")
