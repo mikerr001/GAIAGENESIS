@@ -8,7 +8,7 @@
 
 Three high-value sources now have a sufficiently concrete provider-level file inventory to prepare selective acquisition:
 
-1. **ATP3 UFS-2** — 19 catalogue resources, CC BY 4.0, with operation/harvest, harvest-only, composition, complete and daily averaged instrumentation, weather, and six definition documents. It is the leading algal resource-cycle analogue.
+1. **ATP3 UFS-2** — 19 Data.gov catalogue entries; the canonical OpenEI landing page enumerates 14 downloadable files (7 data files + 7 definition PDFs), 17.15 MB total, CC BY 4.0. This distinction prevents treating reference links as downloadable data files. It is the leading algal resource-cycle analogue.
 2. **ATP3 UFS-1** — 17 catalogue resources, same six-site *Nannochloropsis oceanica* KA32 framework. Critical correction: the provider says there were **no harvests** in UFS-1. Use it for site/operator/protocol comparability and instrumentation completeness, not biomass-yield response.
 3. **EDEN ISS 2020 telemetry** — one 36.3 MB ZIP, provider MD5 `a16658d87da5f3d99cbd1c8e60f743e3`, containing 97 sensor CSVs plus unit dictionary and README. 5-minute cadence, 2020-01-01 through 2020-12-30. Zenodo lists CC BY 4.0.
 
@@ -24,7 +24,7 @@ The existing downloader is intentionally restricted to BCO-DMO and signed S3 red
 
 ## ATP3 UFS-2 — provider inventory and capability
 
-Canonical record: [Data.gov UFS-2](https://catalog.data.gov/dataset/unified-field-study-2-ufs-2). Experiment: April–May 2014, *Nannochloropsis oceanica* KA32, inter-testbed biomass/lipid productivity and yield.
+Canonical records: [Data.gov UFS-2](https://catalog.data.gov/dataset/unified-field-study-2-ufs-2) and [OpenEI submission 689](https://data.openei.org/submissions/689). Experiment: April–May 2014, *Nannochloropsis oceanica* KA32, inter-testbed biomass/lipid productivity and yield. OpenEI reports 14 downloadable files totalling 17.15 MB (7 data files and 7 definitions PDFs).
 
 | Resource | Canonical provider file | Role |
 |---|---|---|
@@ -63,7 +63,7 @@ Required sequence:
 
 ### UFS-1 specific use
 
-Canonical record: [Data.gov UFS-1](https://catalog.data.gov/dataset/unified-field-study-1-ufs-1). The current catalogue lists 17 resources and describes a six-site operational run-through with common *N. oceanica* KA32 protocol. Its operation file explicitly states there were no harvests. It can quantify whether sites maintained comparable telemetry/chemistry under the common protocol, but cannot independently support harvest-yield or nutrient-efficiency calibration.
+Canonical record: [Data.gov UFS-1](https://catalog.data.gov/dataset/unified-field-study-1-ufs-1). The Data.gov catalogue lists 17 resources and describes a six-site operational run-through with common *N. oceanica* KA32 protocol. Its operation CSV explicitly states that no harvests were conducted. Its operation file explicitly states there were no harvests. It can quantify whether sites maintained comparable telemetry/chemistry under the common protocol, but cannot independently support harvest-yield or nutrient-efficiency calibration.
 
 ## EDEN ISS 2020 — provider inventory and capability
 
@@ -113,7 +113,7 @@ After retrieval:
 
 | Source | Provider metadata | File inventory | Raw bytes | QC | Analysis | Calibration/validation |
 |---|---|---|---|---|---|---|
-| UFS-2 | inspected | 19 catalogue resources | not retrieved; environment DNS blocker | not run | not run | none |
+| UFS-2 | inspected | 19 Data.gov entries; 14 downloadable files (17.15 MB) on OpenEI | not retrieved; environment DNS blocker | not run | not run | none |
 | UFS-1 | inspected | 17 catalogue resources | not retrieved | not run | not run | none |
 | EDEN ISS | inspected | 1 ZIP, 36.3 MB; 97 channels | not retrieved; environment DNS blocker | not run | not run | none |
 
@@ -123,3 +123,4 @@ After retrieval:
 - [UFS-1 Data.gov catalogue](https://catalog.data.gov/dataset/unified-field-study-1-ufs-1)
 - [EDEN ISS Zenodo record](https://zenodo.org/records/11485183)
 - UFS-2 source file definitions and descriptions are provided in the Data.gov distribution metadata; the PAR sensor limitation and technical-replicate averaging are explicit provider notes.
+\n\n### Additional source-level corrections\n\n- Data.gov's UFS-2 record lists 19 resources, while the OpenEI landing page identifies 14 actual downloadable files totalling 17.15 MB. The difference is catalogue reference links versus downloadable assets; acquisition planning should use the OpenEI file inventory.\n- UFS-2 composition values are averaged over technical replicates; provider notes identify missing values from QC failures or collection errors. The technical-replicate variance is therefore unavailable in the released aggregate table.\n- The complete UFS-2 instrumentation file includes dissolved oxygen, but the PAR sensor was connected to only one pond. Never treat this as per-pond PAR coverage.\n- UFS-1's operation CSV states there were no harvests. This confirms its proper role as a site/protocol/instrumentation comparability baseline rather than a harvest productivity dataset.\n
