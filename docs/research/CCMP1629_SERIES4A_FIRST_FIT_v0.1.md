@@ -74,9 +74,37 @@ The finite-difference local Jacobian rank is 7/7. This is a local numerical sens
 
 The full fitted result and all predictions/residuals are stored in `ccmp1629_empirical_growth_fit.json`.
 
+## LC3 photophysiology reconstruction
+
+The raw fluorescence table (BCO-DMO 808174) contains 256 complete 51-point sample curves for the measured acclimation/experiment days and tubes. The BCO-DMO methods specify the seven LC3 actinic phases (10, 20, 50, 100, 300, 500 and 1000 µmol photons m-2 s-1), each lasting 60 seconds, and identify the initial dark-adapted F0/Fm and the light-adapted Ft/Fm_Ln observations. The official PSI AquaPen manual defines:
+
+[
+QY_{max}=\frac{F_m-F_0}{F_m},\qquad
+QY_{Ln}=\frac{F_{m,Ln}-F_{t,Ln}}{F_{m,Ln}}
+]
+
+The parser reconstructs each 51-point curve as F0, Fm, then seven groups of six within-phase Ft observations followed by the light-adapted Fm_Ln pulse. It uses the final Ft observation in each 60-second phase and its immediately following Fm_Ln pulse.
+
+<text>Derived LC3 record summary</text>
+
+| Quantity | Result |
+|---|---:|
+| Complete curves | 256 |
+| Per-light-phase QY records | 1,792 |
+| QYmax range | 0.03853–0.36595 |
+| Mean QYmax | 0.23103 |
+| QY_Ln range | -0.08501–0.36820 |
+| Negative QY_Ln records | 7 |
+
+All negative values are retained and flagged. No electron transport rate (ETR), absolute photosynthesis rate, oxygen evolution or carbon fixation is calculated because the required absorptance and instrument calibration are not available in these tables. The derived LC3 records are in `ccmp1629_lc3_quantum_yields.csv`; the summary is in `ccmp1629_lc3_summary.json`.
+
+Sources:
+- BCO-DMO LC3 method and raw data: https://www.bco-dmo.org/dataset/808174
+- PSI AquaPen manual, LC protocols and QY equations: https://psi.cz/support/downloads/hd001/ap001/AquaPen_manual_2023-07.pdf
+
 ## Model status and integration
 
-The analysis is executable as a registered model adapter and can be run through the same bounded subprocess interface used by the other models:
+The growth-response fit and LC3 quantum-yield reconstruction are executable through a registered model adapter and can be run through the same bounded subprocess interface used by the other models:
 
 ```bash
 gaiagenesis run-model CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1 configs/research/ccmp1629_series4a_model_request.json
