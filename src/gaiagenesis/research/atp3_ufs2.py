@@ -392,9 +392,46 @@ def _efficiency_reconciliation(dataset_dir: Path) -> dict[str, Any]:
     return output
 
 
+def _summary_qc(dataset_dir: Path, profile: dict[str, Any]) -> dict[str, Any]:
+    path = dataset_dir / "summary.combined.apr032014.ka32.csv"
+    rules = {
+        "negative_nitrate_concentration": ("NO3.mg.L", lambda value: value < 0),
+        "negative_np_ratio": ("N.P.ratio", lambda value: value < 0),
+        "np_ratio_above_100": ("N.P.ratio", lambda value: value > 100),
+        "negative_ash_percentage": ("Ash", lambda value: value < 0),
+        "negative_nitrate_rsd": ("NO3.PCT.RSD", lambda value: value < 0),
+        "dry_weight_rsd_above_100": ("DW.RSD", lambda value: value > 100),
+        "ash_free_dry_weight_rsd_above_100": ("AFDW.RSD", lambda value: value > 100),
+        "evaporation_rate_above_20_cm_day": ("Evaporation.Rate.cm.day", lambda value: value > 20),
+    }
+    counts = {name: 0 for name in rules}
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if not any(not _missing(value) for value in row.values()):
+                continue
+            for name, (column, predicate) in rules.items():
+                value = _number(row.get(column))
+                if value is not None and predicate(value):
+                    counts[name] += 1
+    missingness = profile["files"]["summary.combined.apr032014.ka32.csv"]["missingness"]
+    fields = (
+        "NO3.mg.L", "P.mg.L", "NH4.mg.L", "OD680",
+        "NO3.supplied.g", "NO3.utilized.g", "P.supplied.g", "P.utilized.g",
+    )
+    return {
+        "rows": profile["files"]["summary.combined.apr032014.ka32.csv"]["nonblank_data_rows"],
+        "fully_blank_rows": profile["files"]["summary.combined.apr032014.ka32.csv"]["fully_blank_rows"],
+        "exact_duplicate_rows": profile["files"]["summary.combined.apr032014.ka32.csv"]["exact_duplicate_row_count"],
+        "duplicate_key_rows": profile["files"]["summary.combined.apr032014.ka32.csv"]["duplicate_key_count"],
+        "selected_field_missing_pct": {column: missingness.get(column, {}).get("missing_pct") for column in fields},
+        "anomaly_counts": counts,
+    }
+
+
 def _instrumentation_qc(dataset_dir: Path, profile: dict[str, Any]) -> dict[str, Any]:
     path = dataset_dir / "instrumentation.apr032014.ka32.csv"
     count = par_missing = 0
+    out_of_range = {"pH_outside_0_14": 0, "DO_mg_L_negative": 0, "DO_mg_L_above_20": 0, "DO_percent_saturation_above_200": 0, "conductivity_above_1000": 0}
     by_pond: dict[str, dict[str, int]] = defaultdict(lambda: {"rows": 0, "par_missing": 0})
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -406,6 +443,20 @@ def _instrumentation_qc(dataset_dir: Path, profile: dict[str, Any]) -> dict[str,
             if _missing(row.get("PAR (umol.m2.s)")):
                 par_missing += 1
                 by_pond[pond]["par_missing"] += 1
+            ph = _number(row.get("pH"))
+            do = _number(row.get("DO (mg.L)"))
+            do_sat = _number(row.get("DO (%sat)"))
+            cond = _number(row.get("Cond (mS.cm)"))
+            if ph is not None and (ph < 0 or ph > 14):
+                out_of_range["pH_outside_0_14"] += 1
+            if do is not None and do < 0:
+                out_of_range["DO_mg_L_negative"] += 1
+            if do is not None and do > 20:
+                out_of_range["DO_mg_L_above_20"] += 1
+            if do_sat is not None and do_sat > 200:
+                out_of_range["DO_percent_saturation_above_200"] += 1
+            if cond is not None and cond > 1000:
+                out_of_range["conductivity_above_1000"] += 1
     numeric = profile["files"]["instrumentation.apr032014.ka32.csv"]["numeric_summary"]
     pH = numeric.get("pH", {})
     do = numeric.get("DO (mg.L)", {})
@@ -428,6 +479,7 @@ def _instrumentation_qc(dataset_dir: Path, profile: dict[str, Any]) -> dict[str,
         "DO_percent_saturation_numeric_min_max": [do_sat.get("min"), do_sat.get("max")],
         "conductivity_numeric_min_max": [conductivity.get("min"), conductivity.get("max")],
         "conductivity_unit_review_required": bool(conductivity and conductivity.get("max", 0) > 1000),
+        "out_of_range_counts": out_of_range,
         "interpretation": "PAR is pond-limited; conductivity magnitude conflicts with the mS/cm header and must not be silently rescaled; DO and pH extremes require sensor/QC review.",
     }
 
@@ -464,7 +516,6 @@ def profile_ufs2_dataset(
             "bytes": len(payload),
             "sha256": digest,
             "license": record.get("license", "CC-BY-4.0"),
-            "path": str(path),
         })
 
     dataset_dir = raw_root / DATASET_ID
@@ -499,6 +550,7 @@ def profile_ufs2_dataset(
     profile["harvest_to_summary_join"] = _harvest_summary_join(dataset_dir)
     profile["composition_to_summary_join"] = _composition_join(dataset_dir)
     profile["provider_nutrient_efficiency_formula_check"] = _efficiency_reconciliation(dataset_dir)
+    profile["summary_qc"] = _summary_qc(dataset_dir, profile)
     profile["instrumentation_qc"] = _instrumentation_qc(dataset_dir, profile)
 
     summary = file_profiles["summary.combined.apr032014.ka32.csv"]
@@ -517,6 +569,12 @@ def profile_ufs2_dataset(
         findings.append({"code": "CONDUCTIVITY_UNIT_SCALE_SUSPECT", "raw_header": "Cond (mS.cm)", "raw_range": profile["instrumentation_qc"]["conductivity_numeric_min_max"], "action": "Preserve raw values; verify provider unit before conversion.", "severity": "UNIT_REVIEW"})
     if profile["instrumentation_qc"]["par_missing_pct"] is not None and profile["instrumentation_qc"]["par_missing_pct"] > 80:
         findings.append({"code": "PAR_COVERAGE_LIMITED", "missing_pct": profile["instrumentation_qc"]["par_missing_pct"], "severity": "COVERAGE_LIMIT"})
+    if profile["summary_qc"]["selected_field_missing_pct"].get("NH4.mg.L") == 100.0 and profile["summary_qc"]["selected_field_missing_pct"].get("OD680") == 100.0:
+        findings.append({"code": "AMMONIUM_AND_OD680_UNAVAILABLE", "severity": "CAPABILITY_LIMIT"})
+    if any(profile["summary_qc"]["anomaly_counts"].values()):
+        findings.append({"code": "SUMMARY_NONPHYSICAL_OR_EXTREME_VALUES", "counts": profile["summary_qc"]["anomaly_counts"], "severity": "DATA_QC"})
+    if any(profile["instrumentation_qc"]["out_of_range_counts"].values()):
+        findings.append({"code": "INSTRUMENTATION_SENSOR_RANGE_REVIEW", "counts": profile["instrumentation_qc"]["out_of_range_counts"], "severity": "SENSOR_QC"})
     profile["qc_findings"] = findings
     profile["scientific_limits"] = [
         "One strain (KA32) and outdoor pond systems only; not direct underwater PBR or PCC 7942 calibration.",
@@ -562,6 +620,15 @@ def render_ufs2_markdown(profile: dict[str, Any]) -> str:
         f"- Composition ExperimentID values: {', '.join(comp['composition_experiment_ids'])}; summary ExperimentID values: {', '.join(comp['summary_experiment_ids'])}. Preserve the discrepancy; do not join on ExperimentID.",
         f"- PAR missingness in instrumentation: {instr['par_missing_pct']:.2f}% across {instr['rows']:,} records.",
         f"- Conductivity raw range under header Cond (mS.cm): {instr['conductivity_numeric_min_max']}; unit-scale review required={instr['conductivity_unit_review_required']}.",
+        f"- Instrumentation pH range: {instr['pH_numeric_min_max']}; DO range: {instr['DO_mg_L_numeric_min_max']} mg/L; DO saturation: {instr['DO_percent_saturation_numeric_min_max']}%. Out-of-range counts: {instr['out_of_range_counts']}.",
+        "",
+        "## Nutrient-summary consistency",
+        "",
+        f"- Nitrate efficiency: {profile['provider_nutrient_efficiency_formula_check']['nitrate']['complete_triplets']} complete triplets, {profile['provider_nutrient_efficiency_formula_check']['nitrate']['positive_supply_rows']} positive-supply rows; maximum formula error {profile['provider_nutrient_efficiency_formula_check']['nitrate']['max_absolute_formula_error_percentage_points']:.4f} percentage points.",
+        f"- Phosphorus efficiency: {profile['provider_nutrient_efficiency_formula_check']['phosphorus']['complete_triplets']} complete triplets, {profile['provider_nutrient_efficiency_formula_check']['phosphorus']['positive_supply_rows']} positive-supply rows; maximum formula error {profile['provider_nutrient_efficiency_formula_check']['phosphorus']['max_absolute_formula_error_percentage_points']:.4f} percentage points.",
+        "- These checks reproduce the provider's efficiency arithmetic; they do not independently reconstruct nutrient supply or utilization masses.",
+        f"- Summary field missingness: NH4={profile['summary_qc']['selected_field_missing_pct'].get('NH4.mg.L')}%, OD680={profile['summary_qc']['selected_field_missing_pct'].get('OD680')}%, nitrate concentration={profile['summary_qc']['selected_field_missing_pct'].get('NO3.mg.L')}%, phosphate concentration={profile['summary_qc']['selected_field_missing_pct'].get('P.mg.L')}%.",
+        f"- Summary anomaly counts: {profile['summary_qc']['anomaly_counts']}.",
         "",
         "## QC findings",
         "",
