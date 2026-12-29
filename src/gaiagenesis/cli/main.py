@@ -79,7 +79,7 @@ def main(argv=None):
                 return 0
             if args.datasets_command in {"inspect-zenodo","inspect-zenodo-archive","inspect-figshare","fetch-zenodo","fetch-zenodo-archive","fetch-figshare"}:
                 from gaiagenesis.research.repository_ingestion import (
-                    inspect_zenodo_record, inspect_figshare_article,
+                    inspect_zenodo_record, inspect_zenodo_archive_members, inspect_figshare_article,
                     fetch_zenodo_files, fetch_zenodo_archive_members, fetch_figshare_files,
                 )
                 if args.datasets_command=="inspect-zenodo":
