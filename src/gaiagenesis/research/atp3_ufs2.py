@@ -297,7 +297,12 @@ def _composition_join(dataset_dir: Path) -> dict[str, Any]:
                 summary_by_tracking.setdefault(tracking, row)
     composition_tracking: set[str] = set()
     matched = 0
-    mismatch = defaultdict(int)
+    mismatch = defaultdict(int, {
+        name: 0 for name in (
+            "SiteID", "StrainID", "SourceID", "BatchID",
+            "normalized_PondID", "raw_PondID_format", "Analytical.Sample.ID",
+        )
+    })
     composition_experiment_ids: set[str] = set()
     with composition_path.open("r", encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
