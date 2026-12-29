@@ -389,11 +389,20 @@ def analyze_bcodmo_series4a(
     quality = inspect_series4a(raw_dir)
     growth_rates = derive_tube_growth_rates(raw_dir)
     fit = fit_ccmp1629_empirical_growth_response(growth_rates)
+    lc3_rows, lc3_summary = derive_lc3_quantum_yields(raw_dir)
     output = Path(output_dir)
     if output.exists() and output.is_symlink():
         raise ModelInputError("Analysis output directory must not be a symlink.")
     _atomic_write(output / "series4a_quality_report.json", json.dumps(quality, indent=2, sort_keys=True) + "\n")
     _atomic_write(output / "ccmp1629_empirical_growth_fit.json", json.dumps(fit, indent=2, sort_keys=True) + "\n")
+    _atomic_write(output / "ccmp1629_lc3_summary.json", json.dumps(lc3_summary, indent=2, sort_keys=True) + "\n")
+    lc3_fields = list(lc3_rows[0])
+    from io import StringIO
+    lc3_buffer = StringIO()
+    lc3_writer = csv.DictWriter(lc3_buffer, fieldnames=lc3_fields, lineterminator="\n")
+    lc3_writer.writeheader()
+    lc3_writer.writerows(lc3_rows)
+    _atomic_write(output / "ccmp1629_lc3_quantum_yields.csv", lc3_buffer.getvalue())
     fields = list(growth_rates[0])
     from io import StringIO
     buffer = StringIO()
@@ -405,6 +414,8 @@ def analyze_bcodmo_series4a(
         "quality_report": str(output / "series4a_quality_report.json"),
         "growth_fit": str(output / "ccmp1629_empirical_growth_fit.json"),
         "growth_rates": str(output / "ccmp1629_tube_growth_rates.csv"),
+        "lc3_quantum_yields": str(output / "ccmp1629_lc3_quantum_yields.csv"),
+        "lc3_summary": lc3_summary,
         "dataset_rows": {record["dataset_id"]: record["row_count"] for record in quality["records"]},
         "growth_rate_trajectories": len(growth_rates),
         "fit_status": fit["fit_status"],
