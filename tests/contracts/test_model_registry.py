@@ -98,3 +98,14 @@ def test_registry_exposes_engineering_screening_without_claiming_structural_solv
     limitations = " ".join(model["limitations"]).lower()
     assert "structural analysis" in limitations
     assert "cavitation" in limitations
+
+
+
+def test_registry_exposes_measured_ccmp1629_response_without_claiming_validation():
+    model = get_model("CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1")
+    assert model["maturity"] == "TESTED"
+    assert model["execution_profile"] == "ARCH_EXPLORE"
+    assert model["adapter_path"] == "adapters/ccmp1629_series4a/runner.py"
+    assert "Synechococcus elongatus CCMP1629" in model["crop_or_subject"]
+    assert "PCC 7942" in " ".join(model["limitations"])
+    assert "mechanistic growth-kinetics" in " ".join(model["limitations"])
