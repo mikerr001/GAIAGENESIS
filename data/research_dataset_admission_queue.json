@@ -1,0 +1,188 @@
+{
+  "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
+  "prepared_date": "2026-12-29",
+  "branch": "feature/chapter-15-monorepo-foundation",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue.",
+  "items": [
+    {
+      "id": "BCODMO-SERIES4A",
+      "provider": "BCO-DMO",
+      "accession": [
+        "807402",
+        "807026",
+        "807010",
+        "806998",
+        "808174",
+        "807327"
+      ],
+      "organism": "Synechococcus elongatus CCMP1629",
+      "license": "CC-BY-4.0",
+      "status": "RETRIEVED_RAW_UNMODIFIED_REPORTED_VERIFY_NOW",
+      "role": [
+        "cellular C/N",
+        "nutrients",
+        "DIC/pH",
+        "photophysiology",
+        "cell abundance"
+      ],
+      "calibration_scope": "CCMP1629 only; Series 4A variables and design only",
+      "next_ticket": "DATA-020",
+      "constraints": [
+        "Never transfer parameters to PCC 7942",
+        "No inferred O2 or gas-transfer flux from proxy measurements"
+      ]
+    },
+    {
+      "id": "PNNL-PB-DP5",
+      "provider": "PNNL DataHub",
+      "doi": "10.25584/2510499",
+      "accession": "PB-DP5",
+      "organism": "Synechococcus elongatus PCC 7942",
+      "license": "CC-BY-4.0",
+      "status": "PENDING_FILE_DOWNLOAD_AND_METADATA_QC",
+      "role": [
+        "extracellular sucrose time series",
+        "circadian carbon partitioning"
+      ],
+      "next_ticket": "DATA-021",
+      "constraints": [
+        "Processed metabolomics is not direct O2/CO2 flux or complete carbon fixation",
+        "Keep processed package separate from MassIVE raw data"
+      ]
+    },
+    {
+      "id": "MASSIVE-MSV000096722",
+      "provider": "MassIVE",
+      "accession": "MSV000096722",
+      "organism": "Synechococcus elongatus PCC 7942",
+      "license": "CC0-1.0",
+      "status": "PARTIAL_PUBLIC_FILE_ACCESS_UNVERIFIED",
+      "role": [
+        "primary GC-MS data"
+      ],
+      "next_ticket": "DATA-022",
+      "constraints": [
+        "Do not claim raw file retrieval until file listing/download succeeds",
+        "Dataset page currently shows Partial Public and blank file count"
+      ]
+    },
+    {
+      "id": "GEO-GSE288532",
+      "provider": "NCBI GEO",
+      "accession": "GSE288532",
+      "organism": "Synechococcus elongatus PCC 7942",
+      "license": "VERIFY_RECORD_TERMS",
+      "status": "PENDING_METADATA_AND_RAW_FILE_AUDIT",
+      "role": [
+        "circadian transcriptomics"
+      ],
+      "next_ticket": "DATA-023",
+      "constraints": [
+        "Transcript abundance is not metabolic flux or enzyme activity"
+      ]
+    },
+    {
+      "id": "MENDELEY-C7F34T83PD-V3",
+      "provider": "Mendeley Data",
+      "doi": "10.17632/c7f34t83pd.3",
+      "organism": "Verrucodesmus verrucosus",
+      "license": "CC-BY-4.0",
+      "status": "PENDING_FILE_INVENTORY",
+      "role": [
+        "PBR process analogue",
+        "sensor schema",
+        "time-series QA"
+      ],
+      "next_ticket": "DATA-024",
+      "constraints": [
+        "Not target-species calibration",
+        "Audit interpolation and raw-vs-processed lineage",
+        "Lux is not PAR"
+      ]
+    },
+    {
+      "id": "MENDELEY-H5CP7S67H2-V2",
+      "provider": "Mendeley Data",
+      "doi": "10.17632/h5cp7s67h2.2",
+      "organism": "Synechococcus elongatus PCC 7942",
+      "license": "CC-BY-4.0",
+      "status": "METADATA_ONLY_NO_DATA_FILES",
+      "role": [
+        "literature discovery only"
+      ],
+      "next_ticket": "DATA-025",
+      "constraints": [
+        "Mendeley version comparison states files unavailable",
+        "No importer, fitting or quantitative use until files supplied"
+      ]
+    },
+    {
+      "id": "ZENODO-16912088",
+      "provider": "Zenodo/Aalto",
+      "doi": "10.5281/zenodo.16912088",
+      "organism": "Lactuca sativa var. capitata",
+      "license": "CC-BY-4.0",
+      "status": "PENDING_FILE_INVENTORY_AND_CHECKSUMS",
+      "role": [
+        "fresh biomass",
+        "environment",
+        "nutrient solution",
+        "canopy imagery"
+      ],
+      "next_ticket": "DATA-026",
+      "constraints": [
+        "Single cultivation cycle",
+        "Preserve plant IDs and repeated measures",
+        "EC is not ion-specific uptake"
+      ]
+    },
+    {
+      "id": "USDA-ADC-28801286",
+      "provider": "USDA Ag Data Commons",
+      "doi": "10.15482/USDA/ADC/28801286.v1",
+      "organism": "Bibb lettuce",
+      "license": "CC0-1.0_REVERIFY",
+      "status": "PENDING_CANONICAL_FILE_INVENTORY",
+      "role": [
+        "NPK limitation",
+        "crop growth"
+      ],
+      "next_ticket": "DATA-027",
+      "constraints": [
+        "18 workbook files reported by NLM catalogue",
+        "Preserve biological vs pseudo-replicates and formulas"
+      ]
+    },
+    {
+      "id": "USDA-ADC-29646779",
+      "provider": "USDA Ag Data Commons",
+      "doi": "10.15482/USDA/ADC/29646779",
+      "organism": "Bibb lettuce",
+      "license": "VERIFY_FROM_CANONICAL_RECORD",
+      "status": "PENDING_INDEPENDENCE_AND_LICENCE_REVIEW",
+      "role": [
+        "independent crop validation candidate"
+      ],
+      "next_ticket": "DATA-027",
+      "constraints": [
+        "Must be independent at experiment/campaign level"
+      ]
+    },
+    {
+      "id": "KENYA-ASAL-FORCING",
+      "provider": "KAOP/KMD + CHIRPS + NASA POWER + iSDAsoil",
+      "organism": null,
+      "license": "SOURCE_SPECIFIC",
+      "status": "PENDING_SITE_SELECTION_AND_PROVIDER_PROFILES",
+      "role": [
+        "weather/solar/rainfall/soil boundary conditions"
+      ],
+      "next_ticket": "DATA-030",
+      "constraints": [
+        "Environmental forcing is not biological calibration",
+        "Preserve grid/station resolution, time standards and uncertainty",
+        "iSDAsoil coverage excludes deserts and water bodies"
+      ]
+    }
+  ]
+}
