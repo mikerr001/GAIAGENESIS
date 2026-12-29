@@ -1,0 +1,2059 @@
+{
+  "catalogue_url": "https://catalog.data.gov/dataset/unified-field-study-2-ufs-2",
+  "composition_to_summary_join": {
+    "composition_experiment_ids": [
+      "APR032104"
+    ],
+    "composition_ids_unmatched": 0,
+    "composition_rows_matched": 212,
+    "composition_unique_tracking_ids": 212,
+    "experiment_id_discrepancy": true,
+    "field_mismatch_counts": {
+      "Analytical.Sample.ID": 156,
+      "raw_PondID_format": 212
+    },
+    "join_key": "Tracking.ID",
+    "status": "PASS_WITH_SOURCE_IDENTIFIER_FORMAT_WARNINGS",
+    "summary_experiment_ids": [
+      "APR032014"
+    ],
+    "summary_ids_without_composition": 27,
+    "summary_unique_tracking_ids": 239
+  },
+  "dataset_id": "OPENEI-689",
+  "files": {
+    "atp3ufs2composition.csv": {
+      "bytes": 25126,
+      "column_count": 13,
+      "columns": [
+        "Tracking.ID",
+        "Analytical.Sample.ID.x",
+        "DATETIME",
+        "Protein.AF",
+        "FAMELipids.AF",
+        "Carbohydrates.AF",
+        "ExperimentID",
+        "SiteID",
+        "StrainID",
+        "SourceID",
+        "BatchID",
+        "Duration.days",
+        "PondID"
+      ],
+      "date_ranges": {
+        "DATETIME": {
+          "max": "2014-05-30 07:30:00",
+          "min": "2014-04-03 00:00:00",
+          "parsed": "212"
+        }
+      },
+      "duplicate_key_columns": [
+        "Tracking.ID"
+      ],
+      "duplicate_key_count": 0,
+      "exact_duplicate_row_count": 0,
+      "file_name": "atp3ufs2composition.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "Analytical.Sample.ID.x": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "BatchID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Carbohydrates.AF": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "DATETIME": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Duration.days": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "FAMELipids.AF": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "PondID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Protein.AF": {
+          "missing": 6,
+          "missing_pct": 2.83
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SourceID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Tracking.ID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "nonblank_data_rows": 212,
+      "numeric_summary": {
+        "Carbohydrates.AF": {
+          "max": 13.4,
+          "mean": 8.002924528301884,
+          "min": 3.94,
+          "n": 212
+        },
+        "Duration.days": {
+          "max": 55.31,
+          "mean": 25.198301886792432,
+          "min": 0.0,
+          "n": 212
+        },
+        "FAMELipids.AF": {
+          "max": 21.04,
+          "mean": 13.639575471698107,
+          "min": 6.4,
+          "n": 212
+        },
+        "PondID": {
+          "max": 6.0,
+          "mean": 3.5528846153846154,
+          "min": 1.0,
+          "n": 208
+        },
+        "Protein.AF": {
+          "max": 50.64,
+          "mean": 39.71936893203885,
+          "min": 25.72,
+          "n": 206
+        },
+        "Tracking.ID": {
+          "max": 540.0,
+          "mean": 386.5141509433962,
+          "min": 260.0,
+          "n": 212
+        }
+      },
+      "raw_csv_records_excluding_header": 212,
+      "sha256": "70c044fa6f24a4756726bfd8b7f8831fb0f37b85c6075d6993d12ef2cec82fc1",
+      "unique_values": {
+        "BatchID": [
+          "KA32-04042014_Pond",
+          "KA32-04152014_AP",
+          "KA32-05092014_AP6",
+          "KA32-05162014_AP1",
+          "KA32-05162014_AP3",
+          "KA32-05232014_AP3",
+          "KA32_03122014",
+          "KA32_03212014_CRW",
+          "KA32_04032014_SPW",
+          "KA32_04072014_FAMiniponds",
+          "KA32_04082014_CRW",
+          "KA32_04082014_GT_P",
+          "KA32_04152014_R0",
+          "KA32_05052014_FAMiniponds"
+        ],
+        "ExperimentID": [
+          "APR032104"
+        ],
+        "PondID": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "INOC"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "SourceID": [
+          "INOCULUM",
+          "KA32-04152014_AP",
+          "KA32-05092014_AP6",
+          "KA32_03122014",
+          "KA32_03212014_CRW",
+          "KA32_04072014_FAMinipond_5",
+          "KA32_04072014_Pooled",
+          "KA32_04082014_CRW",
+          "KA32_04152014_R0",
+          "KA32_05092014_AP6"
+        ],
+        "StrainID": [
+          "KA32"
+        ],
+        "Tracking.ID": [
+          "260",
+          "261",
+          "262",
+          "263",
+          "264",
+          "265",
+          "266",
+          "267",
+          "268",
+          "269",
+          "270",
+          "271",
+          "272",
+          "273",
+          "274",
+          "275",
+          "276",
+          "277",
+          "278",
+          "279",
+          "280",
+          "281",
+          "282",
+          "283",
+          "284",
+          "285",
+          "286",
+          "287",
+          "288",
+          "289",
+          "290",
+          "291",
+          "292",
+          "293",
+          "294",
+          "295",
+          "296",
+          "306",
+          "307",
+          "308",
+          "309",
+          "310",
+          "311",
+          "312",
+          "313",
+          "314",
+          "315",
+          "317",
+          "318",
+          "319",
+          "320",
+          "321",
+          "322",
+          "323",
+          "324",
+          "325",
+          "326",
+          "327",
+          "328",
+          "329",
+          "330",
+          "331",
+          "332",
+          "333",
+          "334",
+          "335",
+          "336",
+          "337",
+          "338",
+          "339",
+          "340",
+          "341",
+          "342",
+          "343",
+          "344",
+          "345",
+          "346",
+          "347",
+          "348",
+          "349",
+          "350",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355",
+          "356",
+          "357",
+          "358",
+          "359",
+          "360",
+          "361",
+          "362",
+          "363",
+          "365",
+          "366",
+          "367",
+          "368",
+          "369",
+          "370"
+        ]
+      }
+    },
+    "harvestdata.apr032014.ka32.csv": {
+      "bytes": 52167,
+      "column_count": 14,
+      "columns": [
+        "SiteID",
+        "ExperimentID",
+        "StrainID",
+        "SourceID",
+        "BatchID",
+        "Date",
+        "PondID",
+        "TreatmentID",
+        "Harvest.",
+        "time..d.",
+        "Harvest.Vol..L.",
+        "AFDW..g.L.",
+        "AFDW..g.",
+        "crash"
+      ],
+      "date_ranges": {
+        "Date": {
+          "max": "2014-05-30 07:30:00",
+          "min": "2014-04-16 06:59:00",
+          "parsed": "326"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "StrainID",
+        "SourceID",
+        "BatchID",
+        "Date",
+        "PondID",
+        "TreatmentID",
+        "Harvest."
+      ],
+      "duplicate_key_count": 0,
+      "exact_duplicate_row_count": 0,
+      "file_name": "harvestdata.apr032014.ka32.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "AFDW..g.": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "AFDW..g.L.": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "BatchID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Date": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Harvest.": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Harvest.Vol..L.": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "PondID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SourceID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "TreatmentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "crash": {
+          "missing": 322,
+          "missing_pct": 98.773
+        },
+        "time..d.": {
+          "missing": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "nonblank_data_rows": 326,
+      "numeric_summary": {
+        "AFDW..g.": {
+          "max": 452.708333333329,
+          "mean": 175.0647877606464,
+          "min": 2.27200000000001,
+          "n": 326
+        },
+        "AFDW..g.L.": {
+          "max": 0.67166666666667,
+          "mean": 0.3537908571916755,
+          "min": 0.0286087533333333,
+          "n": 326
+        },
+        "Harvest.": {
+          "max": 18.0,
+          "mean": 6.291411042944786,
+          "min": 1.0,
+          "n": 326
+        },
+        "Harvest.Vol..L.": {
+          "max": 1025.0,
+          "mean": 485.6265337423313,
+          "min": 7.1,
+          "n": 326
+        },
+        "time..d.": {
+          "max": 54.6666666666642,
+          "mean": 32.02798440695281,
+          "min": 9.73958333333576,
+          "n": 326
+        }
+      },
+      "raw_csv_records_excluding_header": 326,
+      "sha256": "41c5241e5cca710504ee0e7999136891cb5ac70bb078e45adccca493caab64d8",
+      "unique_values": {
+        "BatchID": [
+          "KA32-04042014_Pond",
+          "KA32-04152014_AP",
+          "KA32-05092014_AP",
+          "KA32-05162014_AP",
+          "KA32-05232014_AP",
+          "KA32_04032014_SPW",
+          "KA32_04072014_FAMiniponds",
+          "KA32_04082014_GT_P",
+          "KA32_05052014_FAMiniponds"
+        ],
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "PondID": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "SourceID": [
+          "KA32-04152014_AP6",
+          "KA32-05092014_AP3",
+          "KA32_03122014",
+          "KA32_03212014_CRW",
+          "KA32_04072014_FAMinipond_5",
+          "KA32_04072014_Pooled",
+          "KA32_04082014_CRW",
+          "KA32_04152014_R0",
+          "KA32_05092014_AP1"
+        ],
+        "StrainID": [
+          "KA32"
+        ],
+        "TreatmentID": [
+          "1x, 0.11",
+          "3x, 0.11"
+        ]
+      }
+    },
+    "instrumentation.apr032014.ka32.csv": {
+      "bytes": 13926116,
+      "column_count": 13,
+      "columns": [
+        "ExperimentID",
+        "SiteID",
+        "PondID",
+        "StrainID",
+        "DateTime",
+        "Date",
+        "pH",
+        "Temp (C)",
+        "Cond (mS.cm)",
+        "DO (mg.L)",
+        "DO (%sat)",
+        "Sal (g.L)",
+        "PAR (umol.m2.s)"
+      ],
+      "date_ranges": {
+        "Date": {
+          "max": "2014-05-30 00:00:00",
+          "min": "2014-04-03 00:00:00",
+          "parsed": "145563"
+        },
+        "DateTime": {
+          "max": "2014-05-30 18:30:00",
+          "min": "2014-04-03 09:52:00",
+          "parsed": "145563"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "PondID",
+        "DateTime"
+      ],
+      "duplicate_key_count": 352,
+      "exact_duplicate_row_count": 352,
+      "file_name": "instrumentation.apr032014.ka32.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "Cond (mS.cm)": {
+          "missing": 1012,
+          "missing_pct": 0.695
+        },
+        "DO (%sat)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "DO (mg.L)": {
+          "missing": 1,
+          "missing_pct": 0.001
+        },
+        "Date": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "DateTime": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "PAR (umol.m2.s)": {
+          "missing": 123853,
+          "missing_pct": 85.085
+        },
+        "PondID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Sal (g.L)": {
+          "missing": 977,
+          "missing_pct": 0.671
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Temp (C)": {
+          "missing": 12359,
+          "missing_pct": 8.49
+        },
+        "pH": {
+          "missing": 740,
+          "missing_pct": 0.508
+        }
+      },
+      "nonblank_data_rows": 145563,
+      "numeric_summary": {
+        "Cond (mS.cm)": {
+          "max": 61375.81,
+          "mean": 39459.66419914195,
+          "min": 0.01,
+          "n": 144551
+        },
+        "DO (%sat)": {
+          "max": 500.0,
+          "mean": 114.36023165227466,
+          "min": 0.0,
+          "n": 145563
+        },
+        "DO (mg.L)": {
+          "max": 60.01,
+          "mean": 8.47675986864708,
+          "min": -0.02,
+          "n": 145562
+        },
+        "PAR (umol.m2.s)": {
+          "max": 2489.01,
+          "mean": 500.4627121142295,
+          "min": 0.0,
+          "n": 21710
+        },
+        "Sal (g.L)": {
+          "max": 68.1,
+          "mean": 32.92016308633103,
+          "min": 0.01,
+          "n": 144586
+        },
+        "Temp (C)": {
+          "max": 41.3,
+          "mean": 20.125953650039317,
+          "min": -0.1,
+          "n": 133204
+        },
+        "pH": {
+          "max": 14.01,
+          "mean": 7.908634885336962,
+          "min": -0.01,
+          "n": 144823
+        }
+      },
+      "raw_csv_records_excluding_header": 145563,
+      "sha256": "d2702cee2fcd701dcb74d4cc153fd2456fa2129109b2e6c7debfffa8bf81c95e",
+      "unique_values": {
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "PondID": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "StrainID": [
+          "KA32"
+        ]
+      }
+    },
+    "instrumentation.daily.apr032014.ka32.csv": {
+      "bytes": 131945,
+      "column_count": 14,
+      "columns": [
+        "ExperimentID",
+        "SiteID",
+        "PondID",
+        "StrainID",
+        "Date",
+        "pH",
+        "Temp.avg (C)",
+        "Temp.max (C)",
+        "Temp.min (C)",
+        "Cond (mS.cm)",
+        "DO (mg.L)",
+        "DO (%sat)",
+        "Sal (g.L)",
+        "PAR (umol.m2.s)"
+      ],
+      "date_ranges": {
+        "Date": {
+          "max": "2014-05-30 00:00:00",
+          "min": "2014-04-03 00:00:00",
+          "parsed": "1452"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "PondID",
+        "Date"
+      ],
+      "duplicate_key_count": 0,
+      "exact_duplicate_row_count": 0,
+      "file_name": "instrumentation.daily.apr032014.ka32.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "Cond (mS.cm)": {
+          "missing": 6,
+          "missing_pct": 0.413
+        },
+        "DO (%sat)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "DO (mg.L)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Date": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "PAR (umol.m2.s)": {
+          "missing": 1218,
+          "missing_pct": 83.884
+        },
+        "PondID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Sal (g.L)": {
+          "missing": 2,
+          "missing_pct": 0.138
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Temp.avg (C)": {
+          "missing": 130,
+          "missing_pct": 8.953
+        },
+        "Temp.max (C)": {
+          "missing": 130,
+          "missing_pct": 8.953
+        },
+        "Temp.min (C)": {
+          "missing": 130,
+          "missing_pct": 8.953
+        },
+        "pH": {
+          "missing": 6,
+          "missing_pct": 0.413
+        }
+      },
+      "nonblank_data_rows": 1452,
+      "numeric_summary": {
+        "Cond (mS.cm)": {
+          "max": 59499.01,
+          "mean": 38461.77639004141,
+          "min": 2.37,
+          "n": 1446
+        },
+        "DO (%sat)": {
+          "max": 273.19,
+          "mean": 113.84858815426983,
+          "min": 0.0,
+          "n": 1452
+        },
+        "DO (mg.L)": {
+          "max": 38.94,
+          "mean": 8.419015151515154,
+          "min": -0.02,
+          "n": 1452
+        },
+        "PAR (umol.m2.s)": {
+          "max": 914.43,
+          "mean": 491.97405982905985,
+          "min": 0.0,
+          "n": 234
+        },
+        "Sal (g.L)": {
+          "max": 65.58,
+          "mean": 32.62442068965519,
+          "min": 0.52,
+          "n": 1450
+        },
+        "Temp.avg (C)": {
+          "max": 28.86,
+          "mean": 20.317594553706503,
+          "min": -0.1,
+          "n": 1322
+        },
+        "Temp.max (C)": {
+          "max": 41.3,
+          "mean": 25.985310136157327,
+          "min": -0.1,
+          "n": 1322
+        },
+        "Temp.min (C)": {
+          "max": 24.9,
+          "mean": 15.630310136157341,
+          "min": -0.1,
+          "n": 1322
+        },
+        "pH": {
+          "max": 14.01,
+          "mean": 7.905822959889302,
+          "min": 2.41,
+          "n": 1446
+        }
+      },
+      "raw_csv_records_excluding_header": 1452,
+      "sha256": "897e28364eb3eadbea9bd3180449caf1a5146d74d2291a9f18a90deeac746567",
+      "unique_values": {
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "PondID": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "StrainID": [
+          "KA32"
+        ]
+      }
+    },
+    "summary.combined.apr032014.ka32.csv": {
+      "bytes": 1529894,
+      "column_count": 53,
+      "columns": [
+        "SiteID",
+        "ExperimentID",
+        "PondID",
+        "DateTime",
+        "StrainID",
+        "SourceID",
+        "BatchID",
+        "TreatmentID",
+        "time.between.harvests.days",
+        "Harvest.",
+        "Harvest.Vol..L.",
+        "AFDW..g.L.",
+        "AFDW..g.",
+        "crash",
+        "Comments",
+        "Duration.days",
+        "Depth.cm",
+        "Evaporation.Rate.cm.day",
+        "pH",
+        "Salinity",
+        "Temp.C",
+        "NO3.mg.L",
+        "NO3.PCT.RSD",
+        "NH4.mg.L",
+        "NH4.PCT.RSD",
+        "P.mg.L",
+        "P.PCT.RSD",
+        "N.P.ratio",
+        "Analytical.Sample.ID",
+        "Tracking.ID",
+        "DW.g.L",
+        "DW.RSD",
+        "AFDW.g.L",
+        "AFDW.RSD",
+        "Ash",
+        "OD750",
+        "OD750.PCT.RSD",
+        "OD680",
+        "OD680.PCT.RSD",
+        "NO3.supplied.g",
+        "NO3.utilized.g",
+        "NO3.efficiency..",
+        "NO3.demand.g.N.g.AFDW",
+        "NH4.supplied.g",
+        "NH4.utilized.g",
+        "NH4.efficiency..",
+        "NH4.demand.g.N.g.AFDW",
+        "P.supplied.g",
+        "P.utilized.g",
+        "P.efficiency..",
+        "P.demand.g.P.g.AFDW",
+        "mg.AFDW_mol.PAR.input",
+        "mg.AFDW_kW.GLE.input"
+      ],
+      "date_ranges": {
+        "DateTime": {
+          "max": "2014-05-30 07:30:00",
+          "min": "2014-04-03 15:30:00",
+          "parsed": "2078"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "PondID",
+        "DateTime",
+        "SourceID",
+        "BatchID",
+        "Analytical.Sample.ID",
+        "Tracking.ID"
+      ],
+      "duplicate_key_count": 3,
+      "exact_duplicate_row_count": 12,
+      "file_name": "summary.combined.apr032014.ka32.csv",
+      "fully_blank_rows": 19030,
+      "missingness": {
+        "AFDW..g.": {
+          "missing": 1752,
+          "missing_pct": 84.312
+        },
+        "AFDW..g.L.": {
+          "missing": 1752,
+          "missing_pct": 84.312
+        },
+        "AFDW.RSD": {
+          "missing": 1012,
+          "missing_pct": 48.701
+        },
+        "AFDW.g.L": {
+          "missing": 1011,
+          "missing_pct": 48.653
+        },
+        "Analytical.Sample.ID": {
+          "missing": 1836,
+          "missing_pct": 88.354
+        },
+        "Ash": {
+          "missing": 1021,
+          "missing_pct": 49.134
+        },
+        "BatchID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Comments": {
+          "missing": 2034,
+          "missing_pct": 97.883
+        },
+        "DW.RSD": {
+          "missing": 1021,
+          "missing_pct": 49.134
+        },
+        "DW.g.L": {
+          "missing": 1020,
+          "missing_pct": 49.086
+        },
+        "DateTime": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Depth.cm": {
+          "missing": 396,
+          "missing_pct": 19.057
+        },
+        "Duration.days": {
+          "missing": 21,
+          "missing_pct": 1.011
+        },
+        "Evaporation.Rate.cm.day": {
+          "missing": 1307,
+          "missing_pct": 62.897
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Harvest.": {
+          "missing": 1752,
+          "missing_pct": 84.312
+        },
+        "Harvest.Vol..L.": {
+          "missing": 1752,
+          "missing_pct": 84.312
+        },
+        "N.P.ratio": {
+          "missing": 1351,
+          "missing_pct": 65.014
+        },
+        "NH4.PCT.RSD": {
+          "missing": 2078,
+          "missing_pct": 100.0
+        },
+        "NH4.demand.g.N.g.AFDW": {
+          "missing": 2078,
+          "missing_pct": 100.0
+        },
+        "NH4.efficiency..": {
+          "missing": 1803,
+          "missing_pct": 86.766
+        },
+        "NH4.mg.L": {
+          "missing": 2078,
+          "missing_pct": 100.0
+        },
+        "NH4.supplied.g": {
+          "missing": 1773,
+          "missing_pct": 85.322
+        },
+        "NH4.utilized.g": {
+          "missing": 1773,
+          "missing_pct": 85.322
+        },
+        "NO3.PCT.RSD": {
+          "missing": 1306,
+          "missing_pct": 62.849
+        },
+        "NO3.demand.g.N.g.AFDW": {
+          "missing": 1620,
+          "missing_pct": 77.96
+        },
+        "NO3.efficiency..": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        },
+        "NO3.mg.L": {
+          "missing": 1122,
+          "missing_pct": 53.994
+        },
+        "NO3.supplied.g": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        },
+        "NO3.utilized.g": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        },
+        "OD680": {
+          "missing": 2078,
+          "missing_pct": 100.0
+        },
+        "OD680.PCT.RSD": {
+          "missing": 2078,
+          "missing_pct": 100.0
+        },
+        "OD750": {
+          "missing": 572,
+          "missing_pct": 27.526
+        },
+        "OD750.PCT.RSD": {
+          "missing": 577,
+          "missing_pct": 27.767
+        },
+        "P.PCT.RSD": {
+          "missing": 1444,
+          "missing_pct": 69.49
+        },
+        "P.demand.g.P.g.AFDW": {
+          "missing": 1668,
+          "missing_pct": 80.269
+        },
+        "P.efficiency..": {
+          "missing": 1737,
+          "missing_pct": 83.59
+        },
+        "P.mg.L": {
+          "missing": 1346,
+          "missing_pct": 64.774
+        },
+        "P.supplied.g": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        },
+        "P.utilized.g": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        },
+        "PondID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Salinity": {
+          "missing": 668,
+          "missing_pct": 32.146
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SourceID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Temp.C": {
+          "missing": 547,
+          "missing_pct": 26.323
+        },
+        "Tracking.ID": {
+          "missing": 1836,
+          "missing_pct": 88.354
+        },
+        "TreatmentID": {
+          "missing": 1752,
+          "missing_pct": 84.312
+        },
+        "crash": {
+          "missing": 2074,
+          "missing_pct": 99.808
+        },
+        "mg.AFDW_kW.GLE.input": {
+          "missing": 1954,
+          "missing_pct": 94.033
+        },
+        "mg.AFDW_mol.PAR.input": {
+          "missing": 1596,
+          "missing_pct": 76.805
+        },
+        "pH": {
+          "missing": 520,
+          "missing_pct": 25.024
+        },
+        "time.between.harvests.days": {
+          "missing": 1731,
+          "missing_pct": 83.301
+        }
+      },
+      "nonblank_data_rows": 2078,
+      "numeric_summary": {
+        "AFDW..g.": {
+          "max": 452.7083333,
+          "mean": 175.06478776058293,
+          "min": 2.272,
+          "n": 326
+        },
+        "AFDW..g.L.": {
+          "max": 0.671666667,
+          "mean": 0.3537908571993866,
+          "min": 0.028608753,
+          "n": 326
+        },
+        "AFDW.RSD": {
+          "max": 140.77,
+          "mean": 2.8799530956848045,
+          "min": 0.0,
+          "n": 1066
+        },
+        "AFDW.g.L": {
+          "max": 2.35,
+          "mean": 0.29203373945641986,
+          "min": 0.03,
+          "n": 1067
+        },
+        "Ash": {
+          "max": 55.97,
+          "mean": 7.29471144749291,
+          "min": -19.24,
+          "n": 1057
+        },
+        "DW.RSD": {
+          "max": 162.94,
+          "mean": 3.7677483443708635,
+          "min": 0.0,
+          "n": 1057
+        },
+        "DW.g.L": {
+          "max": 2.52,
+          "mean": 0.31668241965973504,
+          "min": 0.04,
+          "n": 1058
+        },
+        "Depth.cm": {
+          "max": 30.1,
+          "mean": 24.523590963139164,
+          "min": 6.25,
+          "n": 1682
+        },
+        "Duration.days": {
+          "max": 54.67,
+          "mean": 26.30188138065148,
+          "min": 0.0,
+          "n": 2057
+        },
+        "Evaporation.Rate.cm.day": {
+          "max": 158.33,
+          "mean": 2.547068741893638,
+          "min": 0.01,
+          "n": 771
+        },
+        "Harvest.": {
+          "max": 18.0,
+          "mean": 6.291411042944786,
+          "min": 1.0,
+          "n": 326
+        },
+        "Harvest.Vol..L.": {
+          "max": 1025.0,
+          "mean": 485.6265337423313,
+          "min": 7.1,
+          "n": 326
+        },
+        "N.P.ratio": {
+          "max": 930.05,
+          "mean": 29.364690508940875,
+          "min": -0.26,
+          "n": 727
+        },
+        "NH4.efficiency..": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 275
+        },
+        "NH4.supplied.g": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 305
+        },
+        "NH4.utilized.g": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 305
+        },
+        "NO3.PCT.RSD": {
+          "max": 121.47,
+          "mean": 7.237733160621756,
+          "min": -459.41,
+          "n": 772
+        },
+        "NO3.demand.g.N.g.AFDW": {
+          "max": 1.856,
+          "mean": 0.1940262008733624,
+          "min": 0.0,
+          "n": 458
+        },
+        "NO3.efficiency..": {
+          "max": 224.4,
+          "mean": 8.581268011527376,
+          "min": 0.0,
+          "n": 347
+        },
+        "NO3.mg.L": {
+          "max": 590.0,
+          "mean": 62.320669456066895,
+          "min": -0.68,
+          "n": 956
+        },
+        "NO3.supplied.g": {
+          "max": 290.936,
+          "mean": 15.156170028818444,
+          "min": 0.0,
+          "n": 347
+        },
+        "NO3.utilized.g": {
+          "max": 235.823,
+          "mean": 11.937910662824207,
+          "min": 0.0,
+          "n": 347
+        },
+        "OD750": {
+          "max": 7.59,
+          "mean": 0.9249269588313423,
+          "min": 0.05,
+          "n": 1506
+        },
+        "OD750.PCT.RSD": {
+          "max": 37.42,
+          "mean": 0.9503664223850763,
+          "min": 0.0,
+          "n": 1501
+        },
+        "P.PCT.RSD": {
+          "max": 1.73,
+          "mean": 0.061561514195583505,
+          "min": 0.0,
+          "n": 634
+        },
+        "P.demand.g.P.g.AFDW": {
+          "max": 0.133,
+          "mean": 0.021904878048780448,
+          "min": 0.0,
+          "n": 410
+        },
+        "P.efficiency..": {
+          "max": 118.2,
+          "mean": 4.823167155425219,
+          "min": 0.0,
+          "n": 341
+        },
+        "P.mg.L": {
+          "max": 17.83,
+          "mean": 6.3671311475409835,
+          "min": 0.01,
+          "n": 732
+        },
+        "P.supplied.g": {
+          "max": 47.344,
+          "mean": 2.1629942363112393,
+          "min": 0.0,
+          "n": 347
+        },
+        "P.utilized.g": {
+          "max": 35.989,
+          "mean": 1.308051873198847,
+          "min": 0.0,
+          "n": 347
+        },
+        "Salinity": {
+          "max": 51.1,
+          "mean": 36.45671631205672,
+          "min": 24.7,
+          "n": 1410
+        },
+        "Temp.C": {
+          "max": 35.9,
+          "mean": 20.397452645329846,
+          "min": 0.1,
+          "n": 1531
+        },
+        "Tracking.ID": {
+          "max": 540.0,
+          "mean": 392.3512396694215,
+          "min": 260.0,
+          "n": 242
+        },
+        "mg.AFDW_kW.GLE.input": {
+          "max": 1.625985301,
+          "mean": 0.46146441458064524,
+          "min": 0.052083333,
+          "n": 124
+        },
+        "mg.AFDW_mol.PAR.input": {
+          "max": 1035.810811,
+          "mean": 229.9083536805394,
+          "min": 21.44112478,
+          "n": 482
+        },
+        "pH": {
+          "max": 9.62,
+          "mean": 8.057278562259292,
+          "min": 6.7,
+          "n": 1558
+        },
+        "time.between.harvests.days": {
+          "max": 40.74652778,
+          "mean": 5.633885686662827,
+          "min": 1.0,
+          "n": 347
+        }
+      },
+      "raw_csv_records_excluding_header": 21108,
+      "sha256": "9862c78ba0e388a750f160bb8cbbc113ccaaa3372185d66afc3b6d949e931f42",
+      "unique_values": {
+        "BatchID": [
+          "CARB4",
+          "FP2",
+          "FP7",
+          "KA32-04042014_Pond",
+          "KA32-04152014_AP",
+          "KA32-04152014_AP4",
+          "KA32-05092014_AP",
+          "KA32-05092014_AP6",
+          "KA32-05162014_AP",
+          "KA32-05162014_AP1",
+          "KA32-05162014_AP3",
+          "KA32-05162014_AP6",
+          "KA32-05232014_AP",
+          "KA32-05232014_AP3",
+          "KA32_03122014",
+          "KA32_03212014_CRW",
+          "KA32_04032014_SPW",
+          "KA32_04072014_FAMiniponds",
+          "KA32_04072014_Pooled",
+          "KA32_04082014_CRW",
+          "KA32_04082014_GT_P",
+          "KA32_04152014_R0",
+          "KA32_05052014_FAMiniponds"
+        ],
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "PondID": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5",
+          "P6",
+          "inoc"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "SourceID": [
+          "CARB4",
+          "FP2",
+          "FP7",
+          "INOCULUM",
+          "KA32-04152014_AP",
+          "KA32-04152014_AP6",
+          "KA32-05092014_AP3",
+          "KA32-05092014_AP6",
+          "KA32_03122014",
+          "KA32_03212014_CRW",
+          "KA32_04072014_FAMinipond_5",
+          "KA32_04072014_Pooled",
+          "KA32_04082014_CRW",
+          "KA32_04152014_AP",
+          "KA32_04152014_R0",
+          "KA32_05092014_AP1",
+          "KA32_05092014_AP6"
+        ],
+        "StrainID": [
+          "KA32"
+        ],
+        "Tracking.ID": [
+          "260",
+          "261",
+          "262",
+          "263",
+          "264",
+          "265",
+          "266",
+          "267",
+          "268",
+          "269",
+          "270",
+          "271",
+          "272",
+          "273",
+          "274",
+          "275",
+          "276",
+          "277",
+          "278",
+          "279",
+          "280",
+          "281",
+          "282",
+          "283",
+          "284",
+          "285",
+          "286",
+          "287",
+          "288",
+          "289",
+          "290",
+          "291",
+          "292",
+          "293",
+          "294",
+          "295",
+          "296",
+          "297",
+          "298",
+          "299",
+          "300",
+          "301",
+          "302",
+          "303",
+          "304",
+          "305",
+          "306",
+          "307",
+          "308",
+          "309",
+          "310",
+          "311",
+          "312",
+          "313",
+          "314",
+          "315",
+          "316",
+          "317",
+          "318",
+          "319",
+          "320",
+          "321",
+          "322",
+          "323",
+          "324",
+          "325",
+          "326",
+          "327",
+          "328",
+          "329",
+          "330",
+          "331",
+          "332",
+          "333",
+          "334",
+          "335",
+          "336",
+          "337",
+          "338",
+          "339",
+          "340",
+          "341",
+          "342",
+          "343",
+          "344",
+          "345",
+          "346",
+          "347",
+          "348",
+          "349",
+          "350",
+          "351",
+          "352",
+          "353",
+          "354",
+          "355",
+          "356",
+          "357",
+          "358",
+          "359"
+        ],
+        "TreatmentID": [
+          "1x, 0.11",
+          "3x, 0.11"
+        ]
+      }
+    },
+    "weather.apr032014.ka32.csv": {
+      "bytes": 1662290,
+      "column_count": 9,
+      "columns": [
+        "ExperimentID",
+        "SiteID",
+        "StrainID",
+        "Date",
+        "AirTemp(C)",
+        "RH(%)",
+        "GlobalLightEnergy(W.m2)",
+        "WindSpeed(km.hr)",
+        "WDir(deg)"
+      ],
+      "date_ranges": {
+        "Date": {
+          "max": "2014-05-30 23:45:00",
+          "min": "2014-04-01 00:14:00",
+          "parsed": "24621"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "DateTime"
+      ],
+      "duplicate_key_count": 0,
+      "exact_duplicate_row_count": 0,
+      "file_name": "weather.apr032014.ka32.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "AirTemp(C)": {
+          "missing": 28,
+          "missing_pct": 0.114
+        },
+        "Date": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "GlobalLightEnergy(W.m2)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "RH(%)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "WDir(deg)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "WindSpeed(km.hr)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "nonblank_data_rows": 24621,
+      "numeric_summary": {
+        "AirTemp(C)": {
+          "max": 35.8,
+          "mean": 23.29946996209387,
+          "min": 0.253,
+          "n": 24593
+        },
+        "GlobalLightEnergy(W.m2)": {
+          "max": 1379.0,
+          "mean": 254.07811258681988,
+          "min": 0.0,
+          "n": 24621
+        },
+        "RH(%)": {
+          "max": 99.0,
+          "mean": 63.84134641159983,
+          "min": 5.0,
+          "n": 24621
+        },
+        "WDir(deg)": {
+          "max": 360.0,
+          "mean": 178.8334088785997,
+          "min": 0.0,
+          "n": 24621
+        },
+        "WindSpeed(km.hr)": {
+          "max": 36.252,
+          "mean": 5.5881242679013265,
+          "min": 0.0,
+          "n": 24621
+        }
+      },
+      "raw_csv_records_excluding_header": 24621,
+      "sha256": "b6eff82648f7709d10d0218dab17f6df0586fb68afb40d3397210883bd254982",
+      "unique_values": {
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "StrainID": [
+          "KA32"
+        ]
+      }
+    },
+    "weather.daily.apr032014.ka32.csv": {
+      "bytes": 16943,
+      "column_count": 10,
+      "columns": [
+        "ExperimentID",
+        "SiteID",
+        "StrainID",
+        "Date",
+        "AirTemp(C)",
+        "RH(%)",
+        "GlobalLightEnergy(W.m2)",
+        "WindSpeed(km.hr)",
+        "WDir(deg)",
+        "Precip.tot(cm)"
+      ],
+      "date_ranges": {
+        "Date": {
+          "max": "2014-05-30 00:00:00",
+          "min": "2014-04-01 00:00:00",
+          "parsed": "236"
+        }
+      },
+      "duplicate_key_columns": [
+        "SiteID",
+        "ExperimentID",
+        "Date"
+      ],
+      "duplicate_key_count": 0,
+      "exact_duplicate_row_count": 0,
+      "file_name": "weather.daily.apr032014.ka32.csv",
+      "fully_blank_rows": 0,
+      "missingness": {
+        "AirTemp(C)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Date": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "ExperimentID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "GlobalLightEnergy(W.m2)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "Precip.tot(cm)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "RH(%)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "SiteID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "StrainID": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "WDir(deg)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        },
+        "WindSpeed(km.hr)": {
+          "missing": 0,
+          "missing_pct": 0.0
+        }
+      },
+      "nonblank_data_rows": 236,
+      "numeric_summary": {
+        "AirTemp(C)": {
+          "max": 27.79,
+          "mean": 21.075381355932212,
+          "min": 7.98,
+          "n": 236
+        },
+        "GlobalLightEnergy(W.m2)": {
+          "max": 352.5,
+          "mean": 256.98961864406795,
+          "min": 0.0,
+          "n": 236
+        },
+        "Precip.tot(cm)": {
+          "max": 7.32,
+          "mean": 0.1771610169491525,
+          "min": 0.0,
+          "n": 236
+        },
+        "RH(%)": {
+          "max": 89.12,
+          "mean": 56.440296610169504,
+          "min": 9.9,
+          "n": 236
+        },
+        "WDir(deg)": {
+          "max": 340.0,
+          "mean": 193.0414406779661,
+          "min": 32.06,
+          "n": 236
+        },
+        "WindSpeed(km.hr)": {
+          "max": 19.94,
+          "mean": 4.827457627118643,
+          "min": 0.38,
+          "n": 236
+        }
+      },
+      "raw_csv_records_excluding_header": 236,
+      "sha256": "ffa0b1de4ab045c312bc8b5246232d0eb8bb852689ac9c840191f4c072d3760e",
+      "unique_values": {
+        "ExperimentID": [
+          "APR032014"
+        ],
+        "SiteID": [
+          "ASU",
+          "CELL",
+          "CP",
+          "FA",
+          "GT"
+        ],
+        "StrainID": [
+          "KA32"
+        ]
+      }
+    }
+  },
+  "harvest_mass_reconciliation": {
+    "equation": "AFDW_g = Harvest.Vol_L \u00d7 AFDW_g_per_L",
+    "max_absolute_difference_g": 7.389644451905042e-13,
+    "mean_absolute_difference_g": 1.5980809041454109e-13,
+    "n": 326,
+    "rows_over_tolerance": 0,
+    "status": "PASS",
+    "tolerance_g": 1e-06
+  },
+  "harvest_to_summary_join": {
+    "field_comparison": {
+      "AFDW..g.": {
+        "max_absolute_difference": 4.817098897547112e-08,
+        "mean_absolute_difference": 1.1690086290939413e-08,
+        "n": 326
+      },
+      "AFDW..g.L.": {
+        "max_absolute_difference": 4.954960330927349e-10,
+        "mean_absolute_difference": 2.3655373133643e-10,
+        "n": 326
+      },
+      "Harvest.Vol..L.": {
+        "max_absolute_difference": 0.0,
+        "mean_absolute_difference": 0.0,
+        "n": 326
+      }
+    },
+    "harvest_file_rows_matched": 326,
+    "harvest_file_rows_unmatched": 0,
+    "join_key": [
+      "SiteID",
+      "SourceID",
+      "BatchID",
+      "normalized PondID",
+      "calendar date",
+      "TreatmentID",
+      "Harvest."
+    ],
+    "status": "PASS",
+    "summary_harvest_key_count": 326
+  },
+  "instrumentation_qc": {
+    "DO_mg_L_numeric_min_max": [
+      -0.02,
+      60.01
+    ],
+    "DO_percent_saturation_numeric_min_max": [
+      0.0,
+      500.0
+    ],
+    "conductivity_numeric_min_max": [
+      0.01,
+      61375.81
+    ],
+    "conductivity_unit_review_required": true,
+    "interpretation": "PAR is pond-limited; conductivity magnitude conflicts with the mS/cm header and must not be silently rescaled; DO and pH extremes require sensor/QC review.",
+    "pH_numeric_min_max": [
+      -0.01,
+      14.01
+    ],
+    "par_missing_by_pond": {
+      "P1": {
+        "par_missing": 15678,
+        "par_missing_pct": 62.295863630945284,
+        "rows": 25167
+      },
+      "P2": {
+        "par_missing": 21907,
+        "par_missing_pct": 88.21373922847708,
+        "rows": 24834
+      },
+      "P3": {
+        "par_missing": 21521,
+        "par_missing_pct": 83.59293066614876,
+        "rows": 25745
+      },
+      "P4": {
+        "par_missing": 23870,
+        "par_missing_pct": 100.0,
+        "rows": 23870
+      },
+      "P5": {
+        "par_missing": 23175,
+        "par_missing_pct": 100.0,
+        "rows": 23175
+      },
+      "P6": {
+        "par_missing": 17702,
+        "par_missing_pct": 77.73581591428069,
+        "rows": 22772
+      }
+    },
+    "par_missing_pct": 85.08549562732287,
+    "par_missing_rows": 123853,
+    "rows": 145563
+  },
+  "license": "CC-BY-4.0",
+  "organism": "Nannochloropsis oceanica KA32",
+  "provider_nutrient_efficiency_formula_check": {
+    "nitrate": {
+      "complete_triplets": 347,
+      "efficiency_numeric_rows": 347,
+      "interpretation": "Source-reported formula is reproducible; supplied/utilized masses are not independently reconstructed from primary dosing and volume records.",
+      "max_absolute_formula_error_percentage_points": 0.04977205896864234,
+      "mean_absolute_formula_error_percentage_points": 0.002292643951803156,
+      "positive_supply_rows": 34,
+      "supplied_numeric_rows": 347,
+      "utilized_numeric_rows": 347,
+      "zero_supply_rows": 313
+    },
+    "phosphorus": {
+      "complete_triplets": 341,
+      "efficiency_numeric_rows": 341,
+      "interpretation": "Source-reported formula is reproducible; supplied/utilized masses are not independently reconstructed from primary dosing and volume records.",
+      "max_absolute_formula_error_percentage_points": 0.04865092305263374,
+      "mean_absolute_formula_error_percentage_points": 0.0018972727280180198,
+      "positive_supply_rows": 28,
+      "supplied_numeric_rows": 347,
+      "utilized_numeric_rows": 347,
+      "zero_supply_rows": 313
+    }
+  },
+  "qc_findings": [
+    {
+      "code": "SUMMARY_CONTAINS_FULLY_BLANK_RECORDS",
+      "count": 19030,
+      "severity": "DATA_QC"
+    },
+    {
+      "code": "SUMMARY_EXACT_DUPLICATE_ROWS",
+      "count": 12,
+      "severity": "DATA_QC"
+    },
+    {
+      "code": "INSTRUMENTATION_EXACT_DUPLICATE_ROWS",
+      "count": 352,
+      "severity": "DATA_QC"
+    },
+    {
+      "code": "COMPOSITION_EXPERIMENT_ID_MISMATCH",
+      "composition_ids": [
+        "APR032104"
+      ],
+      "severity": "JOIN_REVIEW",
+      "summary_ids": [
+        "APR032014"
+      ]
+    },
+    {
+      "action": "Preserve raw values; verify provider unit before conversion.",
+      "code": "CONDUCTIVITY_UNIT_SCALE_SUSPECT",
+      "raw_header": "Cond (mS.cm)",
+      "raw_range": [
+        0.01,
+        61375.81
+      ],
+      "severity": "UNIT_REVIEW"
+    },
+    {
+      "code": "PAR_COVERAGE_LIMITED",
+      "missing_pct": 85.08549562732287,
+      "severity": "COVERAGE_LIMIT"
+    }
+  ],
+  "retrieval": {
+    "all_sha256_verified": true,
+    "file_count": 14,
+    "files": [
+      {
+        "bytes": 144779,
+        "file_name": "pondoperationandharvestsummarydatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/pondoperationandharvestsummarydatadefinitions.pdf",
+        "sha256": "9324fc3a797fe727a81031f89a8a16194e03cf78b55d428d5c34784868c17abb"
+      },
+      {
+        "bytes": 1529894,
+        "file_name": "summary.combined.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/summary.combined.apr032014.ka32.csv",
+        "sha256": "9862c78ba0e388a750f160bb8cbbc113ccaaa3372185d66afc3b6d949e931f42"
+      },
+      {
+        "bytes": 84659,
+        "file_name": "harvestdatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/harvestdatadefinitions.pdf",
+        "sha256": "9704bd9b93151f3ce710b353a0bbd3d813af85779e77b354ba89937e6acf3053"
+      },
+      {
+        "bytes": 52167,
+        "file_name": "harvestdata.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/harvestdata.apr032014.ka32.csv",
+        "sha256": "41c5241e5cca710504ee0e7999136891cb5ac70bb078e45adccca493caab64d8"
+      },
+      {
+        "bytes": 81970,
+        "file_name": "instrumentationdatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentationdatadefinitions.pdf",
+        "sha256": "275ccada5aa8a4851b695248e6f9547be91850a87865d51dea457b77190ab4cc"
+      },
+      {
+        "bytes": 13926116,
+        "file_name": "instrumentation.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentation.apr032014.ka32.csv",
+        "sha256": "d2702cee2fcd701dcb74d4cc153fd2456fa2129109b2e6c7debfffa8bf81c95e"
+      },
+      {
+        "bytes": 82959,
+        "file_name": "instrumentationaveragedatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentationaveragedatadefinitions.pdf",
+        "sha256": "798b98e8b06c6e50567475446ab559533022a1f07c5b51f9c5862bfafdc74eb7"
+      },
+      {
+        "bytes": 131945,
+        "file_name": "instrumentation.daily.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentation.daily.apr032014.ka32.csv",
+        "sha256": "897e28364eb3eadbea9bd3180449caf1a5146d74d2291a9f18a90deeac746567"
+      },
+      {
+        "bytes": 80475,
+        "file_name": "weatherdatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weatherdatadefinitions.pdf",
+        "sha256": "915f7055dd422affe4f7bced9c8cb8afebcba35f7ca0bf0c3365219783f1259e"
+      },
+      {
+        "bytes": 1662290,
+        "file_name": "weather.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weather.apr032014.ka32.csv",
+        "sha256": "b6eff82648f7709d10d0218dab17f6df0586fb68afb40d3397210883bd254982"
+      },
+      {
+        "bytes": 81167,
+        "file_name": "weatherdailyaveragedatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weatherdailyaveragedatadefinitions.pdf",
+        "sha256": "7c42d4c2134f24ed5e4ac11e59d4e775ca6a2aa964df6a4bc9f9f2295a577511"
+      },
+      {
+        "bytes": 16943,
+        "file_name": "weather.daily.apr032014.ka32.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weather.daily.apr032014.ka32.csv",
+        "sha256": "ffa0b1de4ab045c312bc8b5246232d0eb8bb852689ac9c840191f4c072d3760e"
+      },
+      {
+        "bytes": 82831,
+        "file_name": "compositionaldatadefinitions.pdf",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/compositionaldatadefinitions.pdf",
+        "sha256": "ce58d7ff235d525a6480c429c51b9eb032f175ddc6a7f79773ed8f0963888358"
+      },
+      {
+        "bytes": 25126,
+        "file_name": "atp3ufs2composition.csv",
+        "license": "CC-BY-4.0",
+        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/atp3ufs2composition.csv",
+        "sha256": "70c044fa6f24a4756726bfd8b7f8831fb0f37b85c6075d6993d12ef2cec82fc1"
+      }
+    ],
+    "provider_per_file_checksums_published": false,
+    "total_bytes": 17983321
+  },
+  "scientific_limits": [
+    "One strain (KA32) and outdoor pond systems only; not direct underwater PBR or PCC 7942 calibration.",
+    "DO is a concentration/saturation state, not oxygen evolution or gas-transfer flux.",
+    "No direct CO2 gas flux is present in this dataset.",
+    "Provider-supplied/utilized N/P masses are source-reported derived values; the efficiency ratio can be reproduced, but primary dosing and reservoir-volume terms are not independently closed here.",
+    "PAR is pond-limited and largely missing; do not impute it across ponds.",
+    "Conductivity values conflict in scale with the mS/cm header; retain source units until verified."
+  ],
+  "source_url": "https://data.openei.org/submissions/689",
+  "status": "PROFILED_NOT_CALIBRATED",
+  "title": "ATP3 Unified Field Study 2 (UFS-2)"
+}
