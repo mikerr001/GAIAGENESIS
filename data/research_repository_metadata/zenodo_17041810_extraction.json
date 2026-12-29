@@ -1,6 +1,88 @@
 {
+  "archive_md5": "c8c60806f714dc065592b14eae570d16",
   "manifest_path": "data/raw/research/retrieval_manifest.json",
   "records": [
+    {
+      "archive_bytes": 742925862,
+      "archive_file_name": "Lettuce_growth.zip",
+      "archive_md5": "c8c60806f714dc065592b14eae570d16",
+      "archive_member_crc32": "22343a70",
+      "archive_member_path": "Lettuce_growth/1_README_Lettuce_Dataset.txt",
+      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
+      "bytes": 2756,
+      "data_role": "hydroponic_lettuce_biomass_environment",
+      "dataset_id": "ZENODO-17041810",
+      "doi": "10.5281/zenodo.17041810",
+      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
+      "file_name": "1_README_Lettuce_Dataset.txt",
+      "license": "cc-by-4.0",
+      "limitations": [
+        "Only the selected original workbook members are retained; the full image archive is not extracted.",
+        "EC is not ion-specific nutrient uptake.",
+        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
+      ],
+      "organism": "Lactuca sativa var. capitata",
+      "path": "data/raw/research/ZENODO-17041810/1_README_Lettuce_Dataset.txt",
+      "provider_md5": "e31c925f8f6caa62cb9f97b47814722c",
+      "sha256": "6c23753c1b70dbde136d358031848cc37a1b0203447eecb8059ae4347fa35265",
+      "source_url": "https://zenodo.org/records/17041810",
+      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
+      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
+    },
+    {
+      "archive_bytes": 742925862,
+      "archive_file_name": "Lettuce_growth.zip",
+      "archive_md5": "c8c60806f714dc065592b14eae570d16",
+      "archive_member_crc32": "18ae3204",
+      "archive_member_path": "Lettuce_growth/4_Biomass.xlsx",
+      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
+      "bytes": 18079,
+      "data_role": "hydroponic_lettuce_biomass_environment",
+      "dataset_id": "ZENODO-17041810",
+      "doi": "10.5281/zenodo.17041810",
+      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
+      "file_name": "4_Biomass.xlsx",
+      "license": "cc-by-4.0",
+      "limitations": [
+        "Only the selected original workbook members are retained; the full image archive is not extracted.",
+        "EC is not ion-specific nutrient uptake.",
+        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
+      ],
+      "organism": "Lactuca sativa var. capitata",
+      "path": "data/raw/research/ZENODO-17041810/4_Biomass.xlsx",
+      "provider_md5": "749fa1115a02d09c31dd086b1430a538",
+      "sha256": "9d68694bbb99178a28b7e4576d9f12532c6691346ec962f582f49a4a586f7546",
+      "source_url": "https://zenodo.org/records/17041810",
+      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
+      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
+    },
+    {
+      "archive_bytes": 742925862,
+      "archive_file_name": "Lettuce_growth.zip",
+      "archive_md5": "c8c60806f714dc065592b14eae570d16",
+      "archive_member_crc32": "00c074b2",
+      "archive_member_path": "Lettuce_growth/5_Environment_Solution.xlsx",
+      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
+      "bytes": 143185,
+      "data_role": "hydroponic_lettuce_biomass_environment",
+      "dataset_id": "ZENODO-17041810",
+      "doi": "10.5281/zenodo.17041810",
+      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
+      "file_name": "5_Environment_Solution.xlsx",
+      "license": "cc-by-4.0",
+      "limitations": [
+        "Only the selected original workbook members are retained; the full image archive is not extracted.",
+        "EC is not ion-specific nutrient uptake.",
+        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
+      ],
+      "organism": "Lactuca sativa var. capitata",
+      "path": "data/raw/research/ZENODO-17041810/5_Environment_Solution.xlsx",
+      "provider_md5": "9c2d4aee576f5635532380ac10418d84",
+      "sha256": "263ec21d7097c1c5a384e351040ef1c96c789eb5cf00e05580ed9fbc9a65a3f3",
+      "source_url": "https://zenodo.org/records/17041810",
+      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
+      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
+    },
     {
       "archive_bytes": 742925862,
       "archive_file_name": "Lettuce_growth.zip",
@@ -240,33 +322,6 @@
       "path": "data/raw/research/ZENODO-17041810/195_2022-03-01_biomass_measured.png",
       "provider_md5": "b13fbd8c339d672d3a2832d518f7bfc6",
       "sha256": "f257480715c578bdb233a05e694f820d25583e4832b0c0c137473193f02af2e7",
-      "source_url": "https://zenodo.org/records/17041810",
-      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
-      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
-    },
-    {
-      "archive_bytes": 742925862,
-      "archive_file_name": "Lettuce_growth.zip",
-      "archive_md5": "c8c60806f714dc065592b14eae570d16",
-      "archive_member_crc32": "22343a70",
-      "archive_member_path": "Lettuce_growth/1_README_Lettuce_Dataset.txt",
-      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
-      "bytes": 2756,
-      "data_role": "hydroponic_lettuce_biomass_environment",
-      "dataset_id": "ZENODO-17041810",
-      "doi": "10.5281/zenodo.17041810",
-      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
-      "file_name": "1_README_Lettuce_Dataset.txt",
-      "license": "cc-by-4.0",
-      "limitations": [
-        "Only the selected original workbook members are retained; the full image archive is not extracted.",
-        "EC is not ion-specific nutrient uptake.",
-        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
-      ],
-      "organism": "Lactuca sativa var. capitata",
-      "path": "data/raw/research/ZENODO-17041810/1_README_Lettuce_Dataset.txt",
-      "provider_md5": "e31c925f8f6caa62cb9f97b47814722c",
-      "sha256": "6c23753c1b70dbde136d358031848cc37a1b0203447eecb8059ae4347fa35265",
       "source_url": "https://zenodo.org/records/17041810",
       "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
       "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
@@ -599,33 +654,6 @@
       "archive_bytes": 742925862,
       "archive_file_name": "Lettuce_growth.zip",
       "archive_md5": "c8c60806f714dc065592b14eae570d16",
-      "archive_member_crc32": "18ae3204",
-      "archive_member_path": "Lettuce_growth/4_Biomass.xlsx",
-      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
-      "bytes": 18079,
-      "data_role": "hydroponic_lettuce_biomass_environment",
-      "dataset_id": "ZENODO-17041810",
-      "doi": "10.5281/zenodo.17041810",
-      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
-      "file_name": "4_Biomass.xlsx",
-      "license": "cc-by-4.0",
-      "limitations": [
-        "Only the selected original workbook members are retained; the full image archive is not extracted.",
-        "EC is not ion-specific nutrient uptake.",
-        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
-      ],
-      "organism": "Lactuca sativa var. capitata",
-      "path": "data/raw/research/ZENODO-17041810/4_Biomass.xlsx",
-      "provider_md5": "749fa1115a02d09c31dd086b1430a538",
-      "sha256": "9d68694bbb99178a28b7e4576d9f12532c6691346ec962f582f49a4a586f7546",
-      "source_url": "https://zenodo.org/records/17041810",
-      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
-      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
-    },
-    {
-      "archive_bytes": 742925862,
-      "archive_file_name": "Lettuce_growth.zip",
-      "archive_md5": "c8c60806f714dc065592b14eae570d16",
       "archive_member_crc32": "46d930ec",
       "archive_member_path": "Lettuce_growth/6_Canopy Cover/504_2022-03-14_biomass_measured.png",
       "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
@@ -726,33 +754,6 @@
       "path": "data/raw/research/ZENODO-17041810/576_2022-03-17_biomass_measured.png",
       "provider_md5": "ebec01ebcd4a95ec573ca751377c1903",
       "sha256": "0afcd7d9b39d74daf8078ba139f82fbbae0583c0d846cbcbf4098cb469aee0e0",
-      "source_url": "https://zenodo.org/records/17041810",
-      "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
-      "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
-    },
-    {
-      "archive_bytes": 742925862,
-      "archive_file_name": "Lettuce_growth.zip",
-      "archive_md5": "c8c60806f714dc065592b14eae570d16",
-      "archive_member_crc32": "00c074b2",
-      "archive_member_path": "Lettuce_growth/5_Environment_Solution.xlsx",
-      "archive_sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6",
-      "bytes": 143185,
-      "data_role": "hydroponic_lettuce_biomass_environment",
-      "dataset_id": "ZENODO-17041810",
-      "doi": "10.5281/zenodo.17041810",
-      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
-      "file_name": "5_Environment_Solution.xlsx",
-      "license": "cc-by-4.0",
-      "limitations": [
-        "Only the selected original workbook members are retained; the full image archive is not extracted.",
-        "EC is not ion-specific nutrient uptake.",
-        "One 2024 NFT cultivation cycle; maintain plant identity and repeated-measure structure."
-      ],
-      "organism": "Lactuca sativa var. capitata",
-      "path": "data/raw/research/ZENODO-17041810/5_Environment_Solution.xlsx",
-      "provider_md5": "9c2d4aee576f5635532380ac10418d84",
-      "sha256": "263ec21d7097c1c5a384e351040ef1c96c789eb5cf00e05580ed9fbc9a65a3f3",
       "source_url": "https://zenodo.org/records/17041810",
       "status": "EXTRACTED_SOURCE_ARCHIVE_MEMBER_UNMODIFIED",
       "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
@@ -893,5 +894,5 @@
       "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
     }
   ],
-  "status": "RAW_DATA_RETRIEVED_OR_EXTENDED"
+  "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES"
 }

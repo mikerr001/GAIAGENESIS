@@ -5,7 +5,7 @@
     "Different Series 4A tables have different sampling granularity; no blind row-wise join is performed.",
     "The dataset organism is Synechococcus elongatus CCMP1629, not PCC 7942."
   ],
-  "raw_files_verified": 24,
+  "raw_files_verified": 57,
   "records": [
     {
       "column_count": 9,
