@@ -29,6 +29,7 @@ SERIES4A_FILES = {
 }
 IRRADIANCE_VALUES = {"SOI": 50.0, "OI": 230.0, "EI": 600.0}
 HOLDOUT_TUBES = {"SOI": "T1", "OI": "T4", "EI": "T6"}
+LC3_TIME_INTERVAL_TOLERANCE_SECONDS = 0.25
 
 
 def _read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
@@ -216,7 +217,7 @@ def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
         for interval_index in range(len(times) - 1):
             observed_interval = (times[interval_index + 1] - times[interval_index]) / 1_000_000.0
             expected_interval = expected_intervals_seconds[interval_index]
-            if abs(observed_interval - expected_interval) > 0.25:
+            if abs(observed_interval - expected_interval) > LC3_TIME_INTERVAL_TOLERANCE_SECONDS:
                 raise ModelInputError(
                     f"LC3 pulse schedule mismatch for tube {tube}, day {day}, interval {interval_index}: "
                     f"expected about {expected_interval}s, observed {observed_interval}s."
