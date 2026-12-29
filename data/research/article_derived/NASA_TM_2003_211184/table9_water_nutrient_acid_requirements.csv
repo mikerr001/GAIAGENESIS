@@ -1,0 +1,5 @@
+crop,water_use_L_m2_d,nutrient_cation_addition_mmol_m2_d,acid_addition_mmol_H_m2_d,biomass_water_efficiency_g_DM_L,biomass_cation_efficiency_g_DM_mmol_cations,biomass_acid_efficiency_g_DM_mmol_acid,source_note
+Soybean,4.7,29.2,12.5,3.1,0.49,1.14,"Water includes stock solution and nitric acid; nutrient use is K+Ca+Mg; acid use is H+"
+Wheat,4.7,58.3,41.6,7.7,0.60,0.85,"Water includes stock solution and nitric acid; nutrient use is K+Ca+Mg; acid use is H+"
+Potato,4.0,44.7,18.0,6.7,0.59,1.47,"Water includes stock solution and nitric acid; nutrient use is K+Ca+Mg; acid use is H+"
+Lettuce,2.1,16.3,6.1,2.9,0.38,1.02,"Water includes stock solution and nitric acid; nutrient use is K+Ca+Mg; acid use is H+"
