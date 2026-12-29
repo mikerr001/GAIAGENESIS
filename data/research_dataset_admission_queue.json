@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate. OSD-766 microbiome and OSD-767 tomato transcriptome are distinct datasets from the same VEG-05 experiment context; do not merge file inventories or treat microbiome and RNA-seq as interchangeable measurements. OSD-767 uses a US-government-works license statement in NASA Open Data metadata, distinct from OSD-766's CC0 record. Published paper tables may be admitted as a separate evidence class from machine-readable raw datasets. Preserve figure/table provenance and digitization uncertainty; never represent digitized aggregate values as raw high-frequency observations.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -727,6 +727,31 @@
         "638 files: retrieve metadata, processed count matrices and QC reports before raw FASTQ"
       ],
       "scientific_capability_gate": "Resolve biological sample hierarchy, tissue and treatment contrasts; reproduce a predeclared differential-expression analysis with multiple-testing correction and sample-level QC; compare leaf/root response and flight/ground effects. Use for mechanistic hypothesis generation only, never direct kinetic parameter calibration."
+    },
+    {
+      "id": "MDPI-BIOLOGY-2022-1380-MICROALGAE-WW-OXYGEN-NP",
+      "provider": "MDPI Biology / published article tables",
+      "doi": "10.3390/biology11101380",
+      "organism": "Micractinium-dominated wastewater phytoplankton consortium",
+      "license": "CC-BY-4.0",
+      "status": "PAPER_TABLES_PUBLIC__DIGITIZATION_AND_SOURCE_DATA_AUDIT_PENDING",
+      "source_url": "https://www.mdpi.com/2079-7737/11/10/1380",
+      "role": [
+        "large-scale outdoor raceway pond process analogue",
+        "inlet/outlet wastewater N/P/COD",
+        "photosynthetic O2 evolution and dark respiration",
+        "in-situ DO supersaturation",
+        "PAR and chlorophyll fluorescence"
+      ],
+      "next_ticket": "DATA-052",
+      "constraints": [
+        "Two raceway ponds (1 ha and 0.5 ha); single mid-August 2021 trial, dominant Micractinium pusillum; not target-strain calibration",
+        "In-situ DO and ex-situ Clark-electrode O2 evolution are distinct measurements; DO supersaturation is not a production flux",
+        "Wastewater inlet/outlet samples are averaged and limited; no continuous N/P mass balance",
+        "rETR is explicitly relative and should only compare within the same trial/unit",
+        "Published article tables/figures require digitization; raw high-frequency data availability not confirmed"
+      ],
+      "scientific_capability_gate": "Digitize only source-published tables/figure values with page/table/figure provenance and transcription uncertainty; reproduce reported N/P removal percentages and oxygen evolution light-response ranges; preserve pond, location, time-of-day and measurement-method distinctions. Use as an external process-analogue check for oxygen and nutrient-removal submodels, not validation of a closed photobioreactor."
     }
   ]
 }
