@@ -18,3 +18,5 @@ The MDPI Biology 2022 raceway-pond tables and summary ranges are transcribed und
 
 - ATP3 UFS-1 through UFS-6 campaign comparison and acquisition sequence: ATP3_UFS_CAMPAIGN_COMPARISON_v0.1.md
 - Crop-residue mineralization, leaching, ash and nutrient recovery module contract: RESOURCE_RECOVERY_MODULE_CONTRACT_v0.1.md
+
+- ATP3 UFS-2 profile and QA receipt: data/processed/research/atp3-ufs2/quality_report.md (PROFILED_NOT_CALIBRATED).

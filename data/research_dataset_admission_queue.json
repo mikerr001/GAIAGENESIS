@@ -235,7 +235,7 @@
       "doi": "10.7799/1400389",
       "organism": "Multiple algae strains across outdoor testbed sites",
       "license": "VERIFY_SOURCE_TERMS",
-      "status": "DISCOVERY_CONFIRMED__MULTI_STUDY_ARCHIVE__SOURCE_LEVEL_LICENSE_REVIEW_PENDING",
+      "status": "PARTIAL_ACQUISITION__UFS2_RETRIEVED_AND_PROFILED__UFS1_UFS3_UFS4_UFS5_UFS6_PENDING",
       "role": [
         "multi-site seasonal algae cultivation",
         "harvest biomass/composition",
@@ -437,7 +437,7 @@
       "accession": "UFS-2",
       "organism": "Nannochloropsis oceanica KA32",
       "license": "CC-BY-4.0",
-      "status": "DISCOVERY_CONFIRMED__19_RESOURCES__MASS_BALANCE_FIELDS_DESCRIBED__AUDIT_PENDING",
+      "status": "RAW_RETRIEVED__14_FILES__17983321_BYTES__SHA256_VERIFIED__PROFILED_NOT_CALIBRATED",
       "role": [
         "inter-testbed algae productivity",
         "harvest biomass/lipid",
@@ -454,7 +454,31 @@
         "Audit calculated N/P utilization formulas against raw concentration, volume and dosing records before reuse",
         "Split by testbed/pond/season"
       ],
-      "scientific_capability_gate": "Reconstruct N/P supplied and utilized metrics from source operational data; independently recompute at least one mass-balance metric from raw additions, volumes and harvests; report closure residuals, uncertainty and out-of-testbed performance. This is the strongest discovered nutrient-cycle analogue, not direct algae-crop coupling evidence."
+      "scientific_capability_gate": "Acquisition and first QA profile complete. Next, audit source-reported N/P supply/utilization against dosing and volume records if present; preserve blank/duplicate rows in raw data and apply documented derived-data exclusions. Harvest mass and cross-file joins pass, but nutrient closure, gas flux and underwater PBR validation remain unproven.",
+      "retrieved_file_count": 14,
+      "retrieved_bytes": 17983321,
+      "raw_directory": "data/raw/research/OPENEI-689/",
+      "retrieval_manifest_path": "data/raw/research/retrieval_manifest.json",
+      "analysis_report_json": "data/processed/research/atp3-ufs2/quality_report.json",
+      "analysis_report_markdown": "data/processed/research/atp3-ufs2/quality_report.md",
+      "analysis_status": "PROFILED_NOT_CALIBRATED",
+      "retrieval_receipt": {
+        "date": "2026-12-29",
+        "file_count": 14,
+        "total_bytes": 17983321,
+        "provider_checksums": "No per-file provider checksums published; local SHA-256 computed for every file.",
+        "sha256_verified": true,
+        "profile_status": "PROFILED_NOT_CALIBRATED",
+        "key_results": [
+          "326/326 harvest rows matched summary records using site/source/batch/pond/date/treatment/harvest.",
+          "Harvest AFDW mass identity passed: mass = harvest volume × AFDW concentration, maximum residual 7.39e-13 g.",
+          "212/212 composition rows joined by Tracking.ID; 27 summary tracking IDs lack composition rows.",
+          "Summary ExperimentID APR032014 conflicts with composition ExperimentID APR032104.",
+          "Summary file contains 19,030 fully blank rows and 12 exact duplicate rows; instrumentation contains 352 exact duplicate rows.",
+          "PAR missing in 85.09% of instrumentation records; conductivity unit scale requires review.",
+          "Nitrate/phosphorus efficiency formula reproduces within 0.05 percentage points, but primary nutrient mass inputs remain unverified."
+        ]
+      }
     },
     {
       "id": "NREL-ATP3-UFS4",

@@ -2,7 +2,7 @@
 
 **Prepared:** 2026-12-29  
 **Branch:** `feature/chapter-15-monorepo-foundation`  
-**Scope:** provider metadata, file inventory and retrieval engineering readiness. New ATP3 UFS and EDEN ISS source archives remain pending; previously retrieved BCO-DMO and selected lettuce source members are reverified by CI.
+**Scope:** provider metadata, file inventory and retrieval engineering readiness. ATP3 UFS-2 is now retrieved and profiled; UFS-1/UFS-3/UFS-4/UFS-5/UFS-6 and EDEN ISS source archives remain pending. Previously retrieved BCO-DMO and selected lettuce source members are reverified by CI.
 
 ## Executive result
 
@@ -153,3 +153,20 @@ The Zenodo archive fast path now requires:
 3. current provider archive MD5 equal to the MD5 recorded for every selected member.
 
 If the provider MD5 changes, existing members are re-extracted and their SHA-256/manifest records updated. Two regression tests cover unchanged-MD5 skip and changed-MD5 re-extraction. This prevents repeated 743 MB downloads without allowing stale members to survive a changed source archive.
+
+
+## ATP3 UFS-2 acquisition and profile receipt — 2026-12-29
+
+**Acquired:** OpenEI submission 689, UFS-2, *Nannochloropsis oceanica* KA32. The GitHub Actions research workflow retrieved all 14 allow-listed files (7 CSVs and 7 definition PDFs), totaling **17,983,321 bytes**, under an 18,000,000-byte batch budget. All 14 local SHA-256 values and byte counts are recorded in data/raw/research/retrieval_manifest.json. OpenEI did not publish per-file provider checksums; local hashes prove byte preservation after retrieval, not independent provider authenticity.
+
+**Profile:** data/processed/research/atp3-ufs2/quality_report.md and quality_report.json. Status is PROFILED_NOT_CALIBRATED.
+
+- Harvest file: 326 rows. All 326 harvest events join to the 326 harvest rows in summary.combined using site, source, batch, normalized pond, calendar date, treatment and harvest number.
+- Harvest mass identity passes: AFDW mass = harvest volume × AFDW concentration; maximum residual is 7.39e-13 g.
+- The summary file has 2,078 nonblank rows and 19,030 fully blank records; it also contains 12 exact duplicate rows. The instrumentation file has 352 exact duplicate rows.
+- Composition: 212/212 rows join by Tracking.ID; 27 summary tracking IDs have no composition record. Site, strain, source and batch agree. Pond identifiers require formatting normalization (1–6 versus P1–P6); the composition ExperimentID APR032104 differs from summary APR032014; 156 analytical sample IDs differ because the composition IDs include replicate suffixes.
+- Provider nitrate/phosphorus efficiency ratios are internally reproducible from utilized/supplied values within 0.05 percentage points. This does not independently reconstruct the supplied/utilized masses.
+- PAR is missing in 85.09% of instrumentation records. Conductivity ranges to 61,375.81 under the header Cond (mS.cm); retain raw values and resolve the unit scale before conversion. DO ranges from -0.02 to 60.01 mg/L and pH from -0.01 to 14.01, requiring sensor/QC review.
+- NH4 concentration and OD680 are 100% missing in the summary table. There is no direct CO2 gas flux or oxygen evolution flux.
+
+**Decision:** UFS-2 is now suitable for an exploratory KA32 open-pond harvest/operations and sensor-QC module. It is not nutrient-balance validated, not a gas-flux dataset and not underwater PBR validation. Next acquisition priority is UFS-3 and UFS-5, then UFS-4 and UFS-6.

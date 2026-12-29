@@ -398,3 +398,20 @@ Important design limits:
 - Because raw data are confidential and the licence is ND, use published aggregate values only as an external plausibility benchmark.
 
 The admission queue now contains **41 unique records**. The ATP3 UFS family is a priority for selective raw acquisition; Vaz et al. remains literature-only until the authors release data.
+
+
+## UFS-2 acquisition and first profile receipt
+
+The UFS-2 OpenEI submission 689 package has now been retrieved by the GitHub research workflow: 14 files (7 CSVs + 7 definition PDFs), 17,983,321 bytes. All local SHA-256 checks pass; no per-file provider checksums were published. The data are stored at data/raw/research/OPENEI-689/ and registered as NREL-ATP3-UFS2-KA32.
+
+The generated profile is at data/processed/research/atp3-ufs2/quality_report.md and quality_report.json. Status: PROFILED_NOT_CALIBRATED.
+
+Key measured checks:
+- 326/326 harvest events join to summary records using site/source/batch/pond/date/treatment/harvest.
+- Harvest AFDW mass identity passes with maximum residual 7.39e-13 g.
+- 212/212 composition records join by Tracking.ID; 27 summary tracking IDs have no composition record.
+- The summary file contains 19,030 fully blank records and 12 exact duplicate rows; instrumentation contains 352 exact duplicate rows.
+- PAR is missing in 85.09% of instrumentation records. Conductivity scale is suspect; do not silently rescale.
+- Provider nitrate/phosphorus efficiency formulas reproduce within 0.05 percentage points, but nutrient supplied/utilized masses have not been independently reconstructed.
+
+The raw package is an open-pond KA32 process analogue, not a closed nutrient balance, direct gas-flux dataset or underwater PBR validation. UFS-3 and UFS-5 are the next raw acquisition priorities.
