@@ -234,15 +234,15 @@
       "provider": "NREL / OSTI / ATP3",
       "doi": "10.7799/1400389",
       "organism": "Multiple algae strains across outdoor testbed sites",
-      "license": "CC-BY-4.0",
-      "status": "DISCOVERY_CONFIRMED__CC_BY_4_0__PUBLIC_RESOURCES__PENDING_RAW_FILE_RETRIEVAL",
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__MULTI_STUDY_ARCHIVE__SOURCE_LEVEL_LICENSE_REVIEW_PENDING",
       "role": [
         "multi-site seasonal algae cultivation",
         "harvest biomass/composition",
         "climate covariates",
         "instrumentation"
       ],
-      "source_url": "https://catalog.data.gov/dataset/unified-field-study-2-ufs-2",
+      "source_url": "https://www.osti.gov/servlets/purl/1400389/",
       "catalog_url": "https://data.amerigeoss.org/dataset/atp3-unified-field-study-data",
       "next_ticket": "DATA-032",
       "constraints": [
@@ -613,8 +613,8 @@
       "provider": "NREL / DOE Data.gov",
       "accession": "Unified Field Study 1 (UFS-1)",
       "organism": "Nannochloropsis oceanica KA32",
-      "license": "VERIFY_SOURCE_TERMS",
-      "status": "DISCOVERY_CONFIRMED__16_RESOURCES__PENDING_FILE_AUDIT",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__CC_BY_4_0__17_CATALOGUE_RESOURCES__NO_HARVESTS__PENDING_RAW_FILE_RETRIEVAL",
       "source_url": "https://catalog.data.gov/dataset/unified-field-study-1-ufs-1",
       "role": [
         "six-site algae cultivation protocol reproducibility",
