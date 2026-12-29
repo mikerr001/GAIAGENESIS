@@ -12,20 +12,37 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from gaiagenesis.core.errors import ModelInputError
 
 ALLOWED_HOSTS = {"datadocs.bco-dmo.org"}
 ALLOWED_SOURCE_HOSTS = {"www.bco-dmo.org", "bco-dmo.org"}
+SIGNED_DOWNLOAD_HOSTS = {"s3.us-east-1.amazonaws.com"}
+
+
+def _is_signed_s3_url(url: str) -> bool:
+    parsed = urlparse(url)
+    query = parse_qs(parsed.query)
+    return (
+        parsed.scheme == "https"
+        and parsed.hostname in SIGNED_DOWNLOAD_HOSTS
+        and (
+            ("X-Amz-Signature" in query and "X-Amz-Credential" in query)
+            or ("Signature" in query and "AWSAccessKeyId" in query)
+        )
+    )
 USER_AGENT = "GAIAGENESIS-ResearchDataIngest/0.1 (+https://github.com/mikerr001/GAIAGENESIS)"
 
 
 class _AllowlistedRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         host = urlparse(newurl).hostname
-        if host not in ALLOWED_HOSTS:
+        previous_host = urlparse(req.full_url).hostname
+        if host not in ALLOWED_HOSTS and not (
+            previous_host in ALLOWED_HOSTS and _is_signed_s3_url(newurl)
+        ):
             raise ModelInputError(f"Dataset redirect host is not allow-listed: {host}")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
@@ -85,7 +102,7 @@ def _download_one(source: dict, destination: Path, timeout: float, max_bytes: in
     try:
         with opener.open(request, timeout=timeout) as response:
             final_host = urlparse(response.geturl()).hostname
-            if final_host not in ALLOWED_HOSTS:
+            if final_host not in ALLOWED_HOSTS and not _is_signed_s3_url(response.geturl()):
                 raise ModelInputError(f"Dataset response host is not allow-listed: {final_host}")
             declared = response.headers.get("Content-Length")
             if declared and int(declared) > max_bytes:
