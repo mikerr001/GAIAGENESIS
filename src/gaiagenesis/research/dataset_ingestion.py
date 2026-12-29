@@ -18,6 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from gaiagenesis.core.errors import ModelInputError
 
 ALLOWED_HOSTS = {"datadocs.bco-dmo.org"}
+ALLOWED_SOURCE_HOSTS = {"www.bco-dmo.org", "bco-dmo.org"}
 USER_AGENT = "GAIAGENESIS-ResearchDataIngest/0.1 (+https://github.com/mikerr001/GAIAGENESIS)"
 
 
@@ -57,7 +58,8 @@ def read_dataset_catalog(path: str | Path) -> dict:
             raise ModelInputError(f"sources[{index}].limitations must be an array of strings.")
         for field in ("source_url", "download_url"):
             parsed = urlparse(source[field])
-            if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
+            allowed_hosts = ALLOWED_HOSTS if field == "download_url" else ALLOWED_SOURCE_HOSTS
+            if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
                 raise ModelInputError(f"sources[{index}].{field} must use an allow-listed HTTPS host.")
         if Path(source["file_name"]).name != source["file_name"] or source["file_name"] in {"", ".", ".."}:
             raise ModelInputError(f"sources[{index}].file_name must be a plain filename.")
