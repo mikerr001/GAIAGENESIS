@@ -32,7 +32,7 @@ This is the dedicated GAIAGENESIS monorepo, following Chapter 15: **monorepo as 
 - **PENDING:** native crop-output parsers and unit audits, parameterization, calibration and validation; coupling PBR snapshots to independently computed crop/process fluxes; formal SIMOC GPL-3.0 admission; adapters for Tubular PBR, FarmingPy, OpenAlea model packages, Pomona and Agronaut. Crop-model source selection is now scenario-specific: AquaCrop v7.3 for soil-based ASAL field scenarios, Energy Cascade AMI for exploratory controlled-environment lettuce work, and GreenLight for greenhouse climate/energy and tomato crop-growth candidate studies. Neither is yet mapped into canonical resource pools.
 - **NOT IMPLEMENTED / NOT VALIDATED:** biological calibration, species-specific validation, crop performance, validated environmental/structural models, field performance or human life-support claims.
 
-**Verification:** commit b55908b was verified by the architecture/package workflow: **306 tests passed on Ubuntu/Python 3.12 and 306 passed on Windows/Python 3.12**, including JSON schema checks, wheel/source builds, clean wheel installs and CLI smoke checks. The upstream submodule/model integration workflow also passed on the preceding commit 6f6afa7. The latest three parameter-fitting tests are included in the 306-test result. CAD and crop-model runtime checks were verified on their respective earlier workflow revisions, not rerun at b55908b.
+**Verification:** commit 35dc254 was verified by the architecture/package workflow: **319 tests passed on Ubuntu/Python 3.12 and 319 passed on Windows/Python 3.12**, including schema validation, wheel/source builds and clean wheel installs. The same workflow retrieved and SHA-256-verified six approved BCO-DMO Series 4A CSV files, derived 64 CCMP1629 tube growth-rate observations, fitted the first empirical response model, and committed the raw data plus analysis outputs. The registered CCMP1629 adapter and its project-runner tests were added afterward and await current-head CI verification.
 
 ## Clone and initialize
 
@@ -147,3 +147,19 @@ The structural solver selection assessment chooses CalculiX as the first optiona
 The research dataset catalogue identifies candidate cyanobacteria and hydroponic lettuce datasets. They are candidates only, not yet ingested or accepted as calibration evidence. In particular, Synechococcus CCMP1629 data must not be treated as PCC 7942 data. See [the dataset admission plan](docs/research/EXPERIMENTAL_DATASET_ADMISSION_v0.1.md) and [the machine-readable candidate list](data/research_dataset_candidates.json).
 
 The optional bounded least-squares utility in gaiagenesis.verification.parameter_fit provides damped Gauss-Newton fitting with box bounds and a local Jacobian-rank diagnostic. It requires a caller-supplied prediction function and scientifically justified data splits and bounds. It does not provide uncertainty intervals, prove practical identifiability, or promote maturity labels.
+
+## Research data and first empirical model
+
+Six CC BY 4.0 BCO-DMO Series 4A datasets for *Synechococcus elongatus* CCMP1629 are now versioned under `data/raw/research/`, with source DOIs, retrieval metadata and SHA-256 checksums. Their combined 14,670 records cover cell abundance/size, POC/PON/chlorophyll, nutrients, dissolved inorganic carbon, pH and raw fluorescence.
+
+The first analysis derives 64 tube-level apparent growth rates from daily cell-concentration measurements and fits an additive categorical treatment-response model. The deterministic within-experiment tube holdout has MAE 0.1952 day-1, RMSE 0.2322 day-1 and R-squared 0.1253. This is a first exploratory response surface, not independent experiment validation or a mechanistic model. The model is registered as `CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1`; it is explicitly scoped to CCMP1629 and cannot supply PCC 7942 parameters or canonical oxygen/crop nutrient fluxes.
+
+Run the reproducible analysis with:
+
+```bash
+gaiagenesis datasets verify
+gaiagenesis datasets analyze-series4a
+gaiagenesis run-model CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1 configs/research/ccmp1629_series4a_model_request.json
+```
+
+See [the first-fit report](docs/research/CCMP1629_SERIES4A_FIRST_FIT_v0.1.md) and [the dataset ingestion protocol](docs/research/DATASET_INGESTION_AND_ADMISSION_v0.1.md).
