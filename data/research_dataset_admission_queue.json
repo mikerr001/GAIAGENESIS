@@ -801,7 +801,7 @@
       "provider": "NASA NTRS / KSC CELSS Breadboard",
       "accession": "NASA-CR-202467 / SAE-TP-941501 / NTRS 19970001749",
       "license": "VERIFY_PDF_REUSE_TERMS__NTRS_PUBLIC_RECORD_BUT_SAE_COPYRIGHT_NOTICE",
-      "status": "PDF_LISTED__TABLES_1_2_TRANSCRIPTION_PENDING__5MIN_LOGGING_DESCRIBED",
+      "status": "TABLES_1_2_AND_OPERATING_ENVELOPE_TRANSCRIBED__RAW_5MIN_LOGS_NOT_AVAILABLE__REUSE_TERMS_REVIEW",
       "source_url": "https://ntrs.nasa.gov/citations/19970001749",
       "role": [
         "8 L aerobic CSTR for inedible crop residue mineralization",
@@ -820,7 +820,13 @@
         "PDF contains SAE copyright notice despite NASA NTRS public distribution record; verify reuse rights before redistribution",
         "Raw 5-minute logger records are described but not attached to the public PDF"
       ],
-      "scientific_capability_gate": "Transcribe published Table 1 and Table II with source provenance; quantify process response across replacement rate, solids loading and solids recycle; preserve kLa, DO, CO2, pH, temperature and 5-minute logging as separate state/flux channels. Do not infer full nutrient recovery without input/output mass and volume records."
+      "scientific_capability_gate": "Transcribe published Table 1 and Table II with source provenance; quantify process response across replacement rate, solids loading and solids recycle; preserve kLa, DO, CO2, pH, temperature and 5-minute logging as separate state/flux channels. Do not infer full nutrient recovery without input/output mass and volume records.",
+      "completed_artifacts": [
+        "data/research/article_derived/NASA_I_SAB_1994/README.md",
+        "data/research/article_derived/NASA_I_SAB_1994/table1_bioreactor_operating_response.csv",
+        "data/research/article_derived/NASA_I_SAB_1994/table2_mineral_content_replenishment.csv",
+        "data/research/article_derived/NASA_I_SAB_1994/operating_envelope.csv"
+      ]
     },
     {
       "id": "NASA-19930008922-RESIDUE-LEACHING",
