@@ -62,3 +62,28 @@ def test_run_model_cli_writes_registered_adapter_receipt(tmp_path, monkeypatch, 
     assert main(["run-model", "fixture", str(request_path), "--output", str(output_path)]) == 0
     assert json.loads(output_path.read_text(encoding="utf-8"))["run_id"] == "cli-run"
     assert "MODEL RUN: cli-run (success)" in capsys.readouterr().out
+
+
+
+def test_ccmp1629_series4a_adapter_executes_from_versioned_repository_data():
+    import uuid
+    from gaiagenesis.orchestrator.model_runner import run_registered_model
+
+    request = {
+        "contract_version": "1.0.0",
+        "run_id": f"ccmp1629-ci-{uuid.uuid4().hex[:12]}",
+        "params": {},
+    }
+    result = run_registered_model(
+        "CCMP1629_SERIES4A_ADDITIVE_GROWTH_RESPONSE_V1",
+        request,
+        timeout_seconds=60,
+    )
+    assert result["status"] == "success"
+    fit = result["result"]["fit"]
+    assert fit["fit_status"] == "CONVERGED"
+    assert fit["split"]["calibration_n"] == 40
+    assert fit["split"]["holdout_n"] == 24
+    assert result["provenance"]["model_maturity"] == "TESTED"
+    assert result["provenance"]["evidence_status"] == "NOT_ASSESSED"
+    assert len(result["provenance"]["raw_dataset_sha256"]) == 6
