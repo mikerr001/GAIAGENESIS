@@ -1,0 +1,7 @@
+pond_id,parameter,source_inlet,source_outlet,source_reported_removal_percent,recomputed_from_displayed_rounded_concentrations_percent,difference_percentage_points,qc_status,interpretation
+RWP1,COD,550,82,85,85.0909,0.0909,CONSISTENT_WITH_ROUNDING,"Displayed concentrations reproduce reported percentage to rounding"
+RWP1,total_nitrogen,58,16,72,72.4138,0.4138,CONSISTENT_WITH_ROUNDING,"Displayed concentrations reproduce reported percentage to rounding"
+RWP1,total_phosphorus,10.7,6.8,36,36.4486,0.4486,CONSISTENT_WITH_ROUNDING,"Displayed concentrations reproduce reported percentage to rounding"
+RWP2,COD,550,73,85,86.7273,1.7273,REVIEW_ROUNDING_OR_SOURCE,"Displayed concentrations imply about 86.7%, not the reported 85%; do not overwrite source value"
+RWP2,total_nitrogen,58,12,79,79.3103,0.3103,CONSISTENT_WITH_ROUNDING,"Displayed concentrations reproduce reported percentage to rounding"
+RWP2,total_phosphorus,10.7,3.8,65,64.4860,-0.5140,CONSISTENT_WITH_ROUNDING,"Displayed concentrations reproduce reported percentage to rounding"
