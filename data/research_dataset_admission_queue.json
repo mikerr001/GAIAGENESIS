@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ. NASA historical wheat/soybean datasets are valuable closed-environment flux analogues but require careful table digitization and explicit transcription uncertainty; they must not be treated as lettuce-specific calibration. Additional 2026-12-29 pass 3: UFS-1 is an operational cross-site reproducibility baseline, distinct from UFS-2/4/6; NASA OSD-766 and OSD-655 are crop quality/microbiome/lighting evidence, not direct mass-flux datasets; Figshare head-lettuce flow is a small NFT hydraulic-response candidate.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -607,6 +607,100 @@
         "Gas exchange is whole-chamber average"
       ],
       "scientific_capability_gate": "Digitize the 97-day daily C/water/nutrient exchange tables and tissue partitioning with page/table provenance; reproduce integrated totals and mass-balance residuals; use as independent closed-environment accounting analogue, not species-specific calibration."
+    },
+    {
+      "id": "NREL-ATP3-UFS1",
+      "provider": "NREL / DOE Data.gov",
+      "accession": "Unified Field Study 1 (UFS-1)",
+      "organism": "Nannochloropsis oceanica KA32",
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__16_RESOURCES__PENDING_FILE_AUDIT",
+      "source_url": "https://catalog.data.gov/dataset/unified-field-study-1-ufs-1",
+      "role": [
+        "six-site algae cultivation protocol reproducibility",
+        "pond operations",
+        "instrumentation",
+        "weather",
+        "composition"
+      ],
+      "next_ticket": "DATA-047",
+      "constraints": [
+        "October-December 2013; first operational run, not a production-response experiment",
+        "Preserve six-site and pond hierarchy",
+        "Outdoor open-pond analogue only; no flat-panel or underwater transfer"
+      ],
+      "scientific_capability_gate": "Reconstruct six-site operational comparability and data completeness; quantify site-level sensor/chemistry coverage and between-site variance. Do not fit growth-response laws unless independent biomass and environmental covariates support identifiability."
+    },
+    {
+      "id": "NASA-OSDR-OSD766-TOMATO-MICROBIOME",
+      "provider": "NASA Open Science Data Repository",
+      "accession": "OSD-766 / GLDS-672",
+      "doi": "10.26030/ywjn-5e23",
+      "organism": "Solanum lycopersicum cv Red Robin and associated microbiota",
+      "license": "CC0-1.0",
+      "status": "DISCOVERY_CONFIRMED__571_FILES__METADATA_AND_PROCESSED_AUDIT_PENDING",
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-766",
+      "role": [
+        "101-day ISS tomato lighting comparison",
+        "red-rich vs blue-rich lighting",
+        "ISS/ground microbiome",
+        "CO2/RH/temperature context"
+      ],
+      "next_ticket": "DATA-048",
+      "constraints": [
+        "Microbiome is not proof of functional nutrient cycling",
+        "CO2/RH/temp context is not complete crop gas-exchange flux",
+        "571 files: prioritize metadata and processed tables, not blind raw sequencing download",
+        "Ground control follows ISS environmental data with 48-hour delay"
+      ],
+      "scientific_capability_gate": "Resolve sample and treatment hierarchy; quantify microbiome and environmental coverage; test a predeclared treatment effect with multiple-testing control and independent sample grouping. Keep crop response, microbiome taxonomy and environmental telemetry as separate evidence layers."
+    },
+    {
+      "id": "NASA-OSDR-OSD655-MIZUNA-VEGGIE",
+      "provider": "NASA Open Science Data Repository",
+      "accession": "OSD-655 / LSDS-63",
+      "doi": "10.26030/k1f5-1p32",
+      "organism": "Brassica rapa var. japonica (mizuna)",
+      "license": "NASA OSDR record-specific terms; verify per file",
+      "status": "DISCOVERY_CONFIRMED__37_SAMPLES__PROCESSED_OUTCOMES_AUDIT_PENDING",
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-655",
+      "role": [
+        "ISS and ground crop quality",
+        "red/blue/green lighting",
+        "single vs repeated harvest",
+        "elemental composition",
+        "phenolics and ORAC"
+      ],
+      "next_ticket": "DATA-049",
+      "constraints": [
+        "VEG-04A single terminal harvest differs from VEG-04B cut-and-come-again",
+        "VEG-04B harvest chemistry pooled across harvest dates",
+        "Not a continuous nutrient uptake or gas-exchange dataset",
+        "Do not treat repeated leaves as independent plant replicates"
+      ],
+      "scientific_capability_gate": "Recover sample metadata and processed chemistry; preserve payload, flight/ground, lighting and harvest hierarchy; quantify treatment effects with biological-unit replication and uncertainty. Use for crop quality/harvest strategy, not continuous mass-balance calibration."
+    },
+    {
+      "id": "FIGSHARE-12056202-HEAD-LETTUCE-FLOW",
+      "provider": "SciELO Figshare",
+      "doi": "10.6084/m9.figshare.12056202.v1",
+      "organism": "Head lettuce",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__SMALL_DATASET__FILE_INVENTORY_PENDING",
+      "source_url": "https://scielo.figshare.com/articles/dataset/Head_lettuce_production_and_nutrition_in_relation_to_nutrient_solution_flow/12056202",
+      "role": [
+        "NFT nutrient solution flow rates",
+        "shoot nutrient accumulation",
+        "lettuce yield",
+        "hydraulic operating point"
+      ],
+      "next_ticket": "DATA-050",
+      "constraints": [
+        "Four flow treatments: 0.5, 1, 2 and 4 L/min per channel; five replicates per treatment, 15 plants each",
+        "Confirm experimental unit and whether replicate channels are independent",
+        "Flow rate and tissue nutrient accumulation do not alone close reservoir mass balance"
+      ],
+      "scientific_capability_gate": "Retrieve source tables and methods; reconstruct channel/replicate/plant hierarchy; quantify yield and tissue nutrient accumulation versus flow with uncertainty. Use as NFT hydraulic/nutrient-response evidence, not a closed-loop uptake law."
     }
   ]
 }
