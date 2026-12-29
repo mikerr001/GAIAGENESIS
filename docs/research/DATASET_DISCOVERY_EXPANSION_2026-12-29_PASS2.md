@@ -62,6 +62,61 @@ Sources:
 - **DATA-036 LAB-Lettuce:** use only if an explicit vision/irrigation interruption benchmark is planned.
 - **DATA-038 OSD-412:** use for food-safety/microbial ecology, not mass balance.
 
+## Highest-value closed-environment / bioregenerative life-support datasets
+
+A further search uncovered a particularly important class of sources: datasets that directly measured plant CO2 exchange, water use, nutrient uptake and system telemetry. These are much closer to GAIAGENESIS's coupled-resource accounting problem than image-only crop datasets.
+
+### EDEN ISS 2020 telemetry — 97 sensors, 5-minute cadence
+
+- [Zenodo record](https://zenodo.org/records/11485183), DOI 10.5281/zenodo.11485183.
+- Archive size: 36.3 MB; collection spans 2020-01-01 to 2020-12-30.
+- 97 sensors; 5-minute interval; reported 105,119 data points per sensor file.
+- Subsystems: atmosphere management, illumination, nutrient delivery and thermal control.
+- Signals include CO2, PAR, RH, temperature, VPD, nutrient solution EC/pH/level/volume/pressure/temperature and valve states.
+- **Capability:** cross-subsystem control analysis, sensor QA, anomaly detection, thermal and nutrient-delivery state reconstruction.
+- **Limit:** telemetry does not by itself provide crop biomass, nutrient uptake or a complete material balance. Calibrate sensor channels, reconcile clocks and identify sensor locations before coupling.
+
+### EDEN ISS 2018 crop biomass — Antarctica
+
+- [NASA OSDR OSD-895](https://osdr.nasa.gov/bio/repo/data/studies/OSD-895), DOI 10.26030/8556-mr78, CC0-1.0.
+- 26 crops were grown over the 2018 season in a 12.5 m² greenhouse; the record describes more than 268 kg fresh edible biomass and crop-specific edible/inedible biomass, dry-matter ratios and cycle durations.
+- NASA record lists a metadata archive and supplementary paper; a secondary structured explorer reports 19 crop cohorts. Retrieve and verify the underlying table before using any derived dashboard values.
+- **Capability:** crop portfolio, harvest scheduling, edible/inedible biomass accounting and multi-crop productivity envelope.
+- **Limit:** crop cohorts differ in repetition and cycle count; not a balanced factorial experiment or continuous telemetry series.
+
+### NASA wheat closed-chamber flux database
+
+- [NASA NTRS 19970020087](https://ntrs.nasa.gov/citations/19970020087); NASA-CR-204466; paper DOI 10.1080/01904169309364659.
+- 20 m² Yecora Rojo wheat crop grown from planting to maturity in a controlled environment.
+- Reported daily macro- and micronutrient uptake, canopy CO2 exchange, transpiration, environmental setpoints and carbon/nutrient partitioning at harvest; dry biomass data for 64 growth trays.
+- **Capability:** crop-side carbon/water/nutrient accounting structure and daily flux model; unusually relevant to a regenerative life-support balance.
+- **Limit:** historical report tables may require digitization. Chamber-average gas exchange must not be assigned to individual trays. Wheat parameters are not lettuce parameters.
+
+### NASA soybean closed-hydroponic flux database
+
+- [NASA NTRS 19980137405](https://ntrs.nasa.gov/citations/19980137405); NASA/TM-1998-207903.
+- 97-day, 20 m² McCall soybean crop in a closed controlled environment with recirculating hydroponics.
+- Reports daily nutrient and water uptake, condensate production, CO2 exchange, ethylene, tissue dry-mass yields and elemental/proximate composition. CO2 exchange was estimated using closed-chamber concentration changes; water and nutrient accounting used condensate and reservoir/stock additions.
+- **Capability:** integrated crop carbon/water/nutrient accounting and whole-system daily exchange model.
+- **Limit:** daily stock additions and acid additions must be interpreted from methods, not automatically equated with plant uptake. Historical sensor drift and measurement timing are documented limitations.
+
+### Why these matter
+
+These four records cover gaps that the recent image and growth datasets do not:
+- **CO2 exchange:** measured canopy/chamber exchange in historical wheat and soybean studies; CO2 sensors in EDEN ISS telemetry.
+- **Water:** daily transpiration or reservoir water use in crop studies; nutrient tank levels/volume and condensate-related context in EDEN ISS.
+- **Nutrients:** daily nutrient uptake in wheat/soybean; dosing/EC/pH/volume telemetry in EDEN ISS.
+- **System dynamics:** 5-minute EDEN ISS signals across atmosphere, lighting, nutrient delivery and thermal subsystems.
+
+They are not one homogeneous training dataset. They should instead be used as separate evidence layers with species-specific parameters and distinct evidence classes. The strongest next work is to reconstruct the EDEN ISS telemetry schema and digitize the wheat/soybean daily flux tables with page-level provenance.
+
+Sources:
+- [EDEN ISS 2020 Zenodo record](https://zenodo.org/records/11485183)
+- [EDEN ISS telemetry description and subsystem schema](https://elib.dlr.de/206832/)
+- [NASA OSDR OSD-895](https://osdr.nasa.gov/bio/repo/data/studies/OSD-895)
+- [NASA wheat database](https://ntrs.nasa.gov/citations/19970020087)
+- [NASA soybean database](https://ntrs.nasa.gov/citations/19980137405)
+
 ## Scientific admission rules
 
 1. A repository record, API adapter, submodule, download or successful CI run is not scientific capability.
