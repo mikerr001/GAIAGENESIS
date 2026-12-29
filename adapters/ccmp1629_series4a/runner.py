@@ -26,6 +26,7 @@ def execute_request(request: dict) -> dict:
         output = Path(temporary)
         fit = json.loads((output / "ccmp1629_empirical_growth_fit.json").read_text(encoding="utf-8"))
         quality = json.loads((output / "series4a_quality_report.json").read_text(encoding="utf-8"))
+        lc3_summary = json.loads((output / "ccmp1629_lc3_summary.json").read_text(encoding="utf-8"))
     return {
         "contract_version": CONTRACT_VERSION,
         "run_id": request["run_id"],
@@ -33,6 +34,7 @@ def execute_request(request: dict) -> dict:
         "result": {
             "fit": fit,
             "dataset_quality": quality,
+            "photophysiology_summary": lc3_summary,
             "execution_summary": summary,
         },
         "diagnostics": [
