@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget. ATP3 UFS-2/UFS-4/UFS-6 are separate experimental records within the broader ATP3 archive and must remain separate in the queue because organism/intervention structures differ.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -430,6 +430,83 @@
         "Public page shows complete public but file count/size fields blank; inspect files before planning ingestion"
       ],
       "scientific_capability_gate": "Verify file inventory and experimental design; map quantified proteins and redox modifications to carbon fixation, photosynthetic electron transfer and circadian pathways; test predeclared pathway-level response with replicate-aware statistics. Mechanistic interpretation only; no flux or growth-rate calibration from proteomics."
+    },
+    {
+      "id": "NREL-ATP3-UFS2-KA32",
+      "provider": "NREL / DOE OpenEI Data",
+      "accession": "UFS-2",
+      "organism": "Nannochloropsis oceanica KA32",
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__19_RESOURCES__MASS_BALANCE_FIELDS_DESCRIBED__AUDIT_PENDING",
+      "role": [
+        "inter-testbed algae productivity",
+        "harvest biomass/lipid",
+        "N and P supplied/utilized",
+        "pond chemistry",
+        "dilution/harvest operations",
+        "weather and instrumentation"
+      ],
+      "source_url": "https://catalog.data.gov/dataset/unified-field-study-2-ufs-2",
+      "next_ticket": "DATA-040",
+      "constraints": [
+        "KA32 only; no transfer to Synechococcus or other species",
+        "Open pond field system; not direct PBR validation",
+        "Audit calculated N/P utilization formulas against raw concentration, volume and dosing records before reuse",
+        "Split by testbed/pond/season"
+      ],
+      "scientific_capability_gate": "Reconstruct N/P supplied and utilized metrics from source operational data; independently recompute at least one mass-balance metric from raw additions, volumes and harvests; report closure residuals, uncertainty and out-of-testbed performance. This is the strongest discovered nutrient-cycle analogue, not direct algae-crop coupling evidence."
+    },
+    {
+      "id": "NREL-ATP3-UFS4",
+      "provider": "NREL / DOE OpenEI Data",
+      "accession": "UFS-4",
+      "organism": [
+        "Nannochloropsis oceanica KA32",
+        "Chlorella vulgaris LRB-AZ-1201"
+      ],
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__25_RESOURCES__HARVEST_DILUTION_COMPARISON__AUDIT_PENDING",
+      "role": [
+        "harvest frequency",
+        "dilution-rate effects",
+        "inter-testbed productivity",
+        "biomass/lipid yield",
+        "weather and instrumentation"
+      ],
+      "source_url": "https://catalog.data.gov/dataset/unified-field-study-4-ufs-4",
+      "next_ticket": "DATA-041",
+      "constraints": [
+        "Separate strain-specific datasets and site hierarchy",
+        "Do not pool KA32 and Chlorella parameters",
+        "Outdoor ponds differ from closed flat-panel reactors"
+      ],
+      "scientific_capability_gate": "Quantify how harvest cadence and dilution regime affect strain-specific biomass/lipid productivity across testbeds; use grouped testbed holdouts and uncertainty. Reconstruct actual dilution/harvest intervals from event records."
+    },
+    {
+      "id": "NREL-ATP3-UFS6",
+      "provider": "NREL / DOE OpenEI Data",
+      "accession": "UFS-6",
+      "organism": [
+        "Nannochloropsis oceanica KA32",
+        "Chlorella vulgaris LRB-AZ-1201"
+      ],
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__25_RESOURCES__DILUTION_AND_N_SOURCE_EXPERIMENT__AUDIT_PENDING",
+      "role": [
+        "dilution-rate response",
+        "nitrogen-source response",
+        "harvest and pond operation",
+        "strain-specific productivity",
+        "weather and instrumentation"
+      ],
+      "source_url": "https://catalog.data.gov/dataset/unified-field-study-6-ufs-6",
+      "next_ticket": "DATA-042",
+      "constraints": [
+        "Two experimental parts with different organisms and interventions; do not merge as one factorial experiment",
+        "Outdoor pond results are process analogues only",
+        "Audit source units and derived metrics"
+      ],
+      "scientific_capability_gate": "Estimate strain-specific response to dilution rates for Chlorella and nitrogen source for Nannochloropsis; preserve experimental-part structure and evaluate grouped holdouts. Do not transfer coefficients to target cyanobacteria."
     }
   ]
 }
