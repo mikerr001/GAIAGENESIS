@@ -1,0 +1,5158 @@
+{
+  "archive": {
+    "bytes": 742925862,
+    "file_name": "Lettuce_growth.zip",
+    "provider_checksum": "md5:c8c60806f714dc065592b14eae570d16",
+    "provider_md5": "c8c60806f714dc065592b14eae570d16",
+    "sha256": "2f37277ad40ba21a9edf4b1f0d6a198499c29a65064e37cae008ea83235a44c6"
+  },
+  "doi": "10.5281/zenodo.17041810",
+  "interpretation": "Archive inventory only; no member extraction, data QC, calibration or validation claim.",
+  "license": "cc-by-4.0",
+  "member_count": 734,
+  "members": [
+    {
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "is_directory": true,
+      "path": "Lettuce_growth/",
+      "size_bytes": 0
+    },
+    {
+      "compressed_bytes": 0,
+      "crc32": "00000000",
+      "is_directory": true,
+      "path": "Lettuce_growth/6_Canopy Cover/",
+      "size_bytes": 0
+    },
+    {
+      "compressed_bytes": 323929,
+      "crc32": "ec4d50b5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/272_2022-03-05.png",
+      "size_bytes": 323879
+    },
+    {
+      "compressed_bytes": 1330139,
+      "crc32": "2d564c51",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/358_2022-03-08.png",
+      "size_bytes": 1329934
+    },
+    {
+      "compressed_bytes": 1321656,
+      "crc32": "d40aa85f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/210_2022-03-02.png",
+      "size_bytes": 1321451
+    },
+    {
+      "compressed_bytes": 368876,
+      "crc32": "185f2a37",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/205_2022-03-02.png",
+      "size_bytes": 368816
+    },
+    {
+      "compressed_bytes": 1036511,
+      "crc32": "6d6f3f7b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/030_2022-02-22.png",
+      "size_bytes": 1036351
+    },
+    {
+      "compressed_bytes": 1050915,
+      "crc32": "ecca599d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/025_2022-02-22.png",
+      "size_bytes": 1050799
+    },
+    {
+      "compressed_bytes": 341197,
+      "crc32": "584bcd7a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/038_2022-02-23.png",
+      "size_bytes": 341142
+    },
+    {
+      "compressed_bytes": 1218686,
+      "crc32": "03f99355",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/622_2022-03-19.png",
+      "size_bytes": 1218496
+    },
+    {
+      "compressed_bytes": 335737,
+      "crc32": "a2bf943f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/393_2022-03-10.png",
+      "size_bytes": 335682
+    },
+    {
+      "compressed_bytes": 1369757,
+      "crc32": "02d7bac6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/312_2022-03-06.png",
+      "size_bytes": 1369547
+    },
+    {
+      "compressed_bytes": 1282469,
+      "crc32": "badd5e37",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/307_2022-03-06.png",
+      "size_bytes": 1282274
+    },
+    {
+      "compressed_bytes": 1117598,
+      "crc32": "6b2f3612",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/127_2022-02-26.png",
+      "size_bytes": 1117440
+    },
+    {
+      "compressed_bytes": 1077056,
+      "crc32": "2d4aa072",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/072_2022-02-24_biomass_measured.png",
+      "size_bytes": 1076941
+    },
+    {
+      "compressed_bytes": 1050313,
+      "crc32": "3d7de61f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/049_2022-02-23.png",
+      "size_bytes": 1050189
+    },
+    {
+      "compressed_bytes": 1210414,
+      "crc32": "69f1fa80",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/458_2022-03-12.png",
+      "size_bytes": 1210229
+    },
+    {
+      "compressed_bytes": 335153,
+      "crc32": "1d6ec868",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/636_2022-03-20.png",
+      "size_bytes": 335098
+    },
+    {
+      "compressed_bytes": 1254903,
+      "crc32": "809c7b60",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/531_2022-03-15.png",
+      "size_bytes": 1254708
+    },
+    {
+      "compressed_bytes": 1172016,
+      "crc32": "b9589e8d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/524_2022-03-15.png",
+      "size_bytes": 1171836
+    },
+    {
+      "compressed_bytes": 1346679,
+      "crc32": "c6e96ea5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/596_2022-03-18.png",
+      "size_bytes": 1346474
+    },
+    {
+      "compressed_bytes": 1282623,
+      "crc32": "2bcc569e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/285_2022-03-05.png",
+      "size_bytes": 1282432
+    },
+    {
+      "compressed_bytes": 1390136,
+      "crc32": "c0ee7e91",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/290_2022-03-05.png",
+      "size_bytes": 1389946
+    },
+    {
+      "compressed_bytes": 1029655,
+      "crc32": "8044a842",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/041_2022-02-23.png",
+      "size_bytes": 1029523
+    },
+    {
+      "compressed_bytes": 1059483,
+      "crc32": "d0ee5e05",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/054_2022-02-23.png",
+      "size_bytes": 1059356
+    },
+    {
+      "compressed_bytes": 1325150,
+      "crc32": "38ae1b14",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/727_2022-03-23.png",
+      "size_bytes": 1326520
+    },
+    {
+      "compressed_bytes": 295323,
+      "crc32": "89039692",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/445_2022-03-12.png",
+      "size_bytes": 295276
+    },
+    {
+      "compressed_bytes": 1263507,
+      "crc32": "bbe0bb8c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/450_2022-03-12.png",
+      "size_bytes": 1263312
+    },
+    {
+      "compressed_bytes": 336065,
+      "crc32": "ec8ddf2f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/297_2022-03-06.png",
+      "size_bytes": 336010
+    },
+    {
+      "compressed_bytes": 329246,
+      "crc32": "71f25791",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/132_2022-02-27.png",
+      "size_bytes": 329191
+    },
+    {
+      "compressed_bytes": 308102,
+      "crc32": "f3470365",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/536_2022-03-16.png",
+      "size_bytes": 308052
+    },
+    {
+      "compressed_bytes": 1349599,
+      "crc32": "7307ccc8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/652_2022-03-20.png",
+      "size_bytes": 1349394
+    },
+    {
+      "compressed_bytes": 1394612,
+      "crc32": "5515ab46",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/647_2022-03-20.png",
+      "size_bytes": 1394397
+    },
+    {
+      "compressed_bytes": 1360953,
+      "crc32": "3bf79b95",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/218_2022-03-02.png",
+      "size_bytes": 1360749
+    },
+    {
+      "compressed_bytes": 1185499,
+      "crc32": "230853d7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/350_2022-03-08.png",
+      "size_bytes": 1185314
+    },
+    {
+      "compressed_bytes": 1187463,
+      "crc32": "cdfb6214",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/345_2022-03-08.png",
+      "size_bytes": 1187278
+    },
+    {
+      "compressed_bytes": 1362587,
+      "crc32": "83e0a623",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/433_2022-03-11.png",
+      "size_bytes": 1362377
+    },
+    {
+      "compressed_bytes": 1294393,
+      "crc32": "50694652",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/426_2022-03-11.png",
+      "size_bytes": 1294193
+    },
+    {
+      "compressed_bytes": 1229569,
+      "crc32": "b4453ace",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/170_2022-02-28.png",
+      "size_bytes": 1229389
+    },
+    {
+      "compressed_bytes": 1211877,
+      "crc32": "7aabf973",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/165_2022-02-28.png",
+      "size_bytes": 1211692
+    },
+    {
+      "compressed_bytes": 1350193,
+      "crc32": "54f4d733",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/267_2022-03-04.png",
+      "size_bytes": 1349988
+    },
+    {
+      "compressed_bytes": 1349488,
+      "crc32": "a6177860",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/547_2022-03-16.png",
+      "size_bytes": 1349278
+    },
+    {
+      "compressed_bytes": 1302426,
+      "crc32": "8f8de986",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/552_2022-03-16.png",
+      "size_bytes": 1302226
+    },
+    {
+      "compressed_bytes": 1164085,
+      "crc32": "09458f71",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/143_2022-02-27.png",
+      "size_bytes": 1163910
+    },
+    {
+      "compressed_bytes": 1372365,
+      "crc32": "347c728f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/648_2022-03-20.png",
+      "size_bytes": 1372155
+    },
+    {
+      "compressed_bytes": 1312902,
+      "crc32": "709a95d1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/625_2022-03-19.png",
+      "size_bytes": 1312702
+    },
+    {
+      "compressed_bytes": 345612,
+      "crc32": "e64c085b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/630_2022-03-19.png",
+      "size_bytes": 345557
+    },
+    {
+      "compressed_bytes": 1004279,
+      "crc32": "eec58bfb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/022_2022-02-22.png",
+      "size_bytes": 1004141
+    },
+    {
+      "compressed_bytes": 369458,
+      "crc32": "91438455",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/202_2022-03-02.png",
+      "size_bytes": 369398
+    },
+    {
+      "compressed_bytes": 1351086,
+      "crc32": "81deed68",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/217_2022-03-02.png",
+      "size_bytes": 1350876
+    },
+    {
+      "compressed_bytes": 1360017,
+      "crc32": "676369b4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/429_2022-03-11.png",
+      "size_bytes": 1359807
+    },
+    {
+      "compressed_bytes": 304296,
+      "crc32": "fb829081",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/275_2022-03-05.png",
+      "size_bytes": 304246
+    },
+    {
+      "compressed_bytes": 1299864,
+      "crc32": "643d3e4c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/548_2022-03-16.png",
+      "size_bytes": 1299664
+    },
+    {
+      "compressed_bytes": 1358610,
+      "crc32": "9b0c0ca7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/639_2022-03-20.png",
+      "size_bytes": 1358400
+    },
+    {
+      "compressed_bytes": 1343120,
+      "crc32": "65c52723",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/599_2022-03-18.png",
+      "size_bytes": 1342915
+    },
+    {
+      "compressed_bytes": 343390,
+      "crc32": "ebde9f7a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/298_2022-03-06.png",
+      "size_bytes": 343335
+    },
+    {
+      "compressed_bytes": 1130771,
+      "crc32": "edb02d2d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/120_2022-02-26.png",
+      "size_bytes": 1130596
+    },
+    {
+      "compressed_bytes": 308005,
+      "crc32": "538dd3fb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/539_2022-03-16.png",
+      "size_bytes": 307955
+    },
+    {
+      "compressed_bytes": 326670,
+      "crc32": "e367ed2a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/300_2022-03-06.png",
+      "size_bytes": 326620
+    },
+    {
+      "compressed_bytes": 1347652,
+      "crc32": "ed36f58d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/315_2022-03-06.png",
+      "size_bytes": 1347447
+    },
+    {
+      "compressed_bytes": 357456,
+      "crc32": "0e592a28",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/128_2022-02-27.png",
+      "size_bytes": 357401
+    },
+    {
+      "compressed_bytes": 325297,
+      "crc32": "b7fd80ab",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/394_2022-03-10.png",
+      "size_bytes": 325247
+    },
+    {
+      "compressed_bytes": 1358694,
+      "crc32": "0e10c5b8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/308_2022-03-06.png",
+      "size_bytes": 1358484
+    },
+    {
+      "compressed_bytes": 322872,
+      "crc32": "731f8c87",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/135_2022-02-27.png",
+      "size_bytes": 322822
+    },
+    {
+      "compressed_bytes": 1370213,
+      "crc32": "eb4fbbf5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/337_2022-03-07_biomass_measured.png",
+      "size_bytes": 1370008
+    },
+    {
+      "compressed_bytes": 308992,
+      "crc32": "35c59b59",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/442_2022-03-12.png",
+      "size_bytes": 308942
+    },
+    {
+      "compressed_bytes": 1324069,
+      "crc32": "48d77d40",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/720_2022-03-23.png",
+      "size_bytes": 1325384
+    },
+    {
+      "compressed_bytes": 1069026,
+      "crc32": "4ba540a2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/053_2022-02-23.png",
+      "size_bytes": 1068895
+    },
+    {
+      "compressed_bytes": 1062492,
+      "crc32": "3934cdd6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/046_2022-02-23.png",
+      "size_bytes": 1062367
+    },
+    {
+      "compressed_bytes": 1223598,
+      "crc32": "ea2cd95b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/282_2022-03-05.png",
+      "size_bytes": 1223408
+    },
+    {
+      "compressed_bytes": 313290,
+      "crc32": "525ffd6d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/584_2022-03-18.png",
+      "size_bytes": 313240
+    },
+    {
+      "compressed_bytes": 1330892,
+      "crc32": "96f46384",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/591_2022-03-18.png",
+      "size_bytes": 1330687
+    },
+    {
+      "compressed_bytes": 1179073,
+      "crc32": "05940cfe",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/523_2022-03-15.png",
+      "size_bytes": 1178893
+    },
+    {
+      "compressed_bytes": 1166716,
+      "crc32": "24b7edcf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/151_2022-02-27.png",
+      "size_bytes": 1166536
+    },
+    {
+      "compressed_bytes": 1156877,
+      "crc32": "46215dd9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/144_2022-02-27.png",
+      "size_bytes": 1156697
+    },
+    {
+      "compressed_bytes": 1349381,
+      "crc32": "68b66d1d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/555_2022-03-16.png",
+      "size_bytes": 1349176
+    },
+    {
+      "compressed_bytes": 306506,
+      "crc32": "e80a8fc8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/540_2022-03-16.png",
+      "size_bytes": 306456
+    },
+    {
+      "compressed_bytes": 1370892,
+      "crc32": "73cfbc38",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/260_2022-03-04.png",
+      "size_bytes": 1370682
+    },
+    {
+      "compressed_bytes": 311662,
+      "crc32": "6e5d96ce",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/421_2022-03-11.png",
+      "size_bytes": 311612
+    },
+    {
+      "compressed_bytes": 1191415,
+      "crc32": "4cf849c8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/162_2022-02-28.png",
+      "size_bytes": 1191230
+    },
+    {
+      "compressed_bytes": 1387321,
+      "crc32": "80681bda",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/357_2022-03-08.png",
+      "size_bytes": 1387106
+    },
+    {
+      "compressed_bytes": 343163,
+      "crc32": "4ce26490",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/037_2022-02-23.png",
+      "size_bytes": 343108
+    },
+    {
+      "compressed_bytes": 1330446,
+      "crc32": "ac7d8d60",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/640_2022-03-20.png",
+      "size_bytes": 1330241
+    },
+    {
+      "compressed_bytes": 304256,
+      "crc32": "e8f1cfc8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/655_2022-03-20.png",
+      "size_bytes": 304206
+    },
+    {
+      "compressed_bytes": 1197506,
+      "crc32": "6f3f4840",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/522_2022-03-15.png",
+      "size_bytes": 1197321
+    },
+    {
+      "compressed_bytes": 1307314,
+      "crc32": "fa93931d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/590_2022-03-18.png",
+      "size_bytes": 1307114
+    },
+    {
+      "compressed_bytes": 320373,
+      "crc32": "a625b25d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/585_2022-03-18.png",
+      "size_bytes": 320323
+    },
+    {
+      "compressed_bytes": 294972,
+      "crc32": "09b8b199",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/443_2022-03-12.png",
+      "size_bytes": 294927
+    },
+    {
+      "compressed_bytes": 1070454,
+      "crc32": "ac7ea5c0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/456_2022-03-12.png",
+      "size_bytes": 1070289
+    },
+    {
+      "compressed_bytes": 1285301,
+      "crc32": "94a12a43",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/283_2022-03-05.png",
+      "size_bytes": 1285101
+    },
+    {
+      "compressed_bytes": 1064491,
+      "crc32": "c16f29d5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/047_2022-02-23.png",
+      "size_bytes": 1064367
+    },
+    {
+      "compressed_bytes": 1328143,
+      "crc32": "be280ac6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/721_2022-03-23.png",
+      "size_bytes": 1329706
+    },
+    {
+      "compressed_bytes": 1027902,
+      "crc32": "fd1192ef",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/052_2022-02-23.png",
+      "size_bytes": 1027770
+    },
+    {
+      "compressed_bytes": 1324980,
+      "crc32": "5b54600a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/309_2022-03-06.png",
+      "size_bytes": 1324775
+    },
+    {
+      "compressed_bytes": 326184,
+      "crc32": "a6df1689",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/134_2022-02-27.png",
+      "size_bytes": 326134
+    },
+    {
+      "compressed_bytes": 1302601,
+      "crc32": "7193cc44",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/406_2022-03-10_biomass_measured.png",
+      "size_bytes": 1302401
+    },
+    {
+      "compressed_bytes": 318185,
+      "crc32": "d90404d6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/654_2022-03-20.png",
+      "size_bytes": 318135
+    },
+    {
+      "compressed_bytes": 1338584,
+      "crc32": "bd5019da",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/641_2022-03-20.png",
+      "size_bytes": 1338379
+    },
+    {
+      "compressed_bytes": 350937,
+      "crc32": "a669cd0d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/036_2022-02-23.png",
+      "size_bytes": 350882
+    },
+    {
+      "compressed_bytes": 1298948,
+      "crc32": "6e0ee107",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/356_2022-03-08.png",
+      "size_bytes": 1298748
+    },
+    {
+      "compressed_bytes": 1195839,
+      "crc32": "90c9f60a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/163_2022-02-28.png",
+      "size_bytes": 1195654
+    },
+    {
+      "compressed_bytes": 1269964,
+      "crc32": "6abeef7e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/435_2022-03-11.png",
+      "size_bytes": 1269769
+    },
+    {
+      "compressed_bytes": 310715,
+      "crc32": "839fd3f4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/420_2022-03-11.png",
+      "size_bytes": 310665
+    },
+    {
+      "compressed_bytes": 1377883,
+      "crc32": "c7214af9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/261_2022-03-04.png",
+      "size_bytes": 1377673
+    },
+    {
+      "compressed_bytes": 1167650,
+      "crc32": "6225ff80",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/145_2022-02-27.png",
+      "size_bytes": 1167470
+    },
+    {
+      "compressed_bytes": 1163060,
+      "crc32": "f28fabe4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/150_2022-02-27.png",
+      "size_bytes": 1162895
+    },
+    {
+      "compressed_bytes": 313108,
+      "crc32": "691c3010",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/541_2022-03-16.png",
+      "size_bytes": 313058
+    },
+    {
+      "compressed_bytes": 1320970,
+      "crc32": "53a59ad4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/554_2022-03-16.png",
+      "size_bytes": 1320765
+    },
+    {
+      "compressed_bytes": 1357095,
+      "crc32": "36faeb5c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/549_2022-03-16.png",
+      "size_bytes": 1356885
+    },
+    {
+      "compressed_bytes": 1279124,
+      "crc32": "4e47676c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/269_2022-03-04.png",
+      "size_bytes": 1278929
+    },
+    {
+      "compressed_bytes": 321820,
+      "crc32": "b965cc5f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/274_2022-03-05.png",
+      "size_bytes": 321770
+    },
+    {
+      "compressed_bytes": 1280076,
+      "crc32": "1fd27a34",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/428_2022-03-11.png",
+      "size_bytes": 1279881
+    },
+    {
+      "compressed_bytes": 1337319,
+      "crc32": "e0c035b1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/216_2022-03-02.png",
+      "size_bytes": 1337141
+    },
+    {
+      "compressed_bytes": 368837,
+      "crc32": "104ea668",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/203_2022-03-02.png",
+      "size_bytes": 368777
+    },
+    {
+      "compressed_bytes": 1050840,
+      "crc32": "3a2b83a9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/023_2022-02-22.png",
+      "size_bytes": 1050758
+    },
+    {
+      "compressed_bytes": 1352165,
+      "crc32": "2b27ba0b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/649_2022-03-20.png",
+      "size_bytes": 1351955
+    },
+    {
+      "compressed_bytes": 331192,
+      "crc32": "2287859a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/631_2022-03-19.png",
+      "size_bytes": 331137
+    },
+    {
+      "compressed_bytes": 1261870,
+      "crc32": "e4e1b9d0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/624_2022-03-19.png",
+      "size_bytes": 1261675
+    },
+    {
+      "compressed_bytes": 320949,
+      "crc32": "04cbcca7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/395_2022-03-10.png",
+      "size_bytes": 320899
+    },
+    {
+      "compressed_bytes": 1399145,
+      "crc32": "144cdca8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/314_2022-03-06.png",
+      "size_bytes": 1398933
+    },
+    {
+      "compressed_bytes": 340475,
+      "crc32": "f7d650b1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/301_2022-03-06.png",
+      "size_bytes": 340420
+    },
+    {
+      "compressed_bytes": 310263,
+      "crc32": "b13c38e4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/538_2022-03-16.png",
+      "size_bytes": 310213
+    },
+    {
+      "compressed_bytes": 1110470,
+      "crc32": "2bbd7c25",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/121_2022-02-26.png",
+      "size_bytes": 1110308
+    },
+    {
+      "compressed_bytes": 341739,
+      "crc32": "0c4d7bd5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/129_2022-02-27.png",
+      "size_bytes": 341684
+    },
+    {
+      "compressed_bytes": 331827,
+      "crc32": "c1938a7d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/299_2022-03-06.png",
+      "size_bytes": 331772
+    },
+    {
+      "compressed_bytes": 1337371,
+      "crc32": "750fa3a0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/598_2022-03-18.png",
+      "size_bytes": 1337166
+    },
+    {
+      "compressed_bytes": 1363804,
+      "crc32": "159f9913",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/638_2022-03-20.png",
+      "size_bytes": 1363594
+    },
+    {
+      "compressed_bytes": 336223,
+      "crc32": "70324d4a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/133_2022-02-27.png",
+      "size_bytes": 336168
+    },
+    {
+      "compressed_bytes": 318053,
+      "crc32": "2abf6a19",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/537_2022-03-16.png",
+      "size_bytes": 318003
+    },
+    {
+      "compressed_bytes": 344494,
+      "crc32": "3109fa27",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/296_2022-03-06.png",
+      "size_bytes": 344439
+    },
+    {
+      "compressed_bytes": 1061546,
+      "crc32": "0c10c911",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/055_2022-02-23.png",
+      "size_bytes": 1061423
+    },
+    {
+      "compressed_bytes": 1325362,
+      "crc32": "a8f8fcfa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/726_2022-03-23.png",
+      "size_bytes": 1326698
+    },
+    {
+      "compressed_bytes": 1059356,
+      "crc32": "f6c9ad23",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/040_2022-02-23.png",
+      "size_bytes": 1059274
+    },
+    {
+      "compressed_bytes": 1243799,
+      "crc32": "6f2c1e8a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/284_2022-03-05.png",
+      "size_bytes": 1243609
+    },
+    {
+      "compressed_bytes": 1274772,
+      "crc32": "fb55add8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/451_2022-03-12.png",
+      "size_bytes": 1274577
+    },
+    {
+      "compressed_bytes": 294200,
+      "crc32": "3e7a1416",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/444_2022-03-12.png",
+      "size_bytes": 294155
+    },
+    {
+      "compressed_bytes": 1308100,
+      "crc32": "a8767910",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/623_2022-03-19_biomass_measured.png",
+      "size_bytes": 1307900
+    },
+    {
+      "compressed_bytes": 1353551,
+      "crc32": "2f34337a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/597_2022-03-18.png",
+      "size_bytes": 1353341
+    },
+    {
+      "compressed_bytes": 1166760,
+      "crc32": "2aacf1c7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/525_2022-03-15.png",
+      "size_bytes": 1166580
+    },
+    {
+      "compressed_bytes": 1303061,
+      "crc32": "f2818b53",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/530_2022-03-15.png",
+      "size_bytes": 1302861
+    },
+    {
+      "compressed_bytes": 1311907,
+      "crc32": "b68b2362",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/637_2022-03-20.png",
+      "size_bytes": 1311707
+    },
+    {
+      "compressed_bytes": 1344773,
+      "crc32": "2358b7d5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/553_2022-03-16.png",
+      "size_bytes": 1344568
+    },
+    {
+      "compressed_bytes": 1353675,
+      "crc32": "65cbf797",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/546_2022-03-16.png",
+      "size_bytes": 1353465
+    },
+    {
+      "compressed_bytes": 1172157,
+      "crc32": "81053c63",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/142_2022-02-27.png",
+      "size_bytes": 1172002
+    },
+    {
+      "compressed_bytes": 1393987,
+      "crc32": "eccf24f6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/266_2022-03-04.png",
+      "size_bytes": 1393796
+    },
+    {
+      "compressed_bytes": 1202756,
+      "crc32": "7f82354c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/164_2022-02-28.png",
+      "size_bytes": 1202571
+    },
+    {
+      "compressed_bytes": 1239142,
+      "crc32": "162389a6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/171_2022-02-28.png",
+      "size_bytes": 1238952
+    },
+    {
+      "compressed_bytes": 1273972,
+      "crc32": "cf1e0616",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/427_2022-03-11.png",
+      "size_bytes": 1273777
+    },
+    {
+      "compressed_bytes": 1282817,
+      "crc32": "e1d14608",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/432_2022-03-11.png",
+      "size_bytes": 1282622
+    },
+    {
+      "compressed_bytes": 1190930,
+      "crc32": "70df673a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/344_2022-03-08.png",
+      "size_bytes": 1190745
+    },
+    {
+      "compressed_bytes": 1277463,
+      "crc32": "3f67b1b3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/351_2022-03-08.png",
+      "size_bytes": 1277268
+    },
+    {
+      "compressed_bytes": 335923,
+      "crc32": "0acdcec2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/653_2022-03-20.png",
+      "size_bytes": 335868
+    },
+    {
+      "compressed_bytes": 1017203,
+      "crc32": "c733ae6f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/024_2022-02-22.png",
+      "size_bytes": 1017092
+    },
+    {
+      "compressed_bytes": 1054856,
+      "crc32": "35f3f8a7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/031_2022-02-22.png",
+      "size_bytes": 1054731
+    },
+    {
+      "compressed_bytes": 361786,
+      "crc32": "6ec881b3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/204_2022-03-02.png",
+      "size_bytes": 361726
+    },
+    {
+      "compressed_bytes": 1250747,
+      "crc32": "a5c4b874",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/211_2022-03-02.png",
+      "size_bytes": 1250552
+    },
+    {
+      "compressed_bytes": 349818,
+      "crc32": "a82b5583",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/039_2022-02-23.png",
+      "size_bytes": 349763
+    },
+    {
+      "compressed_bytes": 1306664,
+      "crc32": "d2fc4e50",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/359_2022-03-08.png",
+      "size_bytes": 1306464
+    },
+    {
+      "compressed_bytes": 322257,
+      "crc32": "7237c31a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/273_2022-03-05.png",
+      "size_bytes": 322207
+    },
+    {
+      "compressed_bytes": 1067863,
+      "crc32": "a354cba8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/048_2022-02-23.png",
+      "size_bytes": 1067725
+    },
+    {
+      "compressed_bytes": 1194806,
+      "crc32": "eb9524be",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/459_2022-03-12.png",
+      "size_bytes": 1194621
+    },
+    {
+      "compressed_bytes": 1135867,
+      "crc32": "ec26c958",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/126_2022-02-26.png",
+      "size_bytes": 1135701
+    },
+    {
+      "compressed_bytes": 1358205,
+      "crc32": "fc8224de",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/306_2022-03-06.png",
+      "size_bytes": 1357995
+    },
+    {
+      "compressed_bytes": 334418,
+      "crc32": "b70bd7a9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/392_2022-03-10.png",
+      "size_bytes": 334363
+    },
+    {
+      "compressed_bytes": 1353948,
+      "crc32": "0b5d7400",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/644_2022-03-20.png",
+      "size_bytes": 1353738
+    },
+    {
+      "compressed_bytes": 1371525,
+      "crc32": "15b0b752",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/651_2022-03-20.png",
+      "size_bytes": 1371315
+    },
+    {
+      "compressed_bytes": 292390,
+      "crc32": "1e739478",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/659_2022-03-21.png",
+      "size_bytes": 292345
+    },
+    {
+      "compressed_bytes": 362727,
+      "crc32": "31475abf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/629_2022-03-19.png",
+      "size_bytes": 362667
+    },
+    {
+      "compressed_bytes": 369340,
+      "crc32": "c82392f5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/033_2022-02-23.png",
+      "size_bytes": 369280
+    },
+    {
+      "compressed_bytes": 1222410,
+      "crc32": "1b4241d2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/271_2022-03-04.png",
+      "size_bytes": 1222230
+    },
+    {
+      "compressed_bytes": 1347145,
+      "crc32": "7a3fe42e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/264_2022-03-04.png",
+      "size_bytes": 1346940
+    },
+    {
+      "compressed_bytes": 315428,
+      "crc32": "e6d53d64",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/279_2022-03-05.png",
+      "size_bytes": 315378
+    },
+    {
+      "compressed_bytes": 1185377,
+      "crc32": "e38f19a7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/346_2022-03-08.png",
+      "size_bytes": 1185192
+    },
+    {
+      "compressed_bytes": 1387770,
+      "crc32": "6d8898c5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/353_2022-03-08.png",
+      "size_bytes": 1387568
+    },
+    {
+      "compressed_bytes": 1345686,
+      "crc32": "bbce4cf3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/425_2022-03-11.png",
+      "size_bytes": 1345481
+    },
+    {
+      "compressed_bytes": 1336495,
+      "crc32": "c6a566a9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/430_2022-03-11.png",
+      "size_bytes": 1336290
+    },
+    {
+      "compressed_bytes": 1205569,
+      "crc32": "c10b78d5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/166_2022-02-28.png",
+      "size_bytes": 1205388
+    },
+    {
+      "compressed_bytes": 1197380,
+      "crc32": "26a5b0ea",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/173_2022-02-28.png",
+      "size_bytes": 1197203
+    },
+    {
+      "compressed_bytes": 1147850,
+      "crc32": "dd0463bd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/140_2022-02-27.png",
+      "size_bytes": 1147686
+    },
+    {
+      "compressed_bytes": 1340052,
+      "crc32": "3427c515",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/551_2022-03-16.png",
+      "size_bytes": 1339847
+    },
+    {
+      "compressed_bytes": 1303762,
+      "crc32": "645298f8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/544_2022-03-16.png",
+      "size_bytes": 1303562
+    },
+    {
+      "compressed_bytes": 1293132,
+      "crc32": "2abada63",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/532_2022-03-15.png",
+      "size_bytes": 1292932
+    },
+    {
+      "compressed_bytes": 337865,
+      "crc32": "ffbe51f6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/635_2022-03-20.png",
+      "size_bytes": 337810
+    },
+    {
+      "compressed_bytes": 1266781,
+      "crc32": "e6eb13ac",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/453_2022-03-12.png",
+      "size_bytes": 1266586
+    },
+    {
+      "compressed_bytes": 303516,
+      "crc32": "92f64823",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/446_2022-03-12.png",
+      "size_bytes": 303466
+    },
+    {
+      "compressed_bytes": 1250202,
+      "crc32": "38be5256",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/293_2022-03-05.png",
+      "size_bytes": 1250007
+    },
+    {
+      "compressed_bytes": 1285011,
+      "crc32": "bed75a5c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/286_2022-03-05.png",
+      "size_bytes": 1284811
+    },
+    {
+      "compressed_bytes": 1322612,
+      "crc32": "f626bb6a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/724_2022-03-23.png",
+      "size_bytes": 1324011
+    },
+    {
+      "compressed_bytes": 1042340,
+      "crc32": "c03dc4c7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/042_2022-02-23.png",
+      "size_bytes": 1042250
+    },
+    {
+      "compressed_bytes": 1346122,
+      "crc32": "bdd216ef",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/595_2022-03-18.png",
+      "size_bytes": 1345917
+    },
+    {
+      "compressed_bytes": 1159105,
+      "crc32": "e32cea0d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/148_2022-02-27_biomass_measured.png",
+      "size_bytes": 1158967
+    },
+    {
+      "compressed_bytes": 316212,
+      "crc32": "91198969",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/398_2022-03-10.png",
+      "size_bytes": 316162
+    },
+    {
+      "compressed_bytes": 1168434,
+      "crc32": "60fb7a6b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/319_2022-03-06.png",
+      "size_bytes": 1168254
+    },
+    {
+      "compressed_bytes": 331047,
+      "crc32": "06f36dd3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/131_2022-02-27.png",
+      "size_bytes": 330992
+    },
+    {
+      "compressed_bytes": 1267689,
+      "crc32": "5cd7ff6e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/304_2022-03-06.png",
+      "size_bytes": 1267494
+    },
+    {
+      "compressed_bytes": 1291861,
+      "crc32": "765bbcb6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/311_2022-03-06.png",
+      "size_bytes": 1291661
+    },
+    {
+      "compressed_bytes": 1111276,
+      "crc32": "1f7f1a3f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/124_2022-02-26.png",
+      "size_bytes": 1111112
+    },
+    {
+      "compressed_bytes": 1341512,
+      "crc32": "01a0d27f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/481_2022-03-13_biomass_measured.png",
+      "size_bytes": 1341307
+    },
+    {
+      "compressed_bytes": 1155142,
+      "crc32": "7afd117e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/139_2022-02-27.png",
+      "size_bytes": 1154962
+    },
+    {
+      "compressed_bytes": 301912,
+      "crc32": "1b5e2bbd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/588_2022-03-18.png",
+      "size_bytes": 301862
+    },
+    {
+      "compressed_bytes": 329557,
+      "crc32": "49c1bc60",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/559_2022-03-16.png",
+      "size_bytes": 329502
+    },
+    {
+      "compressed_bytes": 1274293,
+      "crc32": "cfa4777e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/438_2022-03-11.png",
+      "size_bytes": 1274098
+    },
+    {
+      "compressed_bytes": 380275,
+      "crc32": "f3694a25",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/059_2022-02-24.png",
+      "size_bytes": 380215
+    },
+    {
+      "compressed_bytes": 1347589,
+      "crc32": "5c8d129a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/550_2022-03-16_biomass_measured.png",
+      "size_bytes": 1347384
+    },
+    {
+      "compressed_bytes": 362980,
+      "crc32": "774ac8ae",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/206_2022-03-02.png",
+      "size_bytes": 362920
+    },
+    {
+      "compressed_bytes": 1331256,
+      "crc32": "35e61c28",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/213_2022-03-02.png",
+      "size_bytes": 1331051
+    },
+    {
+      "compressed_bytes": 1359078,
+      "crc32": "19049275",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/621_2022-03-19.png",
+      "size_bytes": 1358868
+    },
+    {
+      "compressed_bytes": 1308075,
+      "crc32": "cf226353",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/543_2022-03-16.png",
+      "size_bytes": 1307875
+    },
+    {
+      "compressed_bytes": 1325947,
+      "crc32": "39e001b3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/556_2022-03-16.png",
+      "size_bytes": 1325742
+    },
+    {
+      "compressed_bytes": 1141640,
+      "crc32": "257a6fb3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/147_2022-02-27.png",
+      "size_bytes": 1141477
+    },
+    {
+      "compressed_bytes": 1217200,
+      "crc32": "f87ccd08",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/437_2022-03-11.png",
+      "size_bytes": 1217015
+    },
+    {
+      "compressed_bytes": 317926,
+      "crc32": "a3da25e1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/422_2022-03-11.png",
+      "size_bytes": 317876
+    },
+    {
+      "compressed_bytes": 1202853,
+      "crc32": "8f15ce7b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/174_2022-02-28.png",
+      "size_bytes": 1202668
+    },
+    {
+      "compressed_bytes": 1196616,
+      "crc32": "7558764f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/161_2022-02-28.png",
+      "size_bytes": 1196431
+    },
+    {
+      "compressed_bytes": 1294367,
+      "crc32": "1441a325",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/354_2022-03-08.png",
+      "size_bytes": 1294167
+    },
+    {
+      "compressed_bytes": 402278,
+      "crc32": "831d3572",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/056_2022-02-24.png",
+      "size_bytes": 402213
+    },
+    {
+      "compressed_bytes": 1366503,
+      "crc32": "624b42f6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/263_2022-03-04.png",
+      "size_bytes": 1366304
+    },
+    {
+      "compressed_bytes": 1324489,
+      "crc32": "f90d6473",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/313_2022-03-06_biomass_measured.png",
+      "size_bytes": 1324284
+    },
+    {
+      "compressed_bytes": 1011765,
+      "crc32": "31b50a42",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/029_2022-02-22.png",
+      "size_bytes": 1011616
+    },
+    {
+      "compressed_bytes": 1246877,
+      "crc32": "30279858",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/209_2022-03-02.png",
+      "size_bytes": 1246687
+    },
+    {
+      "compressed_bytes": 342283,
+      "crc32": "09b5f4cf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/034_2022-02-23.png",
+      "size_bytes": 342228
+    },
+    {
+      "compressed_bytes": 1350963,
+      "crc32": "f96cf755",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/643_2022-03-20.png",
+      "size_bytes": 1350753
+    },
+    {
+      "compressed_bytes": 1148213,
+      "crc32": "d6cf5bb6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/136_2022-02-27.png",
+      "size_bytes": 1148050
+    },
+    {
+      "compressed_bytes": 1336978,
+      "crc32": "fbce7eaa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/592_2022-03-18.png",
+      "size_bytes": 1336773
+    },
+    {
+      "compressed_bytes": 302329,
+      "crc32": "cf644551",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/587_2022-03-18.png",
+      "size_bytes": 302279
+    },
+    {
+      "compressed_bytes": 1067781,
+      "crc32": "41cc5c6e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/045_2022-02-23.png",
+      "size_bytes": 1067658
+    },
+    {
+      "compressed_bytes": 1327866,
+      "crc32": "0773158e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/723_2022-03-23.png",
+      "size_bytes": 1329431
+    },
+    {
+      "compressed_bytes": 1288686,
+      "crc32": "a326607c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/281_2022-03-05.png",
+      "size_bytes": 1288488
+    },
+    {
+      "compressed_bytes": 1230559,
+      "crc32": "241977c3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/294_2022-03-05.png",
+      "size_bytes": 1230369
+    },
+    {
+      "compressed_bytes": 299122,
+      "crc32": "5803e756",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/441_2022-03-12.png",
+      "size_bytes": 299072
+    },
+    {
+      "compressed_bytes": 1228685,
+      "crc32": "01d91c54",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/454_2022-03-12.png",
+      "size_bytes": 1228495
+    },
+    {
+      "compressed_bytes": 339527,
+      "crc32": "f8e5fca1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/632_2022-03-20.png",
+      "size_bytes": 339472
+    },
+    {
+      "compressed_bytes": 314908,
+      "crc32": "e6cc6ba8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/535_2022-03-15.png",
+      "size_bytes": 314858
+    },
+    {
+      "compressed_bytes": 1250369,
+      "crc32": "177cbabd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/520_2022-03-15.png",
+      "size_bytes": 1250174
+    },
+    {
+      "compressed_bytes": 1260860,
+      "crc32": "0aadc3b2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/528_2022-03-15.png",
+      "size_bytes": 1260665
+    },
+    {
+      "compressed_bytes": 1116106,
+      "crc32": "3734efc7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/289_2022-03-05.png",
+      "size_bytes": 1115931
+    },
+    {
+      "compressed_bytes": 1233435,
+      "crc32": "90b2e768",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/449_2022-03-12.png",
+      "size_bytes": 1233245
+    },
+    {
+      "compressed_bytes": 318879,
+      "crc32": "65ebff6d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/397_2022-03-10.png",
+      "size_bytes": 318829
+    },
+    {
+      "compressed_bytes": 1335478,
+      "crc32": "3545bbca",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/316_2022-03-06.png",
+      "size_bytes": 1335273
+    },
+    {
+      "compressed_bytes": 1349690,
+      "crc32": "b2955d74",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/303_2022-03-06.png",
+      "size_bytes": 1349480
+    },
+    {
+      "compressed_bytes": 303759,
+      "crc32": "d547b727",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/656_2022-03-21.png",
+      "size_bytes": 303709
+    },
+    {
+      "compressed_bytes": 1311612,
+      "crc32": "78307831",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/626_2022-03-19.png",
+      "size_bytes": 1311412
+    },
+    {
+      "compressed_bytes": 1004484,
+      "crc32": "d7997d08",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/021_2022-02-22.png",
+      "size_bytes": 1004356
+    },
+    {
+      "compressed_bytes": 1323216,
+      "crc32": "42ca55d7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/214_2022-03-02.png",
+      "size_bytes": 1323017
+    },
+    {
+      "compressed_bytes": 364371,
+      "crc32": "66e19ca4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/201_2022-03-02.png",
+      "size_bytes": 364311
+    },
+    {
+      "compressed_bytes": 311314,
+      "crc32": "a1a5cc00",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/276_2022-03-05.png",
+      "size_bytes": 311264
+    },
+    {
+      "compressed_bytes": 1219407,
+      "crc32": "9007a778",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/169_2022-02-28.png",
+      "size_bytes": 1219225
+    },
+    {
+      "compressed_bytes": 1182488,
+      "crc32": "b1877c14",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/349_2022-03-08.png",
+      "size_bytes": 1182308
+    },
+    {
+      "compressed_bytes": 332964,
+      "crc32": "78d4af9d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/302_2022-03-06.png",
+      "size_bytes": 332909
+    },
+    {
+      "compressed_bytes": 1321556,
+      "crc32": "07639706",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/317_2022-03-06.png",
+      "size_bytes": 1321351
+    },
+    {
+      "compressed_bytes": 1088902,
+      "crc32": "7ca20553",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/122_2022-02-26.png",
+      "size_bytes": 1088732
+    },
+    {
+      "compressed_bytes": 326151,
+      "crc32": "99991295",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/396_2022-03-10.png",
+      "size_bytes": 326101
+    },
+    {
+      "compressed_bytes": 1423945,
+      "crc32": "c3f9b977",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/363_2022-03-08_biomass_measured.png",
+      "size_bytes": 1423734
+    },
+    {
+      "compressed_bytes": 1249893,
+      "crc32": "b2db62ae",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/288_2022-03-05.png",
+      "size_bytes": 1249703
+    },
+    {
+      "compressed_bytes": 1271407,
+      "crc32": "b2e510d2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/448_2022-03-12.png",
+      "size_bytes": 1271212
+    },
+    {
+      "compressed_bytes": 1257444,
+      "crc32": "c26e5bad",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/529_2022-03-15.png",
+      "size_bytes": 1257249
+    },
+    {
+      "compressed_bytes": 1183316,
+      "crc32": "8d6de24d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/348_2022-03-08.png",
+      "size_bytes": 1183131
+    },
+    {
+      "compressed_bytes": 1232681,
+      "crc32": "0f12cc67",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/168_2022-02-28.png",
+      "size_bytes": 1232491
+    },
+    {
+      "compressed_bytes": 316961,
+      "crc32": "c695a9e3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/277_2022-03-05.png",
+      "size_bytes": 316911
+    },
+    {
+      "compressed_bytes": 376279,
+      "crc32": "58a05797",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/200_2022-03-02.png",
+      "size_bytes": 376219
+    },
+    {
+      "compressed_bytes": 1265925,
+      "crc32": "bc3c3c19",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/215_2022-03-02.png",
+      "size_bytes": 1265730
+    },
+    {
+      "compressed_bytes": 1300354,
+      "crc32": "663bc4b7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/527_2022-03-15_biomass_measured.png",
+      "size_bytes": 1300154
+    },
+    {
+      "compressed_bytes": 1015985,
+      "crc32": "37905d11",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/020_2022-02-22.png",
+      "size_bytes": 1015869
+    },
+    {
+      "compressed_bytes": 1268612,
+      "crc32": "2de083c8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/627_2022-03-19.png",
+      "size_bytes": 1268417
+    },
+    {
+      "compressed_bytes": 307203,
+      "crc32": "a22e673d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/657_2022-03-21.png",
+      "size_bytes": 307153
+    },
+    {
+      "compressed_bytes": 1320867,
+      "crc32": "d897a1f9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/642_2022-03-20.png",
+      "size_bytes": 1320662
+    },
+    {
+      "compressed_bytes": 1237908,
+      "crc32": "ca657a43",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/208_2022-03-02.png",
+      "size_bytes": 1237718
+    },
+    {
+      "compressed_bytes": 1010663,
+      "crc32": "5534f3cc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/028_2022-02-22.png",
+      "size_bytes": 1010512
+    },
+    {
+      "compressed_bytes": 344250,
+      "crc32": "e2b42a4c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/035_2022-02-23.png",
+      "size_bytes": 344195
+    },
+    {
+      "compressed_bytes": 1348927,
+      "crc32": "7cd66371",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/262_2022-03-04.png",
+      "size_bytes": 1348717
+    },
+    {
+      "compressed_bytes": 377689,
+      "crc32": "a062528c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/057_2022-02-24.png",
+      "size_bytes": 377629
+    },
+    {
+      "compressed_bytes": 1296436,
+      "crc32": "55363045",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/355_2022-03-08.png",
+      "size_bytes": 1296236
+    },
+    {
+      "compressed_bytes": 1178239,
+      "crc32": "fda413ea",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/160_2022-02-28.png",
+      "size_bytes": 1178059
+    },
+    {
+      "compressed_bytes": 1210224,
+      "crc32": "b1f45d45",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/175_2022-02-28.png",
+      "size_bytes": 1210047
+    },
+    {
+      "compressed_bytes": 1347819,
+      "crc32": "d5f52280",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/423_2022-03-11.png",
+      "size_bytes": 1347614
+    },
+    {
+      "compressed_bytes": 1259177,
+      "crc32": "74f7dffe",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/436_2022-03-11.png",
+      "size_bytes": 1258982
+    },
+    {
+      "compressed_bytes": 1236145,
+      "crc32": "b670df87",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/291_2022-03-05_biomass_measured.png",
+      "size_bytes": 1235955
+    },
+    {
+      "compressed_bytes": 1297629,
+      "crc32": "b5767575",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/557_2022-03-16.png",
+      "size_bytes": 1297429
+    },
+    {
+      "compressed_bytes": 1294691,
+      "crc32": "a02181db",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/542_2022-03-16.png",
+      "size_bytes": 1294491
+    },
+    {
+      "compressed_bytes": 1171181,
+      "crc32": "61eb84bf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/146_2022-02-27.png",
+      "size_bytes": 1171001
+    },
+    {
+      "compressed_bytes": 1427957,
+      "crc32": "d88a1253",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/668_2022-03-21_biomass_measured.png",
+      "size_bytes": 1427737
+    },
+    {
+      "compressed_bytes": 1223643,
+      "crc32": "3d1996f8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/521_2022-03-15.png",
+      "size_bytes": 1223453
+    },
+    {
+      "compressed_bytes": 334377,
+      "crc32": "f350eb7d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/534_2022-03-15.png",
+      "size_bytes": 334322
+    },
+    {
+      "compressed_bytes": 339391,
+      "crc32": "e1b2b25f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/633_2022-03-20.png",
+      "size_bytes": 339336
+    },
+    {
+      "compressed_bytes": 368323,
+      "crc32": "310d87dd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/295_2022-03-05.png",
+      "size_bytes": 368263
+    },
+    {
+      "compressed_bytes": 1275370,
+      "crc32": "14235600",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/280_2022-03-05.png",
+      "size_bytes": 1275175
+    },
+    {
+      "compressed_bytes": 1322057,
+      "crc32": "c0f7f38c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/722_2022-03-23.png",
+      "size_bytes": 1323491
+    },
+    {
+      "compressed_bytes": 1036562,
+      "crc32": "3d50aaf3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/051_2022-02-23.png",
+      "size_bytes": 1036428
+    },
+    {
+      "compressed_bytes": 1055273,
+      "crc32": "fb85044f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/044_2022-02-23.png",
+      "size_bytes": 1055163
+    },
+    {
+      "compressed_bytes": 1284991,
+      "crc32": "1a7aa496",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/455_2022-03-12.png",
+      "size_bytes": 1284791
+    },
+    {
+      "compressed_bytes": 305359,
+      "crc32": "f394a07e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/440_2022-03-12.png",
+      "size_bytes": 305309
+    },
+    {
+      "compressed_bytes": 320144,
+      "crc32": "c1555da3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/586_2022-03-18.png",
+      "size_bytes": 320094
+    },
+    {
+      "compressed_bytes": 1326431,
+      "crc32": "30d73386",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/593_2022-03-18.png",
+      "size_bytes": 1326226
+    },
+    {
+      "compressed_bytes": 1138362,
+      "crc32": "b3c860c5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/137_2022-02-27.png",
+      "size_bytes": 1138187
+    },
+    {
+      "compressed_bytes": 316046,
+      "crc32": "b2783b42",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/589_2022-03-18.png",
+      "size_bytes": 315996
+    },
+    {
+      "compressed_bytes": 1134913,
+      "crc32": "c900a218",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/125_2022-02-26.png",
+      "size_bytes": 1134738
+    },
+    {
+      "compressed_bytes": 1358037,
+      "crc32": "cfee0416",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/310_2022-03-06.png",
+      "size_bytes": 1357827
+    },
+    {
+      "compressed_bytes": 1311111,
+      "crc32": "cd53e6ed",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/305_2022-03-06.png",
+      "size_bytes": 1310911
+    },
+    {
+      "compressed_bytes": 1139819,
+      "crc32": "6239e245",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/138_2022-02-27.png",
+      "size_bytes": 1139650
+    },
+    {
+      "compressed_bytes": 1309735,
+      "crc32": "afd73056",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/620_2022-03-19.png",
+      "size_bytes": 1309535
+    },
+    {
+      "compressed_bytes": 1055868,
+      "crc32": "f251b2f3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/027_2022-02-22.png",
+      "size_bytes": 1055718
+    },
+    {
+      "compressed_bytes": 1323017,
+      "crc32": "d19ef181",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/212_2022-03-02.png",
+      "size_bytes": 1322812
+    },
+    {
+      "compressed_bytes": 354660,
+      "crc32": "299a750f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/207_2022-03-02.png",
+      "size_bytes": 354605
+    },
+    {
+      "compressed_bytes": 374290,
+      "crc32": "82f95928",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/058_2022-02-24.png",
+      "size_bytes": 374230
+    },
+    {
+      "compressed_bytes": 992325,
+      "crc32": "24216962",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/002_2022-02-21_biomass_measured.png",
+      "size_bytes": 992213
+    },
+    {
+      "compressed_bytes": 319126,
+      "crc32": "d693042e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/439_2022-03-11.png",
+      "size_bytes": 319076
+    },
+    {
+      "compressed_bytes": 1160610,
+      "crc32": "14ee0504",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/149_2022-02-27.png",
+      "size_bytes": 1160464
+    },
+    {
+      "compressed_bytes": 330931,
+      "crc32": "6c5cd4ab",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/558_2022-03-16.png",
+      "size_bytes": 330876
+    },
+    {
+      "compressed_bytes": 1153409,
+      "crc32": "c3b33d64",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/141_2022-02-27.png",
+      "size_bytes": 1153253
+    },
+    {
+      "compressed_bytes": 1341949,
+      "crc32": "eed1ee40",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/545_2022-03-16.png",
+      "size_bytes": 1341744
+    },
+    {
+      "compressed_bytes": 1230041,
+      "crc32": "9c2d2e9a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/167_2022-02-28.png",
+      "size_bytes": 1229871
+    },
+    {
+      "compressed_bytes": 1360395,
+      "crc32": "c1b0e0d8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/431_2022-03-11.png",
+      "size_bytes": 1360185
+    },
+    {
+      "compressed_bytes": 1267530,
+      "crc32": "a0f894f3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/424_2022-03-11.png",
+      "size_bytes": 1267335
+    },
+    {
+      "compressed_bytes": 1369046,
+      "crc32": "94bfad57",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/352_2022-03-08.png",
+      "size_bytes": 1368836
+    },
+    {
+      "compressed_bytes": 1186770,
+      "crc32": "a385653e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/347_2022-03-08.png",
+      "size_bytes": 1186585
+    },
+    {
+      "compressed_bytes": 1390291,
+      "crc32": "fa28cc71",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/265_2022-03-04.png",
+      "size_bytes": 1390080
+    },
+    {
+      "compressed_bytes": 1269092,
+      "crc32": "c32cdac6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/270_2022-03-04.png",
+      "size_bytes": 1268897
+    },
+    {
+      "compressed_bytes": 302623,
+      "crc32": "31b64790",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/278_2022-03-05.png",
+      "size_bytes": 302573
+    },
+    {
+      "compressed_bytes": 387755,
+      "crc32": "ebf82124",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/032_2022-02-23.png",
+      "size_bytes": 387695
+    },
+    {
+      "compressed_bytes": 1349550,
+      "crc32": "aaeab639",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/650_2022-03-20.png",
+      "size_bytes": 1349345
+    },
+    {
+      "compressed_bytes": 1350285,
+      "crc32": "50295246",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/645_2022-03-20.png",
+      "size_bytes": 1350075
+    },
+    {
+      "compressed_bytes": 1307948,
+      "crc32": "8a509efc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/628_2022-03-19.png",
+      "size_bytes": 1307748
+    },
+    {
+      "compressed_bytes": 297288,
+      "crc32": "1e61dd15",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/658_2022-03-21.png",
+      "size_bytes": 297238
+    },
+    {
+      "compressed_bytes": 1444499,
+      "crc32": "2c1af437",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/318_2022-03-06.png",
+      "size_bytes": 1444286
+    },
+    {
+      "compressed_bytes": 345247,
+      "crc32": "25bc0bd7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/130_2022-02-27.png",
+      "size_bytes": 345192
+    },
+    {
+      "compressed_bytes": 1254458,
+      "crc32": "af78a936",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/399_2022-03-10.png",
+      "size_bytes": 1254263
+    },
+    {
+      "compressed_bytes": 1348123,
+      "crc32": "7426f8ab",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/594_2022-03-18.png",
+      "size_bytes": 1347918
+    },
+    {
+      "compressed_bytes": 1220576,
+      "crc32": "273f1dcf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/447_2022-03-12.png",
+      "size_bytes": 1220386
+    },
+    {
+      "compressed_bytes": 1277737,
+      "crc32": "bdc115b9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/452_2022-03-12.png",
+      "size_bytes": 1277542
+    },
+    {
+      "compressed_bytes": 1054322,
+      "crc32": "674a26cc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/043_2022-02-23.png",
+      "size_bytes": 1054199
+    },
+    {
+      "compressed_bytes": 1324222,
+      "crc32": "63a82c9c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/725_2022-03-23.png",
+      "size_bytes": 1325498
+    },
+    {
+      "compressed_bytes": 1293333,
+      "crc32": "e3ef8262",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/287_2022-03-05.png",
+      "size_bytes": 1293143
+    },
+    {
+      "compressed_bytes": 1308545,
+      "crc32": "8f7b2ae1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/292_2022-03-05.png",
+      "size_bytes": 1308349
+    },
+    {
+      "compressed_bytes": 331104,
+      "crc32": "1128db79",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/634_2022-03-20.png",
+      "size_bytes": 331049
+    },
+    {
+      "compressed_bytes": 1291043,
+      "crc32": "9726ef07",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/533_2022-03-15.png",
+      "size_bytes": 1290843
+    },
+    {
+      "compressed_bytes": 1196570,
+      "crc32": "b9bd4235",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/526_2022-03-15.png",
+      "size_bytes": 1196385
+    },
+    {
+      "compressed_bytes": 378969,
+      "crc32": "e02aaf5d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/104_2022-02-26.png",
+      "size_bytes": 378909
+    },
+    {
+      "compressed_bytes": 364538,
+      "crc32": "89b8e189",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/111_2022-02-26.png",
+      "size_bytes": 364478
+    },
+    {
+      "compressed_bytes": 347325,
+      "crc32": "aa9e3ef9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/180_2022-03-01.png",
+      "size_bytes": 347270
+    },
+    {
+      "compressed_bytes": 1382658,
+      "crc32": "864f4150",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/339_2022-03-07.png",
+      "size_bytes": 1382443
+    },
+    {
+      "compressed_bytes": 1336108,
+      "crc32": "6fa28da4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/388_2022-03-09_biomass_measured.png",
+      "size_bytes": 1335903
+    },
+    {
+      "compressed_bytes": 1087161,
+      "crc32": "02395218",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/103_2022-02-25.png",
+      "size_bytes": 1087042
+    },
+    {
+      "compressed_bytes": 1416141,
+      "crc32": "fc9611b8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/689_2022-03-22.png",
+      "size_bytes": 1415926
+    },
+    {
+      "compressed_bytes": 1452145,
+      "crc32": "94616e23",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/507_2022-03-14.png",
+      "size_bytes": 1451920
+    },
+    {
+      "compressed_bytes": 313723,
+      "crc32": "f0468802",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/466_2022-03-13.png",
+      "size_bytes": 313673
+    },
+    {
+      "compressed_bytes": 1280124,
+      "crc32": "79b48ad4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/473_2022-03-13.png",
+      "size_bytes": 1279929
+    },
+    {
+      "compressed_bytes": 1219551,
+      "crc32": "4d089a5a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/719_2022-03-23.png",
+      "size_bytes": 1220019
+    },
+    {
+      "compressed_bytes": 1305163,
+      "crc32": "8ad08907",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/410_2022-03-10.png",
+      "size_bytes": 1304963
+    },
+    {
+      "compressed_bytes": 1268238,
+      "crc32": "0e0479a2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/405_2022-03-10.png",
+      "size_bytes": 1268043
+    },
+    {
+      "compressed_bytes": 362115,
+      "crc32": "a0a80758",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/373_2022-03-09.png",
+      "size_bytes": 362055
+    },
+    {
+      "compressed_bytes": 324825,
+      "crc32": "c09a6d5a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/418_2022-03-11.png",
+      "size_bytes": 324775
+    },
+    {
+      "compressed_bytes": 944083,
+      "crc32": "ebdcbaac",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/001_2022-02-21.png",
+      "size_bytes": 943994
+    },
+    {
+      "compressed_bytes": 1080840,
+      "crc32": "dc3b417c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/079_2022-02-24.png",
+      "size_bytes": 1080696
+    },
+    {
+      "compressed_bytes": 1355035,
+      "crc32": "f3571ca0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/259_2022-03-04.png",
+      "size_bytes": 1354828
+    },
+    {
+      "compressed_bytes": 1456106,
+      "crc32": "46d930ec",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/504_2022-03-14_biomass_measured.png",
+      "size_bytes": 1455881
+    },
+    {
+      "compressed_bytes": 309589,
+      "crc32": "010c0f5b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/564_2022-03-17.png",
+      "size_bytes": 309539
+    },
+    {
+      "compressed_bytes": 1300702,
+      "crc32": "5ccce13c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/571_2022-03-17.png",
+      "size_bytes": 1300502
+    },
+    {
+      "compressed_bytes": 1266088,
+      "crc32": "1b38f0d4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/268_2022-03-04_biomass_measured.png",
+      "size_bytes": 1265893
+    },
+    {
+      "compressed_bytes": 1411875,
+      "crc32": "83c6a88c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/671_2022-03-21.png",
+      "size_bytes": 1411660
+    },
+    {
+      "compressed_bytes": 1526381,
+      "crc32": "ae311315",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/664_2022-03-21.png",
+      "size_bytes": 1526146
+    },
+    {
+      "compressed_bytes": 1343499,
+      "crc32": "c8fec232",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/614_2022-03-19.png",
+      "size_bytes": 1343294
+    },
+    {
+      "compressed_bytes": 1259423,
+      "crc32": "1d6789aa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/195_2022-03-01_biomass_measured.png",
+      "size_bytes": 1259228
+    },
+    {
+      "compressed_bytes": 349816,
+      "crc32": "110f6c95",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/013_2022-02-22.png",
+      "size_bytes": 349761
+    },
+    {
+      "compressed_bytes": 1309391,
+      "crc32": "acd4e094",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/233_2022-03-03.png",
+      "size_bytes": 1309191
+    },
+    {
+      "compressed_bytes": 391474,
+      "crc32": "dc6b5235",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/226_2022-03-03.png",
+      "size_bytes": 391414
+    },
+    {
+      "compressed_bytes": 1326048,
+      "crc32": "ecf9a0d9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/601_2022-03-18.png",
+      "size_bytes": 1325843
+    },
+    {
+      "compressed_bytes": 356990,
+      "crc32": "fa7c2830",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/177_2022-03-01.png",
+      "size_bytes": 356935
+    },
+    {
+      "compressed_bytes": 1293012,
+      "crc32": "ff4c8bdb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/679_2022-03-21.png",
+      "size_bytes": 1292812
+    },
+    {
+      "compressed_bytes": 315348,
+      "crc32": "5b3fdb2b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/609_2022-03-19.png",
+      "size_bytes": 315298
+    },
+    {
+      "compressed_bytes": 1301959,
+      "crc32": "8faee3cb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/579_2022-03-17.png",
+      "size_bytes": 1301759
+    },
+    {
+      "compressed_bytes": 1372352,
+      "crc32": "0d2a9b80",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/340_2022-03-07.png",
+      "size_bytes": 1372142
+    },
+    {
+      "compressed_bytes": 1080957,
+      "crc32": "63b44b46",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/071_2022-02-24.png",
+      "size_bytes": 1080833
+    },
+    {
+      "compressed_bytes": 1062602,
+      "crc32": "531f6537",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/064_2022-02-24.png",
+      "size_bytes": 1062475
+    },
+    {
+      "compressed_bytes": 340150,
+      "crc32": "984e4337",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/251_2022-03-04.png",
+      "size_bytes": 340095
+    },
+    {
+      "compressed_bytes": 1335366,
+      "crc32": "e6d98f2b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/484_2022-03-13.png",
+      "size_bytes": 1335161
+    },
+    {
+      "compressed_bytes": 365604,
+      "crc32": "bd89c457",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/153_2022-02-28.png",
+      "size_bytes": 365544
+    },
+    {
+      "compressed_bytes": 1475469,
+      "crc32": "7a6e4df7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/366_2022-03-08.png",
+      "size_bytes": 1475244
+    },
+    {
+      "compressed_bytes": 1278419,
+      "crc32": "ce678cfc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/497_2022-03-14.png",
+      "size_bytes": 1278224
+    },
+    {
+      "compressed_bytes": 1345273,
+      "crc32": "28c8ecba",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/704_2022-03-23.png",
+      "size_bytes": 1345068
+    },
+    {
+      "compressed_bytes": 1582855,
+      "crc32": "63a453ee",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/711_2022-03-23.png",
+      "size_bytes": 1582859
+    },
+    {
+      "compressed_bytes": 1091225,
+      "crc32": "98ccdee8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/093_2022-02-25.png",
+      "size_bytes": 1091083
+    },
+    {
+      "compressed_bytes": 347481,
+      "crc32": "3d462ebe",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/086_2022-02-25.png",
+      "size_bytes": 347426
+    },
+    {
+      "compressed_bytes": 1351517,
+      "crc32": "e92946a0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/242_2022-03-03.png",
+      "size_bytes": 1351325
+    },
+    {
+      "compressed_bytes": 1369288,
+      "crc32": "011b9f00",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/384_2022-03-09.png",
+      "size_bytes": 1369078
+    },
+    {
+      "compressed_bytes": 345936,
+      "crc32": "c1c62fe0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/391_2022-03-09.png",
+      "size_bytes": 345881
+    },
+    {
+      "compressed_bytes": 310288,
+      "crc32": "9750d253",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/512_2022-03-15.png",
+      "size_bytes": 310238
+    },
+    {
+      "compressed_bytes": 1360134,
+      "crc32": "78350531",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/694_2022-03-22.png",
+      "size_bytes": 1359924
+    },
+    {
+      "compressed_bytes": 1285788,
+      "crc32": "dc555a18",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/681_2022-03-22.png",
+      "size_bytes": 1285588
+    },
+    {
+      "compressed_bytes": 1116627,
+      "crc32": "22ef47f8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/119_2022-02-26.png",
+      "size_bytes": 1116457
+    },
+    {
+      "compressed_bytes": 1227377,
+      "crc32": "3a881f8d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/188_2022-03-01.png",
+      "size_bytes": 1227190
+    },
+    {
+      "compressed_bytes": 1362767,
+      "crc32": "76d717e6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/331_2022-03-07.png",
+      "size_bytes": 1362557
+    },
+    {
+      "compressed_bytes": 1171539,
+      "crc32": "ca305f13",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/324_2022-03-07.png",
+      "size_bytes": 1171359
+    },
+    {
+      "compressed_bytes": 1329168,
+      "crc32": "ec235e2c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/474_2022-03-13.png",
+      "size_bytes": 1328963
+    },
+    {
+      "compressed_bytes": 1072805,
+      "crc32": "1084dc16",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/089_2022-02-25.png",
+      "size_bytes": 1072699
+    },
+    {
+      "compressed_bytes": 1285891,
+      "crc32": "80ade965",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/498_2022-03-14.png",
+      "size_bytes": 1285691
+    },
+    {
+      "compressed_bytes": 1343946,
+      "crc32": "3dba183f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/703_2022-03-22.png",
+      "size_bytes": 1343749
+    },
+    {
+      "compressed_bytes": 1295540,
+      "crc32": "9aac1777",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/500_2022-03-14.png",
+      "size_bytes": 1295340
+    },
+    {
+      "compressed_bytes": 1326380,
+      "crc32": "18d538f7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/693_2022-03-22_biomass_measured.png",
+      "size_bytes": 1326175
+    },
+    {
+      "compressed_bytes": 1227793,
+      "crc32": "13790e0e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/192_2022-03-01.png",
+      "size_bytes": 1227603
+    },
+    {
+      "compressed_bytes": 1273689,
+      "crc32": "e61a320a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/187_2022-03-01.png",
+      "size_bytes": 1273494
+    },
+    {
+      "compressed_bytes": 1104630,
+      "crc32": "4d3d87ab",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/116_2022-02-26.png",
+      "size_bytes": 1104465
+    },
+    {
+      "compressed_bytes": 1006988,
+      "crc32": "c17a8f52",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/026_2022-02-22_biomass_measured.png",
+      "size_bytes": 1006833
+    },
+    {
+      "compressed_bytes": 1437059,
+      "crc32": "4b722c35",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/221_2022-03-02.png",
+      "size_bytes": 1437335
+    },
+    {
+      "compressed_bytes": 357063,
+      "crc32": "61f0c18c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/014_2022-02-22.png",
+      "size_bytes": 357008
+    },
+    {
+      "compressed_bytes": 385201,
+      "crc32": "197dd756",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/229_2022-03-03.png",
+      "size_bytes": 385141
+    },
+    {
+      "compressed_bytes": 1522174,
+      "crc32": "3ff9822e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/663_2022-03-21.png",
+      "size_bytes": 1521939
+    },
+    {
+      "compressed_bytes": 1407169,
+      "crc32": "c352effc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/676_2022-03-21.png",
+      "size_bytes": 1406954
+    },
+    {
+      "compressed_bytes": 310630,
+      "crc32": "94ec3b21",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/613_2022-03-19.png",
+      "size_bytes": 310580
+    },
+    {
+      "compressed_bytes": 352584,
+      "crc32": "7cac6b93",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/178_2022-03-01.png",
+      "size_bytes": 352529
+    },
+    {
+      "compressed_bytes": 317525,
+      "crc32": "7258894b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/563_2022-03-17.png",
+      "size_bytes": 317475
+    },
+    {
+      "compressed_bytes": 1033117,
+      "crc32": "89a66538",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/006_2022-02-21.png",
+      "size_bytes": 1032972
+    },
+    {
+      "compressed_bytes": 360959,
+      "crc32": "b513e4b9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/374_2022-03-09.png",
+      "size_bytes": 360899
+    },
+    {
+      "compressed_bytes": 1286844,
+      "crc32": "e9eea67c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/402_2022-03-10.png",
+      "size_bytes": 1286644
+    },
+    {
+      "compressed_bytes": 1309502,
+      "crc32": "2fdebfc8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/361_2022-03-08.png",
+      "size_bytes": 1309302
+    },
+    {
+      "compressed_bytes": 318975,
+      "crc32": "4eff077c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/417_2022-03-11.png",
+      "size_bytes": 318925
+    },
+    {
+      "compressed_bytes": 352478,
+      "crc32": "949be1f9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/154_2022-02-28.png",
+      "size_bytes": 352423
+    },
+    {
+      "compressed_bytes": 357847,
+      "crc32": "37db2b99",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/369_2022-03-09.png",
+      "size_bytes": 357792
+    },
+    {
+      "compressed_bytes": 1340092,
+      "crc32": "1605c06e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/483_2022-03-13.png",
+      "size_bytes": 1339887
+    },
+    {
+      "compressed_bytes": 1344211,
+      "crc32": "07594fa1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/256_2022-03-04.png",
+      "size_bytes": 1344019
+    },
+    {
+      "compressed_bytes": 361092,
+      "crc32": "d87c5724",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/063_2022-02-24.png",
+      "size_bytes": 361032
+    },
+    {
+      "compressed_bytes": 1066674,
+      "crc32": "08854ad6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/076_2022-02-24.png",
+      "size_bytes": 1066516
+    },
+    {
+      "compressed_bytes": 329310,
+      "crc32": "36d37d6e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/606_2022-03-18.png",
+      "size_bytes": 329255
+    },
+    {
+      "compressed_bytes": 374669,
+      "crc32": "cfff8502",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/009_2022-02-22.png",
+      "size_bytes": 374609
+    },
+    {
+      "compressed_bytes": 1363089,
+      "crc32": "a912e210",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/234_2022-03-03.png",
+      "size_bytes": 1362886
+    },
+    {
+      "compressed_bytes": 1164886,
+      "crc32": "cd73eec8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/323_2022-03-07.png",
+      "size_bytes": 1164706
+    },
+    {
+      "compressed_bytes": 1372211,
+      "crc32": "c7b41ac1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/336_2022-03-07.png",
+      "size_bytes": 1372001
+    },
+    {
+      "compressed_bytes": 1124608,
+      "crc32": "5f4cbc89",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/123_2022-02-26_biomass_measured.png",
+      "size_bytes": 1124441
+    },
+    {
+      "compressed_bytes": 1321483,
+      "crc32": "9dbca624",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/581_2022-03-17.png",
+      "size_bytes": 1321278
+    },
+    {
+      "compressed_bytes": 1526764,
+      "crc32": "c4dd2c57",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/686_2022-03-22.png",
+      "size_bytes": 1526529
+    },
+    {
+      "compressed_bytes": 1454369,
+      "crc32": "ae220d16",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/508_2022-03-14.png",
+      "size_bytes": 1454144
+    },
+    {
+      "compressed_bytes": 305523,
+      "crc32": "99d7484e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/515_2022-03-15.png",
+      "size_bytes": 305473
+    },
+    {
+      "compressed_bytes": 1367939,
+      "crc32": "2225e44c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/383_2022-03-09.png",
+      "size_bytes": 1367729
+    },
+    {
+      "compressed_bytes": 1432242,
+      "crc32": "ee7bb64b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/245_2022-03-03.png",
+      "size_bytes": 1432226
+    },
+    {
+      "compressed_bytes": 359852,
+      "crc32": "a9fcfebc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/081_2022-02-25.png",
+      "size_bytes": 359797
+    },
+    {
+      "compressed_bytes": 315578,
+      "crc32": "0f117581",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/469_2022-03-13.png",
+      "size_bytes": 315528
+    },
+    {
+      "compressed_bytes": 1102081,
+      "crc32": "614facf7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/094_2022-02-25.png",
+      "size_bytes": 1101927
+    },
+    {
+      "compressed_bytes": 1645022,
+      "crc32": "3f65c62b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/716_2022-03-23.png",
+      "size_bytes": 1644968
+    },
+    {
+      "compressed_bytes": 1192273,
+      "crc32": "7730b13d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/461_2022-03-12.png",
+      "size_bytes": 1192088
+    },
+    {
+      "compressed_bytes": 317776,
+      "crc32": "592fa156",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/490_2022-03-14.png",
+      "size_bytes": 317726
+    },
+    {
+      "compressed_bytes": 398498,
+      "crc32": "e5fdeec0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/008_2022-02-22.png",
+      "size_bytes": 398433
+    },
+    {
+      "compressed_bytes": 1423600,
+      "crc32": "89ebaf32",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/235_2022-03-03.png",
+      "size_bytes": 1423444
+    },
+    {
+      "compressed_bytes": 324054,
+      "crc32": "7d47e44e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/607_2022-03-18.png",
+      "size_bytes": 324004
+    },
+    {
+      "compressed_bytes": 1340853,
+      "crc32": "9ca267c6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/482_2022-03-13.png",
+      "size_bytes": 1340648
+    },
+    {
+      "compressed_bytes": 1074562,
+      "crc32": "29e11adc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/077_2022-02-24.png",
+      "size_bytes": 1074466
+    },
+    {
+      "compressed_bytes": 372341,
+      "crc32": "54e04ffd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/062_2022-02-24.png",
+      "size_bytes": 372281
+    },
+    {
+      "compressed_bytes": 1320008,
+      "crc32": "574c77fa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/257_2022-03-04.png",
+      "size_bytes": 1319803
+    },
+    {
+      "compressed_bytes": 345715,
+      "crc32": "aac3a3ff",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/155_2022-02-28.png",
+      "size_bytes": 345660
+    },
+    {
+      "compressed_bytes": 320864,
+      "crc32": "0c91d41b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/416_2022-03-11.png",
+      "size_bytes": 320814
+    },
+    {
+      "compressed_bytes": 1354357,
+      "crc32": "ac4ef93b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/360_2022-03-08.png",
+      "size_bytes": 1354147
+    },
+    {
+      "compressed_bytes": 363873,
+      "crc32": "5c213835",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/368_2022-03-09.png",
+      "size_bytes": 363813
+    },
+    {
+      "compressed_bytes": 1680863,
+      "crc32": "ddd90f20",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/717_2022-03-23.png",
+      "size_bytes": 1682079
+    },
+    {
+      "compressed_bytes": 1081669,
+      "crc32": "2449f1df",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/095_2022-02-25.png",
+      "size_bytes": 1081562
+    },
+    {
+      "compressed_bytes": 379578,
+      "crc32": "2d31169c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/080_2022-02-25.png",
+      "size_bytes": 379518
+    },
+    {
+      "compressed_bytes": 315702,
+      "crc32": "d59bcd2a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/468_2022-03-13.png",
+      "size_bytes": 315652
+    },
+    {
+      "compressed_bytes": 1352722,
+      "crc32": "54f42d96",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/244_2022-03-03.png",
+      "size_bytes": 1352514
+    },
+    {
+      "compressed_bytes": 309272,
+      "crc32": "608eb057",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/491_2022-03-14.png",
+      "size_bytes": 309222
+    },
+    {
+      "compressed_bytes": 1221798,
+      "crc32": "a958d13d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/460_2022-03-12.png",
+      "size_bytes": 1221608
+    },
+    {
+      "compressed_bytes": 1347741,
+      "crc32": "d4c693a8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/382_2022-03-09.png",
+      "size_bytes": 1347536
+    },
+    {
+      "compressed_bytes": 1393200,
+      "crc32": "bb55981d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/509_2022-03-14.png",
+      "size_bytes": 1392985
+    },
+    {
+      "compressed_bytes": 1743885,
+      "crc32": "971a041e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/692_2022-03-22.png",
+      "size_bytes": 1744550
+    },
+    {
+      "compressed_bytes": 1504401,
+      "crc32": "1739aed9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/687_2022-03-22.png",
+      "size_bytes": 1504171
+    },
+    {
+      "compressed_bytes": 309292,
+      "crc32": "65376544",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/514_2022-03-15.png",
+      "size_bytes": 309242
+    },
+    {
+      "compressed_bytes": 1261922,
+      "crc32": "b88d3a9c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/246_2022-03-03_biomass_measured.png",
+      "size_bytes": 1261727
+    },
+    {
+      "compressed_bytes": 1309827,
+      "crc32": "36d22975",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/580_2022-03-17.png",
+      "size_bytes": 1309627
+    },
+    {
+      "compressed_bytes": 1168162,
+      "crc32": "b12cf99a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/322_2022-03-07.png",
+      "size_bytes": 1167982
+    },
+    {
+      "compressed_bytes": 1185393,
+      "crc32": "1507f243",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/172_2022-02-28_biomass_measured.png",
+      "size_bytes": 1185216
+    },
+    {
+      "compressed_bytes": 1107047,
+      "crc32": "86412232",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/117_2022-02-26.png",
+      "size_bytes": 1106888
+    },
+    {
+      "compressed_bytes": 1259051,
+      "crc32": "14c17b66",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/186_2022-03-01.png",
+      "size_bytes": 1258856
+    },
+    {
+      "compressed_bytes": 1268666,
+      "crc32": "bbc99ecf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/193_2022-03-01.png",
+      "size_bytes": 1268471
+    },
+    {
+      "compressed_bytes": 1287796,
+      "crc32": "77b3fcee",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/501_2022-03-14.png",
+      "size_bytes": 1287596
+    },
+    {
+      "compressed_bytes": 1075034,
+      "crc32": "2529fc7a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/088_2022-02-25.png",
+      "size_bytes": 1074912
+    },
+    {
+      "compressed_bytes": 1337505,
+      "crc32": "ffc137fb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/475_2022-03-13.png",
+      "size_bytes": 1337300
+    },
+    {
+      "compressed_bytes": 1324601,
+      "crc32": "b9e998be",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/499_2022-03-14.png",
+      "size_bytes": 1324396
+    },
+    {
+      "compressed_bytes": 1335123,
+      "crc32": "52c2f387",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/702_2022-03-22.png",
+      "size_bytes": 1334918
+    },
+    {
+      "compressed_bytes": 1002675,
+      "crc32": "faa79176",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/007_2022-02-21.png",
+      "size_bytes": 1002533
+    },
+    {
+      "compressed_bytes": 1336638,
+      "crc32": "d17d28af",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/403_2022-03-10.png",
+      "size_bytes": 1336433
+    },
+    {
+      "compressed_bytes": 1372053,
+      "crc32": "6401ee59",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/375_2022-03-09.png",
+      "size_bytes": 1371843
+    },
+    {
+      "compressed_bytes": 1226824,
+      "crc32": "5edb9581",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/434_2022-03-11_biomass_measured.png",
+      "size_bytes": 1226634
+    },
+    {
+      "compressed_bytes": 310804,
+      "crc32": "b7ba22a3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/562_2022-03-17.png",
+      "size_bytes": 310754
+    },
+    {
+      "compressed_bytes": 1309831,
+      "crc32": "3885cf76",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/577_2022-03-17.png",
+      "size_bytes": 1309631
+    },
+    {
+      "compressed_bytes": 308601,
+      "crc32": "2407257e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/612_2022-03-19.png",
+      "size_bytes": 308551
+    },
+    {
+      "compressed_bytes": 1286360,
+      "crc32": "f35a4351",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/677_2022-03-21.png",
+      "size_bytes": 1286160
+    },
+    {
+      "compressed_bytes": 1505048,
+      "crc32": "fc909860",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/662_2022-03-21.png",
+      "size_bytes": 1504818
+    },
+    {
+      "compressed_bytes": 350555,
+      "crc32": "c8a607c5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/179_2022-03-01.png",
+      "size_bytes": 350500
+    },
+    {
+      "compressed_bytes": 357955,
+      "crc32": "236e8e24",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/015_2022-02-22.png",
+      "size_bytes": 357900
+    },
+    {
+      "compressed_bytes": 1434287,
+      "crc32": "900fd043",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/220_2022-03-02.png",
+      "size_bytes": 1434760
+    },
+    {
+      "compressed_bytes": 397108,
+      "crc32": "03c80b46",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/228_2022-03-03.png",
+      "size_bytes": 397043
+    },
+    {
+      "compressed_bytes": 385521,
+      "crc32": "38bf4291",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/367_2022-03-08.png",
+      "size_bytes": 385461
+    },
+    {
+      "compressed_bytes": 371996,
+      "crc32": "2474ad54",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/152_2022-02-28.png",
+      "size_bytes": 371936
+    },
+    {
+      "compressed_bytes": 342880,
+      "crc32": "54cef26d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/250_2022-03-04.png",
+      "size_bytes": 342825
+    },
+    {
+      "compressed_bytes": 1067322,
+      "crc32": "e27e9922",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/065_2022-02-24.png",
+      "size_bytes": 1067174
+    },
+    {
+      "compressed_bytes": 1074846,
+      "crc32": "969206c4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/070_2022-02-24.png",
+      "size_bytes": 1074714
+    },
+    {
+      "compressed_bytes": 1279134,
+      "crc32": "d49b9983",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/485_2022-03-13.png",
+      "size_bytes": 1278939
+    },
+    {
+      "compressed_bytes": 1377734,
+      "crc32": "92012a74",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/341_2022-03-07.png",
+      "size_bytes": 1377524
+    },
+    {
+      "compressed_bytes": 1344017,
+      "crc32": "e2feea93",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/578_2022-03-17.png",
+      "size_bytes": 1343812
+    },
+    {
+      "compressed_bytes": 369722,
+      "crc32": "0878c859",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/176_2022-03-01.png",
+      "size_bytes": 369662
+    },
+    {
+      "compressed_bytes": 326437,
+      "crc32": "2fd0a684",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/608_2022-03-19.png",
+      "size_bytes": 326387
+    },
+    {
+      "compressed_bytes": 1285319,
+      "crc32": "d128ea46",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/678_2022-03-21.png",
+      "size_bytes": 1285119
+    },
+    {
+      "compressed_bytes": 388177,
+      "crc32": "cf4116da",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/227_2022-03-03.png",
+      "size_bytes": 388117
+    },
+    {
+      "compressed_bytes": 1408129,
+      "crc32": "dc22d9a4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/232_2022-03-03.png",
+      "size_bytes": 1407956
+    },
+    {
+      "compressed_bytes": 1256327,
+      "crc32": "bac6bc36",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/189_2022-03-01.png",
+      "size_bytes": 1256136
+    },
+    {
+      "compressed_bytes": 1128281,
+      "crc32": "81687adc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/118_2022-02-26.png",
+      "size_bytes": 1128126
+    },
+    {
+      "compressed_bytes": 1164911,
+      "crc32": "b5239ddd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/325_2022-03-07.png",
+      "size_bytes": 1164731
+    },
+    {
+      "compressed_bytes": 1434625,
+      "crc32": "ac0047b9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/330_2022-03-07.png",
+      "size_bytes": 1434405
+    },
+    {
+      "compressed_bytes": 1089792,
+      "crc32": "c3153ea2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/097_2022-02-25_biomass_measured.png",
+      "size_bytes": 1089690
+    },
+    {
+      "compressed_bytes": 317163,
+      "crc32": "720a3bbb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/513_2022-03-15.png",
+      "size_bytes": 317113
+    },
+    {
+      "compressed_bytes": 1284836,
+      "crc32": "8539fc6b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/680_2022-03-22.png",
+      "size_bytes": 1284636
+    },
+    {
+      "compressed_bytes": 1360019,
+      "crc32": "06e04dd5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/695_2022-03-22.png",
+      "size_bytes": 1359809
+    },
+    {
+      "compressed_bytes": 1344140,
+      "crc32": "9ca656eb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/390_2022-03-09.png",
+      "size_bytes": 1343935
+    },
+    {
+      "compressed_bytes": 1347265,
+      "crc32": "796841fd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/385_2022-03-09.png",
+      "size_bytes": 1347060
+    },
+    {
+      "compressed_bytes": 1328900,
+      "crc32": "f6617f92",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/496_2022-03-14.png",
+      "size_bytes": 1328695
+    },
+    {
+      "compressed_bytes": 1455052,
+      "crc32": "de659135",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/243_2022-03-03.png",
+      "size_bytes": 1455040
+    },
+    {
+      "compressed_bytes": 348651,
+      "crc32": "3d98546c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/087_2022-02-25.png",
+      "size_bytes": 348596
+    },
+    {
+      "compressed_bytes": 1093600,
+      "crc32": "768a87ee",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/092_2022-02-25.png",
+      "size_bytes": 1093448
+    },
+    {
+      "compressed_bytes": 1622037,
+      "crc32": "510012cb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/710_2022-03-23.png",
+      "size_bytes": 1622513
+    },
+    {
+      "compressed_bytes": 1337681,
+      "crc32": "8c389e39",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/705_2022-03-23.png",
+      "size_bytes": 1337476
+    },
+    {
+      "compressed_bytes": 1675421,
+      "crc32": "f8bb2f3c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/718_2022-03-23.png",
+      "size_bytes": 1675829
+    },
+    {
+      "compressed_bytes": 1325965,
+      "crc32": "cfe102b9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/472_2022-03-13.png",
+      "size_bytes": 1325760
+    },
+    {
+      "compressed_bytes": 1332434,
+      "crc32": "0f601971",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/576_2022-03-17_biomass_measured.png",
+      "size_bytes": 1332229
+    },
+    {
+      "compressed_bytes": 325892,
+      "crc32": "7bcb5f87",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/467_2022-03-13.png",
+      "size_bytes": 325842
+    },
+    {
+      "compressed_bytes": 1106339,
+      "crc32": "9fe8cdd7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/102_2022-02-25.png",
+      "size_bytes": 1106206
+    },
+    {
+      "compressed_bytes": 1447471,
+      "crc32": "6b4979e9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/506_2022-03-14.png",
+      "size_bytes": 1447251
+    },
+    {
+      "compressed_bytes": 1416156,
+      "crc32": "84538fca",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/688_2022-03-22.png",
+      "size_bytes": 1415958
+    },
+    {
+      "compressed_bytes": 1284923,
+      "crc32": "3e8c4fae",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/194_2022-03-01.png",
+      "size_bytes": 1284723
+    },
+    {
+      "compressed_bytes": 349508,
+      "crc32": "451c53fd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/181_2022-03-01.png",
+      "size_bytes": 349453
+    },
+    {
+      "compressed_bytes": 361261,
+      "crc32": "013527c9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/110_2022-02-26.png",
+      "size_bytes": 361201
+    },
+    {
+      "compressed_bytes": 370596,
+      "crc32": "e5cb9fda",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/105_2022-02-26.png",
+      "size_bytes": 370536
+    },
+    {
+      "compressed_bytes": 1382788,
+      "crc32": "68393d18",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/338_2022-03-07.png",
+      "size_bytes": 1382573
+    },
+    {
+      "compressed_bytes": 352739,
+      "crc32": "c2e4436f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/012_2022-02-22.png",
+      "size_bytes": 352684
+    },
+    {
+      "compressed_bytes": 1343638,
+      "crc32": "0e5cce57",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/615_2022-03-19.png",
+      "size_bytes": 1343433
+    },
+    {
+      "compressed_bytes": 1508132,
+      "crc32": "8d4f9c06",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/665_2022-03-21.png",
+      "size_bytes": 1507902
+    },
+    {
+      "compressed_bytes": 1441334,
+      "crc32": "f45bd4c7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/670_2022-03-21.png",
+      "size_bytes": 1441114
+    },
+    {
+      "compressed_bytes": 1351961,
+      "crc32": "a052da41",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/646_2022-03-20_biomass_measured.png",
+      "size_bytes": 1351751
+    },
+    {
+      "compressed_bytes": 1297458,
+      "crc32": "3e42b68f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/570_2022-03-17.png",
+      "size_bytes": 1297258
+    },
+    {
+      "compressed_bytes": 313392,
+      "crc32": "8ff49ada",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/565_2022-03-17.png",
+      "size_bytes": 313342
+    },
+    {
+      "compressed_bytes": 1322641,
+      "crc32": "c685495a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/258_2022-03-04.png",
+      "size_bytes": 1322436
+    },
+    {
+      "compressed_bytes": 1076385,
+      "crc32": "f6dffe7f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/078_2022-02-24.png",
+      "size_bytes": 1076251
+    },
+    {
+      "compressed_bytes": 351687,
+      "crc32": "7b14f07d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/372_2022-03-09.png",
+      "size_bytes": 351632
+    },
+    {
+      "compressed_bytes": 1332262,
+      "crc32": "65a1795d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/404_2022-03-10.png",
+      "size_bytes": 1332057
+    },
+    {
+      "compressed_bytes": 1308943,
+      "crc32": "a053c486",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/411_2022-03-10.png",
+      "size_bytes": 1308743
+    },
+    {
+      "compressed_bytes": 313204,
+      "crc32": "0d77e47f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/419_2022-03-11.png",
+      "size_bytes": 313154
+    },
+    {
+      "compressed_bytes": 1381192,
+      "crc32": "9cbe8cf9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/387_2022-03-09.png",
+      "size_bytes": 1380982
+    },
+    {
+      "compressed_bytes": 1701330,
+      "crc32": "b5cb8db5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/712_2022-03-23.png",
+      "size_bytes": 1702352
+    },
+    {
+      "compressed_bytes": 1343973,
+      "crc32": "ed9a63a2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/707_2022-03-23.png",
+      "size_bytes": 1343774
+    },
+    {
+      "compressed_bytes": 354907,
+      "crc32": "8f14c7f4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/085_2022-02-25.png",
+      "size_bytes": 354852
+    },
+    {
+      "compressed_bytes": 1326208,
+      "crc32": "a072439f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/478_2022-03-13.png",
+      "size_bytes": 1326003
+    },
+    {
+      "compressed_bytes": 1080706,
+      "crc32": "79fbaeb2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/090_2022-02-25.png",
+      "size_bytes": 1080554
+    },
+    {
+      "compressed_bytes": 1352559,
+      "crc32": "84c9bdca",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/241_2022-03-03.png",
+      "size_bytes": 1352354
+    },
+    {
+      "compressed_bytes": 310858,
+      "crc32": "c819dad9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/494_2022-03-14.png",
+      "size_bytes": 310808
+    },
+    {
+      "compressed_bytes": 1295445,
+      "crc32": "8cf0b729",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/682_2022-03-22.png",
+      "size_bytes": 1295245
+    },
+    {
+      "compressed_bytes": 1316102,
+      "crc32": "45ae4243",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/697_2022-03-22.png",
+      "size_bytes": 1315902
+    },
+    {
+      "compressed_bytes": 1420938,
+      "crc32": "73fec74e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/327_2022-03-07.png",
+      "size_bytes": 1420718
+    },
+    {
+      "compressed_bytes": 1341470,
+      "crc32": "a52e2d02",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/332_2022-03-07.png",
+      "size_bytes": 1341265
+    },
+    {
+      "compressed_bytes": 1044219,
+      "crc32": "6b8266db",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/018_2022-02-22.png",
+      "size_bytes": 1044093
+    },
+    {
+      "compressed_bytes": 408750,
+      "crc32": "1d4cdf09",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/225_2022-03-03.png",
+      "size_bytes": 408685
+    },
+    {
+      "compressed_bytes": 379885,
+      "crc32": "953037c2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/230_2022-03-03.png",
+      "size_bytes": 379825
+    },
+    {
+      "compressed_bytes": 1302495,
+      "crc32": "3fbee214",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/602_2022-03-18.png",
+      "size_bytes": 1302295
+    },
+    {
+      "compressed_bytes": 1192869,
+      "crc32": "93b5454e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/343_2022-03-07.png",
+      "size_bytes": 1192684
+    },
+    {
+      "compressed_bytes": 1389678,
+      "crc32": "76489621",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/365_2022-03-08.png",
+      "size_bytes": 1389467
+    },
+    {
+      "compressed_bytes": 1399842,
+      "crc32": "9e44ce29",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/378_2022-03-09.png",
+      "size_bytes": 1399627
+    },
+    {
+      "compressed_bytes": 335670,
+      "crc32": "0821da43",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/487_2022-03-13.png",
+      "size_bytes": 335615
+    },
+    {
+      "compressed_bytes": 1069376,
+      "crc32": "e1f97a1d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/067_2022-02-24.png",
+      "size_bytes": 1069287
+    },
+    {
+      "compressed_bytes": 347424,
+      "crc32": "1e3acc8f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/252_2022-03-04.png",
+      "size_bytes": 347369
+    },
+    {
+      "compressed_bytes": 336436,
+      "crc32": "023f15db",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/158_2022-02-28.png",
+      "size_bytes": 336381
+    },
+    {
+      "compressed_bytes": 1285981,
+      "crc32": "e5587174",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/413_2022-03-10.png",
+      "size_bytes": 1285781
+    },
+    {
+      "compressed_bytes": 364076,
+      "crc32": "31834f59",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/370_2022-03-09.png",
+      "size_bytes": 364016
+    },
+    {
+      "compressed_bytes": 1302165,
+      "crc32": "372eb765",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/572_2022-03-17.png",
+      "size_bytes": 1301965
+    },
+    {
+      "compressed_bytes": 1335463,
+      "crc32": "c705a030",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/567_2022-03-17.png",
+      "size_bytes": 1335258
+    },
+    {
+      "compressed_bytes": 1505914,
+      "crc32": "f0ffb511",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/667_2022-03-21.png",
+      "size_bytes": 1505684
+    },
+    {
+      "compressed_bytes": 1527935,
+      "crc32": "53ce9e7b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/672_2022-03-21.png",
+      "size_bytes": 1527700
+    },
+    {
+      "compressed_bytes": 1355948,
+      "crc32": "fbd1a6e7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/617_2022-03-19.png",
+      "size_bytes": 1355738
+    },
+    {
+      "compressed_bytes": 359353,
+      "crc32": "7c0eabfa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/010_2022-02-22.png",
+      "size_bytes": 359298
+    },
+    {
+      "compressed_bytes": 1449942,
+      "crc32": "c8a04068",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/238_2022-03-03.png",
+      "size_bytes": 1449920
+    },
+    {
+      "compressed_bytes": 1057277,
+      "crc32": "359ff826",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/050_2022-02-23_biomass_measured.png",
+      "size_bytes": 1057127
+    },
+    {
+      "compressed_bytes": 1077331,
+      "crc32": "84ff5320",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/112_2022-02-26.png",
+      "size_bytes": 1077166
+    },
+    {
+      "compressed_bytes": 365959,
+      "crc32": "b14032ee",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/107_2022-02-26.png",
+      "size_bytes": 365899
+    },
+    {
+      "compressed_bytes": 1276785,
+      "crc32": "79b05bff",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/196_2022-03-01.png",
+      "size_bytes": 1276597
+    },
+    {
+      "compressed_bytes": 343676,
+      "crc32": "a32609d8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/183_2022-03-01.png",
+      "size_bytes": 343621
+    },
+    {
+      "compressed_bytes": 313072,
+      "crc32": "250295db",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/511_2022-03-14.png",
+      "size_bytes": 313022
+    },
+    {
+      "compressed_bytes": 1100548,
+      "crc32": "2b24f3f0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/100_2022-02-25.png",
+      "size_bytes": 1100395
+    },
+    {
+      "compressed_bytes": 1751011,
+      "crc32": "d33dc899",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/519_2022-03-15.png",
+      "size_bytes": 1752882
+    },
+    {
+      "compressed_bytes": 325858,
+      "crc32": "3ddf4279",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/470_2022-03-13.png",
+      "size_bytes": 325808
+    },
+    {
+      "compressed_bytes": 1099915,
+      "crc32": "209e84e5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/098_2022-02-25.png",
+      "size_bytes": 1099774
+    },
+    {
+      "compressed_bytes": 321866,
+      "crc32": "938afc5b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/465_2022-03-13.png",
+      "size_bytes": 321816
+    },
+    {
+      "compressed_bytes": 317441,
+      "crc32": "18cbb6e1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/489_2022-03-14.png",
+      "size_bytes": 317391
+    },
+    {
+      "compressed_bytes": 1304150,
+      "crc32": "48e0ac14",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/600_2022-03-18_biomass_measured.png",
+      "size_bytes": 1303950
+    },
+    {
+      "compressed_bytes": 1429740,
+      "crc32": "210ffc21",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/219_2022-03-02_biomass_measured.png",
+      "size_bytes": 1430021
+    },
+    {
+      "compressed_bytes": 1291883,
+      "crc32": "b1a4fb1c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/199_2022-03-01.png",
+      "size_bytes": 1291683
+    },
+    {
+      "compressed_bytes": 353747,
+      "crc32": "ae0de15d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/108_2022-02-26.png",
+      "size_bytes": 353692
+    },
+    {
+      "compressed_bytes": 1436397,
+      "crc32": "81a7043b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/335_2022-03-07.png",
+      "size_bytes": 1436182
+    },
+    {
+      "compressed_bytes": 1167992,
+      "crc32": "f2df8683",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/320_2022-03-07.png",
+      "size_bytes": 1167812
+    },
+    {
+      "compressed_bytes": 312268,
+      "crc32": "c92cfc72",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/516_2022-03-15.png",
+      "size_bytes": 312218
+    },
+    {
+      "compressed_bytes": 1519921,
+      "crc32": "bdf86dff",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/690_2022-03-22.png",
+      "size_bytes": 1519686
+    },
+    {
+      "compressed_bytes": 1443822,
+      "crc32": "0b8cd9d8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/685_2022-03-22.png",
+      "size_bytes": 1443602
+    },
+    {
+      "compressed_bytes": 336218,
+      "crc32": "fce866f8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/582_2022-03-17.png",
+      "size_bytes": 336163
+    },
+    {
+      "compressed_bytes": 1190099,
+      "crc32": "a33259ed",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/462_2022-03-12.png",
+      "size_bytes": 1189914
+    },
+    {
+      "compressed_bytes": 316232,
+      "crc32": "8ba45c2e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/493_2022-03-14.png",
+      "size_bytes": 316182
+    },
+    {
+      "compressed_bytes": 365206,
+      "crc32": "65faae25",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/082_2022-02-25.png",
+      "size_bytes": 365146
+    },
+    {
+      "compressed_bytes": 1593822,
+      "crc32": "a5511017",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/715_2022-03-23.png",
+      "size_bytes": 1593708
+    },
+    {
+      "compressed_bytes": 1367101,
+      "crc32": "cf2d9fc1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/380_2022-03-09.png",
+      "size_bytes": 1366891
+    },
+    {
+      "compressed_bytes": 338887,
+      "crc32": "f3bbbedb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/255_2022-03-04.png",
+      "size_bytes": 338832
+    },
+    {
+      "compressed_bytes": 1073024,
+      "crc32": "39cd16c1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/075_2022-02-24.png",
+      "size_bytes": 1072885
+    },
+    {
+      "compressed_bytes": 364099,
+      "crc32": "4bf72e79",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/060_2022-02-24.png",
+      "size_bytes": 364039
+    },
+    {
+      "compressed_bytes": 1339180,
+      "crc32": "e61fddc7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/480_2022-03-13.png",
+      "size_bytes": 1338975
+    },
+    {
+      "compressed_bytes": 1307701,
+      "crc32": "6589b3a5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/409_2022-03-10.png",
+      "size_bytes": 1307501
+    },
+    {
+      "compressed_bytes": 1301633,
+      "crc32": "68ed3238",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/362_2022-03-08.png",
+      "size_bytes": 1301433
+    },
+    {
+      "compressed_bytes": 342990,
+      "crc32": "9ee9548f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/157_2022-02-28.png",
+      "size_bytes": 342935
+    },
+    {
+      "compressed_bytes": 1341761,
+      "crc32": "c79f6cb9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/568_2022-03-17.png",
+      "size_bytes": 1341556
+    },
+    {
+      "compressed_bytes": 1300644,
+      "crc32": "e215e486",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/605_2022-03-18.png",
+      "size_bytes": 1300444
+    },
+    {
+      "compressed_bytes": 1302982,
+      "crc32": "69756514",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/618_2022-03-19.png",
+      "size_bytes": 1302782
+    },
+    {
+      "compressed_bytes": 1339821,
+      "crc32": "d06f55f9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/237_2022-03-03.png",
+      "size_bytes": 1339624
+    },
+    {
+      "compressed_bytes": 1440608,
+      "crc32": "d4119037",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/222_2022-03-02.png",
+      "size_bytes": 1440923
+    },
+    {
+      "compressed_bytes": 1038176,
+      "crc32": "5b3c73e1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/017_2022-02-22.png",
+      "size_bytes": 1038058
+    },
+    {
+      "compressed_bytes": 1475132,
+      "crc32": "4adf8e42",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/675_2022-03-21.png",
+      "size_bytes": 1474907
+    },
+    {
+      "compressed_bytes": 297838,
+      "crc32": "31b18ddc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/660_2022-03-21.png",
+      "size_bytes": 297788
+    },
+    {
+      "compressed_bytes": 313524,
+      "crc32": "3216621c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/610_2022-03-19.png",
+      "size_bytes": 313474
+    },
+    {
+      "compressed_bytes": 321377,
+      "crc32": "c0a244cc",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/560_2022-03-17.png",
+      "size_bytes": 321327
+    },
+    {
+      "compressed_bytes": 1347328,
+      "crc32": "02453f65",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/575_2022-03-17.png",
+      "size_bytes": 1347123
+    },
+    {
+      "compressed_bytes": 1384582,
+      "crc32": "29d08548",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/377_2022-03-09.png",
+      "size_bytes": 1384367
+    },
+    {
+      "compressed_bytes": 1241361,
+      "crc32": "641bdf64",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/414_2022-03-10.png",
+      "size_bytes": 1241171
+    },
+    {
+      "compressed_bytes": 1297191,
+      "crc32": "5106c5bf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/401_2022-03-10.png",
+      "size_bytes": 1296991
+    },
+    {
+      "compressed_bytes": 995169,
+      "crc32": "314c2bd5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/005_2022-02-21.png",
+      "size_bytes": 995033
+    },
+    {
+      "compressed_bytes": 348862,
+      "crc32": "b7d3f2e7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/248_2022-03-04.png",
+      "size_bytes": 348807
+    },
+    {
+      "compressed_bytes": 1059239,
+      "crc32": "a1743e45",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/068_2022-02-24.png",
+      "size_bytes": 1059086
+    },
+    {
+      "compressed_bytes": 1326942,
+      "crc32": "91afcfac",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/700_2022-03-22.png",
+      "size_bytes": 1326737
+    },
+    {
+      "compressed_bytes": 1335461,
+      "crc32": "4cadea00",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/708_2022-03-23.png",
+      "size_bytes": 1335256
+    },
+    {
+      "compressed_bytes": 1336034,
+      "crc32": "1b21942b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/477_2022-03-13.png",
+      "size_bytes": 1335829
+    },
+    {
+      "compressed_bytes": 1714256,
+      "crc32": "8db4e750",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/503_2022-03-14.png",
+      "size_bytes": 1717201
+    },
+    {
+      "compressed_bytes": 1320708,
+      "crc32": "0bffc46b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/698_2022-03-22.png",
+      "size_bytes": 1320503
+    },
+    {
+      "compressed_bytes": 1219984,
+      "crc32": "9b64fd4e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/184_2022-03-01.png",
+      "size_bytes": 1219794
+    },
+    {
+      "compressed_bytes": 1273202,
+      "crc32": "f9446e90",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/191_2022-03-01.png",
+      "size_bytes": 1273007
+    },
+    {
+      "compressed_bytes": 1101702,
+      "crc32": "7a6ee59d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/115_2022-02-26.png",
+      "size_bytes": 1101549
+    },
+    {
+      "compressed_bytes": 1373950,
+      "crc32": "6f0250dd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/328_2022-03-07.png",
+      "size_bytes": 1373740
+    },
+    {
+      "compressed_bytes": 1066351,
+      "crc32": "f259dd0d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/069_2022-02-24.png",
+      "size_bytes": 1066231
+    },
+    {
+      "compressed_bytes": 347974,
+      "crc32": "6b1cc8e5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/249_2022-03-04.png",
+      "size_bytes": 347919
+    },
+    {
+      "compressed_bytes": 1314215,
+      "crc32": "0ae00bb8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/400_2022-03-10.png",
+      "size_bytes": 1314015
+    },
+    {
+      "compressed_bytes": 347630,
+      "crc32": "0086d655",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/415_2022-03-10.png",
+      "size_bytes": 347575
+    },
+    {
+      "compressed_bytes": 1463759,
+      "crc32": "c90d9194",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/376_2022-03-09.png",
+      "size_bytes": 1463558
+    },
+    {
+      "compressed_bytes": 1006600,
+      "crc32": "ccbcab6d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/004_2022-02-21.png",
+      "size_bytes": 1006453
+    },
+    {
+      "compressed_bytes": 1322900,
+      "crc32": "ed25f828",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/574_2022-03-17.png",
+      "size_bytes": 1322695
+    },
+    {
+      "compressed_bytes": 313564,
+      "crc32": "ed6a3e06",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/561_2022-03-17.png",
+      "size_bytes": 313514
+    },
+    {
+      "compressed_bytes": 320192,
+      "crc32": "40eef491",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/611_2022-03-19.png",
+      "size_bytes": 320142
+    },
+    {
+      "compressed_bytes": 1509846,
+      "crc32": "e13305c4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/661_2022-03-21.png",
+      "size_bytes": 1509616
+    },
+    {
+      "compressed_bytes": 1420997,
+      "crc32": "70b8eb0e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/674_2022-03-21.png",
+      "size_bytes": 1420777
+    },
+    {
+      "compressed_bytes": 1007316,
+      "crc32": "3b3f8eee",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/016_2022-02-22.png",
+      "size_bytes": 1007186
+    },
+    {
+      "compressed_bytes": 1359031,
+      "crc32": "2b21727a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/223_2022-03-02.png",
+      "size_bytes": 1358895
+    },
+    {
+      "compressed_bytes": 1101035,
+      "crc32": "9c1f9abe",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/114_2022-02-26.png",
+      "size_bytes": 1100891
+    },
+    {
+      "compressed_bytes": 1263123,
+      "crc32": "e47f0fd9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/190_2022-03-01.png",
+      "size_bytes": 1262931
+    },
+    {
+      "compressed_bytes": 1248910,
+      "crc32": "7e770fb7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/185_2022-03-01.png",
+      "size_bytes": 1248726
+    },
+    {
+      "compressed_bytes": 1422224,
+      "crc32": "cfd277af",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/329_2022-03-07.png",
+      "size_bytes": 1422004
+    },
+    {
+      "compressed_bytes": 1743866,
+      "crc32": "0d65bfbf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/502_2022-03-14.png",
+      "size_bytes": 1745718
+    },
+    {
+      "compressed_bytes": 1335269,
+      "crc32": "3939523b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/699_2022-03-22.png",
+      "size_bytes": 1335064
+    },
+    {
+      "compressed_bytes": 1335149,
+      "crc32": "e6b86582",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/701_2022-03-22.png",
+      "size_bytes": 1334944
+    },
+    {
+      "compressed_bytes": 1270225,
+      "crc32": "cf6f6fe8",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/476_2022-03-13.png",
+      "size_bytes": 1270030
+    },
+    {
+      "compressed_bytes": 1676295,
+      "crc32": "37716f73",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/709_2022-03-23.png",
+      "size_bytes": 1676580
+    },
+    {
+      "compressed_bytes": 1325559,
+      "crc32": "bd60d25e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/389_2022-03-09.png",
+      "size_bytes": 1325354
+    },
+    {
+      "compressed_bytes": 1320051,
+      "crc32": "de9c9928",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/381_2022-03-09.png",
+      "size_bytes": 1319846
+    },
+    {
+      "compressed_bytes": 308688,
+      "crc32": "6c49b113",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/492_2022-03-14.png",
+      "size_bytes": 308638
+    },
+    {
+      "compressed_bytes": 334121,
+      "crc32": "a0c1aeae",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/463_2022-03-12.png",
+      "size_bytes": 334066
+    },
+    {
+      "compressed_bytes": 1638924,
+      "crc32": "ccb62016",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/714_2022-03-23.png",
+      "size_bytes": 1639886
+    },
+    {
+      "compressed_bytes": 349013,
+      "crc32": "0fb4eac9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/083_2022-02-25.png",
+      "size_bytes": 348958
+    },
+    {
+      "compressed_bytes": 1110856,
+      "crc32": "6dca877b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/096_2022-02-25.png",
+      "size_bytes": 1110707
+    },
+    {
+      "compressed_bytes": 1260590,
+      "crc32": "ac1cbefd",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/247_2022-03-03.png",
+      "size_bytes": 1260395
+    },
+    {
+      "compressed_bytes": 318238,
+      "crc32": "28ef10b6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/583_2022-03-17.png",
+      "size_bytes": 318188
+    },
+    {
+      "compressed_bytes": 305861,
+      "crc32": "8726ce56",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/517_2022-03-15.png",
+      "size_bytes": 305811
+    },
+    {
+      "compressed_bytes": 1285125,
+      "crc32": "0c725727",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/684_2022-03-22.png",
+      "size_bytes": 1284925
+    },
+    {
+      "compressed_bytes": 1738148,
+      "crc32": "80c04d49",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/691_2022-03-22.png",
+      "size_bytes": 1738847
+    },
+    {
+      "compressed_bytes": 356172,
+      "crc32": "b9c2a3a1",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/109_2022-02-26.png",
+      "size_bytes": 356117
+    },
+    {
+      "compressed_bytes": 1276626,
+      "crc32": "84b1ee14",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/198_2022-03-01.png",
+      "size_bytes": 1276444
+    },
+    {
+      "compressed_bytes": 1171724,
+      "crc32": "118d7b25",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/321_2022-03-07.png",
+      "size_bytes": 1171544
+    },
+    {
+      "compressed_bytes": 1431397,
+      "crc32": "de3862e2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/334_2022-03-07.png",
+      "size_bytes": 1431177
+    },
+    {
+      "compressed_bytes": 1331452,
+      "crc32": "b5eea8aa",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/236_2022-03-03.png",
+      "size_bytes": 1331259
+    },
+    {
+      "compressed_bytes": 1353928,
+      "crc32": "6486b3ff",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/604_2022-03-18.png",
+      "size_bytes": 1353718
+    },
+    {
+      "compressed_bytes": 1352974,
+      "crc32": "f789a13c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/619_2022-03-19.png",
+      "size_bytes": 1352764
+    },
+    {
+      "compressed_bytes": 1413541,
+      "crc32": "ed69ad73",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/669_2022-03-21.png",
+      "size_bytes": 1413326
+    },
+    {
+      "compressed_bytes": 1315127,
+      "crc32": "c2798c4b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/569_2022-03-17.png",
+      "size_bytes": 1314927
+    },
+    {
+      "compressed_bytes": 1302251,
+      "crc32": "d4d3611e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/408_2022-03-10.png",
+      "size_bytes": 1302051
+    },
+    {
+      "compressed_bytes": 342713,
+      "crc32": "04413694",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/156_2022-02-28.png",
+      "size_bytes": 342658
+    },
+    {
+      "compressed_bytes": 366830,
+      "crc32": "2f1baf86",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/061_2022-02-24.png",
+      "size_bytes": 366770
+    },
+    {
+      "compressed_bytes": 1069443,
+      "crc32": "6c47e45b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/074_2022-02-24.png",
+      "size_bytes": 1069345
+    },
+    {
+      "compressed_bytes": 327519,
+      "crc32": "d9af0751",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/254_2022-03-04.png",
+      "size_bytes": 327469
+    },
+    {
+      "compressed_bytes": 365429,
+      "crc32": "781744d2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/011_2022-02-22.png",
+      "size_bytes": 365369
+    },
+    {
+      "compressed_bytes": 1352519,
+      "crc32": "bd4cd60c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/239_2022-03-03.png",
+      "size_bytes": 1352319
+    },
+    {
+      "compressed_bytes": 1313086,
+      "crc32": "d684c60c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/616_2022-03-19.png",
+      "size_bytes": 1312886
+    },
+    {
+      "compressed_bytes": 1464482,
+      "crc32": "da41b406",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/673_2022-03-21.png",
+      "size_bytes": 1464257
+    },
+    {
+      "compressed_bytes": 1488137,
+      "crc32": "2c6636c3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/666_2022-03-21.png",
+      "size_bytes": 1487907
+    },
+    {
+      "compressed_bytes": 1297496,
+      "crc32": "cd61adb7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/566_2022-03-17.png",
+      "size_bytes": 1297296
+    },
+    {
+      "compressed_bytes": 1342270,
+      "crc32": "cd9331e0",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/573_2022-03-17.png",
+      "size_bytes": 1342065
+    },
+    {
+      "compressed_bytes": 336494,
+      "crc32": "f7184324",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/159_2022-02-28.png",
+      "size_bytes": 336439
+    },
+    {
+      "compressed_bytes": 997238,
+      "crc32": "903f10c9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/003_2022-02-21.png",
+      "size_bytes": 997083
+    },
+    {
+      "compressed_bytes": 359903,
+      "crc32": "eaf2ff5a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/371_2022-03-09.png",
+      "size_bytes": 359848
+    },
+    {
+      "compressed_bytes": 1297203,
+      "crc32": "f94cf799",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/412_2022-03-10.png",
+      "size_bytes": 1297003
+    },
+    {
+      "compressed_bytes": 1249703,
+      "crc32": "a0ffdd87",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/407_2022-03-10.png",
+      "size_bytes": 1249513
+    },
+    {
+      "compressed_bytes": 330396,
+      "crc32": "f5677784",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/464_2022-03-13.png",
+      "size_bytes": 330341
+    },
+    {
+      "compressed_bytes": 1255029,
+      "crc32": "3a079563",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/471_2022-03-13.png",
+      "size_bytes": 1254834
+    },
+    {
+      "compressed_bytes": 1094141,
+      "crc32": "c503a08e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/099_2022-02-25.png",
+      "size_bytes": 1093975
+    },
+    {
+      "compressed_bytes": 314968,
+      "crc32": "98ce7077",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/488_2022-03-14.png",
+      "size_bytes": 314918
+    },
+    {
+      "compressed_bytes": 338333,
+      "crc32": "32bac19b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/510_2022-03-14.png",
+      "size_bytes": 338278
+    },
+    {
+      "compressed_bytes": 1447307,
+      "crc32": "c86da4d3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/505_2022-03-14.png",
+      "size_bytes": 1447087
+    },
+    {
+      "compressed_bytes": 1683885,
+      "crc32": "cc95c128",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/518_2022-03-15.png",
+      "size_bytes": 1686115
+    },
+    {
+      "compressed_bytes": 1102778,
+      "crc32": "44c0fb8a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/101_2022-02-25.png",
+      "size_bytes": 1102677
+    },
+    {
+      "compressed_bytes": 351326,
+      "crc32": "7b2253c9",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/182_2022-03-01.png",
+      "size_bytes": 351271
+    },
+    {
+      "compressed_bytes": 1308033,
+      "crc32": "0d9a3ae3",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/197_2022-03-01.png",
+      "size_bytes": 1307875
+    },
+    {
+      "compressed_bytes": 359266,
+      "crc32": "f1490dfb",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/106_2022-02-26.png",
+      "size_bytes": 359211
+    },
+    {
+      "compressed_bytes": 1097780,
+      "crc32": "71b2165e",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/113_2022-02-26.png",
+      "size_bytes": 1097639
+    },
+    {
+      "compressed_bytes": 1405969,
+      "crc32": "a152703d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/333_2022-03-07.png",
+      "size_bytes": 1405766
+    },
+    {
+      "compressed_bytes": 1162882,
+      "crc32": "65d40ea7",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/326_2022-03-07.png",
+      "size_bytes": 1162702
+    },
+    {
+      "compressed_bytes": 1339560,
+      "crc32": "81e03d21",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/696_2022-03-22.png",
+      "size_bytes": 1339355
+    },
+    {
+      "compressed_bytes": 1295338,
+      "crc32": "c59d7c62",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/683_2022-03-22.png",
+      "size_bytes": 1295138
+    },
+    {
+      "compressed_bytes": 1449468,
+      "crc32": "80952be4",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/240_2022-03-03.png",
+      "size_bytes": 1449335
+    },
+    {
+      "compressed_bytes": 1279637,
+      "crc32": "27025f47",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/479_2022-03-13.png",
+      "size_bytes": 1279442
+    },
+    {
+      "compressed_bytes": 1091802,
+      "crc32": "fb1cc16f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/091_2022-02-25.png",
+      "size_bytes": 1091635
+    },
+    {
+      "compressed_bytes": 347845,
+      "crc32": "77d6f805",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/084_2022-02-25.png",
+      "size_bytes": 347790
+    },
+    {
+      "compressed_bytes": 1336806,
+      "crc32": "26812045",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/706_2022-03-23.png",
+      "size_bytes": 1336601
+    },
+    {
+      "compressed_bytes": 1654549,
+      "crc32": "f62e8e70",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/713_2022-03-23.png",
+      "size_bytes": 1655728
+    },
+    {
+      "compressed_bytes": 1266610,
+      "crc32": "55fa3f61",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/495_2022-03-14.png",
+      "size_bytes": 1266415
+    },
+    {
+      "compressed_bytes": 1292381,
+      "crc32": "e13781bf",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/386_2022-03-09.png",
+      "size_bytes": 1292181
+    },
+    {
+      "compressed_bytes": 1345119,
+      "crc32": "90b49ce6",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/486_2022-03-13.png",
+      "size_bytes": 1344914
+    },
+    {
+      "compressed_bytes": 332432,
+      "crc32": "a49acfda",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/253_2022-03-04.png",
+      "size_bytes": 332377
+    },
+    {
+      "compressed_bytes": 1072531,
+      "crc32": "44ef299b",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/073_2022-02-24.png",
+      "size_bytes": 1072408
+    },
+    {
+      "compressed_bytes": 1070003,
+      "crc32": "afd6e75f",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/066_2022-02-24.png",
+      "size_bytes": 1069866
+    },
+    {
+      "compressed_bytes": 1461211,
+      "crc32": "8a6aa836",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/364_2022-03-08.png",
+      "size_bytes": 1460999
+    },
+    {
+      "compressed_bytes": 1358720,
+      "crc32": "18fa7683",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/379_2022-03-09.png",
+      "size_bytes": 1358513
+    },
+    {
+      "compressed_bytes": 1224760,
+      "crc32": "cec23a8c",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/457_2022-03-12_biomass_measured.png",
+      "size_bytes": 1224570
+    },
+    {
+      "compressed_bytes": 1301713,
+      "crc32": "8b2b49f5",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/342_2022-03-07.png",
+      "size_bytes": 1301513
+    },
+    {
+      "compressed_bytes": 1354769,
+      "crc32": "af69568a",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/603_2022-03-18.png",
+      "size_bytes": 1354559
+    },
+    {
+      "compressed_bytes": 1021408,
+      "crc32": "197a1690",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/019_2022-02-22.png",
+      "size_bytes": 1021251
+    },
+    {
+      "compressed_bytes": 390045,
+      "crc32": "7762796d",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/231_2022-03-03.png",
+      "size_bytes": 389985
+    },
+    {
+      "compressed_bytes": 404952,
+      "crc32": "f91934a2",
+      "is_directory": false,
+      "path": "Lettuce_growth/6_Canopy Cover/224_2022-03-03.png",
+      "size_bytes": 404887
+    },
+    {
+      "compressed_bytes": 3528033,
+      "crc32": "9c778650",
+      "is_directory": false,
+      "path": "Lettuce_growth/3_Figure_2.png",
+      "size_bytes": 3552450
+    },
+    {
+      "compressed_bytes": 3563202,
+      "crc32": "dd240d10",
+      "is_directory": false,
+      "path": "Lettuce_growth/2_Figure_1.png",
+      "size_bytes": 3633429
+    },
+    {
+      "compressed_bytes": 15167,
+      "crc32": "18ae3204",
+      "is_directory": false,
+      "path": "Lettuce_growth/4_Biomass.xlsx",
+      "size_bytes": 18079
+    },
+    {
+      "compressed_bytes": 1337,
+      "crc32": "22343a70",
+      "is_directory": false,
+      "path": "Lettuce_growth/1_README_Lettuce_Dataset.txt",
+      "size_bytes": 2756
+    },
+    {
+      "compressed_bytes": 140232,
+      "crc32": "00c074b2",
+      "is_directory": false,
+      "path": "Lettuce_growth/5_Environment_Solution.xlsx",
+      "size_bytes": 143185
+    }
+  ],
+  "provider": "ZENODO",
+  "record_id": "17041810",
+  "source_url": "https://zenodo.org/records/17041810",
+  "status": "ARCHIVE_INVENTORIED_NOT_EXTRACTED",
+  "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
+}
