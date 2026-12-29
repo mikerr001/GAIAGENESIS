@@ -199,9 +199,32 @@ def fetch_research_datasets(
         raise ModelInputError("Research data output directory must not be a symlink.")
     root.mkdir(parents=True, exist_ok=True)
     resolved_root = root.resolve()
+    provenance_path = root / "retrieval_manifest.json"
+    if provenance_path.is_symlink():
+        raise ModelInputError("Research retrieval manifest must not be a symlink.")
+
+    existing_manifest = None
+    existing_records = {}
+    if provenance_path.exists():
+        try:
+            existing_manifest = json.loads(provenance_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ModelInputError(f"Unable to read existing retrieval manifest: {exc}") from exc
+        if existing_manifest.get("schema_version") != "gaiagenesis.research-data-retrieval/1.0":
+            raise ModelInputError("Unsupported existing research retrieval manifest schema.")
+        verify_retrieval_manifest(root)
+        existing_records = {item["dataset_id"]: item for item in existing_manifest["records"]}
+
     results = []
+    newly_retrieved = []
     for dataset_id in dataset_ids:
         source = records[dataset_id]
+        if dataset_id in existing_records:
+            prior = existing_records[dataset_id]
+            if prior.get("file_name") != source["file_name"]:
+                raise ModelInputError(f"Existing archived filename does not match catalog for {dataset_id}.")
+            results.append(prior)
+            continue
         dataset_dir = root / dataset_id
         if dataset_dir.exists() and dataset_dir.is_symlink():
             raise ModelInputError(f"Refusing symlink dataset directory: {dataset_dir}")
@@ -209,30 +232,42 @@ def fetch_research_datasets(
         target = dataset_dir / source["file_name"]
         if target.parent.resolve() != (resolved_root / dataset_id):
             raise ModelInputError("Resolved research dataset path escapes its dataset directory.")
-        results.append(_download_one(source, target, float(timeout), max_bytes))
-    provenance = {
+        result = _download_one(source, target, float(timeout), max_bytes)
+        record = {
+            **result,
+            "title": source["title"],
+            "doi": source["doi"],
+            "license": source["license"],
+            "organism": source["organism"],
+            "source_url": source["source_url"],
+            "download_url": source["download_url"],
+            "data_role": source["data_role"],
+            "limitations": source["limitations"],
+        }
+        results.append(record)
+        newly_retrieved.append(record)
+
+    if existing_manifest is not None and not newly_retrieved:
+        return {
+            "retrieval": existing_manifest,
+            "manifest_path": str(provenance_path),
+            "status": "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES",
+        }
+
+    provenance = existing_manifest or {
         "schema_version": "gaiagenesis.research-data-retrieval/1.0",
         "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
         "raw_data_policy": "PRESERVE_SOURCE_BYTES_NO_PREPROCESSING",
-        "records": [
-            {
-                **result,
-                "title": records[result["dataset_id"]]["title"],
-                "doi": records[result["dataset_id"]]["doi"],
-                "license": records[result["dataset_id"]]["license"],
-                "organism": records[result["dataset_id"]]["organism"],
-                "source_url": records[result["dataset_id"]]["source_url"],
-                "download_url": records[result["dataset_id"]]["download_url"],
-                "data_role": records[result["dataset_id"]]["data_role"],
-                "limitations": records[result["dataset_id"]]["limitations"],
-            }
-            for result in results
-        ],
+        "records": [],
         "interpretation": "Retrieval provenance only; no quality-control, calibration or validation claim.",
     }
-    root.mkdir(parents=True, exist_ok=True)
-    provenance_path = root / "retrieval_manifest.json"
+    current = {item["dataset_id"]: item for item in provenance["records"]}
+    for record in newly_retrieved:
+        current[record["dataset_id"]] = record
+    provenance["records"] = list(current.values())
+    if newly_retrieved:
+        provenance["retrieved_at_utc"] = datetime.now(timezone.utc).isoformat()
     temp = provenance_path.with_suffix(".json.part")
     temp.write_text(json.dumps(provenance, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     os.replace(temp, provenance_path)
-    return {"retrieval": provenance, "manifest_path": str(provenance_path)}
+    return {"retrieval": provenance, "manifest_path": str(provenance_path), "status": "RAW_DATA_RETRIEVED_OR_EXTENDED"}
