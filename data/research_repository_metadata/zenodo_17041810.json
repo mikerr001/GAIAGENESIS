@@ -1,0 +1,28 @@
+{
+  "creators": [
+    {
+      "affiliation": "University of California, Davis",
+      "name": "Karimzadeh, Saeed",
+      "orcid": "0000-0001-5727-8124"
+    },
+    {
+      "affiliation": "University of California, Davis",
+      "name": "Ahamed, Md Shamim",
+      "orcid": "0000-0003-1970-0050"
+    }
+  ],
+  "doi": "10.5281/zenodo.17041810",
+  "files": [
+    {
+      "checksum": "md5:c8c60806f714dc065592b14eae570d16",
+      "download_url": "https://zenodo.org/api/records/17041810/files/Lettuce_growth.zip/content",
+      "file_name": "Lettuce_growth.zip",
+      "size": 742925862
+    }
+  ],
+  "license": "cc-by-4.0",
+  "provider": "ZENODO",
+  "record_id": "17041810",
+  "source_url": "https://zenodo.org/records/17041810",
+  "title": "Lettuce Dataset with RGB Canopy Images, Biomass, Nutrient Solution, and Environmental Variables for Machine Learning Model Development"
+}

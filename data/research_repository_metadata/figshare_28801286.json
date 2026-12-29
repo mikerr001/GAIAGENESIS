@@ -1,0 +1,165 @@
+{
+  "article_id": "28801286",
+  "creators": [
+    {
+      "first_name": "Andrew",
+      "full_name": "Andrew Sharkey",
+      "id": 18934801,
+      "is_active": true,
+      "last_name": "Sharkey",
+      "orcid_id": "",
+      "url_name": "Andrew_Sharkey"
+    },
+    {
+      "first_name": "Yongsheng",
+      "full_name": "Yongsheng Chen",
+      "id": 21689644,
+      "is_active": false,
+      "last_name": "Chen",
+      "orcid_id": "0000-0002-9519-2302",
+      "url_name": "_"
+    },
+    {
+      "first_name": "Asher",
+      "full_name": "Asher Altman",
+      "id": 21689647,
+      "is_active": false,
+      "last_name": "Altman",
+      "orcid_id": "",
+      "url_name": "_"
+    }
+  ],
+  "doi": "10.15482/USDA.ADC/28801286.v2",
+  "files": [
+    {
+      "checksum": "3c691bcbf5de41481f1d4e796a1ce13b",
+      "download_url": "https://ndownloader.figshare.com/files/53684684",
+      "file_id": 53684684,
+      "file_name": "NPK.MSS.R22.xlsx",
+      "size": 1524530
+    },
+    {
+      "checksum": "eb8b0d7acb954b9fd913d19621962c06",
+      "download_url": "https://ndownloader.figshare.com/files/53684690",
+      "file_id": 53684690,
+      "file_name": "NPK.YoungPlants.Screen.xlsx",
+      "size": 1074629
+    },
+    {
+      "checksum": "7824a0b4346280ce2f996e778a0bce08",
+      "download_url": "https://ndownloader.figshare.com/files/53684687",
+      "file_id": 53684687,
+      "file_name": "NPK.N.R09N.xlsx",
+      "size": 874442
+    },
+    {
+      "checksum": "d21ea78da46c61a65fd3eff853ad2cfe",
+      "download_url": "https://ndownloader.figshare.com/files/53684681",
+      "file_id": 53684681,
+      "file_name": "NPK.N.R09S.xlsx",
+      "size": 893563
+    },
+    {
+      "checksum": "3665e857b165de863c43e3739c2a3da1",
+      "download_url": "https://ndownloader.figshare.com/files/53684699",
+      "file_id": 53684699,
+      "file_name": "NPK.N.R11n12.xlsx",
+      "size": 2675713
+    },
+    {
+      "checksum": "bd9154f227fb2a60267bd249ed312740",
+      "download_url": "https://ndownloader.figshare.com/files/53684696",
+      "file_id": 53684696,
+      "file_name": "NPK.N.R13.xlsx",
+      "size": 1656611
+    },
+    {
+      "checksum": "4f8a27bfa09f48b22f3902f6ff485f3b",
+      "download_url": "https://ndownloader.figshare.com/files/53684708",
+      "file_id": 53684708,
+      "file_name": "NPK.N.R14.xlsx",
+      "size": 2213211
+    },
+    {
+      "checksum": "f1ce16251327dafb6ad4e724f4ee7f4a",
+      "download_url": "https://ndownloader.figshare.com/files/53684702",
+      "file_id": 53684702,
+      "file_name": "NPK.N.R39.xlsx",
+      "size": 1639477
+    },
+    {
+      "checksum": "7dc7dfc765516ac48b1889ffd77acfa6",
+      "download_url": "https://ndownloader.figshare.com/files/53684738",
+      "file_id": 53684738,
+      "file_name": "NPK.P.R15t17N.xlsx",
+      "size": 1927246
+    },
+    {
+      "checksum": "b7420bb218366bdb9f27e2b28087a26d",
+      "download_url": "https://ndownloader.figshare.com/files/53684741",
+      "file_id": 53684741,
+      "file_name": "NPK.P.R15t17S.xlsx",
+      "size": 1884110
+    },
+    {
+      "checksum": "6b40593bda5eee55ae5844cf885f962b",
+      "download_url": "https://ndownloader.figshare.com/files/53684747",
+      "file_id": 53684747,
+      "file_name": "NPK.P.R19.xlsx",
+      "size": 1966852
+    },
+    {
+      "checksum": "32792d0701294cfe0beecd5bbf8b99f7",
+      "download_url": "https://ndownloader.figshare.com/files/53684753",
+      "file_id": 53684753,
+      "file_name": "NPK.P.R21.xlsx",
+      "size": 1400262
+    },
+    {
+      "checksum": "b2afe748217b604965391215ad2a3648",
+      "download_url": "https://ndownloader.figshare.com/files/53684771",
+      "file_id": 53684771,
+      "file_name": "NPK.K.R23N.xlsx",
+      "size": 752794
+    },
+    {
+      "checksum": "f7c6a7c0188d1f425b1c0f79c4201e1b",
+      "download_url": "https://ndownloader.figshare.com/files/53684774",
+      "file_id": 53684774,
+      "file_name": "NPK.K.R23S.xlsx",
+      "size": 832275
+    },
+    {
+      "checksum": "a0ab3efd8c140fd22b19ddc48da22d09",
+      "download_url": "https://ndownloader.figshare.com/files/53684777",
+      "file_id": 53684777,
+      "file_name": "NPK.K.R24.xlsx",
+      "size": 1457103
+    },
+    {
+      "checksum": "67730a71b384c05cab875da826f62d9c",
+      "download_url": "https://ndownloader.figshare.com/files/53684780",
+      "file_id": 53684780,
+      "file_name": "NPK.K.R25.xlsx",
+      "size": 1400249
+    },
+    {
+      "checksum": "1fcdc1980398aa3cdaf53335197ca45b",
+      "download_url": "https://ndownloader.figshare.com/files/53684783",
+      "file_id": 53684783,
+      "file_name": "NPK.K.R34.xlsx",
+      "size": 1732360
+    },
+    {
+      "checksum": "b94fa9309d8280da2d1635d5722bc3d7",
+      "download_url": "https://ndownloader.figshare.com/files/53684786",
+      "file_id": 53684786,
+      "file_name": "NPK.CrossT.All.xlsx",
+      "size": 6115069
+    }
+  ],
+  "license": "CC0",
+  "provider": "FIGSHARE",
+  "source_url": "https://agdatacommons.nal.usda.gov/articles/dataset/Hydroponic_Cultivation_of_Bibb_Lettuce_in_Nitrogen_Phosphorus_Potassium_NPK_-Limited_Conditions/28801286",
+  "title": "Hydroponic Cultivation of Bibb Lettuce in Nitrogen Phosphorus Potassium (NPK)-Limited Conditions"
+}
