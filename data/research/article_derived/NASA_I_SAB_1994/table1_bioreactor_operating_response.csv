@@ -1,0 +1,9 @@
+culture_replacement_per_day,residue_feed_gDW_day,solids_recycled,weight_loss_percent,carbon_to_CO2_C_percent,run_duration_days,source_table,source_note
+0.125,20,false,44,48,21,Table 1,"Culture replacement 1/8 per day; short I-SAB run"
+0.125,20,true,50,47,21,Table 1,"About one-third of harvested solids returned"
+0.125,40,false,40,29,21,Table 1,"Culture replacement 1/8 per day; short I-SAB run"
+0.125,40,true,41,28,21,Table 1,"About one-third of harvested solids returned"
+0.25,20,false,31,47,14,Table 1,"Culture replacement 1/4 per day; short I-SAB run"
+0.25,20,true,34,41,14,Table 1,"About one-third of harvested solids returned"
+0.25,40,false,30,23,14,Table 1,"Culture replacement 1/4 per day; short I-SAB run"
+0.25,40,true,34,26,14,Table 1,"About one-third of harvested solids returned"
