@@ -194,3 +194,15 @@ Only software tests, edge cases, conservation checks and deterministic adapter s
 - Global Yield Gap Atlas Kenya: https://www.globalyieldgap.org/kenya
 
 **Supervisory conclusion:** expand the dataset portfolio by evidence role, not by raw dataset count. The strongest next gain is a compatible measured algae dataset, a measured lettuce dataset with preserved plant-level time series, and a Kenya environmental forcing bundle—then an explicit gap analysis that identifies exactly which coupled fluxes still require new measurements.
+
+
+## Supervisory source-verification correction (2026-12-29)
+
+A subsequent file-level source audit refined two entries above. This addendum supersedes any earlier wording that implies the files are already available:
+
+1. **Mendeley PCC 7942 chemical-modulator dataset `10.17632/h5cp7s67h2.2`: metadata-only.** The Mendeley version-comparison page explicitly reports “Files not available for this dataset.” Keep this as a literature lead only. Do not create an importer, ingest, fit or use quantitative values unless the authors supply an archive or the repository publishes files. Source: https://data.mendeley.com/datasets/compare/h5cp7s67h2
+2. **PCC 7942 circadian metabolomics:** the PNNL DataHub PB-DP5 record (DOI `10.25584/2510499`) states that processed targeted sucrose quantification files and supporting metadata are openly accessible under CC BY 4.0. Prefer that package for initial processed-data ingestion. Its linked MassIVE accession MSV000096722 is marked Partial Public; the public MassIVE page has a blank file count and the file-browser page does not expose a visible file inventory through this review. Therefore MassIVE raw-file availability remains unverified, not ingested. Sources: https://data.pnnl.gov/group/nodes/dataset/34148 ; https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096722
+3. **Additional PCC 7942 companion dataset:** PNNL DataHub PB-DP3 links transcriptomics to GEO GSE288532. This is mechanistic transcriptomic context, not direct metabolic flux evidence. Sources: https://data.pnnl.gov/group/nodes/dataset/34147 ; https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288532
+4. **Bubble-column PBR analogue:** Mendeley version 3 describes 1,080 observations and the reactor protocol, but file inventory and raw-versus-processed lineage must be verified before ingestion. It is an organism-specific process analogue for `Verrucodesmus verrucosus`, not a PCC 7942 or CCMP1629 calibration dataset. Source: https://data.mendeley.com/datasets/c7f34t83pd/3
+
+See `DATASET_ADMISSION_AND_INGESTION_EXECUTION_PLAN_v0.2.md` and `data/research_dataset_admission_queue.json` for the authoritative source-specific admission decisions and task order.
