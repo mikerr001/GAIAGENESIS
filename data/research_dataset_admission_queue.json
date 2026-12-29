@@ -904,7 +904,7 @@
       "provider": "NASA NTRS / KSC CELSS Breadboard",
       "accession": "NASA-TM-113078 / SAE-TP-932173 / NTRS 19980007456",
       "license": "VERIFY_REUSE_TERMS__NTRS_PUBLIC_USE_BUT_SAE_COPYRIGHT_NOTICE",
-      "status": "TABLES_1_2_3_4_TRANSCRIPTION_PENDING__PDF_LISTED",
+      "status": "TABLES_1_2_3_4_TRANSCRIBED__TABLE2_HAS_N3_MEAN_SD__NITROGEN_NOT_MEASURED",
       "source_url": "https://ntrs.nasa.gov/citations/19980007456",
       "role": [
         "crop residue nutrient recovery by leaching and acid-reconstituted ash",
@@ -922,7 +922,14 @@
         "Table 3 harvest-index definition in extracted text is internally inconsistent with the reported percentage; verify source image before deriving HI",
         "PDF carries SAE copyright notice despite NTRS Public Use Permitted metadata; verify reuse rights"
       ],
-      "scientific_capability_gate": "Transcribe Tables 1–4 with crop, treatment, mineral, unit, replicate count and SD; reproduce nutrient recovery by crop/treatment; compare leachate/ash solution nutrient profiles and wheat growth outcomes. Explicitly model organic-carbon loading and microbial pretreatment as a toxicity/conditioning boundary. Do not infer N recovery."
+      "scientific_capability_gate": "Transcribe Tables 1–4 with crop, treatment, mineral, unit, replicate count and SD; reproduce nutrient recovery by crop/treatment; compare leachate/ash solution nutrient profiles and wheat growth outcomes. Explicitly model organic-carbon loading and microbial pretreatment as a toxicity/conditioning boundary. Do not infer N recovery.",
+      "completed_artifacts": [
+        "data/research/article_derived/NASA_TM_113078/README.md",
+        "data/research/article_derived/NASA_TM_113078/table1_replenishment_solution_sources.csv",
+        "data/research/article_derived/NASA_TM_113078/table2_crop_residue_mineral_recovery.csv",
+        "data/research/article_derived/NASA_TM_113078/table3_wheat_harvest_outcomes.csv",
+        "data/research/article_derived/NASA_TM_113078/table4_nutrient_solution_and_straw_composition.csv"
+      ]
     }
   ]
 }
