@@ -2,7 +2,7 @@
   "schema_version": "gaiagenesis.dataset-admission-queue/1.0",
   "prepared_date": "2026-12-29",
   "branch": "feature/chapter-15-monorepo-foundation",
-  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only.",
+  "policy": "Discovery, retrieval, QC, calibration and validation are separate states. New candidates are not admitted as calibration evidence by this queue. Each integration must pass a scientific-capability gate: quantify new observable/parameter coverage, demonstrate data-quality and identifiability, report uncertainty and independent holdout performance where fitting is attempted, and state exactly which system outputs may be promoted. Connectivity, cloning, downloads, CI success and synthetic tests are infrastructure evidence only. New 2026-12-29 discovery batch: candidates remain discovery-only until provider inventory, terms, raw-byte checksums, sample hierarchy and scientific-capability gate are satisfied. Large archives require selective retrieval and an explicit resource budget.",
   "items": [
     {
       "id": "BCODMO-SERIES4A",
@@ -202,6 +202,234 @@
         "iSDAsoil coverage excludes deserts and water bodies"
       ],
       "scientific_capability_gate": "Create versioned, spatially explicit weather/solar/rainfall/soil boundary bundles; quantify temporal completeness, spatial resolution and inter-source disagreement; demonstrate impact on thermal/water/energy design envelopes. Environmental forcing only, never biological calibration."
+    },
+    {
+      "id": "NREL-DISCOVR-2018-2021",
+      "provider": "NREL / DOE OpenEI Data",
+      "accession": "DISCOVR SOT 2018-2021",
+      "organism": "Multiple outdoor algae strains; strain identities must be resolved from files",
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__FILES_PUBLIC__PENDING_SCHEMA_AUDIT",
+      "role": [
+        "multi-year outdoor algae cultivation",
+        "AFDW/optical density/productivity",
+        "biochemical composition",
+        "pond chemistry",
+        "YSI sensor data",
+        "weather forcing"
+      ],
+      "source_url": "https://catalog.data.gov/dataset/development-of-integrated-screening-cultivar-optimization-and-verification-research-discov",
+      "download_base": "https://data.openei.org/files/5693/",
+      "next_ticket": "DATA-031",
+      "constraints": [
+        "Outdoor open-pond process analogue, not flat-panel PBR calibration",
+        "Resolve site, pond, strain, event and sampling hierarchy before fitting",
+        "Check event-level and seasonal autocorrelation; split by site/year/pond not random rows",
+        "pH, temperature and conductivity do not independently identify carbon or nutrient flux"
+      ],
+      "scientific_capability_gate": "Build event-aware algae productivity and composition benchmark; quantify AFDW/productivity coverage, pond-water chemistry, sensor/weather coverage, seasonal and site holdouts, uncertainty and parameter identifiability. Use as outdoor algae process analogue only; no species/geometry transfer without matching strain and cultivation conditions."
+    },
+    {
+      "id": "NREL-ATP3-UFS",
+      "provider": "NREL / OSTI / ATP3",
+      "doi": "10.7799/1400389",
+      "organism": "Multiple algae strains across outdoor testbed sites",
+      "license": "VERIFY_SOURCE_TERMS",
+      "status": "DISCOVERY_CONFIRMED__PUBLIC_DOWNLOAD_LINK__PENDING_FILE_AUDIT",
+      "role": [
+        "multi-site seasonal algae cultivation",
+        "harvest biomass/composition",
+        "climate covariates",
+        "instrumentation"
+      ],
+      "source_url": "https://www.osti.gov/servlets/purl/1400389/",
+      "catalog_url": "https://data.amerigeoss.org/dataset/atp3-unified-field-study-data",
+      "next_ticket": "DATA-032",
+      "constraints": [
+        "Separate sites, seasons, strains, and harvest events",
+        "Do not pool strain-specific response coefficients",
+        "Field open-pond conditions are not submerged flat-panel conditions"
+      ],
+      "scientific_capability_gate": "Reconstruct harvest and daily instrumentation tables; quantify biomass/composition coverage by site/strain/season; test out-of-site and out-of-season prediction with grouped holdouts; quantify climate sensitivity and uncertainty. Use as field-process analogue, not direct underwater PBR validation."
+    },
+    {
+      "id": "ZENODO-17794636-HYDROPONIC-NUTRIENT-DYNAMICS",
+      "provider": "Zenodo",
+      "doi": "10.5281/zenodo.17794636",
+      "organism": "Red Batavia lettuce",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__SINGLE_XLSX_52_9KB__PENDING_DOWNLOAD_QC",
+      "role": [
+        "28-day nutrient solution chemistry",
+        "macro/micronutrient ratios",
+        "EC",
+        "fresh/dry harvest biomass",
+        "morphology",
+        "nutrient management regimes"
+      ],
+      "source_url": "https://zenodo.org/records/17794636",
+      "next_ticket": "DATA-033",
+      "constraints": [
+        "One commercial-scale experiment; inspect actual replicate and treatment design",
+        "Do not infer ion uptake from concentration alone without reservoir volume, additions, removals and sampling",
+        "Keep Treatment 1/2/control labels and sheet provenance"
+      ],
+      "scientific_capability_gate": "Reconstruct treatment-specific nutrient concentration trajectories and destructive harvest outcomes; calculate nutrient ratio drift and concentration changes; only calculate mass depletion where reservoir volume and dosing/removal data close the balance; compare yield and nutrient-use metrics with uncertainty."
+    },
+    {
+      "id": "ZENODO-20759414-IOT4LETTUCE",
+      "provider": "Zenodo / INESC TEC",
+      "doi": "10.5281/zenodo.20759414",
+      "organism": "Lactuca sativa; Grand Rapid and Lollo Rossa",
+      "license": "VERIFY_RECORD_LICENSE",
+      "status": "DISCOVERY_CONFIRMED__39_1GB_ARCHIVE__SELECTIVE_RETRIEVAL_REQUIRED",
+      "role": [
+        "42-day crop-cycle phenotyping",
+        "3D point clouds",
+        "RGB/multispectral imagery",
+        "SPAD/chlorophyll fluorescence",
+        "morphology",
+        "nitrogen/fertigation treatments",
+        "plant-level reference traits"
+      ],
+      "source_url": "https://zenodo.org/records/20759414",
+      "next_ticket": "DATA-034",
+      "constraints": [
+        "39.1 GB archive is unsuitable for blind full download on constrained hardware",
+        "Start with metadata, tabular FAIR records, annotations and a small representative sample",
+        "45 plants only; preserve cultivar, N concentration, irrigation-rate and repeated-measure structure",
+        "Do not treat sensor pixels or spectra as biomass without reference-label mapping"
+      ],
+      "scientific_capability_gate": "Prove a selective, checksum-verified subset can predict held-out plant-level chlorophyll/morphology or nutrient-status reference traits from non-destructive sensors; report plant-grouped holdout metrics, calibration and uncertainty. Do not require full 39.1 GB ingestion unless the subset demonstrates capability."
+    },
+    {
+      "id": "MENDELEY-HYDROGROWNET-V5",
+      "provider": "Mendeley Data",
+      "doi": "10.17632/g6cm3v3wdp.5",
+      "organism": "Batavia lettuce",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__LARGE_MULTIMODAL_ARCHIVE__SCHEMA_AUDIT_PENDING",
+      "role": [
+        "three 30-day NFT runs",
+        "water temperature/EC/pH",
+        "timestamped images",
+        "growth monitoring",
+        "anomaly detection"
+      ],
+      "source_url": "https://data.mendeley.com/datasets/g6cm3v3wdp/5",
+      "next_ticket": "DATA-035",
+      "constraints": [
+        "Over 390,000 images; use sensor tables and a stratified image sample first",
+        "Verify timestamp join and whether plant-level biomass ground truth exists",
+        "Three runs are not automatically three independent biological campaigns; inspect run design",
+        "No nutrient uptake or biomass prediction claims without reference labels"
+      ],
+      "scientific_capability_gate": "Demonstrate sensor-image synchronization and plant/run-level held-out anomaly or growth-state prediction; quantify timestamp coverage, missingness, camera drift and sensor units. If no measured biomass reference exists, limit to visual monitoring/anomaly detection."
+    },
+    {
+      "id": "MENDELEY-LAB-LETTUCE",
+      "provider": "Mendeley Data",
+      "doi": "10.17632/b82wmb5yj6.1",
+      "organism": "Lettuce",
+      "license": "CC-BY-4.0",
+      "status": "DISCOVERY_CONFIRMED__IMAGE_METADATA_ARCHIVE__GROUND_TRUTH_UNVERIFIED",
+      "role": [
+        "15-day indoor time-lapse",
+        "multi-camera longitudinal image trajectories",
+        "irrigation interruption event",
+        "visual anomaly detection"
+      ],
+      "source_url": "https://data.mendeley.com/datasets/b82wmb5yj6/1",
+      "next_ticket": "DATA-036",
+      "constraints": [
+        "No direct biomass or nutrient reference measurements confirmed in public description",
+        "Large archives: 2.09 GB crop images and 5.88 GB full images",
+        "Keep camera-position trajectories separate to avoid image leakage"
+      ],
+      "scientific_capability_gate": "Test cross-view consistency, plant trajectory continuity and irrigation-interruption detection with camera/trajectory-held-out splits. Do not claim biomass or water-flux estimation absent ground-truth labels."
+    },
+    {
+      "id": "NASA-OSDR-LETTUCE-VEGGIE",
+      "provider": "NASA Open Science Data Repository",
+      "accession": [
+        "OSD-267",
+        "OSD-268",
+        "OSD-269"
+      ],
+      "doi": [
+        "10.26030/0cpc-g985",
+        "10.26030/hjw6-kp78",
+        "10.26030/v5qm-x626"
+      ],
+      "organism": "Lactuca sativa cv Outredgeous",
+      "license": "NASA OSDR record-specific terms; verify per file",
+      "status": "DISCOVERY_CONFIRMED__PROCESSED_BIOLOGY_AND_NUTRITION_FILES__AUDIT_PENDING",
+      "role": [
+        "ISS vs ground crop comparison",
+        "planting and harvest context",
+        "microbiome 16S/ITS",
+        "elemental composition",
+        "phenolics/anthocyanins/ORAC",
+        "food safety evidence"
+      ],
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-267",
+      "related_sources": [
+        "https://osdr.nasa.gov/bio/repo/data/studies/OSD-268",
+        "https://osdr.nasa.gov/bio/repo/data/studies/OSD-269"
+      ],
+      "next_ticket": "DATA-037",
+      "constraints": [
+        "Not continuous crop growth or nutrient uptake time series",
+        "ISS and ground conditions are distinct; use as food-safety/quality evidence",
+        "OSD-267 version 9 has 12 samples and updated processed-data release; verify sample mapping and file-level terms",
+        "Do not generalize microgravity effects to ordinary underwater systems"
+      ],
+      "scientific_capability_gate": "Reconstruct flight/ground sample and planting design; quantify elemental and food-quality outcomes and microbiome sample coverage; evaluate food-safety/quality evidence only. This cannot calibrate crop growth kinetics, transpiration or nutrient uptake."
+    },
+    {
+      "id": "NASA-OSDR-VEGGIE-MULTISPECIES-MICROBIOME",
+      "provider": "NASA Open Science Data Repository",
+      "accession": "OSD-412 / GLDS-412",
+      "doi": "10.26030/0jpd-te04",
+      "organism": "Red romaine lettuce, mizuna and Waldmann's Green lettuce",
+      "license": "CC0-1.0",
+      "status": "DISCOVERY_CONFIRMED__MICROBIOME_DATA__AUDIT_PENDING",
+      "role": [
+        "multi-species Veggie co-cultivation",
+        "root/leaf/pillow microbiome",
+        "food-safety and microbial ecology"
+      ],
+      "source_url": "https://osdr.nasa.gov/bio/repo/data/studies/OSD-412",
+      "next_ticket": "DATA-038",
+      "constraints": [
+        "Microbiome evidence is not direct nutrient recycling or plant-growth flux",
+        "Check sample counts, harvest timing, tissue type and species assignment",
+        "Do not infer beneficial function from taxonomic presence alone"
+      ],
+      "scientific_capability_gate": "Quantify microbial community coverage and differences across species/tissue/pillow components; assess food-safety and community-structure hypotheses with appropriate compositional statistics. Do not claim microbial nutrient cycling without functional measurements."
+    },
+    {
+      "id": "MASSIVE-MSV000096184-PCC7942-REDOX-PROTEOME",
+      "provider": "MassIVE / ProteomeXchange",
+      "accession": "MSV000096184 / PXD057121",
+      "doi": "10.25345/C5HX1630P",
+      "organism": "Synechococcus elongatus PCC 7942 cscB/SPS",
+      "license": "CC0-1.0",
+      "status": "DISCOVERY_CONFIRMED__COMPLETE_PUBLIC__FILE_INVENTORY_PENDING",
+      "role": [
+        "light/dark perturbation",
+        "TMT16 global proteomics",
+        "redox/post-translational regulation",
+        "carbon metabolism regulatory response"
+      ],
+      "source_url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000096184",
+      "next_ticket": "DATA-039",
+      "constraints": [
+        "cscB/SPS engineered strain context; do not transfer to wild-type PCC 7942",
+        "Protein abundance/redox modification is not gas flux or carbon fixation rate",
+        "Public page shows complete public but file count/size fields blank; inspect files before planning ingestion"
+      ],
+      "scientific_capability_gate": "Verify file inventory and experimental design; map quantified proteins and redox modifications to carbon fixation, photosynthetic electron transfer and circadian pathways; test predeclared pathway-level response with replicate-aware statistics. Mechanistic interpretation only; no flux or growth-rate calibration from proteomics."
     }
   ]
 }
