@@ -1,0 +1,3 @@
+measurement,pond_scope,reported_min,reported_max,unit,method,source_location,temporal_resolution,interpretation
+photosynthetic_oxygen_evolution_Pmax,RWP1_and_RWP2,450,550,umol_O2_mg_chlorophyll-1_h-1,"Ex-situ Clark-type oxygen electrode; photosynthesis light-response curves","Figure 6C and accompanying Results text",summary_range_only,"Paper reports most Pmax values in this range; not raw time-series data"
+dark_respiration,RWP1_and_RWP2,30,100,umol_O2_mg_chlorophyll-1_h-1,"Ex-situ Clark-type oxygen electrode; dark respiration","Figure 6D and accompanying Results text",summary_range_only,"Paper reports respiration values in this range; not raw time-series data"
