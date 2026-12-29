@@ -212,6 +212,15 @@ def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
         values = [item[1] for item in samples]
         if any(times[i] <= times[i - 1] for i in range(1, len(times))):
             raise ModelInputError(f"LC3 time must be strictly increasing for tube {tube}, day {day}.")
+        expected_intervals_seconds = (0.8, 9.2, 10.0, 10.0, 10.0, 10.0, 10.0)
+        for interval_index in range(len(times) - 1):
+            observed_interval = (times[interval_index + 1] - times[interval_index]) / 1_000_000.0
+            expected_interval = expected_intervals_seconds[interval_index % 7]
+            if abs(observed_interval - expected_interval) > 0.25:
+                raise ModelInputError(
+                    f"LC3 pulse schedule mismatch for tube {tube}, day {day}, interval {interval_index}: "
+                    f"expected about {expected_interval}s, observed {observed_interval}s."
+                )
         f0, fm = values[0], values[1]
         if fm <= 0:
             raise ModelInputError(f"Dark-adapted Fm must be positive for tube {tube}, day {day}.")
