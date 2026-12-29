@@ -328,3 +328,6 @@ They establish a credible *crop-residue → microbial processing → mineral-bea
 - The PDF includes an SAE copyright notice; verify reuse terms before redistributing source material.
 
 Queue now contains **37 unique candidate records**. The I-SAB source has four committed transcription artifacts; no raw 5-minute logs have been retrieved.
+
+
+The NASA-TM-107557 leaching abstract values have also been transcribed to `data/research/article_derived/NASA_TM_107557/`. The three crop rows preserve dry-mass solubilization and the broad reported nutrient-demand supply ranges. This is explicitly an abstract-derived summary, not a full table extraction or element-specific mass balance.
