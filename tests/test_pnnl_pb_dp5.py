@@ -54,7 +54,7 @@ def test_inventory_lists_members_without_extracting(tmp_path):
     path.write_bytes(_tar_bytes())
     assert _inventory_tar(path) == [{
         "path": "measurements.csv",
-        "size_bytes": 19,
+        "size_bytes": len(b"time_h,sucrose\\n0,1.2\\n"),
         "type": "file",
     }]
 
