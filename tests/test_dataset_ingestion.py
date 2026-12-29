@@ -191,3 +191,48 @@ def test_signed_official_s3_download_redirect_is_accepted_but_unsigned_is_not():
     unsigned = "https://s3.us-east-1.amazonaws.com/bco-dmo-data/file.csv"
     assert _is_signed_s3_url(signed)
     assert not _is_signed_s3_url(unsigned)
+
+
+
+def test_existing_verified_archive_is_idempotent_and_keeps_original_manifest(tmp_path):
+    import hashlib
+
+    catalog = _catalog(tmp_path)
+    source = json.loads(catalog.read_text(encoding="utf-8"))["sources"][0]
+    root = tmp_path / "raw"
+    target = root / source["dataset_id"] / source["file_name"]
+    target.parent.mkdir(parents=True)
+    payload = b"sample_id,value\nA,1.25\n"
+    target.write_bytes(payload)
+    manifest = {
+        "schema_version": "gaiagenesis.research-data-retrieval/1.0",
+        "retrieved_at_utc": "2026-12-01T00:00:00+00:00",
+        "raw_data_policy": "PRESERVE_SOURCE_BYTES_NO_PREPROCESSING",
+        "interpretation": "Retrieval provenance only.",
+        "records": [{
+            "dataset_id": source["dataset_id"],
+            "file_name": source["file_name"],
+            "bytes": len(payload),
+            "sha256": hashlib.sha256(payload).hexdigest(),
+            "path": str(target),
+            "status": "DOWNLOADED_RAW_UNMODIFIED",
+            "title": source["title"],
+            "doi": source["doi"],
+            "license": source["license"],
+            "organism": source["organism"],
+            "source_url": source["source_url"],
+            "download_url": source["download_url"],
+            "data_role": source["data_role"],
+            "limitations": source["limitations"],
+        }],
+    }
+    manifest_path = root / "retrieval_manifest.json"
+    original = json.dumps(manifest, indent=2, sort_keys=True) + "\n"
+    manifest_path.write_text(original, encoding="utf-8")
+    with patch("gaiagenesis.research.dataset_ingestion.build_opener") as opener_factory:
+        result = fetch_research_datasets(
+            [source["dataset_id"]], catalog_path=catalog, output_dir=root
+        )
+        opener_factory.assert_not_called()
+    assert result["status"] == "EXISTING_RAW_ARCHIVE_REVERIFIED_NO_CHANGES"
+    assert manifest_path.read_text(encoding="utf-8") == original
