@@ -9,7 +9,7 @@
       "url": "https://www.bco-dmo.org/dataset/807402",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "cellular_carbon",
         "cellular_nitrogen",
@@ -24,7 +24,7 @@
       "url": "https://www.bco-dmo.org/dataset/807026",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "nitrate",
         "phosphate"
@@ -38,7 +38,7 @@
       "url": "https://www.bco-dmo.org/dataset/807010",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "dissolved_inorganic_carbon"
       ],
@@ -51,7 +51,7 @@
       "url": "https://www.bco-dmo.org/dataset/806998",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "pH"
       ],
@@ -64,7 +64,7 @@
       "url": "https://www.bco-dmo.org/dataset/808174",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "photophysiology_raw"
       ],
@@ -77,7 +77,7 @@
       "url": "https://www.bco-dmo.org/dataset/807327",
       "taxon": "Synechococcus elongatus CCMP1629",
       "license": "CC-BY-4.0",
-      "status": "APPROVED_FOR_INGESTION",
+      "status": "INGESTED_RAW_AND_FIRST_ANALYSIS_COMPLETE",
       "role": [
         "cell_abundance",
         "cell_size"
