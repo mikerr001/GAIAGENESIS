@@ -331,3 +331,12 @@ Queue now contains **37 unique candidate records**. The I-SAB source has four co
 
 
 The NASA-TM-107557 leaching abstract values have also been transcribed to `data/research/article_derived/NASA_TM_107557/`. The three crop rows preserve dry-mass solubilization and the broad reported nutrient-demand supply ranges. This is explicitly an abstract-derived summary, not a full table extraction or element-specific mass balance.
+
+
+### I-SAB descriptive analysis and transcription QC
+
+Two additional QC artifacts have been added:
+- `table1_marginal_effects_descriptive.csv` summarizes marginal means across the eight reported runs. The 20 gDW/day loading group has a mean carbon-to-CO2-C conversion of 45.75%, versus 26.50% for 40 gDW/day; the 1/8/day replacement group averages 38.00% versus 34.25% for 1/4/day; solids recycling has little marginal difference (36.75% without vs 35.50% with recycle). These are **descriptive only**: one run per combination, no error estimates, and interactions cannot be separated from residual variation.
+- `table2_ratio_reconciliation.csv` recomputes effluent/leachate and effluent/Hoagland ratios from displayed concentrations. Most reproduce within rounding; PO4-P effluent/leachate is the exception (40/42 implies 95.2%, while the report prints 94%). Both values are preserved and flagged.
+
+The result is a more defensible process-level evidence packet: experimental factors, measured/derived outputs, mineral concentrations, reactor operating envelope, and explicit QC. It is not a full nutrient recovery balance because total liquid volumes, residue elemental inventory, and complete run-by-run mass flows are not available in the published tables.
