@@ -113,10 +113,14 @@ def derive_tube_growth_rates(raw_dir: str | Path) -> list[dict]:
     for index, row in enumerate(rows, start=2):
         if row["Phase"].strip() != "Experiment":
             continue
-        co2 = int(_numeric(row["CO2"], f"row {index}.CO2"))
-        temperature = _numeric(row["Temperature"], f"row {index}.Temperature")
         irradiance = row["Irradiance"].strip()
         tube = row["Tube"].strip()
+        # BCO-DMO includes non-reactor "Media" rows in the Experiment phase.
+        # Exclude them explicitly; they are not individual tube trajectories.
+        if tube not in {f"T{number}" for number in range(1, 9)} or irradiance not in IRRADIANCE_VALUES:
+            continue
+        co2 = int(_numeric(row["CO2"], f"row {index}.CO2"))
+        temperature = _numeric(row["Temperature"], f"row {index}.Temperature")
         day = _numeric(row["Day"], f"row {index}.Day")
         concentration = _numeric(row["Concentration"], f"row {index}.Concentration")
         if irradiance not in IRRADIANCE_VALUES:
