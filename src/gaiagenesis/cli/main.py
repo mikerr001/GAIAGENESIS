@@ -28,6 +28,7 @@ def build_parser():
     dl=dss.add_parser("list"); dl.add_argument("--catalog",default="data/research_dataset_catalog.json")
     df=dss.add_parser("fetch"); df.add_argument("dataset_ids",nargs="+"); df.add_argument("--catalog",default="data/research_dataset_catalog.json"); df.add_argument("--output-dir",default="data/raw/research"); df.add_argument("--timeout",type=float,default=30.0); df.add_argument("--max-bytes",type=int,default=10*1024*1024)
     dv=dss.add_parser("verify"); dv.add_argument("--output-dir",default="data/raw/research")
+    da=dss.add_parser("analyze-series4a"); da.add_argument("--raw-dir",default="data/raw/research"); da.add_argument("--output-dir",default="data/processed/research/bcodmo-series4a")
     web=sub.add_parser("serve",help="Start the local browser engineering workspace"); web.add_argument("--host",default="127.0.0.1"); web.add_argument("--port",type=int,default=8765); web.add_argument("--data-dir",default="data/workspace")
     return p
 def _json(path):
@@ -62,6 +63,11 @@ def main(argv=None):
             if args.datasets_command=="verify":
                 from gaiagenesis.research.dataset_ingestion import verify_retrieval_manifest
                 result=verify_retrieval_manifest(args.output_dir)
+                print(json.dumps(result,indent=2,sort_keys=True))
+                return 0
+            if args.datasets_command=="analyze-series4a":
+                from gaiagenesis.research.bcodmo_series4a import analyze_bcodmo_series4a
+                result=analyze_bcodmo_series4a(args.raw_dir,args.output_dir)
                 print(json.dumps(result,indent=2,sort_keys=True))
                 return 0
             result=fetch_research_datasets(
