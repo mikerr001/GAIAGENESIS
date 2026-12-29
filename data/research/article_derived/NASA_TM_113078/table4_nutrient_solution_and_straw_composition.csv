@@ -1,0 +1,12 @@
+element,element_class,unit,solution_setpoint_MH,solution_setpoint_AB,solution_setpoint_LB,straw_acceptable_range,straw_MH,straw_AB,straw_LB,source_table,notes
+N,macronutrient,mM,7.5,5.7,8.7,NOT_DETERMINED,,,,Table 4,"Nitrogen was not determined in the biomass"
+P,macronutrient,mM,0.5,0.1,0.1,0.1-?,0.14,0.15,0.15,Table 4,""
+K,macronutrient,mM,3.0,1.6,3.9,1.0-?,5.5,7.6,12.5,Table 4,""
+Ca,macronutrient,mM,2.5,3.3,2.4,0.3-?,0.9,0.6,0.5,Table 4,""
+Mg,macronutrient,mM,1.0,1.6,0.8,0.2-?,0.3,0.2,0.2,Table 4,""
+Fe,micronutrient,uM,100,143,72,50-250,120,244,253,Table 4,"Straw values are ppm"
+Mn,micronutrient,uM,3.70,1.82,0.91,16-1000,20,15,16,Table 4,"Straw values are ppm"
+Zn,micronutrient,uM,0.64,0.61,0.46,20-150,21,14,19,Table 4,"Straw values are ppm"
+Cu,micronutrient,uM,0.52,1.42,0.52,3-33,4,4,5,Table 4,"Straw values are ppm"
+B,micronutrient,uM,4.80,6.48,48.00,14-25,14,30,31,Table 4,"Straw values are ppm"
+Mo,micronutrient,uM,0.01,<0.10,<0.10,0.1-135,0.5,4.7,5.6,Table 4,"Straw values are ppm; preserve below-threshold strings"
