@@ -166,6 +166,106 @@ def derive_tube_growth_rates(raw_dir: str | Path) -> list[dict]:
     return results
 
 
+def derive_lc3_quantum_yields(raw_dir: str | Path) -> tuple[list[dict], dict]:
+    """Reconstruct LC3 quantum-yield metrics from the 51-point raw traces.
+
+    Each curve contains dark-adapted F0/Fm followed by seven 60-second
+    actinic phases. The last Ft observation and following Fm' pulse are used
+    for the instrument-defined light-adapted quantum yield.
+    """
+    path = Path(raw_dir) / "BCODMO-808174" / SERIES4A_FILES["BCODMO-808174"]
+    columns, rows = _read_csv(path)
+    required = {"CO2", "Time", "Temp", "Phase", "Day", "Tube", "Irradiance", "fluor"}
+    if not required.issubset(columns):
+        raise ModelInputError("Raw LC3 dataset is missing required columns: " + ", ".join(sorted(required - set(columns))))
+    tube_light = {
+        **{f"T{number}": "SOI" for number in (1, 2, 3)},
+        **{f"T{number}": "OI" for number in (4, 5)},
+        **{f"T{number}": "EI" for number in (6, 7, 8)},
+    }
+    grouped: dict[tuple[int, float, str, int, str, str], list[tuple[float, float]]] = defaultdict(list)
+    for index, row in enumerate(rows, start=2):
+        tube = (row.get("Tube") or "").strip()
+        irradiance = (row.get("Irradiance") or "").strip()
+        if tube not in tube_light or irradiance not in IRRADIANCE_VALUES:
+            continue
+        if irradiance != tube_light[tube]:
+            raise ModelInputError(f"Tube/irradiance mismatch in LC3 data at row {index}: {tube}/{irradiance}.")
+        co2 = int(_numeric(row["CO2"], f"LC3 row {index}.CO2"))
+        temperature = _numeric(row["Temp"], f"LC3 row {index}.Temp")
+        day = int(_numeric(row["Day"], f"LC3 row {index}.Day"))
+        time_us = _numeric(row["Time"], f"LC3 row {index}.Time")
+        fluorescence = _numeric(row["fluor"], f"LC3 row {index}.fluor")
+        grouped[(co2, temperature, row["Phase"].strip(), day, tube, irradiance)].append((time_us, fluorescence))
+    result_rows = []
+    qymax_values = []
+    qy_values = []
+    negative_qy_count = 0
+    for key, samples in sorted(grouped.items()):
+        co2, temperature, phase, day, tube, irradiance = key
+        samples.sort(key=lambda item: item[0])
+        if len(samples) != 51:
+            raise ModelInputError(
+                f"Expected 51 LC3 samples for CO2={co2}, T={temperature}, {phase}, day={day}, tube={tube}; got {len(samples)}."
+            )
+        times = [item[0] for item in samples]
+        values = [item[1] for item in samples]
+        if any(times[i] <= times[i - 1] for i in range(1, len(times))):
+            raise ModelInputError(f"LC3 time must be strictly increasing for tube {tube}, day {day}.")
+        f0, fm = values[0], values[1]
+        if fm <= 0:
+            raise ModelInputError(f"Dark-adapted Fm must be positive for tube {tube}, day {day}.")
+        qymax = (fm - f0) / fm
+        qymax_values.append(qymax)
+        for phase_index, light in enumerate((10, 20, 50, 100, 300, 500, 1000), start=1):
+            ft_index = 2 + (phase_index - 1) * 7 + 5
+            fm_index = ft_index + 1
+            ft, fm_light = values[ft_index], values[fm_index]
+            if fm_light <= 0:
+                raise ModelInputError(f"Light-adapted Fm must be positive for tube {tube}, day {day}, LC3 phase {phase_index}.")
+            qy_light = (fm_light - ft) / fm_light
+            qy_values.append(qy_light)
+            negative = qy_light < 0
+            negative_qy_count += int(negative)
+            result_rows.append({
+                "co2_ppm": co2,
+                "temperature_c": temperature,
+                "sample_phase": phase,
+                "day": day,
+                "tube": tube,
+                "incubation_irradiance_category": irradiance,
+                "dark_adapted_f0": f0,
+                "dark_adapted_fm": fm,
+                "qymax_fv_fm": qymax,
+                "lc3_phase_index": phase_index,
+                "actinic_irradiance_umol_m2_s": light,
+                "light_adapted_ft": ft,
+                "light_adapted_fm": fm_light,
+                "qy_light": qy_light,
+                "ft_time_microseconds": times[ft_index],
+                "fm_time_microseconds": times[fm_index],
+                "negative_qy_flag": negative,
+            })
+    if len(grouped) != 256 or len(result_rows) != 1792:
+        raise ModelInputError(f"Expected 256 complete LC3 curves / 1792 phase records; got {len(grouped)}/{len(result_rows)}.")
+    summary = {
+        "curve_count": len(grouped),
+        "phase_record_count": len(result_rows),
+        "actinic_light_levels_umol_m2_s": [10, 20, 50, 100, 300, 500, 1000],
+        "qymax_range": [min(qymax_values), max(qymax_values)],
+        "qy_light_range": [min(qy_values), max(qy_values)],
+        "negative_qy_light_records": negative_qy_count,
+        "negative_values_preserved": True,
+        "interpretation": "PSII quantum-yield measurements derived from the instrument's documented LC3 pulse sequence; not direct oxygen evolution or carbon fixation rates.",
+        "limitations": [
+            "LC3 sequence is reconstructed from the 51 ordered records per sample curve: F0, Fm, then seven groups of six Ft observations plus one Fm_Ln pulse.",
+            "No ETR or absolute photosynthesis rate is calculated because sample absorptance and required instrument calibration are not supplied here.",
+            "Negative quantum-yield values are retained and flagged rather than clamped or silently removed.",
+        ],
+    }
+    return result_rows, summary
+
+
 def _response_features(record: dict) -> dict[str, float]:
     return {
         "temperature_28_offset": float(record["temperature_c"] == 28.0),
