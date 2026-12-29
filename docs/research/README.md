@@ -7,7 +7,7 @@
 
 Approved BCO-DMO Series 4A raw CSV files and SHA-256 provenance are committed under `data/raw/research/`. The first 64-tube CCMP1629 growth-response fit is committed under `data/processed/research/bcodmo-series4a/`. The fitted response remains exploratory and is not a validated species model.
 
-- Dataset discovery expansion (32 candidates; pass 2 with later appendices): DATASET_DISCOVERY_EXPANSION_2026-12-29_PASS2.md
+- Dataset discovery expansion (33 candidates; pass 2 with later appendices): DATASET_DISCOVERY_EXPANSION_2026-12-29_PASS2.md
 - Provider acquisition readiness and raw retrieval blockers: PROVIDER_ACQUISITION_READINESS_ATP3_EDENISS_2026-12-29.md
 - ATP3 UFS-2 scientific analysis contract: ATP3_UFS2_ANALYSIS_CONTRACT_v0.1.md
 - Coupled resource-cycle evidence coverage and critical gaps: GAIAGENESIS_RESOURCE_CYCLE_EVIDENCE_COVERAGE_v0.1.md
