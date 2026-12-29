@@ -29,7 +29,7 @@ def _is_signed_s3_url(url: str) -> bool:
     host = parsed.hostname or ""
     signed_s3_host = (
         host in SIGNED_DOWNLOAD_HOSTS
-        or re.fullmatch(r"s3[.-][a-z0-9-]+\.amazonaws\\.com", host) is not None
+        or re.fullmatch(r"s3[.-][a-z0-9-]+\.amazonaws\.com", host) is not None
     )
     return (
         parsed.scheme == "https"
