@@ -91,12 +91,13 @@ The parser reconstructs each 51-point curve as F0, Fm, then seven groups of six 
 |---|---:|
 | Complete curves | 256 |
 | Per-light-phase QY records | 1,792 |
+| Treatment × sample-day × actinic-light group summaries | 672 |
 | QYmax range | 0.03853–0.36595 |
 | Mean QYmax | 0.23103 |
 | QY_Ln range | -0.08501–0.36820 |
 | Negative QY_Ln records | 7 |
 
-All negative values are retained and flagged. No electron transport rate (ETR), absolute photosynthesis rate, oxygen evolution or carbon fixation is calculated because the required absorptance and instrument calibration are not available in these tables. The derived LC3 records are in `ccmp1629_lc3_quantum_yields.csv`; the summary is in `ccmp1629_lc3_summary.json`.
+All negative values are retained and flagged. No electron transport rate (ETR), absolute photosynthesis rate, oxygen evolution or carbon fixation is calculated because the required absorptance and instrument calibration are not available in these tables. The derived LC3 records are in `ccmp1629_lc3_quantum_yields.csv`; the 672 treatment-stratified mean/SD summaries are in `ccmp1629_lc3_group_response.csv`; the summary is in `ccmp1629_lc3_summary.json`.
 
 Sources:
 - BCO-DMO LC3 method and raw data: https://www.bco-dmo.org/dataset/808174
@@ -114,7 +115,7 @@ The model is registered as `TESTED` software with `ARCH_EXPLORE` execution profi
 
 ## Next model-development increment
 
-1. Reproduce the Aquapen LC3 fluorescence processing protocol for dataset 808174, preserving raw-to-derived transformations.
+1. Compare the reconstructed LC3 sequence and treatment-stratified response curves against the original FluorPen export and protocol records; preserve raw-to-derived transformations.
 2. Reconcile nutrient, DIC, pH, POC/PON and cell-abundance records by treatment/tube/phase/day keys, respecting aggregated tube records and media samples.
 3. Add response equations only for variables with measured support; no oxygen-production or crop nutrient flux is inferred from cell abundance or fluorescence.
 4. Evaluate a nonlinear temperature/light response against the same fixed holdout and compare its complexity and residual structure to this additive baseline.
