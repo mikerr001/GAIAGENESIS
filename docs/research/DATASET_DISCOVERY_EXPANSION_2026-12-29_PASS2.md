@@ -84,17 +84,17 @@ A further search uncovered a particularly important class of sources: datasets t
 - **Capability:** crop portfolio, harvest scheduling, edible/inedible biomass accounting and multi-crop productivity envelope.
 - **Limit:** crop cohorts differ in repetition and cycle count; not a balanced factorial experiment or continuous telemetry series.
 
-### NASA wheat closed-chamber flux database
+### NASA wheat closed-chamber flux database — report currently unavailable from NTRS
 
-- [NASA NTRS 19970020087](https://ntrs.nasa.gov/citations/19970020087); NASA-CR-204466; paper DOI 10.1080/01904169309364659.
+- [NASA NTRS 19970020087](https://ntrs.nasa.gov/citations/19970020087); NASA-CR-204466; paper DOI 10.1080/01904169309364659. **Current access finding:** NTRS lists no available downloads for this record; alternate record [20040090219](https://ntrs.nasa.gov/search.jsp?R=20040090219) also lists no downloads. The study metadata is valuable, but table digitization is blocked until a legitimate accessible copy is located.
 - 20 m² Yecora Rojo wheat crop grown from planting to maturity in a controlled environment.
 - Reported daily macro- and micronutrient uptake, canopy CO2 exchange, transpiration, environmental setpoints and carbon/nutrient partitioning at harvest; dry biomass data for 64 growth trays.
 - **Capability:** crop-side carbon/water/nutrient accounting structure and daily flux model; unusually relevant to a regenerative life-support balance.
 - **Limit:** historical report tables may require digitization. Chamber-average gas exchange must not be assigned to individual trays. Wheat parameters are not lettuce parameters.
 
-### NASA soybean closed-hydroponic flux database
+### NASA soybean closed-hydroponic flux database — PDF listed
 
-- [NASA NTRS 19980137405](https://ntrs.nasa.gov/citations/19980137405); NASA/TM-1998-207903.
+- [NASA NTRS 19980137405](https://ntrs.nasa.gov/citations/19980137405); NASA/TM-1998-207903. NTRS lists a downloadable PDF; it has not yet been retrieved or checksum-verified.
 - 97-day, 20 m² McCall soybean crop in a closed controlled environment with recirculating hydroponics.
 - Reports daily nutrient and water uptake, condensate production, CO2 exchange, ethylene, tissue dry-mass yields and elemental/proximate composition. CO2 exchange was estimated using closed-chamber concentration changes; water and nutrient accounting used condensate and reservoir/stock additions.
 - **Capability:** integrated crop carbon/water/nutrient accounting and whole-system daily exchange model.
@@ -253,3 +253,8 @@ Files:
 - `data/research/article_derived/MDPI_Biology_2022_1380/README.md`
 
 No raw sensor files were obtained, no continuous time series was synthesized, and no oxygen production model was calibrated from this paper.
+
+
+### NASA crop-report access audit
+
+The NTRS access pages were checked directly. The wheat metadata record (19970020087) and its alternate catalogue record (20040090219) both state that no downloads are available. The soybean record (19980137405) lists `19980137405.pdf` as a downloadable file and says public use is permitted. Therefore wheat remains a metadata-only literature lead until an accessible copy is sourced; soybean is the first digitization candidate, pending actual PDF retrieval and checksum. Do not treat the wheat record as an accessible raw dataset.
