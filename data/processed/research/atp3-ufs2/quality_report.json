@@ -1836,6 +1836,13 @@
     ],
     "conductivity_unit_review_required": true,
     "interpretation": "PAR is pond-limited; conductivity magnitude conflicts with the mS/cm header and must not be silently rescaled; DO and pH extremes require sensor/QC review.",
+    "out_of_range_counts": {
+      "DO_mg_L_above_20": 505,
+      "DO_mg_L_negative": 571,
+      "DO_percent_saturation_above_200": 12945,
+      "conductivity_above_1000": 114097,
+      "pH_outside_0_14": 930
+    },
     "pH_numeric_min_max": [
       -0.01,
       14.01
@@ -1942,6 +1949,35 @@
       "code": "PAR_COVERAGE_LIMITED",
       "missing_pct": 85.08549562732287,
       "severity": "COVERAGE_LIMIT"
+    },
+    {
+      "code": "AMMONIUM_AND_OD680_UNAVAILABLE",
+      "severity": "CAPABILITY_LIMIT"
+    },
+    {
+      "code": "SUMMARY_NONPHYSICAL_OR_EXTREME_VALUES",
+      "counts": {
+        "ash_free_dry_weight_rsd_above_100": 1,
+        "dry_weight_rsd_above_100": 2,
+        "evaporation_rate_above_20_cm_day": 12,
+        "negative_ash_percentage": 92,
+        "negative_nitrate_concentration": 10,
+        "negative_nitrate_rsd": 6,
+        "negative_np_ratio": 10,
+        "np_ratio_above_100": 20
+      },
+      "severity": "DATA_QC"
+    },
+    {
+      "code": "INSTRUMENTATION_SENSOR_RANGE_REVIEW",
+      "counts": {
+        "DO_mg_L_above_20": 505,
+        "DO_mg_L_negative": 571,
+        "DO_percent_saturation_above_200": 12945,
+        "conductivity_above_1000": 114097,
+        "pH_outside_0_14": 930
+      },
+      "severity": "SENSOR_QC"
     }
   ],
   "retrieval": {
@@ -1952,98 +1988,84 @@
         "bytes": 144779,
         "file_name": "pondoperationandharvestsummarydatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/pondoperationandharvestsummarydatadefinitions.pdf",
         "sha256": "9324fc3a797fe727a81031f89a8a16194e03cf78b55d428d5c34784868c17abb"
       },
       {
         "bytes": 1529894,
         "file_name": "summary.combined.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/summary.combined.apr032014.ka32.csv",
         "sha256": "9862c78ba0e388a750f160bb8cbbc113ccaaa3372185d66afc3b6d949e931f42"
       },
       {
         "bytes": 84659,
         "file_name": "harvestdatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/harvestdatadefinitions.pdf",
         "sha256": "9704bd9b93151f3ce710b353a0bbd3d813af85779e77b354ba89937e6acf3053"
       },
       {
         "bytes": 52167,
         "file_name": "harvestdata.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/harvestdata.apr032014.ka32.csv",
         "sha256": "41c5241e5cca710504ee0e7999136891cb5ac70bb078e45adccca493caab64d8"
       },
       {
         "bytes": 81970,
         "file_name": "instrumentationdatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentationdatadefinitions.pdf",
         "sha256": "275ccada5aa8a4851b695248e6f9547be91850a87865d51dea457b77190ab4cc"
       },
       {
         "bytes": 13926116,
         "file_name": "instrumentation.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentation.apr032014.ka32.csv",
         "sha256": "d2702cee2fcd701dcb74d4cc153fd2456fa2129109b2e6c7debfffa8bf81c95e"
       },
       {
         "bytes": 82959,
         "file_name": "instrumentationaveragedatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentationaveragedatadefinitions.pdf",
         "sha256": "798b98e8b06c6e50567475446ab559533022a1f07c5b51f9c5862bfafdc74eb7"
       },
       {
         "bytes": 131945,
         "file_name": "instrumentation.daily.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/instrumentation.daily.apr032014.ka32.csv",
         "sha256": "897e28364eb3eadbea9bd3180449caf1a5146d74d2291a9f18a90deeac746567"
       },
       {
         "bytes": 80475,
         "file_name": "weatherdatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weatherdatadefinitions.pdf",
         "sha256": "915f7055dd422affe4f7bced9c8cb8afebcba35f7ca0bf0c3365219783f1259e"
       },
       {
         "bytes": 1662290,
         "file_name": "weather.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weather.apr032014.ka32.csv",
         "sha256": "b6eff82648f7709d10d0218dab17f6df0586fb68afb40d3397210883bd254982"
       },
       {
         "bytes": 81167,
         "file_name": "weatherdailyaveragedatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weatherdailyaveragedatadefinitions.pdf",
         "sha256": "7c42d4c2134f24ed5e4ac11e59d4e775ca6a2aa964df6a4bc9f9f2295a577511"
       },
       {
         "bytes": 16943,
         "file_name": "weather.daily.apr032014.ka32.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/weather.daily.apr032014.ka32.csv",
         "sha256": "ffa0b1de4ab045c312bc8b5246232d0eb8bb852689ac9c840191f4c072d3760e"
       },
       {
         "bytes": 82831,
         "file_name": "compositionaldatadefinitions.pdf",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/compositionaldatadefinitions.pdf",
         "sha256": "ce58d7ff235d525a6480c429c51b9eb032f175ddc6a7f79773ed8f0963888358"
       },
       {
         "bytes": 25126,
         "file_name": "atp3ufs2composition.csv",
         "license": "CC-BY-4.0",
-        "path": "/home/runner/work/GAIAGENESIS/GAIAGENESIS/data/raw/research/OPENEI-689/atp3ufs2composition.csv",
         "sha256": "70c044fa6f24a4756726bfd8b7f8831fb0f37b85c6075d6993d12ef2cec82fc1"
       }
     ],
@@ -2060,5 +2082,31 @@
   ],
   "source_url": "https://data.openei.org/submissions/689",
   "status": "PROFILED_NOT_CALIBRATED",
+  "summary_qc": {
+    "anomaly_counts": {
+      "ash_free_dry_weight_rsd_above_100": 1,
+      "dry_weight_rsd_above_100": 2,
+      "evaporation_rate_above_20_cm_day": 12,
+      "negative_ash_percentage": 92,
+      "negative_nitrate_concentration": 10,
+      "negative_nitrate_rsd": 6,
+      "negative_np_ratio": 10,
+      "np_ratio_above_100": 20
+    },
+    "duplicate_key_rows": 3,
+    "exact_duplicate_rows": 12,
+    "fully_blank_rows": 19030,
+    "rows": 2078,
+    "selected_field_missing_pct": {
+      "NH4.mg.L": 100.0,
+      "NO3.mg.L": 53.994,
+      "NO3.supplied.g": 83.301,
+      "NO3.utilized.g": 83.301,
+      "OD680": 100.0,
+      "P.mg.L": 64.774,
+      "P.supplied.g": 83.301,
+      "P.utilized.g": 83.301
+    }
+  },
   "title": "ATP3 Unified Field Study 2 (UFS-2)"
 }

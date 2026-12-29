@@ -26,6 +26,15 @@
 - Composition ExperimentID values: APR032104; summary ExperimentID values: APR032014. Preserve the discrepancy; do not join on ExperimentID.
 - PAR missingness in instrumentation: 85.09% across 145,563 records.
 - Conductivity raw range under header Cond (mS.cm): [0.01, 61375.81]; unit-scale review required=True.
+- Instrumentation pH range: [-0.01, 14.01]; DO range: [-0.02, 60.01] mg/L; DO saturation: [0.0, 500.0]%. Out-of-range counts: {'pH_outside_0_14': 930, 'DO_mg_L_negative': 571, 'DO_mg_L_above_20': 505, 'DO_percent_saturation_above_200': 12945, 'conductivity_above_1000': 114097}.
+
+## Nutrient-summary consistency
+
+- Nitrate efficiency: 347 complete triplets, 34 positive-supply rows; maximum formula error 0.0498 percentage points.
+- Phosphorus efficiency: 341 complete triplets, 28 positive-supply rows; maximum formula error 0.0487 percentage points.
+- These checks reproduce the provider's efficiency arithmetic; they do not independently reconstruct nutrient supply or utilization masses.
+- Summary field missingness: NH4=100.0%, OD680=100.0%, nitrate concentration=53.994%, phosphate concentration=64.774%.
+- Summary anomaly counts: {'negative_nitrate_concentration': 10, 'negative_np_ratio': 10, 'np_ratio_above_100': 20, 'negative_ash_percentage': 92, 'negative_nitrate_rsd': 6, 'dry_weight_rsd_above_100': 2, 'ash_free_dry_weight_rsd_above_100': 1, 'evaporation_rate_above_20_cm_day': 12}.
 
 ## QC findings
 
@@ -35,6 +44,9 @@
 - **COMPOSITION_EXPERIMENT_ID_MISMATCH** (JOIN_REVIEW): see JSON receipt
 - **CONDUCTIVITY_UNIT_SCALE_SUSPECT** (UNIT_REVIEW): [0.01, 61375.81]
 - **PAR_COVERAGE_LIMITED** (COVERAGE_LIMIT): 85.08549562732287
+- **AMMONIUM_AND_OD680_UNAVAILABLE** (CAPABILITY_LIMIT): see JSON receipt
+- **SUMMARY_NONPHYSICAL_OR_EXTREME_VALUES** (DATA_QC): see JSON receipt
+- **INSTRUMENTATION_SENSOR_RANGE_REVIEW** (SENSOR_QC): see JSON receipt
 
 ## Scientific limits
 
