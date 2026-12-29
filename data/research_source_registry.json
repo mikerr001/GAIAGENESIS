@@ -150,6 +150,30 @@
         "Raw source files are retrieved separately and their SHA-256 checksums are recorded in data/raw/research/retrieval_manifest.json.",
         "Raw source bytes are versioned under data/raw/research/; SHA-256 checksum recorded in this registry and retrieval manifest."
       ]
+    },
+    {
+      "source_id": "PSI-AQUAPEN-MANUAL-2023-07",
+      "title": "AquaPen-C AP-C 100 User Manual, Version 2023/07",
+      "creator": "Photon Systems Instruments",
+      "publisher": "Photon Systems Instruments",
+      "source_type": "MANUAL",
+      "publication_date": "2023-07-01",
+      "retrieved_date": "2026-12-29",
+      "url": "https://psi.cz/support/downloads/hd001/ap001/AquaPen_manual_2023-07.pdf",
+      "doi": null,
+      "version": "2023/07",
+      "license_status": "UNKNOWN",
+      "license_name": null,
+      "checksum_sha256": null,
+      "applicability_domain": "AquaPen-C LC3 pulse sequence, dark/light-adapted fluorescence parameters and PSII quantum-yield equations.",
+      "limitations": [
+        "Instrument-specific method reference; not a dataset.",
+        "No ETR or absolute photosynthesis conversion is inferred from the raw BCO-DMO fluorescence values."
+      ],
+      "notes": [
+        "Used for LC3 sequence interpretation and QYmax/QY_Ln formula only.",
+        "No redistribution rights are asserted for the manual."
+      ]
     }
   ]
 }
