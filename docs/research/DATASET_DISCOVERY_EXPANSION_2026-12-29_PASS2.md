@@ -1,7 +1,7 @@
-# Dataset Discovery Expansion — Second Research Pass
+# Dataset Discovery Expansion — Multi-pass Research Record
 **Prepared:** 2026-12-29  
 **Branch:** `feature/chapter-15-monorepo-foundation`  
-**Status:** source discovery and metadata screening only; no dataset in this report is marked retrieved, calibrated or validated.
+**Status:** 32 candidate records are tracked in the admission queue. The ATP3/EDEN ISS raw archives remain pending retrieval; one open-access article's summary tables have been transcribed separately as article-derived data. No new raw archive in this report is calibrated or validated.
 
 ## Executive result
 
